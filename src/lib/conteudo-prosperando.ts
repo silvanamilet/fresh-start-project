@@ -1,0 +1,285 @@
+/**
+ * Conteúdo do aplicativo diário do "Prosperando de Dentro para Fora".
+ *
+ * Os textos ficam aqui no código (e não no banco de dados) para que possam
+ * ser revisados e corrigidos com facilidade. Cada prática tem um id fixo,
+ * que também existe na tabela "exercicios" do banco, para que os registros
+ * das participantes continuem sendo guardados.
+ *
+ * Estrutura das telas de cada prática:
+ *   Tela 1 · Introdução (imagem, título, convite)
+ *   Tela 2 · A prática (passo a passo, "A mente viajou?", vídeo ou áudio)
+ *   Tela 3 · Meu registro (como foi + gratidão)
+ *   Tela 4 · Conclusão com a pérola do dia
+ */
+import type { Exercicio } from "@/lib/programa";
+
+export type PraticaProsperando = Exercicio & {
+  /** Imagem da tela 1, dentro da pasta public/imagens */
+  imagem: string | null;
+  /** Nome do dia da semana mostrado no cartão (Segunda, Terça...) */
+  dia_semana: string;
+  /** Duração mostrada para a participante */
+  duracao: string;
+  /** Título da tela 2 */
+  titulo_tela2: string;
+  /** Texto curto da "A mente viajou?" (tela 2) */
+  mente_viajou: string;
+  /** Pergunta de gratidão da tela 3 (fica só no celular) */
+  gratidao: string;
+  /** Vídeo da meditação (link), quando houver */
+  video_url: string | null;
+  /** Aviso mostrado na tela 2 quando a prática acontece fora do celular */
+  aviso_pratica: string | null;
+};
+
+export type SemanaProsperando = {
+  numero: number;
+  titulo: string;
+  abertura: string;
+  tarefa: {
+    id: string;
+    titulo: string;
+    texto: string;
+  };
+  caderno: string;
+  praticas: PraticaProsperando[];
+};
+
+const OPCOES_REGISTRO = [
+  "Fiquei presente quase o tempo todo",
+  "A mente viajou algumas vezes, e eu voltei",
+  "A mente viajou muito",
+];
+
+const AVISO_FORA_DO_CELULAR = "Leia, faça a prática e volte aqui para registrar.";
+
+function perguntas(campoLivre: string | null) {
+  const lista: Exercicio["perguntas"] = [
+    { id: "como_foi", tipo: "radio", texto: "Como foi a prática de hoje?", opcoes: OPCOES_REGISTRO },
+  ];
+  if (campoLivre) {
+    lista.push({ id: "percebi", tipo: "texto", texto: `${campoLivre} (opcional)` });
+  }
+  return lista;
+}
+
+export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
+  {
+    numero: 1,
+    titulo: "Quem conduz a minha vida?",
+    abertura:
+      "Nesta semana, o convite é perceber o piloto automático. Perceber depois que aconteceu já é começar.",
+    tarefa: {
+      id: "a1b2c3d4-0000-4000-8000-000000000190",
+      titulo: "O que eu já tenho",
+      texto:
+        "Ande pela casa, toque 10 coisas que você tem e diga em voz alta: \"Eu tenho... e agradeço.\" Pode ser a cama, a panela, o chuveiro, uma planta, a foto de alguém querido. Faça no dia em que tiver calma, de quinta a domingo.",
+    },
+    caderno:
+      "Uma vez nesta semana em que o piloto automático conduziu a minha reação. O que aconteceu? Só observo, sem julgamento.",
+    praticas: [
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000101",
+        semana: 1,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/escova.jpg",
+        titulo: "Escovar os dentes com presença",
+        subtitulo:
+          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando de nós.",
+        descricao_tela1: "Hoje, o convite é: escovar os dentes com presença.",
+        titulo_tela2: "A prática de hoje",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Antes de começar, respire uma vez, devagar.",
+          "Sinta a escova na mão: o peso, a textura.",
+          "Perceba o cheiro e o sabor da pasta.",
+          "Escove devagar, dente por dente.",
+          "Perceba o movimento da mão, o som da escova e a água na boca.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para as tarefas do dia, para uma conversa ou para amanhã, tudo bem. Isso é o piloto automático. Perceber que a mente viajou já é presença. Volte com calma para a escova e para a boca.",
+        perguntas: perguntas("Enquanto escovava os dentes, eu percebi..."),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "Cada gesto feito com presença fortalece um novo caminho neural.",
+        perola: "Os gestos simples do dia podem ser uma porta para a presença.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000102",
+        semana: 1,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Terça",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: null,
+        titulo: "Os pés ao caminhar",
+        subtitulo: "Caminhamos o dia inteiro sem perceber os pés.",
+        descricao_tela1:
+          "Hoje, num trajeto curto (dentro de casa, até o ônibus, até a padaria), o convite é: caminhar com presença.",
+        titulo_tela2: "A prática de hoje",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Caminhe um pouco mais devagar, por cerca de 2 minutos.",
+          "Sinta o calcanhar tocando o chão, depois a planta do pé, depois os dedos.",
+          "Perceba o peso do corpo passando de um pé para o outro.",
+          "Na rua, mantenha os olhos abertos e a atenção ao trânsito.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se percebeu que estava pensando em outra coisa, ótimo: você percebeu. Volte para os pés: calcanhar, planta, dedos.",
+        perguntas: perguntas("O que mais chamou a minha atenção nos pés foi..."),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "Cada volta para o presente fortalece um novo caminho neural.",
+        perola: "Cada passo com presença é um passo em que eu estou no lugar do piloto.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000103",
+        semana: 1,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Quarta",
+        duracao: "3 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/poltrona-1.jpg",
+        titulo: "Percebendo o lugar onde estou",
+        subtitulo: "Hoje é dia de encontro.",
+        descricao_tela1:
+          "Antes de sair de casa, um momento de presença no lugar onde você está: 3 minutos.",
+        titulo_tela2: "A prática de hoje",
+        aviso_pratica: null,
+        itens_tela2: [
+          "Pare onde estiver.",
+          "Perceba 3 coisas que você vê.",
+          "Depois, 3 sons que você escuta.",
+          "Por fim, perceba onde o corpo está apoiado: os pés no chão, as costas na cadeira, as mãos no colo.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você vê, escuta e sente agora.",
+        perguntas: perguntas(null),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "Até logo mais, no encontro!",
+        perola: "\"Onde eu estou agora?\" Essa pergunta simples me traz de volta.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000104",
+        semana: 1,
+        dia: 4,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "o tempo da meditação",
+        tipo: "meditacao",
+        imagem: "/imagens/meditacao-sons.jpg",
+        titulo: "Meditação: presença por meio dos sons",
+        subtitulo: "Hoje a prática é a meditação.",
+        descricao_tela1:
+          "Escolha um lugar tranquilo, coloque o fone, se puder, e: aperte o play.",
+        titulo_tela2: "A meditação de hoje",
+        aviso_pratica: null,
+        itens_tela2: [
+          "Sente-se numa posição confortável.",
+          "Feche os olhos, se for confortável.",
+          "Acompanhe a meditação até o fim.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Na meditação, a mente vai viajar muitas vezes. Cada vez que você percebe e volta para os sons, um novo caminho neural de presença é fortalecido.",
+        perguntas: perguntas(null),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "A partir de hoje, a Tarefa da Semana já está liberada na tela inicial.",
+        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o agora.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000105",
+        semana: 1,
+        dia: 5,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "3 a 5 minutos",
+        tipo: "ludica",
+        imagem: null,
+        titulo: "Sexta lúdica: comer de olhos fechados",
+        subtitulo: "Sexta é dia de leveza.",
+        descricao_tela1: "Hoje a prática é: uma brincadeira.",
+        titulo_tela2: "A brincadeira de hoje",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Pegue uma bala ou um pedaço de fruta, algo que faça bem para você.",
+          "Feche os olhos e sinta o cheiro primeiro.",
+          "Coloque na boca e, antes de mastigar, perceba a textura e o sabor.",
+          "Depois, mastigue bem devagar.",
+          "Se quiser, faça com alguém da casa e tentem adivinhar o que é.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a vontade foi mastigar rápido e engolir, é o piloto automático. Dê risada e volte para o sabor.",
+        perguntas: perguntas("O que mais me surpreendeu foi..."),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "Quem quiser, conta no grupo como foi!",
+        perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
+  },
+];
+
+export const PRATICAS_PROSPERANDO: PraticaProsperando[] = SEMANAS_PROSPERANDO.flatMap(
+  (s) => s.praticas,
+);
+
+export function buscarPratica(id: string) {
+  return PRATICAS_PROSPERANDO.find((p) => p.id === id) ?? null;
+}
+
+/** Posição da prática no curso (1, 2, 3...), contando só os dias de prática. */
+export function posicaoNoCurso(p: { semana: number; dia: number }) {
+  return (p.semana - 1) * 5 + p.dia;
+}
+
+/** Guarda a gratidão só neste celular (nunca é enviada para a internet). */
+export function guardarGratidao(praticaId: string, texto: string) {
+  if (!texto.trim()) return;
+  try {
+    const chave = "prosperando:gratidao";
+    const lista = JSON.parse(localStorage.getItem(chave) ?? "[]") as unknown[];
+    lista.push({ praticaId, texto: texto.trim(), data: new Date().toISOString() });
+    localStorage.setItem(chave, JSON.stringify(lista));
+  } catch {
+    /* sem armazenamento disponível: a gratidão não é guardada */
+  }
+}
+
+/** Lembra no celular as práticas concluídas (reserva, caso o banco falhe). */
+export function marcarConcluidaNoCelular(id: string) {
+  try {
+    const chave = "prosperando:concluidas";
+    const lista = new Set(JSON.parse(localStorage.getItem(chave) ?? "[]") as string[]);
+    lista.add(id);
+    localStorage.setItem(chave, JSON.stringify([...lista]));
+  } catch {
+    /* ignora */
+  }
+}
+
+export function concluidasNoCelular(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem("prosperando:concluidas") ?? "[]") as string[];
+  } catch {
+    return [];
+  }
+}
