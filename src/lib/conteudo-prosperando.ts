@@ -104,7 +104,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
         descricao_tela1:
-          "Hoje o convite é transformar um gesto automático do dia em um momento de: presença.",
+          "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
         nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
         titulo_tela2: "Durante a prática, observe:",
         aviso_pratica: null,
