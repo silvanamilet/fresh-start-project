@@ -113,9 +113,17 @@ function ExercicioPage() {
           <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
             Semana {ex.semana} · {ex.dia_semana} · {ex.duracao}
           </p>
-          <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
-            {ex.titulo}
-          </h1>
+          {ex.titulo.includes(": ") ? (
+            // Brincadeira, Meditação...: o tipo na primeira linha e o nome embaixo, em ocre
+            <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
+              {ex.titulo.split(": ")[0]}
+              <span className="block text-ocre">{ex.titulo.split(": ").slice(1).join(": ")}</span>
+            </h1>
+          ) : (
+            <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
+              {ex.titulo}
+            </h1>
+          )}
           {ex.subtitulo && (
             <p className="mt-4 text-lg leading-relaxed text-foreground">{ex.subtitulo}</p>
           )}
