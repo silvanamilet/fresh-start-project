@@ -125,7 +125,7 @@ function ExercicioPage() {
             </h1>
           )}
           {ex.subtitulo && (
-            <p className="mt-4 text-lg leading-relaxed text-foreground">{ex.subtitulo}</p>
+            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">{ex.subtitulo}</p>
           )}
           {ex.descricao_tela1 && (
             <p className="mt-4 text-lg leading-relaxed text-foreground">
@@ -205,7 +205,7 @@ function ExercicioPage() {
             <p className="font-serif text-2xl font-semibold leading-snug text-vinho">
               A mente viajou?
             </p>
-            <p className="mt-2 text-lg leading-relaxed text-oliva">{ex.mente_viajou}</p>
+            <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">{ex.mente_viajou}</p>
           </div>
           <button
             onClick={() => setTela(3)}
@@ -301,7 +301,7 @@ function ExercicioPage() {
           <h1 className="font-serif text-3xl leading-snug text-vinho">
             {nome ? `Obrigada, ${nome}.` : "Prática concluída."}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-foreground">{ex.mensagem_final}</p>
+          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">{ex.mensagem_final}</p>
           {ex.perola && (
             <div className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
               <p className="text-xs font-semibold tracking-widest text-oliva uppercase">

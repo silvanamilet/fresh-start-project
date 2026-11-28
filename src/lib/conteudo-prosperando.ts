@@ -125,7 +125,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "como_foi",
             tipo: "radio",
-            texto: "Como foi escovar os dentes procurando estar presente?",
+            texto: "Como foi escovar os dentes buscando estar presente?",
             opcoes: [
               "Foi fácil permanecer presente",
               "Consegui em alguns momentos",
@@ -143,7 +143,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e exercendo a presença.",
+          "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.",
         perola: "Perceber é o primeiro gesto de liberdade.",
         audio_url: null,
         video_url: null,
@@ -170,13 +170,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "Pegue um pedaço de fruta, escolha algo que faça bem para você.",
           "Feche os olhos e sinta o cheiro primeiro.",
-          "Coloque na boca e, antes de mastigar, perceba a textura e o sabor.",
+          "Coloque na boca e, antes de mastigar, perceba a textura e sabor.",
           "Depois, mastigue bem devagar.",
           "Se quiser, faça com alguém da casa e tentem adivinhar o que é.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se der vontade de mastigar rápido e engolir, é o piloto automático. Brinque com essa vontade, mastigue devagar e volte para o sabor.",
+          "Se der vontade de mastigar rápido e engolir, é o piloto automático.\nBrinque com essa vontade, mastigue devagar e volte a atenção para o sabor.",
         perguntas: [
           {
             id: "como_foi",
@@ -215,7 +215,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         imagem: "/imagens/meditacao-sons.jpg",
         titulo: "Meditação: Presença através dos sons",
         subtitulo:
-          "Hoje a prática é a meditação. Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.",
+          "Hoje a prática é a meditação. Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.\nMeditar é exercitar a presença, no momento presente.",
         descricao_tela1: "O convite é: escutar os sons e voltar para o agora.",
         nota_tela1: "Se puder, use fone de ouvido.",
         titulo_tela2: "Preparando o corpo para meditar",
@@ -325,7 +325,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção nos pés?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Cada volta para o presente fortalece um novo caminho neural.",
+        mensagem_final:
+          "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nCada volta para o presente fortalece um novo caminho neural.",
         perola: "Cada passo com presença é um passo em que eu estou no lugar do piloto.",
         audio_url: null,
         video_url: null,
