@@ -76,7 +76,6 @@ function ExercicioPage() {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Sessão expirada.");
       // A gratidão fica só no celular; para o banco vai apenas o registro da prática.
-      guardarGratidao(ex.id, gratidao);
       marcarConcluidaNoCelular(ex.id);
       const { error } = await supabase.from("registros").insert({
         usuario_id: auth.user.id,
@@ -270,23 +269,6 @@ function ExercicioPage() {
               </div>
             ))}
 
-            <div className="rounded-2xl bg-card p-5 shadow-suave">
-              <p className="mb-1 text-lg font-semibold leading-snug">Gratidão</p>
-              <p className="mb-4 text-base leading-snug text-muted-foreground">
-                {ex.gratidao} Escreva em até 2 linhas ou use o microfone do teclado.
-              </p>
-              <textarea
-                rows={2}
-                maxLength={200}
-                value={gratidao}
-                onChange={(e) => setGratidao(e.target.value)}
-                className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
-              />
-              <p className="mt-2 text-sm text-muted-foreground">
-                A gratidão fica guardada só no seu celular.
-              </p>
-            </div>
-
             {erro && <p className="text-base text-destructive">{erro}</p>}
 
             <button
@@ -294,7 +276,7 @@ function ExercicioPage() {
               disabled={salvando}
               className="w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
-              {"Concluir a prática de hoje"}
+              {"Registrar"}
             </button>
           </form>
         </section>
@@ -314,14 +296,35 @@ function ExercicioPage() {
               <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">{ex.perola}</p>
+              <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">
+                {ex.perola}
+              </p>
             </div>
           )}
+          <div className="mt-8 rounded-2xl bg-card p-5 text-left shadow-suave">
+            <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
+            <p className="mb-4 text-base leading-snug text-muted-foreground">
+              {ex.gratidao} Escreva em até 2 linhas ou use o microfone do teclado.
+            </p>
+            <textarea
+              rows={2}
+              maxLength={200}
+              value={gratidao}
+              onChange={(e) => setGratidao(e.target.value)}
+              className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+            />
+            <p className="mt-2 text-sm text-muted-foreground">
+              A gratidão fica guardada só no meu celular.
+            </p>
+          </div>
           <button
-            onClick={() => navigate({ to: "/inicio" })}
+            onClick={() => {
+              guardarGratidao(ex.id, gratidao);
+              void navigate({ to: "/inicio" });
+            }}
             className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
           >
-            Voltar
+            Concluir e voltar para o início
           </button>
         </section>
       )}
