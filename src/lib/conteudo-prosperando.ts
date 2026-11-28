@@ -64,7 +64,7 @@ const OPCOES_REGISTRO = [
   "A mente viajou muito",
 ];
 
-const AVISO_FORA_DO_CELULAR = "Leia, faça a prática e volte aqui para registrar.";
+const AVISO_FORA_DO_CELULAR = "Leia, faça a prática e volte para registrar.";
 
 function perguntas(campoLivre: string | null) {
   const lista: Exercicio["perguntas"] = [
@@ -176,7 +176,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a vontade foi mastigar rápido e engolir, é o piloto automático. Dê risada e volte para o sabor.",
+          "Se der vontade de mastigar rápido e engolir, é o piloto automático. Resista e não mastigue rápido, brinque com a sua vontade e volte para o sabor.",
         perguntas: [
           {
             id: "como_foi",
