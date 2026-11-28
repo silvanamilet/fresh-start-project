@@ -278,21 +278,52 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "exercicio",
         imagem: null,
         titulo: "Percebendo os pés ao caminhar",
-        subtitulo: "Caminhamos o dia inteiro sem perceber os pés.",
-        descricao_tela1:
-          "Hoje, num trajeto curto (dentro de casa, até o ônibus, até a padaria), o convite é: caminhar com presença.",
+        subtitulo:
+          "Caminhamos o dia inteiro sem perceber os pés. Eles nos levam para todo lugar, quase sempre no piloto automático, enquanto a mente já está onde queremos chegar.",
+        descricao_tela1: "Hoje, o convite é: caminhar um trajeto curto sentindo os pés.",
+        nota_tela1:
+          "Pode ser dentro de casa, até o portão ou até a padaria. Se puder, faça uma parte com os pés descalços.",
         titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Caminhar sentindo os pés",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
+          "Fique de pé um instante e sinta os pés apoiados no chão.",
           "Caminhe um pouco mais devagar, por cerca de 2 minutos.",
-          "Sinta o calcanhar tocando o chão, depois a planta do pé, depois os dedos.",
+          "Sinta o calcanhar tocando o chão, depois a planta, depois os dedos.",
           "Perceba o peso do corpo passando de um pé para o outro.",
+          "Perceba também o chão: liso, áspero, firme, macio, frio ou quente.",
           "Na rua, mantenha os olhos abertos e a atenção ao trânsito.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se percebeu que estava pensando em outra coisa, ótimo: você percebeu. Volte para os pés: calcanhar, planta, dedos.",
-        perguntas: perguntas("O que mais chamou a minha atenção nos pés foi..."),
+          "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático. Volte para os pés: calcanhar, planta, dedos.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi caminhar sentindo os pés?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: [
+              "O calcanhar tocando o chão",
+              "O peso passando de um pé para o outro",
+              "Como é o chão",
+              "Pressa",
+              "Pensamentos",
+              "Sensações no corpo",
+            ],
+          },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção nos pés?" },
+        ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Cada volta para o presente fortalece um novo caminho neural.",
         perola: "Cada passo com presença é um passo em que eu estou no lugar do piloto.",
