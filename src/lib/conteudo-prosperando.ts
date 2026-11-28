@@ -130,7 +130,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 a 5 minutos",
         tipo: "ludica",
         imagem: null,
-        titulo: "Lúdica: Comer de olhos fechados",
+        titulo: "Brincadeira: Comer de olhos fechados",
         subtitulo: "Sexta é dia de leveza.",
         descricao_tela1: "Hoje a prática é: uma brincadeira.",
         titulo_tela2: "A brincadeira de hoje",
