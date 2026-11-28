@@ -125,6 +125,11 @@ function ExercicioPage() {
               <FraseComDestaque texto={ex.descricao_tela1} peso={700} novaLinha={true} />
             </p>
           )}
+          {ex.nota_tela1 && (
+            <p className="mt-5 rounded-2xl bg-card px-4 py-3 text-base leading-relaxed shadow-suave">
+              {ex.nota_tela1}
+            </p>
+          )}
           <button
             onClick={() => setTela(2)}
             className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"

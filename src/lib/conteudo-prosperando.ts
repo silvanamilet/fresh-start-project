@@ -29,6 +29,8 @@ export type PraticaProsperando = Exercicio & {
   gratidao: string;
   /** Vídeo da meditação (link), quando houver */
   video_url: string | null;
+  /** Nota curta no fim da tela 1 (por exemplo, ler antes e depois ouvir o áudio) */
+  nota_tela1?: string;
   /** Aviso mostrado na tela 2 quando a prática acontece fora do celular */
   aviso_pratica: string | null;
 };
@@ -101,23 +103,45 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Escovar os dentes com presença",
         subtitulo:
           "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
-        descricao_tela1: "Hoje, o convite é: escovar os dentes com presença.",
-        titulo_tela2: "A prática de hoje",
-        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        descricao_tela1:
+          "Hoje o convite é transformar um gesto automático do dia em um momento de: presença.",
+        nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
+        titulo_tela2: "Durante a prática, observe:",
+        aviso_pratica: null,
         itens_tela2: [
-          "Antes de começar, respire uma vez, devagar.",
-          "Sinta a escova na mão: o peso, a textura.",
-          "Perceba o cheiro e o sabor da pasta.",
-          "Escove devagar, dente por dente.",
-          "Perceba o movimento da mão, o som da escova e a água na boca.",
+          "Como você pega a escova e coloca a pasta",
+          "Por onde começa e quais movimentos faz",
+          "O contato da escova com os dentes e a gengiva",
+          "Os pensamentos que aparecem",
+          "As emoções e as sensações no corpo",
         ],
         destaque_tela2: null,
-        mente_viajou:
-          "Se a mente foi para as tarefas do dia, para uma conversa ou para amanhã, tudo bem. Isso é o piloto automático. Perceber que a mente viajou já é presença. Volte com calma para a escova e para a boca.",
-        perguntas: perguntas("Enquanto escovava os dentes, eu percebi..."),
+        mente_viajou: "Apenas perceba e volte para a escovação.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi escovar os dentes procurando estar presente?",
+            opcoes: [
+              "Foi fácil permanecer presente",
+              "Consegui em alguns momentos",
+              "A mente se distraiu muitas vezes",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["Pensamentos", "Preocupações", "Emoções", "Sensações no corpo", "Nada em especial"],
+          },
+          { id: "novidade", tipo: "texto", texto: "Observei algo que nunca tinha percebido antes?" },
+          { id: "complete", tipo: "texto", texto: "Complete: Ao escovar com presença, percebi que..." },
+        ],
         gratidao: "Hoje eu agradeço por...",
-        mensagem_final: "Cada gesto feito com presença fortalece um novo caminho neural. A Tarefa da Semana já está liberada na tela inicial.",
-        perola: "Os gestos simples do dia podem ser uma porta para a presença.",
+        mensagem_final:
+          "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e exercendo a presença.",
+        perola: "Perceber é o primeiro gesto de liberdade.",
         audio_url: null,
         video_url: null,
       },
