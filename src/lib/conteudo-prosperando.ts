@@ -276,7 +276,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Terça",
         duracao: "3 a 5 minutos",
         tipo: "exercicio",
-        imagem: null,
+        imagem: "/imagens/caminhar.jpg",
         titulo: "Percebendo os pés ao caminhar",
         subtitulo:
           "Caminhamos o dia inteiro sem perceber os pés. Eles nos levam para todo lugar, quase sempre no piloto automático, enquanto a mente já está onde queremos chegar.",
