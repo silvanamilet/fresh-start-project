@@ -340,10 +340,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "exercicio",
         imagem: "/imagens/poltrona-1.jpg",
         titulo: "Percebendo o lugar onde estou",
-        subtitulo: "Hoje é dia de encontro.",
-        descricao_tela1:
-          "Antes de sair de casa, um momento de presença no lugar onde você está: 3 minutos.",
+        subtitulo:
+          "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, a prática é parar e perceber onde estou.",
+        descricao_tela1: "Hoje, o convite é: parar 3 minutos e perceber o lugar onde estou.",
+        nota_tela1: "Pode ser na sala, no quarto ou em qualquer lugar da casa, antes de sair para o encontro.",
         titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Percebendo o lugar onde estou",
         aviso_pratica: null,
         itens_tela2: [
           "Pare onde estiver.",
@@ -357,10 +359,36 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         destaque_tela2: null,
         mente_viajou:
           "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você vê, escuta e sente agora.",
-        perguntas: perguntas(null),
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi perceber o lugar onde eu estava?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: [
+              "Algo que eu nunca tinha reparado",
+              "Formas, cores e materiais",
+              "Sons que eu não tinha notado",
+              "Onde o meu corpo estava apoiado",
+              "A respiração",
+              "Pensamentos",
+            ],
+          },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+        ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Até logo mais, no encontro!",
-        perola: "\"Onde eu estou agora?\" Essa pergunta simples me traz de volta.",
+        perola: "Onde eu estou agora? Essa pergunta simples me traz de volta.",
         audio_url: null,
         video_url: null,
       },
