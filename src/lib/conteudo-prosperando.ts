@@ -80,7 +80,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Nesta semana, o convite é perceber o piloto automático. Perceber depois que aconteceu já é começar.",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000190",
-      titulo: "O que eu já tenho hoje?",
+      titulo: "Toco, reconheço e agradeço",
       texto:
         "Ande pela casa, toque 10 coisas que você tem e diga em voz alta: \"Eu tenho... e agradeço.\" Pode ser a cama, a panela, o chuveiro, uma planta, a foto de alguém querido. Faça no dia em que tiver calma, de quinta a domingo.",
     },
