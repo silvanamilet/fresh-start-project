@@ -176,7 +176,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se der vontade de mastigar rápido e engolir, é o piloto automático. Resista e não mastigue rápido, brinque com a sua vontade e volte para o sabor.",
+          "Se der vontade de mastigar rápido e engolir, é o piloto automático. Brinque com essa vontade, mastigue devagar e volte para o sabor.",
         perguntas: [
           {
             id: "como_foi",
