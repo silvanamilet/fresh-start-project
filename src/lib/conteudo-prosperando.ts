@@ -109,14 +109,16 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo_tela2: "Durante a prática, observe:",
         aviso_pratica: null,
         itens_tela2: [
-          "Como você pega a escova e coloca a pasta",
-          "Por onde começa e quais movimentos faz",
-          "O contato da escova com os dentes e a gengiva",
-          "Os pensamentos que aparecem",
-          "As emoções e as sensações no corpo",
+          "Antes de começar, respire uma vez, devagar.",
+          "Como você pega a escova e coloca a pasta?",
+          "Perceba o cheiro e o sabor da pasta.",
+          "Perceba o contato da escova com os dentes e a gengiva.",
+          "Quais dentes você escova primeiro? Perceba os movimentos.",
+          "Observe os pensamentos que aparecem. Tudo bem!",
         ],
         destaque_tela2: null,
-        mente_viajou: "Apenas perceba e volte para a escovação.",
+        mente_viajou:
+          "Se a mente foi para outro lugar, tudo bem: é o piloto automático. Ao perceber, você já está desenvolvendo presença. Volte com calma para a escovação.",
         perguntas: [
           {
             id: "como_foi",
