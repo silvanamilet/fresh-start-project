@@ -136,7 +136,6 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             opcoes: ["Pensamentos", "Preocupações", "Emoções", "Sensações no corpo", "Nada em especial"],
           },
           { id: "novidade", tipo: "texto", texto: "Observei algo que nunca tinha percebido antes?" },
-          { id: "complete", tipo: "texto", texto: "Complete: Ao escovar com presença, percebi que..." },
         ],
         gratidao: "Hoje eu agradeço por...",
         mensagem_final:
