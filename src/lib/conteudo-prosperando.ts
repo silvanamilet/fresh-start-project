@@ -23,6 +23,8 @@ export type PraticaProsperando = Exercicio & {
   duracao: string;
   /** Título da tela 2 */
   titulo_tela2: string;
+  /** Segunda linha do título da tela 2, em ocre */
+  subtitulo_tela2?: string;
   /** Texto curto da "A mente viajou?" (tela 2) */
   mente_viajou: string;
   /** Pergunta de gratidão da tela 3 (fica só no celular) */
@@ -139,7 +141,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           },
           { id: "novidade", tipo: "texto", texto: "Observei algo que nunca tinha percebido antes?" },
         ],
-        gratidao: "Hoje eu agradeço por...",
+        gratidao: "Hoje eu agradeço por:",
         mensagem_final:
           "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e exercendo a presença.",
         perola: "Perceber é o primeiro gesto de liberdade.",
@@ -154,14 +156,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Sexta",
         duracao: "3 a 5 minutos",
         tipo: "ludica",
-        imagem: null,
+        imagem: "/imagens/fruta.jpg",
         titulo: "Brincadeira: Comer de olhos fechados",
-        subtitulo: "Sexta é dia de leveza.",
-        descricao_tela1: "Hoje a prática é: uma brincadeira.",
+        subtitulo:
+          "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular, pensando em outra coisa.",
+        descricao_tela1:
+          "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
+        nota_tela1:
+          "Separe um pedaço de fruta antes de começar. Se quiser, chame alguém da casa para brincar junto.",
         titulo_tela2: "A brincadeira de hoje",
+        subtitulo_tela2: "Comer de olhos fechados",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
-          "Pegue uma bala ou um pedaço de fruta, algo que faça bem para você.",
+          "Pegue um pedaço de fruta, escolha algo que faça bem para você.",
           "Feche os olhos e sinta o cheiro primeiro.",
           "Coloque na boca e, antes de mastigar, perceba a textura e o sabor.",
           "Depois, mastigue bem devagar.",
@@ -170,9 +177,29 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         destaque_tela2: null,
         mente_viajou:
           "Se a vontade foi mastigar rápido e engolir, é o piloto automático. Dê risada e volte para o sabor.",
-        perguntas: perguntas("O que mais me surpreendeu foi..."),
-        gratidao: "Hoje eu agradeço por...",
-        mensagem_final: "Quem quiser, conta no grupo como foi!",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi comer de olhos fechados?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "Deu vontade de mastigar rápido e engolir",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["O cheiro", "A textura", "O sabor", "A temperatura", "Vontade de rir", "Pensamentos"],
+          },
+          { id: "surpresa", tipo: "texto", texto: "O que mais me surpreendeu?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Quando a gente desacelera, até o que é simples ganha um novo sabor. Quem quiser, conta no grupo como foi!",
         perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
         audio_url: null,
         video_url: null,
@@ -201,7 +228,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         mente_viajou:
           "Na meditação, a mente vai viajar muitas vezes. Cada vez que você percebe e volta para os sons, um novo caminho neural de presença é fortalecido.",
         perguntas: perguntas(null),
-        gratidao: "Hoje eu agradeço por...",
+        gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Cada vez que você volta para os sons, a presença se fortalece.",
         perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o agora.",
         audio_url: null,
@@ -232,7 +259,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         mente_viajou:
           "Se percebeu que estava pensando em outra coisa, ótimo: você percebeu. Volte para os pés: calcanhar, planta, dedos.",
         perguntas: perguntas("O que mais chamou a minha atenção nos pés foi..."),
-        gratidao: "Hoje eu agradeço por...",
+        gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Cada volta para o presente fortalece um novo caminho neural.",
         perola: "Cada passo com presença é um passo em que eu estou no lugar do piloto.",
         audio_url: null,
@@ -266,7 +293,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         mente_viajou:
           "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você vê, escuta e sente agora.",
         perguntas: perguntas(null),
-        gratidao: "Hoje eu agradeço por...",
+        gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Até logo mais, no encontro!",
         perola: "\"Onde eu estou agora?\" Essa pergunta simples me traz de volta.",
         audio_url: null,
