@@ -42,6 +42,14 @@ export type SemanaProsperando = {
     titulo: string;
     texto: string;
   };
+  /** Dia da semana do app (1 a 5) em que cada tarefa é liberada */
+  tarefa_dia: number;
+  tarefa_maestria: {
+    id: string;
+    titulo: string;
+    texto: string;
+    dia: number;
+  } | null;
   caderno: string;
   praticas: PraticaProsperando[];
 };
@@ -72,10 +80,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Nesta semana, o convite é perceber o piloto automático. Perceber depois que aconteceu já é começar.",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000190",
-      titulo: "O que eu já tenho",
+      titulo: "O que eu já tenho hoje?",
       texto:
         "Ande pela casa, toque 10 coisas que você tem e diga em voz alta: \"Eu tenho... e agradeço.\" Pode ser a cama, a panela, o chuveiro, uma planta, a foto de alguém querido. Faça no dia em que tiver calma, de quinta a domingo.",
     },
+    tarefa_dia: 1,
+    tarefa_maestria: null, // a definir com a Silvana (liberada na terça, dia 4)
     caderno:
       "Uma vez nesta semana em que o piloto automático conduziu a minha reação. O que aconteceu? Só observo, sem julgamento.",
     praticas: [
@@ -84,7 +94,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         semana: 1,
         dia: 1,
         ordem: 1,
-        dia_semana: "Segunda",
+        dia_semana: "Quinta",
         duracao: "3 a 5 minutos",
         tipo: "exercicio",
         imagem: "/imagens/escova.jpg",
@@ -106,21 +116,82 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Se a mente foi para as tarefas do dia, para uma conversa ou para amanhã, tudo bem. Isso é o piloto automático. Perceber que a mente viajou já é presença. Volte com calma para a escova e para a boca.",
         perguntas: perguntas("Enquanto escovava os dentes, eu percebi..."),
         gratidao: "Hoje eu agradeço por...",
-        mensagem_final: "Cada gesto feito com presença fortalece um novo caminho neural.",
+        mensagem_final: "Cada gesto feito com presença fortalece um novo caminho neural. A Tarefa da Semana já está liberada na tela inicial.",
         perola: "Os gestos simples do dia podem ser uma porta para a presença.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000105",
+        semana: 1,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "3 a 5 minutos",
+        tipo: "ludica",
+        imagem: null,
+        titulo: "Lúdica: Comer de olhos fechados",
+        subtitulo: "Sexta é dia de leveza.",
+        descricao_tela1: "Hoje a prática é: uma brincadeira.",
+        titulo_tela2: "A brincadeira de hoje",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Pegue uma bala ou um pedaço de fruta, algo que faça bem para você.",
+          "Feche os olhos e sinta o cheiro primeiro.",
+          "Coloque na boca e, antes de mastigar, perceba a textura e o sabor.",
+          "Depois, mastigue bem devagar.",
+          "Se quiser, faça com alguém da casa e tentem adivinhar o que é.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a vontade foi mastigar rápido e engolir, é o piloto automático. Dê risada e volte para o sabor.",
+        perguntas: perguntas("O que mais me surpreendeu foi..."),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "Quem quiser, conta no grupo como foi!",
+        perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000104",
+        semana: 1,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "o tempo da meditação",
+        tipo: "meditacao",
+        imagem: "/imagens/meditacao-sons.jpg",
+        titulo: "Meditação: Presença através dos sons",
+        subtitulo: "Hoje a prática é a meditação.",
+        descricao_tela1:
+          "Escolha um lugar tranquilo, coloque o fone, se puder, e: aperte o play.",
+        titulo_tela2: "A meditação de hoje",
+        aviso_pratica: null,
+        itens_tela2: [
+          "Sente-se numa posição confortável.",
+          "Feche os olhos, se for confortável.",
+          "Acompanhe a meditação até o fim.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Na meditação, a mente vai viajar muitas vezes. Cada vez que você percebe e volta para os sons, um novo caminho neural de presença é fortalecido.",
+        perguntas: perguntas(null),
+        gratidao: "Hoje eu agradeço por...",
+        mensagem_final: "Cada vez que você volta para os sons, a presença se fortalece.",
+        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o agora.",
         audio_url: null,
         video_url: null,
       },
       {
         id: "a1b2c3d4-0000-4000-8000-000000000102",
         semana: 1,
-        dia: 2,
+        dia: 4,
         ordem: 1,
         dia_semana: "Terça",
         duracao: "3 a 5 minutos",
         tipo: "exercicio",
         imagem: null,
-        titulo: "Os pés ao caminhar",
+        titulo: "Percebendo os pés ao caminhar",
         subtitulo: "Caminhamos o dia inteiro sem perceber os pés.",
         descricao_tela1:
           "Hoje, num trajeto curto (dentro de casa, até o ônibus, até a padaria), o convite é: caminhar com presença.",
@@ -145,7 +216,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       {
         id: "a1b2c3d4-0000-4000-8000-000000000103",
         semana: 1,
-        dia: 3,
+        dia: 5,
         ordem: 1,
         dia_semana: "Quarta",
         duracao: "3 minutos",
@@ -159,9 +230,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         aviso_pratica: null,
         itens_tela2: [
           "Pare onde estiver.",
-          "Perceba 3 coisas que você vê.",
-          "Depois, 3 sons que você escuta.",
-          "Por fim, perceba onde o corpo está apoiado: os pés no chão, as costas na cadeira, as mãos no colo.",
+          "Respire 3 vezes lentamente.",
+          "Preste atenção ao ar saindo e entrando.",
+          "Perceba 3 coisas que você vê. Em cada uma, observe a **forma**, a **cor** e o **material**.",
+          "Depois, perceba 3 sons que você escuta.",
+          "Perceba a diferença entre os sons: mais alto, mais baixo, mais agudo...",
+          "Por fim, perceba onde e como estão apoiados: os pés, as pernas, as costas, os braços e as mãos.",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -170,67 +244,6 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por...",
         mensagem_final: "Até logo mais, no encontro!",
         perola: "\"Onde eu estou agora?\" Essa pergunta simples me traz de volta.",
-        audio_url: null,
-        video_url: null,
-      },
-      {
-        id: "a1b2c3d4-0000-4000-8000-000000000104",
-        semana: 1,
-        dia: 4,
-        ordem: 1,
-        dia_semana: "Quinta",
-        duracao: "o tempo da meditação",
-        tipo: "meditacao",
-        imagem: "/imagens/meditacao-sons.jpg",
-        titulo: "Meditação: presença por meio dos sons",
-        subtitulo: "Hoje a prática é a meditação.",
-        descricao_tela1:
-          "Escolha um lugar tranquilo, coloque o fone, se puder, e: aperte o play.",
-        titulo_tela2: "A meditação de hoje",
-        aviso_pratica: null,
-        itens_tela2: [
-          "Sente-se numa posição confortável.",
-          "Feche os olhos, se for confortável.",
-          "Acompanhe a meditação até o fim.",
-        ],
-        destaque_tela2: null,
-        mente_viajou:
-          "Na meditação, a mente vai viajar muitas vezes. Cada vez que você percebe e volta para os sons, um novo caminho neural de presença é fortalecido.",
-        perguntas: perguntas(null),
-        gratidao: "Hoje eu agradeço por...",
-        mensagem_final: "A partir de hoje, a Tarefa da Semana já está liberada na tela inicial.",
-        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o agora.",
-        audio_url: null,
-        video_url: null,
-      },
-      {
-        id: "a1b2c3d4-0000-4000-8000-000000000105",
-        semana: 1,
-        dia: 5,
-        ordem: 1,
-        dia_semana: "Sexta",
-        duracao: "3 a 5 minutos",
-        tipo: "ludica",
-        imagem: null,
-        titulo: "Sexta lúdica: comer de olhos fechados",
-        subtitulo: "Sexta é dia de leveza.",
-        descricao_tela1: "Hoje a prática é: uma brincadeira.",
-        titulo_tela2: "A brincadeira de hoje",
-        aviso_pratica: AVISO_FORA_DO_CELULAR,
-        itens_tela2: [
-          "Pegue uma bala ou um pedaço de fruta, algo que faça bem para você.",
-          "Feche os olhos e sinta o cheiro primeiro.",
-          "Coloque na boca e, antes de mastigar, perceba a textura e o sabor.",
-          "Depois, mastigue bem devagar.",
-          "Se quiser, faça com alguém da casa e tentem adivinhar o que é.",
-        ],
-        destaque_tela2: null,
-        mente_viajou:
-          "Se a vontade foi mastigar rápido e engolir, é o piloto automático. Dê risada e volte para o sabor.",
-        perguntas: perguntas("O que mais me surpreendeu foi..."),
-        gratidao: "Hoje eu agradeço por...",
-        mensagem_final: "Quem quiser, conta no grupo como foi!",
-        perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
         audio_url: null,
         video_url: null,
       },
@@ -246,7 +259,11 @@ export function buscarPratica(id: string) {
   return PRATICAS_PROSPERANDO.find((p) => p.id === id) ?? null;
 }
 
-/** Posição da prática no curso (1, 2, 3...), contando só os dias de prática. */
+/**
+ * Posição da prática no curso (1, 2, 3...), contando só os dias de prática.
+ * Cada semana do aplicativo começa no dia seguinte à aula (quarta):
+ * quinta, sexta, segunda, terça e quarta (dia do encontro seguinte).
+ */
 export function posicaoNoCurso(p: { semana: number; dia: number }) {
   return (p.semana - 1) * 5 + p.dia;
 }

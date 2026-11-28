@@ -146,7 +146,17 @@ function ExercicioPage() {
             {ex.itens_tela2.map((item, i) => (
               <li key={i} className="flex gap-3 rounded-2xl bg-card py-3 px-4 shadow-suave">
                 <Circle size={18} className="mt-1 shrink-0 text-dourado" />
-                <span className="text-lg leading-relaxed">{item}</span>
+                <span className="text-lg leading-relaxed">
+                  {item.split(/(\*\*[^*]+\*\*)/g).map((parte, j) =>
+                    parte.startsWith("**") ? (
+                      <span key={j} className="font-semibold">
+                        {parte.slice(2, -2)}
+                      </span>
+                    ) : (
+                      parte
+                    ),
+                  )}
+                </span>
               </li>
             ))}
           </ul>
