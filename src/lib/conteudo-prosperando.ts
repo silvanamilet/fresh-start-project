@@ -387,7 +387,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Até logo mais, no encontro!",
+        mensagem_final: "Quando olho de verdade para onde estou, saio do piloto automático e volto para o agora.",
         perola: "Onde eu estou agora? Essa pergunta simples me traz de volta.",
         audio_url: null,
         video_url: null,
