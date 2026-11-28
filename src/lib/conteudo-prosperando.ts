@@ -100,7 +100,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         imagem: "/imagens/escova.jpg",
         titulo: "Escovar os dentes com presença",
         subtitulo:
-          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando de nós.",
+          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
         descricao_tela1: "Hoje, o convite é: escovar os dentes com presença.",
         titulo_tela2: "A prática de hoje",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
