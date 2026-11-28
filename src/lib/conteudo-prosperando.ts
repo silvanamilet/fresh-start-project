@@ -234,7 +234,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Preste atenção ao ar saindo e entrando.",
           "Perceba 3 coisas que você vê. Em cada uma, observe a **forma**, a **cor** e o **material**.",
           "Depois, perceba 3 sons que você escuta.",
-          "Perceba a diferença entre os sons: mais alto, mais baixo, mais agudo...",
+          "Perceba a diferença entre os sons: mais alto, mais baixo, mais agudo... No início, os sons podem parecer todos misturados. Aos poucos, você começa a distinguir cada um.",
           "Por fim, perceba onde e como estão apoiados: os pés, as pernas, as costas, os braços e as mãos.",
         ],
         destaque_tela2: null,
