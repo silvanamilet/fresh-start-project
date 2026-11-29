@@ -477,7 +477,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "corpo", tipo: "texto", texto: "Que parte do meu corpo eu senti mais?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Cada vez que você sente o corpo, a presença se fortalece.",
+        mensagem_final: "Quando percebo e sinto o corpo, saio do piloto automático e volto a habitar a minha casa interior.",
         perola: "O meu corpo é a minha primeira casa.",
         audio_url: null,
         video_url: null,
