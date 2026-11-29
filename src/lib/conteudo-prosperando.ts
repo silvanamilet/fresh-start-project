@@ -594,9 +594,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 pausas no dia",
         tipo: "exercicio",
         imagem: null,
-        titulo: "Onde está a minha atenção agora?",
+        titulo: "Encontro com a bolinha: onde está a sua atenção?",
         subtitulo:
-          "A atenção vai embora sem a gente perceber: para o que passou, para o que vai acontecer, para o celular. A bolinha da presença é a consciência que percebe isso.",
+          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer, para o celular.\nA bolinha que você recebeu na aula representa a sua consciência: a parte de você que percebe onde está a sua atenção.",
         descricao_tela1: "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
         nota_tela1: "Escolha 3 momentos: de manhã, à tarde e à noite. Se quiser, coloque um alarme no celular.",
         titulo_tela2: "A prática de hoje",
