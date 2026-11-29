@@ -95,9 +95,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     tarefa_dia: 1,
     tarefa_maestria: {
       id: "a1b2c3d4-0000-4000-8000-000000000191",
-      titulo: "Os meus sabotadores",
+      titulo: "Tenho sabotadores inconscientes?",
       texto:
-        "Na aula, conhecemos os quatro sabotadores da aprendizagem. Eles aparecem para todo mundo. Hoje, o convite é perceber se algum deles apareceu em mim.",
+        "Na última aula, conhecemos os quatro sabotadores da aprendizagem. Eles podem aparecer para todo mundo.\nHoje, o convite é perceber se algum deles apareceu em mim.",
       dia: 4,
     },
     caderno:
