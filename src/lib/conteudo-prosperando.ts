@@ -35,6 +35,8 @@ export type PraticaProsperando = Exercicio & {
   nota_tela1?: string;
   /** Aviso mostrado na tela 2 quando a prática acontece fora do celular */
   aviso_pratica: string | null;
+  aviso_meditacao?: string;
+  itens_meditacao?: string[];
 };
 
 export type SemanaProsperando = {
@@ -233,8 +235,16 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Respire fundo 3 vezes. Depois, observe o ar entrar e sair, sem forçar.",
         ],
         destaque_tela2: null,
-        mente_viajou:
-          "Na meditação, a mente vai viajar muitas vezes. Cada vez que você percebe e volta para os sons, um novo caminho neural de presença é fortalecido.",
+        mente_viajou: "Se a mente foi para um pensamento, tudo bem. Volte para o próximo som que chegar.",
+        aviso_meditacao: "Leia as orientações antes de praticar. Depois, ouça o áudio.",
+        itens_meditacao: [
+          "Escute os sons ao redor, sem procurar nada.",
+          "Perceba os sons mais altos e os mais baixos.",
+          "Perceba os sons mais graves e os mais agudos.",
+          "Alguns sons a gente reconhece: um motor, uma sirene, um passarinho.",
+          "Outros, não dá para saber o que são. Tudo bem, é só escutar.",
+          "Às vezes, tudo parece um som misturado. Aos poucos, um som se separa do outro.",
+        ],
         perguntas: [
           {
             id: "como_foi",
