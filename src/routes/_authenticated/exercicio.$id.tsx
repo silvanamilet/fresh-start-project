@@ -308,7 +308,7 @@ function ExercicioPage() {
                 Pérola do dia
               </p>
               <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">
-                {ex.perola}
+                “{ex.perola}”
               </p>
             </div>
           )}
