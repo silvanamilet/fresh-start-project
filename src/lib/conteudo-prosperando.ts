@@ -538,8 +538,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Segunda",
         duracao: "o tempo da meditação",
         tipo: "meditacao",
-        imagem: null,
-        titulo: "Meditação: Presença através da respiração",
+        imagem: "/imagens/bracos-abertos-passaro.jpg",
+        titulo: "Meditação: O Pássaro Observador",
         subtitulo:
           "Na semana passada, a âncora foram os sons. Hoje, a âncora é a respiração. Ela está sempre com a gente e é o caminho mais simples para voltar para o agora.",
         descricao_tela1: "O convite é: acompanhar o ar entrando e saindo, sem mudar nada.",
