@@ -490,7 +490,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Sexta",
         duracao: "3 a 5 minutos",
         tipo: "ludica",
-        imagem: null,
+        imagem: "/imagens/careta-espelho.jpg",
         titulo: "Brincadeira: A outra mão e a careta",
         subtitulo:
           "Sexta é dia de leveza. Quando o corpo faz algo diferente, o piloto automático não consegue assumir, e a atenção acorda. Rir de si também é uma forma de estar presente.",
@@ -644,7 +644,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Quarta",
         duracao: "3 minutos",
         tipo: "exercicio",
-        imagem: null,
+        imagem: "/imagens/respiracao-cama.jpg",
         titulo: "Como está o meu corpo agora?",
         subtitulo:
           "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No piloto automático, a gente só escuta quando ele grita. Hoje é dia de escutar antes.",
