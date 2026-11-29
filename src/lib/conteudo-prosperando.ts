@@ -107,8 +107,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Escovar os dentes com presença",
         subtitulo:
           "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
-        descricao_tela1:
-          "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
+        descricao_tela1: "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
         nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
         titulo_tela2: "Durante a prática, observe:",
         aviso_pratica: null,
@@ -160,10 +159,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "ludica",
         imagem: "/imagens/fruta.jpg",
         titulo: "Brincadeira: Comer de olhos fechados",
-        subtitulo:
-          "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular, pensando em outra coisa.",
-        descricao_tela1:
-          "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
+        subtitulo: "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
+        descricao_tela1: "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
         nota_tela1:
           "Separe um pedaço de fruta antes de começar. Se quiser, chame alguém da casa para brincar junto.",
         titulo_tela2: "A brincadeira de hoje",
@@ -200,8 +197,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "surpresa", tipo: "texto", texto: "O que mais me surpreendeu?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final:
-          "Quando a gente desacelera, até o que é simples ganha um novo sabor. Quem quiser, conta no grupo como foi!",
+        mensagem_final: "Quando a gente desacelera, até o que é simples ganha um novo sabor. Quem quiser conta no grupo como foi essa experiência.",
         perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
         audio_url: null,
         video_url: null,
@@ -228,14 +224,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "E com pouco barulho.",
           "Sente-se numa cadeira, no meio do assento.",
           "Apoie a sola dos pés no chão.",
-          "Se precisar, use uma almofadinha nas costas.",
-          "Relaxe os ombros.",
+          "Se precisar, use uma almofadinha para ajustar a postura na cadeira.",
+          "Coluna ereta e ombros relaxados.",
           "Apoie as mãos sobre as coxas, palmas para cima ou para baixo.",
-          "Olhos abertos, olhando suavemente para a frente. Se for bom, feche os olhos.",
+          "Olhos abertos, olhando suavemente para a frente ou, se preferir, feche os olhos.",
           "Respire fundo 3 vezes. Depois, observe o ar entrar e sair, sem forçar.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se a mente foi para um pensamento, tudo bem. Volte para o próximo som que chegar.",
+        mente_viajou: "Se a mente foi para um pensamento, tudo bem. Volte para o som que lhe chama mais atenção.",
         aviso_meditacao: "Leia as orientações antes de praticar. Depois, ouça o áudio.",
         itens_meditacao: [
           "Escute os sons ao redor, sem procurar nada.",
@@ -243,7 +239,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Perceba os sons mais graves e os mais agudos.",
           "Alguns sons a gente reconhece: um motor, uma sirene, um passarinho.",
           "Outros, não dá para saber o que são. Tudo bem, é só escutar.",
-          "Às vezes, tudo parece um som misturado. Aos poucos, um som se separa do outro.",
+          "Às vezes, tudo parece um som misturado. Aos poucos, consegue-se distinguir um som do outro.",
         ],
         perguntas: [
           {
@@ -273,8 +269,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Cada vez que você volta para os sons, a presença se fortalece.",
-        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o agora.",
+        mensagem_final: "Cada vez que você volta para os sons, sua presença se fortalece e reforça os novos circuitos neurais.",
+        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o momento presente.",
         audio_url: null,
         video_url: null,
       },
@@ -297,16 +293,15 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Caminhar sentindo os pés",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
-          "Fique de pé um instante e sinta os pés apoiados no chão.",
-          "Caminhe um pouco mais devagar, por cerca de 2 minutos.",
+          "Fique de pé e sinta os pés apoiados no chão e respire profundamente.",
+          "Caminhe um pouco mais devagar, por cerca de 2 a 3 minutos.",
           "Sinta o calcanhar tocando o chão, depois a planta, depois os dedos.",
           "Perceba o peso do corpo passando de um pé para o outro.",
           "Perceba também o chão: liso, áspero, firme, macio, frio ou quente.",
           "Na rua, mantenha os olhos abertos e a atenção ao trânsito.",
         ],
         destaque_tela2: null,
-        mente_viajou:
-          "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático. Volte para os pés: calcanhar, planta, dedos.",
+        mente_viajou: "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático. Volte sua atenção para os pés: calcanhar, planta, dedos.",
         perguntas: [
           {
             id: "como_foi",
@@ -325,9 +320,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             texto: "O que eu percebi?",
             opcoes: [
               "O calcanhar tocando o chão",
-              "O peso passando de um pé para o outro",
               "Como é o chão",
-              "Pressa",
+              "O peso passando de um pé para o outro",
+              "Pressa para finalizar",
               "Pensamentos",
               "Sensações no corpo",
             ],
@@ -335,9 +330,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção nos pés?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final:
-          "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nCada volta para o presente fortalece um novo caminho neural.",
-        perola: "Cada passo com presença é um passo em que eu estou no lugar do piloto.",
+        mensagem_final: "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nToda vez que volto para o presente, fortaleço um novo caminho neural.",
+        perola: "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
         audio_url: null,
         video_url: null,
       },
@@ -351,9 +345,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "exercicio",
         imagem: "/imagens/poltrona-1.jpg",
         titulo: "Percebendo o lugar onde estou",
-        subtitulo:
-          "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, a prática é parar e perceber onde estou.",
-        descricao_tela1: "Hoje, o convite é: parar 3 minutos e perceber o lugar onde estou.",
+        subtitulo: "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, para o encontro, a prática é parar e perceber onde estou.",
+        descricao_tela1: "Hoje, o convite é: parar uns 3 minutos e perceber o lugar onde estou.",
         nota_tela1: "Pode ser na sala, no quarto ou em qualquer lugar da casa, antes de sair para o encontro.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Percebendo o lugar onde estou",
@@ -361,15 +354,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "Pare onde estiver.",
           "Respire 3 vezes lentamente.",
-          "Preste atenção ao ar saindo e entrando.",
-          "Perceba 3 coisas que você vê. Em cada uma, observe a **forma**, a **cor** e o **material**.",
-          "Depois, perceba 3 sons que você escuta.",
-          "Perceba a diferença entre os sons: mais alto, mais baixo, mais agudo... No início, os sons podem parecer todos misturados. Aos poucos, você começa a distinguir cada um.",
-          "Por fim, perceba onde e como estão apoiados: os pés, as pernas, as costas, os braços e as mãos.",
+          "Preste atenção ao ar saindo e ao ar entrando pelo nariz.",
+          "Perceba 3 coisas que você está vendo. Observe a **forma**, a **cor** e o **material**.",
+          "Depois, perceba 3 sons que você está escutando.",
+          "Perceba os tipos diferentes dos sons: mais altos, mais baixos, mais graves, mais agudos.",
+          "Perceba como estão apoiados: os pés, as pernas, as costas e as mãos.",
         ],
         destaque_tela2: null,
-        mente_viajou:
-          "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você vê, escuta e sente agora.",
+        mente_viajou: "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você escuta, vê e sente agora, neste momento.",
         perguntas: [
           {
             id: "como_foi",
