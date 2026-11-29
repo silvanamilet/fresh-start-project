@@ -456,11 +456,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Perceba por onde a água escorre: cabeça, ombros, costas, pernas, pés.",
           "Sinta o cheiro e a espuma do sabonete.",
           "Passe as mãos pelo corpo com carinho, como quem cuida.",
-          "Fale de si pelo nome. Por exemplo: Maria está sentindo a água morna nos ombros.",
+          "Fale de si pelo nome: Maria está sentindo a água nos ombros.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "A bolinha percebeu: a mente foi para as tarefas. Era o piloto automático. Perceber isso é a consciência despertando. Volte para a água na pele.",
+          "A bolinha percebeu: a mente foi para as tarefas. Tudo bem. Volte para a água na pele.",
         perguntas: [
           {
             id: "como_foi",
@@ -659,7 +659,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se a mente foi para o dia que vai começar, tudo bem. A bolinha percebeu. Volte para a parte do corpo onde você parou.",
+        mente_viajou: "A mente foi para o dia que vai começar? Tudo bem, a bolinha percebeu. Volte para a parte do corpo onde você parou.",
         perguntas: [
           {
             id: "como_foi",
