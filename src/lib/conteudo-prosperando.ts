@@ -93,7 +93,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         "Ande pela casa, toque 10 coisas que você tem e diga em voz alta: \"Eu tenho... e agradeço.\" Pode ser a cama, a panela, o chuveiro, uma planta, a foto de alguém querido. Faça no dia em que tiver calma, de quinta a domingo.",
     },
     tarefa_dia: 1,
-    tarefa_maestria: null, // a definir com a Silvana (liberada na terça, dia 4)
+    tarefa_maestria: {
+      id: "a1b2c3d4-0000-4000-8000-000000000191",
+      titulo: "Os meus sabotadores",
+      texto:
+        "Na aula, conhecemos os quatro sabotadores da aprendizagem. Eles aparecem para todo mundo. Hoje, o convite é perceber se algum deles apareceu em mim.",
+      dia: 4,
+    },
     caderno:
       "Uma vez nesta semana em que o piloto automático conduziu a minha reação. O que aconteceu? Só observo, sem julgamento.",
     praticas: [
