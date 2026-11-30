@@ -957,7 +957,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Quando eu observo, o piloto automático deixa de me conduzir. É a minha consciência quem observa meu corpo e minha mente.",
         perola: "Eu não sou os meus pensamentos. Eu sou a consciência que observa.",
         audio_url: null,
-        video_url: null,
+        video_url: "https://drive.google.com/file/d/1ZEdY3fdIOMZ3pnSHytWEQqSp3E5QImKr/preview",
       },
       {
         id: "a1b2c3d4-0000-4000-8000-000000000202",
