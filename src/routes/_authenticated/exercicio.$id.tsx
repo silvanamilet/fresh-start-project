@@ -219,7 +219,7 @@ function ExercicioPage() {
             onClick={() => setTela(3)}
             className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
-            Fiz a prática: registrar
+            Fiz a prática, agora vamos registrar
           </button>
         </section>
       )}
