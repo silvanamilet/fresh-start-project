@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as TestePraticaIdRouteImport } from './routes/teste-pratica.$id'
 import { Route as AuthenticatedExercicioIdRouteImport } from './routes/_authenticated/exercicio.$id'
 import { Route as AuthenticatedTarefaIdRouteImport } from './routes/_authenticated/tarefa.$id'
 import { Route as AuthenticatedTerapeutaIndexRouteImport } from './routes/_authenticated/terapeuta.index'
@@ -30,6 +31,11 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   id: '/inicio',
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const TestePraticaIdRoute = TestePraticaIdRouteImport.update({
+  id: '/teste-pratica/$id',
+  path: '/teste-pratica/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedExercicioIdRoute =
   AuthenticatedExercicioIdRouteImport.update({
@@ -58,6 +64,7 @@ const AuthenticatedTerapeutaParticipanteIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/teste-pratica/$id': typeof TestePraticaIdRoute
   '/exercicio/$id': typeof AuthenticatedExercicioIdRoute
   '/tarefa/$id': typeof AuthenticatedTarefaIdRoute
   '/terapeuta/$participanteId': typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/teste-pratica/$id': typeof TestePraticaIdRoute
   '/exercicio/$id': typeof AuthenticatedExercicioIdRoute
   '/tarefa/$id': typeof AuthenticatedTarefaIdRoute
   '/terapeuta/$participanteId': typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/teste-pratica/$id': typeof TestePraticaIdRoute
   '/_authenticated/exercicio/$id': typeof AuthenticatedExercicioIdRoute
   '/_authenticated/tarefa/$id': typeof AuthenticatedTarefaIdRoute
   '/_authenticated/terapeuta/$participanteId': typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/inicio'
+    | '/teste-pratica/$id'
     | '/exercicio/$id'
     | '/tarefa/$id'
     | '/terapeuta/$participanteId'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/inicio'
+    | '/teste-pratica/$id'
     | '/exercicio/$id'
     | '/tarefa/$id'
     | '/terapeuta/$participanteId'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/_authenticated/inicio'
+    | '/teste-pratica/$id'
     | '/_authenticated/exercicio/$id'
     | '/_authenticated/tarefa/$id'
     | '/_authenticated/terapeuta/$participanteId'
@@ -112,6 +124,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  TestePraticaIdRoute: typeof TestePraticaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -136,6 +149,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/inicio'
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/teste-pratica/$id': {
+      id: '/teste-pratica/$id'
+      path: '/teste-pratica/$id'
+      fullPath: '/teste-pratica/$id'
+      preLoaderRoute: typeof TestePraticaIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/exercicio/$id': {
       id: '/_authenticated/exercicio/$id'
@@ -191,6 +211,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  TestePraticaIdRoute: TestePraticaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
