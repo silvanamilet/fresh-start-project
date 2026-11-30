@@ -943,7 +943,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         imagem: "/imagens/bolinha-cozinha.jpg",
         titulo: "Encontro com a bolinha: onde está a sua atenção?",
         subtitulo:
-          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer, para o celular.\nA bolinha que você recebeu na aula é um lembrete: ela representa a sua consciência desperta, que percebe onde está a sua atenção.",
+          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer ou para o celular.\nA bolinha que você recebeu na aula vai funcionar como um lembrete para você.\nEla representa a sua consciência desperta, que percebe onde está a sua atenção.",
         descricao_tela1:
           "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
         nota_tela1:
