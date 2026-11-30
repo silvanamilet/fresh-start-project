@@ -3,22 +3,24 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
-import { TituloExercicio, FraseComDestaque } from "@/components/TextoExercicio";
-import type { Exercicio } from "@/lib/programa";
-import capaAsset from "@/assets/capa-escovando.png.asset.json";
-
-const capaExercicio = capaAsset.url;
+import { FraseComDestaque } from "@/components/TextoExercicio";
+import { IconePasso, TextoNegrito } from "@/components/TextoNegrito";
+import {
+  buscarPratica,
+  guardarGratidao,
+  marcarConcluidaNoCelular,
+} from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/exercicio/$id")({
   head: () => ({
     meta: [
-      { title: "Exercício de presença | Harmonizando Corpo e Mente" },
+      { title: "Prática do dia | Prosperando de Dentro para Fora" },
       {
         name: "description",
-        content: "Viva um exercício guiado de presença e registre sua experiência.",
+        content: "Prática diária de presença do Prosperando de Dentro para Fora.",
       },
-      { property: "og:title", content: "Exercício de presença | Harmonizando Corpo e Mente" },
-      { property: "og:description", content: "Exercício guiado de presença passo a passo." },
+      { property: "og:title", content: "Prática do dia | Prosperando de Dentro para Fora" },
+      { property: "og:description", content: "Prática diária de presença, passo a passo." },
     ],
   }),
   component: ExercicioPage,
@@ -29,17 +31,16 @@ type Respostas = Record<string, string | string[]>;
 function ExercicioPage() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
-  const [ex, setEx] = useState<Exercicio | null>(null);
+  const ex = buscarPratica(id);
   const [tela, setTela] = useState(1);
   const [respostas, setRespostas] = useState<Respostas>({});
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [nome, setNome] = useState("");
+  const [gratidao, setGratidao] = useState("");
 
   useEffect(() => {
     void (async () => {
-      const { data } = await supabase.from("exercicios").select("*").eq("id", id).maybeSingle();
-      setEx(data as unknown as Exercicio | null);
       const { data: auth } = await supabase.auth.getUser();
       if (auth.user) {
         const { data: perfil } = await supabase
@@ -56,7 +57,18 @@ function ExercicioPage() {
     window.scrollTo({ top: 0 });
   }, [tela]);
 
-  if (!ex) return <div className="min-h-screen bg-marfim" />;
+  if (!ex)
+    return (
+      <main className="mx-auto min-h-screen w-full max-w-lg px-5 pt-16 text-center">
+        <p className="text-base">Esta prática não foi encontrada.</p>
+        <button
+          onClick={() => navigate({ to: "/inicio" })}
+          className="mt-6 rounded-full bg-vinho px-6 py-3 font-semibold text-primary-foreground"
+        >
+          Voltar para o início
+        </button>
+      </main>
+    );
 
   const salvar = async () => {
     setErro(null);
@@ -64,12 +76,14 @@ function ExercicioPage() {
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Sessão expirada.");
+      // A gratidão fica só no celular; para o banco vai apenas o registro da prática.
+      marcarConcluidaNoCelular(ex.id);
       const { error } = await supabase.from("registros").insert({
         usuario_id: auth.user.id,
         exercicio_id: ex.id,
         respostas,
       });
-      if (error) throw error;
+      if (error) console.warn("Registro não enviado ao banco:", error.message);
       setTela(4);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível salvar.");
@@ -89,31 +103,44 @@ function ExercicioPage() {
 
       {tela === 1 && (
         <section key="t1" className="fade-in-up">
-          <img
-            src={capaExercicio}
-            alt="Ambiente sereno em tons de marfim e verde, convidando à presença"
-            className="mb-6 h-52 w-full rounded-3xl object-cover shadow-suave"
-            loading="lazy"
-          />
-          <h1 className="font-serif text-2xl leading-snug text-vinho font-semibold">
-            {ex.titulo}
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            <FraseComDestaque texto={ex.subtitulo ?? ""} peso={650} />
+          {ex.imagem && (
+            <img
+              src={ex.imagem}
+              alt=""
+              className="mb-6 h-52 w-full rounded-3xl object-cover shadow-suave"
+              loading="lazy"
+            />
+          )}
+          <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+            Semana {ex.semana} · {ex.dia_semana} · {ex.duracao}
           </p>
+          {ex.titulo.includes(": ") ? (
+            // Brincadeira, Meditação...: o tipo na primeira linha e o nome embaixo, em ocre
+            <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
+              {ex.titulo.split(": ")[0]}
+              <span className="block text-ocre">{ex.titulo.split(": ").slice(1).join(": ")}</span>
+            </h1>
+          ) : (
+            <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
+              {ex.titulo}
+            </h1>
+          )}
+          {ex.subtitulo && (
+            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">{ex.subtitulo}</p>
+          )}
           {ex.descricao_tela1 && (
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              <FraseComDestaque texto={ex.descricao_tela1} peso={700} pesoInicio={650} novaLinha={true} />
+            <p className="mt-4 text-lg leading-relaxed text-foreground">
+              <FraseComDestaque texto={ex.descricao_tela1} peso={700} novaLinha={true} />
             </p>
           )}
-          {ex.audio_url && (
-            <div className="mt-6 rounded-2xl bg-card p-4 shadow-suave text-sm leading-relaxed text-muted-foreground">
-              Antes de iniciar a prática, leia as orientações e depois ouça o áudio.
-            </div>
+          {ex.nota_tela1 && (
+            <p className="mt-5 rounded-2xl bg-card px-4 py-3 text-center text-base leading-relaxed shadow-suave">
+              {ex.nota_tela1}
+            </p>
           )}
           <button
             onClick={() => setTela(2)}
-            className="mt-8 w-full rounded-full bg-vinho px-6 py-3.5 font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Começar
           </button>
@@ -122,46 +149,67 @@ function ExercicioPage() {
 
       {tela === 2 && (
         <section key="t2" className="fade-in-up">
-          <h1 className="font-serif text-3xl leading-snug text-vinho">Durante a prática, observe:</h1>
-          <ul className="mt-6 space-y-3">
-            {ex.itens_tela2.map((item, i) => (
-              <li key={i} className="flex gap-3 rounded-2xl bg-card py-2.5 px-4 shadow-suave">
-                <Circle size={16} className="mt-0.5 shrink-0 text-dourado" />
-                <span className="text-sm leading-relaxed">{item}</span>
-              </li>
-            ))}
-          </ul>
-          {ex.destaque_tela2 && (() => {
-            const partes = ex.destaque_tela2.split(/\?\s+/);
-            return (
-              <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5">
-                {partes.length > 1 ? (
-                  <>
-                    <p className="font-serif text-xl font-semibold leading-snug text-vinho">
-                      Sua mente viajou?
-                    </p>
-                    <p className="mt-2 font-serif text-xl font-semibold leading-snug text-oliva">
-                      {partes[1]}
-                    </p>
-                  </>
-                ) : (
-                  <p className="font-serif text-lg font-semibold leading-snug text-oliva">
-                    {ex.destaque_tela2}
-                  </p>
-                )}
-              </div>
-            );
-          })()}
+          <h1 className="font-serif text-3xl leading-snug text-vinho">{ex.titulo_tela2}</h1>
+          {ex.subtitulo_tela2 && (
+            <p className="mt-1 text-xl font-semibold leading-snug text-ocre">{ex.subtitulo_tela2}</p>
+          )}
+          {ex.aviso_pratica && (
+            <p className="mt-4 rounded-2xl bg-marfim2 px-4 py-3 text-base font-semibold text-oliva">
+              {ex.aviso_pratica}
+            </p>
+          )}
+          <ListaPassos itens={ex.itens_tela2} icones={ex.icones_tela2} />
+          {ex.itens_meditacao && ex.itens_meditacao.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-serif text-3xl leading-snug text-vinho">A meditação de hoje</h2>
+              <p className="mt-1 text-xl font-semibold leading-snug text-ocre">
+                {ex.titulo.includes(": ") ? ex.titulo.split(": ").slice(1).join(": ") : ex.titulo}
+              </p>
+              {ex.aviso_meditacao && (
+                <p className="mt-4 rounded-2xl bg-marfim2 px-4 py-3 text-base font-semibold text-oliva">
+                  {ex.aviso_meditacao}
+                </p>
+              )}
+              <ListaPassos itens={ex.itens_meditacao} icones={ex.icones_meditacao} />
+            </div>
+          )}
+          {ex.video_url && (
+            <div className="mt-6">
+              {ex.video_url.includes("youtube") || ex.video_url.includes("youtu.be") ? (
+                <iframe
+                  src={ex.video_url}
+                  title={ex.titulo}
+                  className="aspect-video w-full rounded-2xl"
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                />
+              ) : (
+                <video src={ex.video_url} controls className="w-full rounded-2xl" />
+              )}
+            </div>
+          )}
           {ex.audio_url && (
             <div className="mt-6">
               <AudioPlayer src={ex.audio_url} />
             </div>
           )}
+          {!ex.video_url && !ex.audio_url && (ex.midia_pendente || ex.tipo === "meditacao") && (
+            <p className="mt-6 rounded-2xl border border-dashed border-dourado p-5 text-center text-base text-muted-foreground">
+              {ex.midia_pendente ?? "O vídeo da meditação será colocado aqui."}
+            </p>
+          )}
+          <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5 text-center">
+            <div className="flex items-center justify-center gap-3">
+              <img src="/icones/app/mente-viajou.png" alt="" className="h-10 w-10 rounded-full" />
+              <p className="font-serif text-2xl font-semibold leading-snug text-vinho">A mente viajou?</p>
+            </div>
+            <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">{ex.mente_viajou}</p>
+          </div>
           <button
             onClick={() => setTela(3)}
-            className="mt-8 w-full rounded-full bg-vinho px-6 py-3.5 font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
-            Registrar minha experiência
+            Fiz a prática: registrar
           </button>
         </section>
       )}
@@ -176,13 +224,13 @@ function ExercicioPage() {
               void salvar();
             }}
           >
-            {ex.perguntas.filter((p) => !p.texto.toLowerCase().startsWith("sua mente se")).map((p) => (
+            {ex.perguntas.map((p) => (
               <div key={p.id} className="rounded-2xl bg-card p-5 shadow-suave">
-                <p className="mb-4 text-sm font-semibold leading-snug">{p.texto}</p>
+                <p className="mb-4 text-lg font-semibold leading-snug">{p.texto}</p>
 
                 {p.tipo === "radio" &&
                   p.opcoes?.map((op) => (
-                    <label key={op} className="mb-2 flex items-center gap-3 text-sm">
+                    <label key={op} className="mb-3 flex items-center gap-3 text-base">
                       <input
                         type="radio"
                         name={p.id}
@@ -199,7 +247,7 @@ function ExercicioPage() {
                   p.opcoes?.map((op) => {
                     const atual = (respostas[p.id] as string[]) ?? [];
                     return (
-                      <label key={op} className="mb-2 flex items-center gap-3 text-sm">
+                      <label key={op} className="mb-3 flex items-center gap-3 text-base">
                         <input
                           type="checkbox"
                           checked={atual.includes(op)}
@@ -224,20 +272,20 @@ function ExercicioPage() {
                     maxLength={1000}
                     value={(respostas[p.id] as string) ?? ""}
                     onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
-                    className="w-full rounded-xl border border-input bg-white px-4 py-3 text-sm outline-none focus:border-dourado"
+                    className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
                   />
                 )}
               </div>
             ))}
 
-            {erro && <p className="text-sm text-destructive">{erro}</p>}
+            {erro && <p className="text-base text-destructive">{erro}</p>}
 
             <button
               type="submit"
               disabled={salvando}
-              className="w-full rounded-full bg-vinho px-6 py-3.5 font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+              className="w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
-              {"Enviar registro"}
+              {"Registrar"}
             </button>
           </form>
         </section>
@@ -249,25 +297,68 @@ function ExercicioPage() {
             <Check size={28} />
           </div>
           <h1 className="font-serif text-3xl leading-snug text-vinho">
-            {nome ? `Obrigada, ${nome}.` : "Registro concluído."}
+            {nome ? `Obrigada, ${nome}.` : "Prática concluída."}
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{ex.mensagem_final}</p>
+          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">{ex.mensagem_final}</p>
           {ex.perola && (
             <div className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
               <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
-                Pérola da Semana
+                Pérola do dia
               </p>
-              <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">{ex.perola}</p>
+              <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">
+                “{ex.perola}”
+              </p>
             </div>
           )}
+          <div className="mt-8 rounded-2xl bg-card p-5 text-left shadow-suave">
+            <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
+            <p className="mb-4 text-base leading-snug text-muted-foreground">
+              {ex.gratidao} Escreva em até 2 linhas ou use o microfone do teclado.
+            </p>
+            <textarea
+              rows={2}
+              maxLength={200}
+              value={gratidao}
+              onChange={(e) => setGratidao(e.target.value)}
+              className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+            />
+            <p className="mt-2 text-sm text-muted-foreground">
+              A gratidão fica guardada só no meu celular.
+            </p>
+          </div>
           <button
-            onClick={() => navigate({ to: "/inicio" })}
-            className="mt-8 w-full rounded-full bg-oliva px-6 py-3.5 font-semibold text-secondary-foreground transition active:scale-[0.98]"
+            onClick={() => {
+              guardarGratidao(ex.id, gratidao);
+              void navigate({ to: "/inicio" });
+            }}
+            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
           >
-            Voltar
+            Concluir e voltar para o início
           </button>
         </section>
       )}
     </main>
+  );
+}
+
+function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | undefined }) {
+  return (
+    <ul className="mt-6 space-y-3">
+      {itens.map((item, i) => (
+        <li
+          key={i}
+          className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
+        >
+          {icones?.[i] ? (
+            <IconePasso src={icones[i]} />
+          ) : (
+            <Circle size={18} className="shrink-0 text-dourado" />
+          )}
+          <span className="text-lg leading-snug">
+            <TextoNegrito texto={item} />
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

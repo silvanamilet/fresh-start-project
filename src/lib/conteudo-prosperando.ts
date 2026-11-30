@@ -1,0 +1,876 @@
+/**
+ * Conteúdo do aplicativo diário do "Prosperando de Dentro para Fora".
+ *
+ * Os textos ficam aqui no código (e não no banco de dados) para que possam
+ * ser revisados e corrigidos com facilidade. Cada prática tem um id fixo,
+ * que também existe na tabela "exercicios" do banco, para que os registros
+ * das participantes continuem sendo guardados.
+ *
+ * Estrutura das telas de cada prática:
+ *   Tela 1 · Introdução (imagem, título, convite)
+ *   Tela 2 · A prática (passo a passo, "A mente viajou?", vídeo ou áudio)
+ *   Tela 3 · Meu registro (como foi + gratidão)
+ *   Tela 4 · Conclusão com a pérola do dia
+ */
+import type { Exercicio } from "@/lib/programa";
+
+export type PraticaProsperando = Exercicio & {
+  /** Imagem da tela 1, dentro da pasta public/imagens */
+  imagem: string | null;
+  /** Nome do dia da semana mostrado no cartão (Segunda, Terça...) */
+  dia_semana: string;
+  /** Duração mostrada para a participante */
+  duracao: string;
+  /** Título da tela 2 */
+  titulo_tela2: string;
+  /** Segunda linha do título da tela 2, em ocre */
+  subtitulo_tela2?: string;
+  /** Texto curto da "A mente viajou?" (tela 2) */
+  mente_viajou: string;
+  /** Pergunta de gratidão da tela 3 (fica só no celular) */
+  gratidao: string;
+  /** Vídeo da meditação (link), quando houver */
+  video_url: string | null;
+  /** Nota curta no fim da tela 1 (por exemplo, ler antes e depois ouvir o áudio) */
+  nota_tela1?: string;
+  /** Aviso mostrado na tela 2 quando a prática acontece fora do celular */
+  aviso_pratica: string | null;
+  aviso_meditacao?: string;
+  itens_meditacao?: string[];
+  /** Ícone de cada passo da tela 2 (mesma ordem de itens_tela2) */
+  icones_tela2?: string[];
+  /** Ícone de cada passo da meditação (mesma ordem de itens_meditacao) */
+  icones_meditacao?: string[];
+  /** Aviso no lugar do áudio ou vídeo que ainda vai ser enviado */
+  midia_pendente?: string;
+};
+
+/** Ícones aprovados pela Silvana, recortados dos arquivos finais (public/icones/app) */
+function icones(prefixo: string, quantidade: number) {
+  return Array.from({ length: quantidade }, (_, i) => `/icones/app/${prefixo}-${i + 1}.png`);
+}
+
+export type PassoTarefa = {
+  /** Ícone do passo (public/icones/app) */
+  icone: string;
+  texto: string;
+  /** Lista curta dentro do passo (por exemplo, os quatro sabotadores) */
+  lista?: string[];
+  /** Segunda linha em vinho (por exemplo, a frase do "Digo para mim") */
+  destaque?: string;
+};
+
+export type PerguntaTarefa =
+  | { id: string; tipo: "checkbox"; texto: string; opcoes: string[] }
+  | { id: string; tipo: "texto"; texto: string; ajuda?: string }
+  | { id: string; tipo: "textos"; texto: string; campos: string[] }
+  | { id: string; tipo: "pessoas"; texto: string; ajuda?: string; quantidade: number; opcoes: string[] };
+
+export type TarefaProsperando = {
+  id: string;
+  semana: number;
+  /** Dia do aplicativo em que a tarefa abre (1 = quinta, 4 = terça) */
+  dia: number;
+  dia_semana: string;
+  rotulo: "TAREFA DE PROSPERIDADE" | "TAREFA DE REFORÇO";
+  titulo: string;
+  /** Foto horizontal 16:9 (public/imagens), quando houver */
+  imagem: string | null;
+  /** Linha pequena abaixo do rótulo (por exemplo, "De quinta a domingo · uma vez") */
+  quando?: string;
+  /** Texto de abertura; **trecho** fica em negrito */
+  intro: string;
+  /** Texto que vem depois de "Hoje, o convite é:" */
+  convite: string;
+  passos: PassoTarefa[];
+  registro: PerguntaTarefa[];
+  /** Frase do "Repito para mim", no fim do registro */
+  repito?: string;
+  /** Frase de encerramento, no fim do registro */
+  frase_final?: string;
+  /** Até quando a tarefa fica disponível */
+  ate: string;
+};
+
+export type SemanaProsperando = {
+  numero: number;
+  titulo: string;
+  abertura: string;
+  /** Tarefa de Prosperidade (Construindo Prosperidade), liberada na quinta */
+  tarefa: TarefaProsperando;
+  /** Tarefa de Reforço (Maestria), liberada na terça */
+  tarefa_maestria: TarefaProsperando | null;
+  /** Cartão fixo da semana com a bolinha da presença (a partir da semana 2) */
+  olhar_atento?: { id: string; titulo: string; texto: string };
+  caderno: string;
+  praticas: PraticaProsperando[];
+};
+
+const OPCOES_REGISTRO = [
+  "Fiquei presente quase o tempo todo",
+  "A mente viajou algumas vezes, e eu voltei",
+  "A mente viajou muito",
+];
+
+const AVISO_FORA_DO_CELULAR = "Leia, faça a prática e volte para registrar.";
+
+function perguntas(campoLivre: string | null) {
+  const lista: Exercicio["perguntas"] = [
+    { id: "como_foi", tipo: "radio", texto: "Como foi a prática de hoje?", opcoes: OPCOES_REGISTRO },
+  ];
+  if (campoLivre) {
+    lista.push({ id: "percebi", tipo: "texto", texto: `${campoLivre} (opcional)` });
+  }
+  return lista;
+}
+
+export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
+  {
+    numero: 1,
+    titulo: "Quem conduz a minha vida?",
+    abertura:
+      "Nesta semana, o convite é perceber o piloto automático. Perceber depois que aconteceu já é começar.",
+    tarefa: {
+      id: "a1b2c3d4-0000-4000-8000-000000000190",
+      semana: 1,
+      dia: 1,
+      dia_semana: "Quinta",
+      rotulo: "TAREFA DE PROSPERIDADE",
+      titulo: "Toco, reconheço e agradeço",
+      imagem: "/imagens/tarefa-toco-agradeco.jpg",
+      quando: "De quinta a domingo · uma vez",
+      intro: "No piloto automático, muitas vezes o que já temos fica invisível.",
+      convite: "Perceber e agradecer o que já faz parte da minha vida.",
+      passos: [
+        { icone: "/icones/app/tarefa-s1q-1.png", texto: "Ande pela casa com calma." },
+        { icone: "/icones/app/tarefa-s1q-2.png", texto: "Toque 10 coisas que são importantes para você." },
+        { icone: "/icones/app/tarefa-s1q-3.png", texto: "Quando tocar cada uma, diga em voz alta:", destaque: "Eu tenho …….. e agradeço." },
+        { icone: "/icones/app/tarefa-s1q-4.png", texto: "Pode ser a cama, uma panela, o chuveiro, uma planta, a foto de alguém querido." },
+        { icone: "/icones/app/tarefa-s1q-5.png", texto: "Perceba o que você sente no corpo ao agradecer." },
+      ],
+      registro: [
+        { id: "senti", tipo: "checkbox", texto: "O que eu senti ao agradecer?", opcoes: ["Alegria", "Emoção", "Estranhamento", "Leveza", "Peso", "Nada em especial"] },
+        { id: "agradeci", tipo: "texto", texto: "O que agradeci hoje?" },
+        { id: "atencao", tipo: "texto", texto: "Percebi algo que chamou a minha atenção?" },
+      ],
+      ate: "domingo",
+    },
+    tarefa_maestria: {
+      id: "a1b2c3d4-0000-4000-8000-000000000191",
+      semana: 1,
+      dia: 4,
+      dia_semana: "Terça",
+      rotulo: "TAREFA DE REFORÇO",
+      titulo: "Tenho sabotadores inconscientes?",
+      imagem: "/imagens/tarefa-sabotadores.jpg",
+      intro: "Na última aula, conhecemos os quatro sabotadores da aprendizagem. Eles podem aparecer para todo mundo.",
+      convite: "Perceber se algum deles apareceu em mim.",
+      passos: [
+        { icone: "/icones/app/tarefa-s1t-1.png", texto: "Leia os quatro sabotadores:", lista: ["Isso eu já sabia.", "Sou assim mesmo.", "Isso é simples.", "Isso é óbvio."] },
+        { icone: "/icones/app/tarefa-s1t-2.png", texto: "Pense nos dias desde a última aula e pergunte: algum deles apareceu em mim, nas práticas ou em outro momento?" },
+        { icone: "/icones/app/tarefa-s1t-3.png", texto: "Se apareceu, só perceba. Perceber já é sair do piloto automático." },
+        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu escolho manter minha mente aberta." },
+      ],
+      registro: [
+        { id: "sabotador", tipo: "checkbox", texto: "Qual sabotador percebi em mim?", opcoes: ["Isso eu já sabia", "Isso é óbvio", "Não percebi nenhum", "Isso é simples", "Sou assim mesmo"] },
+        { id: "momento", tipo: "textos", texto: "Em que momento ele apareceu?", campos: ["Isso eu já sabia", "Sou assim mesmo", "Isso é simples", "Isso é óbvio"] },
+      ],
+      repito: "Eu escolho manter minha mente aberta.",
+      ate: "quarta",
+    },
+    caderno:
+      "Uma vez nesta semana em que o piloto automático conduziu a minha reação. O que aconteceu? Só observo, sem julgamento.",
+    praticas: [
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000101",
+        semana: 1,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/escova.jpg",
+        titulo: "Escovar os dentes com presença",
+        icones_tela2: icones("s1-d1", 6),
+        midia_pendente: "O áudio de orientação será colocado aqui.",
+        subtitulo:
+          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
+        descricao_tela1: "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
+        nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
+        titulo_tela2: "Durante a prática, observe:",
+        aviso_pratica: null,
+        itens_tela2: [
+          "Antes de começar, respire uma vez, devagar.",
+          "Como você pega a escova e coloca a pasta?",
+          "Perceba o cheiro e o sabor da pasta.",
+          "Perceba o contato da escova com os dentes e a gengiva.",
+          "Quais dentes você escova primeiro? Perceba os movimentos.",
+          "Observe os pensamentos que aparecem. Tudo bem!",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro lugar, tudo bem: é o piloto automático. Ao perceber, você já está desenvolvendo presença. Volte com calma para a escovação.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi escovar os dentes buscando estar presente?",
+            opcoes: [
+              "Foi fácil permanecer presente",
+              "Consegui em alguns momentos",
+              "A mente se distraiu muitas vezes",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["Pensamentos", "Preocupações", "Emoções", "Sensações no corpo", "Nada em especial"],
+          },
+          { id: "novidade", tipo: "texto", texto: "Observei algo que nunca tinha percebido antes?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.",
+        perola: "Perceber é o primeiro gesto de liberdade.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000105",
+        semana: 1,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "3 a 5 minutos",
+        tipo: "ludica",
+        imagem: "/imagens/fruta.jpg",
+        titulo: "Brincadeira: Comer de olhos fechados",
+        icones_tela2: icones("s1-d2", 5),
+        subtitulo: "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
+        descricao_tela1: "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
+        nota_tela1:
+          "Separe um pedaço de fruta antes de começar. Se quiser, chame alguém da casa para brincar junto.",
+        titulo_tela2: "A brincadeira de hoje",
+        subtitulo_tela2: "Comer de olhos fechados",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Pegue um pedaço de fruta, escolha algo que faça bem para você.",
+          "Feche os olhos e sinta o cheiro primeiro.",
+          "Coloque na boca e, antes de mastigar, perceba a textura e sabor.",
+          "Depois, mastigue bem devagar.",
+          "Se quiser, faça com alguém da casa e tentem adivinhar o que é.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se der vontade de mastigar rápido e engolir, é o piloto automático.\nBrinque com essa vontade, mastigue devagar e volte a atenção para o sabor.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi comer de olhos fechados?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "Deu vontade de mastigar rápido e engolir",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["O cheiro", "A textura", "O sabor", "A temperatura", "Vontade de rir", "Pensamentos"],
+          },
+          { id: "surpresa", tipo: "texto", texto: "O que mais me surpreendeu?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quando a gente desacelera, até o que é simples ganha um novo sabor. Quem quiser conta no grupo como foi essa experiência.",
+        perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000104",
+        semana: 1,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "o tempo da meditação",
+        tipo: "meditacao",
+        imagem: "/imagens/meditacao-sons.jpg",
+        titulo: "Meditação: Presença através dos sons",
+        icones_tela2: icones("s1-d3", 9),
+        icones_meditacao: icones("s1-d3-m", 6),
+        midia_pendente: "O áudio da meditação será colocado aqui. Se puder, use fone de ouvido.",
+        subtitulo:
+          "Hoje a prática é a meditação. Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.\nMeditar é exercitar a presença, no momento presente.",
+        descricao_tela1: "O convite é: escutar os sons e voltar para o agora.",
+        nota_tela1: "Se puder, use fone de ouvido.",
+        titulo_tela2: "Preparando o corpo para meditar",
+        aviso_pratica:
+          "Para quem está começando, meditar numa cadeira, com os pés no chão, ajuda a manter a atenção.",
+        itens_tela2: [
+          "Escolha um lugar com luz suave.",
+          "E com pouco barulho.",
+          "Sente-se numa cadeira, no meio do assento.",
+          "Se precisar, use uma almofadinha para ajustar a postura na cadeira.",
+          "Apoie a sola dos pés no chão.",
+          "Coluna ereta e ombros relaxados.",
+          "Apoie as mãos sobre as coxas, palmas para cima ou para baixo.",
+          "Olhos abertos, olhando suavemente para a frente ou, se preferir, feche os olhos.",
+          "Respire fundo 3 vezes. Depois, observe o ar entrar e sair, sem forçar.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Se a mente foi para um pensamento, tudo bem. Volte para o som que lhe chama mais atenção.",
+        aviso_meditacao: "Leia as orientações antes de praticar. Depois, ouça o áudio.",
+        itens_meditacao: [
+          "Escute os sons ao redor, sem procurar nada.",
+          "Perceba os sons mais altos e os mais baixos.",
+          "Perceba os sons mais graves e os mais agudos.",
+          "Alguns sons a gente reconhece: um motor, uma sirene, um passarinho.",
+          "Outros, não dá para saber o que são. Tudo bem, é só escutar.",
+          "Às vezes, tudo parece um som misturado. Aos poucos, consegue-se distinguir um som do outro.",
+        ],
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi meditar através dos sons?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente viajou muitas vezes",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "sons",
+            tipo: "checkbox",
+            texto: "Que sons eu percebi?",
+            opcoes: [
+              "Sons perto de mim",
+              "Sons longe",
+              "Da natureza (pássaros, vento, chuva)",
+              "Da casa",
+              "Da rua",
+              "A minha respiração",
+            ],
+          },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Cada vez que você volta para os sons, sua presença se fortalece.",
+        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o momento presente.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000102",
+        semana: 1,
+        dia: 4,
+        ordem: 1,
+        dia_semana: "Terça",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/caminhar.jpg",
+        titulo: "Percebendo os pés ao caminhar",
+        icones_tela2: icones("s1-d4", 6),
+        subtitulo:
+          "Caminhamos o dia inteiro sem perceber os pés. Eles nos levam para todo lugar, quase sempre no piloto automático, enquanto a mente já está onde queremos chegar.",
+        descricao_tela1: "Hoje, o convite é: caminhar um trajeto curto sentindo os pés.",
+        nota_tela1:
+          "Pode ser dentro de casa, até o portão ou até a padaria. Se puder, faça uma parte com os pés descalços.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Caminhar sentindo os pés",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Fique de pé e sinta os pés apoiados no chão e respire profundamente.",
+          "Caminhe um pouco mais devagar, por cerca de 2 a 3 minutos.",
+          "Sinta o calcanhar tocando o chão, depois a planta, depois os dedos.",
+          "Perceba o peso do corpo passando de um pé para o outro.",
+          "Perceba também o chão: liso, áspero, firme, macio, frio ou quente.",
+          "Na rua, mantenha os olhos abertos e a atenção ao trânsito.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático. Volte sua atenção para os pés: calcanhar, planta, dedos.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi caminhar sentindo os pés?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: [
+              "O calcanhar tocando o chão",
+              "Como é o chão",
+              "O peso passando de um pé para o outro",
+              "Pressa para finalizar",
+              "Pensamentos",
+              "Sensações no corpo",
+            ],
+          },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
+        perola: "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000103",
+        semana: 1,
+        dia: 5,
+        ordem: 1,
+        dia_semana: "Quarta",
+        duracao: "3 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/poltrona-1.jpg",
+        titulo: "Percebendo o lugar onde estou",
+        icones_tela2: icones("s1-d5", 7),
+        subtitulo: "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, para o encontro, a prática é parar e perceber onde estou.",
+        descricao_tela1: "Hoje, o convite é: parar uns 3 minutos e perceber o lugar onde estou.",
+        nota_tela1: "Pode ser na sala, no quarto ou em qualquer lugar da casa, antes de sair para o encontro.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Percebendo o lugar onde estou",
+        aviso_pratica: null,
+        itens_tela2: [
+          "Pare onde estiver.",
+          "Respire 3 vezes lentamente.",
+          "Preste atenção ao ar saindo e ao ar entrando pelo nariz.",
+          "Perceba como estão apoiados: os pés, as pernas, as costas e as mãos.",
+          "Perceba 3 coisas que você está vendo. Observe a **forma**, a **cor** e o **material**.",
+          "Depois, perceba 3 sons que você consegue perceber.",
+          "Perceba os tipos diferentes dos sons: mais altos, mais baixos, mais graves, mais agudos.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você escuta, vê e sente agora, neste momento.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi perceber o lugar onde eu estava?",
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: [
+              "Algo que eu nunca tinha reparado",
+              "Formas, cores e materiais",
+              "Sons que eu não tinha notado",
+              "Onde o meu corpo estava apoiado",
+              "A respiração",
+              "Pensamentos",
+            ],
+          },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quando olho de verdade para onde estou, saio do piloto automático e volto para o agora.",
+        perola: "Onde eu estou agora? Essa pergunta simples me traz de volta.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
+  },
+  {
+    numero: 2,
+    titulo: "Despertando a presença",
+    abertura:
+      "Nesta semana, a bolinha da presença me acompanha. Ela é a minha consciência desperta: me mostra quando estou no piloto automático e quando estou presente.",
+    tarefa: {
+      id: "a1b2c3d4-0000-4000-8000-000000000290",
+      semana: 2,
+      dia: 1,
+      dia_semana: "Quinta",
+      rotulo: "TAREFA DE PROSPERIDADE",
+      titulo: "Quem deixou algo de bom em mim?",
+      imagem: null,
+      quando: "De quinta a domingo · uma vez",
+      intro: "Muitas pessoas deixaram algo de bom em você. Quando você lembra delas com gratidão, o **corpo também responde**: no peito, na respiração, numa alegria.",
+      convite: "Lembrar de 10 pessoas que deixaram algo de bom em mim e perceber o que o meu corpo sente.",
+      passos: [
+        { icone: "/icones/app/tarefa-s2q-1.png", texto: "Sente-se num lugar tranquilo e respire fundo 3 vezes." },
+        { icone: "/icones/app/tarefa-s2q-2.png", texto: "Lembre de 10 pessoas, uma de cada vez. Diga o nome em voz alta e o que ela deixou de bom em você." },
+        { icone: "/icones/app/tarefa-s2q-3.png", texto: "A cada pessoa, perceba: o corpo deu algum sinal? Onde?" },
+        { icone: "/icones/app/tarefa-s2q-4.png", texto: "No final, escolha as 3 pessoas de quem você sente que mais recebeu e anote onde o corpo sentiu." },
+        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu recebo e agradeço." },
+      ],
+      registro: [
+        { id: "pessoas", tipo: "pessoas", texto: "Das 10 pessoas, quais são as 3 de quem eu sinto que mais recebi?", ajuda: "Escreva só o nome e marque onde o corpo sentiu. Pode marcar mais de uma opção.", quantidade: 3, opcoes: ["Coração", "Peito", "Respiração", "Garganta", "Barriga", "Rosto", "Não percebi"] },
+      ],
+      frase_final: "Reconhecer o que recebi das pessoas é **reconhecer a abundância que já existe na minha vida**.",
+      ate: "domingo",
+    },
+    tarefa_maestria: {
+      id: "a1b2c3d4-0000-4000-8000-000000000291",
+      semana: 2,
+      dia: 4,
+      dia_semana: "Terça",
+      rotulo: "TAREFA DE REFORÇO",
+      titulo: "Quando eu fui piloto ou carona?",
+      imagem: "/imagens/piloto-carona.jpg",
+      intro: "Na última aula, vimos que muitas das nossas reações acontecem no **piloto automático**. Quando isso acontece, sentamos no **banco do carona da nossa vida**.",
+      convite: "Lembrar de um momento em que eu reagi no automático e de um momento em que eu percebi antes de reagir.",
+      passos: [
+        { icone: "/icones/app/tarefa-s2t-1.png", texto: "À noite, sente-se e respire profundamente 3 vezes." },
+        { icone: "/icones/app/tarefa-s2t-2.png", texto: "Lembre de um momento do dia em que você reagiu no automático: falou ou fez algo sem perceber." },
+        { icone: "/icones/app/tarefa-s2t-3.png", texto: "Perceba: o que aconteceu no seu corpo naquele momento?" },
+        { icone: "/icones/app/tarefa-s2t-4.png", texto: "Agora, lembre de um momento em que você percebeu antes de reagir." },
+        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Quando percebo, eu posso escolher." },
+      ],
+      registro: [
+        { id: "carona", tipo: "texto", texto: "Quando eu fui carona?", ajuda: "O momento em que eu reagi no automático" },
+        { id: "corpo", tipo: "checkbox", texto: "Onde eu senti no corpo?", opcoes: ["Peito", "Garganta", "Barriga", "Ombros", "Perna", "Rosto", "Costas", "Não percebi"] },
+        { id: "piloto", tipo: "texto", texto: "Quando eu fui piloto?", ajuda: "O momento em que eu percebi antes de reagir" },
+      ],
+      frase_final: "Cada vez que percebo o piloto automático e escolho agir diferente, eu me aproximo do lugar de piloto da minha vida.",
+      ate: "quarta",
+    },
+    olhar_atento: {
+      id: "a1b2c3d4-0000-4000-8000-000000000292",
+      titulo: "O meu olhar atento",
+      texto:
+        "Uma vez por dia, olhar para a bolinha, perceber se estou no piloto automático ou presente e falar de mim pelo nome.",
+    },
+    caderno:
+      "Uma vez nesta semana em que a bolinha me mostrou que eu estava no piloto automático. O que eu percebi? Só observo, sem julgamento.",
+    praticas: [
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000201",
+        semana: 2,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "o tempo do banho",
+        tipo: "exercicio",
+        imagem: "/imagens/maos-banho.jpg",
+        titulo: "Banho com presença",
+        subtitulo:
+          "Tomamos banho todos os dias quase sempre no piloto automático, pensando no trabalho, nas contas, no que vem depois. A água passa pelo corpo e a gente nem sente.",
+        descricao_tela1: "Hoje, o convite é: sentir o corpo durante o banho.",
+        nota_tela1: "Leia as orientações antes do banho.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Banho com presença",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Antes do banho, imagine a bolinha olhando para você: estou no piloto automático ou presente?",
+          "Sinta a temperatura da água quando ela toca a pele.",
+          "Perceba por onde a água escorre: cabeça, ombros, costas, pernas, pés.",
+          "Sinta o cheiro e a espuma do sabonete.",
+          "Passe as mãos pelo corpo com carinho, como quem cuida.",
+          "Fale de si pelo nome: Maria está sentindo a água nos ombros.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "A bolinha percebeu: a mente foi para as tarefas. Tudo bem. Volte para a água na pele.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi tomar banho com presença?",
+            opcoes: ["Foi fácil ficar presente", "Consegui em alguns momentos", "A mente foi para outros lugares", "Não consegui perceber"],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["A temperatura da água", "A água escorrendo pelo corpo", "O cheiro do sabonete", "Partes do corpo tensas", "Pressa", "Pensamentos"],
+          },
+          { id: "corpo", tipo: "texto", texto: "Que parte do meu corpo eu senti mais?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quando percebo e sinto o corpo, saio do piloto automático e volto a habitar a minha casa interior.",
+        perola: "O meu corpo é a minha primeira casa.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000205",
+        semana: 2,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "ao longo do dia",
+        tipo: "ludica",
+        imagem: "/imagens/bolinha-cozinha.jpg",
+        titulo: "Brincadeira: A bolinha narra o meu dia",
+        subtitulo:
+          "Sexta é dia de leveza. Hoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
+        descricao_tela1: "Hoje, a brincadeira é: olhar para a bolinha e narrar o que estou fazendo, como um locutor.",
+        nota_tela1: "Deixe a bolinha num lugar onde você veja várias vezes no dia: na cozinha, na mesa, perto do celular.",
+        titulo_tela2: "A brincadeira de hoje",
+        subtitulo_tela2: "A bolinha narra o meu dia",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Coloque a bolinha num lugar onde você vai ver ao longo do dia.",
+          "Cada vez que olhar para ela, pare um instante.",
+          "Narre o que você está fazendo, pelo seu nome, como um locutor: Maria pega o café! Maria está com pressa!",
+          "Perceba: estou no piloto automático ou presente?",
+          "Se der vontade de rir, ria.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Se esqueceu de narrar, tudo bem. A bolinha está esperando. Na próxima vez que olhar para ela, comece de novo.",
+        perguntas: [
+          {
+            id: "vezes",
+            tipo: "radio",
+            texto: "Quantas vezes eu narrei o meu dia?",
+            opcoes: ["Muitas vezes", "Algumas vezes", "Uma vez", "Esqueci, mas lembrei depois"],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["Vontade de rir", "Que eu estava no piloto automático", "Que eu estava presente", "Pressa", "Vergonha de falar em voz alta", "Pensamentos"],
+          },
+          { id: "narracao", tipo: "texto", texto: "Qual foi a narração mais engraçada do meu dia?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quando me vejo de fora, até o dia comum fica diferente. Quem quiser conta no grupo a narração mais engraçada.",
+        perola: "Quem se observa com leveza aprende com alegria.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000204",
+        semana: 2,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "3 a 4 ciclos",
+        tipo: "meditacao",
+        imagem: "/imagens/bracos-abertos-passaro.jpg",
+        titulo: "Meditação: O Pássaro Observador",
+        subtitulo:
+          "Na semana passada, a âncora foram os sons. Hoje, a meditação é em movimento: os braços sobem e descem devagar, como asas, e eu me observo de fora, como um pássaro.",
+        descricao_tela1: "O convite é: voar devagar e me observar, como o pássaro observador.",
+        nota_tela1: "Esta meditação é feita de pé. Escolha um lugar com espaço para abrir os braços.",
+        titulo_tela2: "Preparando o corpo para meditar",
+        aviso_pratica: "Esta meditação é feita de pé. Se você tem labirintite, mantenha os olhos abertos o tempo todo.",
+        itens_tela2: [
+          "Escolha um lugar tranquilo, com espaço para abrir os braços.",
+          "Solte o corpo: sacuda as pernas, os braços e os ombros.",
+          "Posicione os pés paralelos.",
+          "Encaixe a pelve, sem curvar as costas.",
+          "Relaxe os ombros e solte o rosto.",
+          "Respire fundo 3 vezes.",
+        ],
+        destaque_tela2: null,
+        aviso_meditacao: "Leia as orientações antes de praticar. Depois, assista ao vídeo.",
+        itens_meditacao: [
+          "Abra os braços bem devagar, inspirando, até lá em cima.",
+          "Desça os braços devagar, soltando o ar.",
+          "Sinta-se um pássaro voando. Observe o seu corpo de fora, sem julgar.",
+          "Perceba os braços, as mãos, os ombros e as emoções que chegam.",
+          "Se a pelve sair do lugar, encaixe de novo, com calma.",
+          "Faça de 3 a 4 ciclos com os olhos abertos. Só no último, feche os olhos.",
+        ],
+        mente_viajou: "Se a mente foi para um pensamento, tudo bem. O pássaro percebeu. Volte para o movimento dos braços.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi meditar como o pássaro observador?",
+            opcoes: ["Foi fácil ficar presente", "Consegui em alguns momentos", "A mente foi para outros lugares", "Não consegui perceber"],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?",
+            opcoes: ["Os braços subindo e descendo", "Sensações no corpo", "Leveza", "Emoções", "Vontade de acelerar o movimento", "Pensamentos"],
+          },
+          { id: "de_fora", tipo: "texto", texto: "O que eu percebi quando me observei de fora?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quando observo, a mente deixa de me conduzir. A minha essência é quem observa o meu corpo e a minha mente.",
+        perola: "Eu não sou os meus pensamentos. Eu sou a consciência que observa.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000202",
+        semana: 2,
+        dia: 4,
+        ordem: 1,
+        dia_semana: "Terça",
+        duracao: "3 pausas no dia",
+        tipo: "exercicio",
+        imagem: null,
+        titulo: "Encontro com a bolinha: onde está a sua atenção?",
+        subtitulo:
+          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer, para o celular.\nA bolinha que você recebeu na aula representa a sua consciência: a parte de você que percebe onde está a sua atenção.",
+        descricao_tela1: "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
+        nota_tela1: "Escolha 3 momentos: de manhã, à tarde e à noite. Se quiser, coloque um alarme no celular.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Três pausas no dia",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Pare por um instante, onde estiver.",
+          "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
+          "Pergunte: onde está a minha atenção? Estou no piloto automático ou presente?",
+          "Fale de si pelo nome. Por exemplo: Maria está no celular sem perceber.",
+          "Respire uma vez e volte para o que estava fazendo, agora com presença.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Se esqueceu de parar, tudo bem. Lembrar depois também é a consciência despertando. Faça a pausa no próximo momento.",
+        perguntas: [
+          {
+            id: "pausas",
+            tipo: "radio",
+            texto: "Quantas pausas eu consegui fazer?",
+            opcoes: ["As 3", "2", "1", "Esqueci, mas lembrei depois"],
+          },
+          {
+            id: "atencao",
+            tipo: "checkbox",
+            texto: "Onde estava a minha atenção?",
+            opcoes: ["No que já passou", "No que ainda vai acontecer", "Numa preocupação", "No celular", "No que eu estava fazendo"],
+          },
+          { id: "percebi", tipo: "texto", texto: "O que eu percebi sobre a minha atenção?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Perceber onde está a atenção é o primeiro passo para escolher onde colocá-la.",
+        perola: "Quando a consciência desperta, o piloto automático deixa de conduzir sozinho.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000203",
+        semana: 2,
+        dia: 5,
+        ordem: 1,
+        dia_semana: "Quarta",
+        duracao: "3 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/respiracao-cama.jpg",
+        titulo: "Como está o meu corpo agora?",
+        subtitulo:
+          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No piloto automático, a gente só escuta quando ele grita. Hoje é dia de escutar antes.",
+        descricao_tela1: "Hoje, o convite é: parar 3 minutos e percorrer o corpo dos pés à cabeça.",
+        nota_tela1: "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Percorrendo o corpo",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
+          "Pergunte: estou no piloto automático ou estou presente?",
+          "Respire 3 vezes, devagar.",
+          "Comece pelos pés. Depois, pernas, barriga, peito, costas, ombros, rosto.",
+          "Em cada parte, perceba: tem tensão, cansaço ou conforto?",
+          "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "A mente foi para o dia que vai começar? Tudo bem, a bolinha percebeu. Volte para a parte do corpo onde você parou.",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi percorrer o meu corpo?",
+            opcoes: ["Foi fácil ficar presente", "Consegui em alguns momentos", "A mente foi para outros lugares", "Não consegui perceber"],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi no corpo?",
+            opcoes: ["Tensão", "Cansaço", "Dor", "Conforto", "Calor ou frio", "Vontade de me espreguiçar"],
+          },
+          { id: "onde", tipo: "texto", texto: "Onde o meu corpo pediu mais atenção?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Quando escuto o corpo antes que ele grite, eu cuido de mim com presença.",
+        perola: "O meu corpo fala. Hoje, eu escutei.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
+  },
+];
+
+export const PRATICAS_PROSPERANDO: PraticaProsperando[] = SEMANAS_PROSPERANDO.flatMap(
+  (s) => s.praticas,
+);
+
+export function buscarTarefa(id: string) {
+  for (const s of SEMANAS_PROSPERANDO) {
+    if (s.tarefa.id === id) return s.tarefa;
+    if (s.tarefa_maestria?.id === id) return s.tarefa_maestria;
+  }
+  return null;
+}
+
+/** Guarda as respostas da tarefa só neste celular (nunca vão para a internet). */
+export function guardarRespostasTarefa(tarefaId: string, respostas: unknown) {
+  try {
+    const chave = "prosperando:tarefas";
+    const lista = JSON.parse(localStorage.getItem(chave) ?? "[]") as unknown[];
+    lista.push({ tarefaId, respostas, data: new Date().toISOString() });
+    localStorage.setItem(chave, JSON.stringify(lista));
+  } catch {
+    /* sem armazenamento disponível */
+  }
+}
+
+export function buscarPratica(id: string) {
+  return PRATICAS_PROSPERANDO.find((p) => p.id === id) ?? null;
+}
+
+/**
+ * Posição da prática no curso (1, 2, 3...), contando só os dias de prática.
+ * Cada semana do aplicativo começa no dia seguinte à aula (quarta):
+ * quinta, sexta, segunda, terça e quarta (dia do encontro seguinte).
+ */
+export function posicaoNoCurso(p: { semana: number; dia: number }) {
+  return (p.semana - 1) * 5 + p.dia;
+}
+
+/** Guarda a gratidão só neste celular (nunca é enviada para a internet). */
+export function guardarGratidao(praticaId: string, texto: string) {
+  if (!texto.trim()) return;
+  try {
+    const chave = "prosperando:gratidao";
+    const lista = JSON.parse(localStorage.getItem(chave) ?? "[]") as unknown[];
+    lista.push({ praticaId, texto: texto.trim(), data: new Date().toISOString() });
+    localStorage.setItem(chave, JSON.stringify(lista));
+  } catch {
+    /* sem armazenamento disponível: a gratidão não é guardada */
+  }
+}
+
+/** Lembra no celular as práticas concluídas (reserva, caso o banco falhe). */
+export function marcarConcluidaNoCelular(id: string) {
+  try {
+    const chave = "prosperando:concluidas";
+    const lista = new Set(JSON.parse(localStorage.getItem(chave) ?? "[]") as string[]);
+    lista.add(id);
+    localStorage.setItem(chave, JSON.stringify([...lista]));
+  } catch {
+    /* ignora */
+  }
+}
+
+export function concluidasNoCelular(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem("prosperando:concluidas") ?? "[]") as string[];
+  } catch {
+    return [];
+  }
+}

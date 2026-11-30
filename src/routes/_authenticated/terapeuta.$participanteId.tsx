@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatarDataHora, type Exercicio, type Pergunta } from "@/lib/programa";
+import { PRATICAS_PROSPERANDO, SEMANAS_PROSPERANDO } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/terapeuta/$participanteId")({
   head: () => ({
@@ -50,6 +51,21 @@ function DetalheParticipante() {
       setRegistros((regs ?? []) as unknown as RegistroLinha[]);
       const mapa: Record<string, Exercicio> = {};
       ((exs ?? []) as unknown as Exercicio[]).forEach((e) => (mapa[e.id] = e));
+      // Práticas e tarefas do Prosperando (o conteúdo fica no código).
+      PRATICAS_PROSPERANDO.forEach((e) => (mapa[e.id] = e));
+      SEMANAS_PROSPERANDO.forEach((sem) => {
+        for (const t of [sem.tarefa, sem.tarefa_maestria]) {
+          if (!t) continue;
+          mapa[t.id] = {
+            ...PRATICAS_PROSPERANDO[0]!,
+            id: t.id,
+            semana: sem.numero,
+            dia: 0,
+            titulo: `${t.rotulo === "TAREFA DE REFORÇO" ? "Tarefa de Reforço" : "Tarefa de Prosperidade"}: ${t.titulo}`,
+            perguntas: [{ id: "tarefa", tipo: "texto", texto: "Tarefa" }],
+          };
+        }
+      });
       setExercicios(mapa);
       setCarregando(false);
     })();

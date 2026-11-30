@@ -1,0 +1,359 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Check } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { IconePasso, TextoNegrito } from "@/components/TextoNegrito";
+import {
+  buscarTarefa,
+  guardarRespostasTarefa,
+  marcarConcluidaNoCelular,
+  type PerguntaTarefa,
+} from "@/lib/conteudo-prosperando";
+
+export const Route = createFileRoute("/_authenticated/tarefa/$id")({
+  head: () => ({
+    meta: [
+      { title: "Tarefa | Prosperando de Dentro para Fora" },
+      { name: "description", content: "Tarefa da semana do Prosperando de Dentro para Fora." },
+      { property: "og:title", content: "Tarefa | Prosperando de Dentro para Fora" },
+      { property: "og:description", content: "Tarefa da semana, passo a passo." },
+    ],
+  }),
+  component: TarefaPage,
+});
+
+type Respostas = Record<string, unknown>;
+
+function Quadradinhos({
+  opcoes,
+  marcadas,
+  alternar,
+}: {
+  opcoes: string[];
+  marcadas: string[];
+  alternar: (op: string) => void;
+}) {
+  // Duas colunas, preenchidas de cima para baixo, como no modelo aprovado.
+  const linhas = Math.ceil(opcoes.length / 2);
+  return (
+    <div
+      className="grid grid-flow-col grid-cols-2 gap-x-3 gap-y-2.5"
+      style={{ gridTemplateRows: `repeat(${linhas}, auto)` }}
+    >
+      {opcoes.map((op) => (
+        <label key={op} className="flex items-center gap-2.5 text-base leading-snug">
+          <input
+            type="checkbox"
+            checked={marcadas.includes(op)}
+            onChange={() => alternar(op)}
+            className="h-4 w-4 shrink-0 accent-[var(--vinho)]"
+          />
+          {op}
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function CampoTexto({ valor, mudar, linhas = 3 }: { valor: string; mudar: (v: string) => void; linhas?: number }) {
+  return (
+    <textarea
+      rows={linhas}
+      maxLength={1000}
+      value={valor}
+      onChange={(e) => mudar(e.target.value)}
+      className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+    />
+  );
+}
+
+function Pergunta({
+  p,
+  respostas,
+  setRespostas,
+}: {
+  p: PerguntaTarefa;
+  respostas: Respostas;
+  setRespostas: React.Dispatch<React.SetStateAction<Respostas>>;
+}) {
+  const cartao = "rounded-2xl border border-[#C6B3A2] bg-card p-5";
+
+  if (p.tipo === "checkbox") {
+    const marcadas = (respostas[p.id] as string[]) ?? [];
+    return (
+      <div className={cartao}>
+        <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="mb-4 text-sm text-muted-foreground">Pode marcar mais de uma opção</p>
+        <Quadradinhos
+          opcoes={p.opcoes}
+          marcadas={marcadas}
+          alternar={(op) =>
+            setRespostas((r) => ({
+              ...r,
+              [p.id]: marcadas.includes(op) ? marcadas.filter((v) => v !== op) : [...marcadas, op],
+            }))
+          }
+        />
+      </div>
+    );
+  }
+
+  if (p.tipo === "texto") {
+    return (
+      <div className={cartao}>
+        <p className="text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
+        {p.ajuda && <p className="mt-0.5 text-sm text-muted-foreground">{p.ajuda}</p>}
+        <div className="mt-3">
+          <CampoTexto
+            valor={(respostas[p.id] as string) ?? ""}
+            mudar={(v) => setRespostas((r) => ({ ...r, [p.id]: v }))}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (p.tipo === "textos") {
+    const valores = (respostas[p.id] as Record<string, string>) ?? {};
+    return (
+      <div className={cartao}>
+        <p className="mb-3 text-lg font-semibold leading-snug">{p.texto}</p>
+        <div className="space-y-3">
+          {p.campos.map((c) => (
+            <div key={c}>
+              <p className="mb-1 text-base font-semibold text-vinho">{c}</p>
+              <CampoTexto
+                linhas={2}
+                valor={valores[c] ?? ""}
+                mudar={(v) => setRespostas((r) => ({ ...r, [p.id]: { ...valores, [c]: v } }))}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Pessoas: nome + onde senti no corpo
+  const pessoas = (respostas[p.id] as { nome: string; onde: string[] }[]) ?? [];
+  const pessoa = (i: number) => pessoas[i] ?? { nome: "", onde: [] };
+  const mudarPessoa = (i: number, nova: { nome: string; onde: string[] }) =>
+    setRespostas((r) => {
+      const lista = [...((r[p.id] as { nome: string; onde: string[] }[]) ?? [])];
+      for (let k = 0; k < p.quantidade; k++) lista[k] = lista[k] ?? { nome: "", onde: [] };
+      lista[i] = nova;
+      return { ...r, [p.id]: lista };
+    });
+  return (
+    <div>
+      <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+      {p.ajuda && <p className="mt-1 text-sm text-muted-foreground">{p.ajuda}</p>}
+      <div className="mt-4 space-y-4">
+        {Array.from({ length: p.quantidade }, (_, i) => {
+          const atual = pessoa(i);
+          return (
+            <div key={i} className={cartao}>
+              <p className="text-xs font-semibold tracking-widest text-oliva uppercase">Pessoa {i + 1}</p>
+              <input
+                type="text"
+                maxLength={60}
+                placeholder="Nome"
+                value={atual.nome}
+                onChange={(e) => mudarPessoa(i, { ...atual, nome: e.target.value })}
+                className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+              />
+              <p className="mt-4 mb-3 text-base font-semibold">Onde eu senti?</p>
+              <Quadradinhos
+                opcoes={p.opcoes}
+                marcadas={atual.onde}
+                alternar={(op) =>
+                  mudarPessoa(i, {
+                    ...atual,
+                    onde: atual.onde.includes(op) ? atual.onde.filter((v) => v !== op) : [...atual.onde, op],
+                  })
+                }
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function TarefaPage() {
+  const { id } = Route.useParams();
+  const navigate = useNavigate();
+  const t = buscarTarefa(id);
+  const [tela, setTela] = useState(1);
+  const [respostas, setRespostas] = useState<Respostas>({});
+  const [salvando, setSalvando] = useState(false);
+  const [depois, setDepois] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [tela]);
+
+  if (!t)
+    return (
+      <main className="mx-auto min-h-screen w-full max-w-lg px-5 pt-16 text-center">
+        <p className="text-base">Esta tarefa não foi encontrada.</p>
+        <button
+          onClick={() => navigate({ to: "/inicio" })}
+          className="mt-6 rounded-full bg-vinho px-6 py-3 font-semibold text-primary-foreground"
+        >
+          Voltar para o início
+        </button>
+      </main>
+    );
+
+  const registrar = async () => {
+    setSalvando(true);
+    // As respostas ficam só no celular; para o banco vai apenas o "Fiz".
+    guardarRespostasTarefa(t.id, respostas);
+    marcarConcluidaNoCelular(t.id);
+    try {
+      const { data: auth } = await supabase.auth.getUser();
+      if (auth.user) {
+        const { error } = await supabase.from("registros").insert({
+          usuario_id: auth.user.id,
+          exercicio_id: t.id,
+          respostas: { tarefa: "Fiz" },
+        });
+        if (error) console.warn("Tarefa não enviada ao banco:", error.message);
+      }
+    } finally {
+      setSalvando(false);
+      setTela(3);
+    }
+  };
+
+  return (
+    <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
+      <button
+        onClick={() => (tela === 2 ? setTela(1) : navigate({ to: "/inicio" }))}
+        className="mb-5 inline-flex items-center gap-1.5 text-sm text-oliva"
+      >
+        <ArrowLeft size={16} /> Voltar
+      </button>
+
+      {tela === 1 && (
+        <section key="t1" className="fade-in-up">
+          {t.imagem && (
+            <img
+              src={t.imagem}
+              alt=""
+              className="mb-6 aspect-video w-full rounded-3xl object-cover shadow-suave"
+              loading="lazy"
+            />
+          )}
+          <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+            Semana {t.semana} · {t.dia_semana} · {t.rotulo}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">{t.titulo}</h1>
+          {t.quando && (
+            <p className="mt-2 text-sm font-semibold tracking-wide text-oliva uppercase">{t.quando}</p>
+          )}
+          <p className="mt-4 text-lg leading-relaxed">
+            <TextoNegrito texto={t.intro} />
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            <span className="block font-semibold">Hoje, o convite é:</span>
+            {t.convite}
+          </p>
+          <ul className="mt-6 space-y-3">
+            {t.passos.map((passo, i) => (
+              <li
+                key={i}
+                className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
+              >
+                <IconePasso src={passo.icone} />
+                <div className="text-lg leading-snug">
+                  {passo.texto}
+                  {passo.lista && (
+                    <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
+                      {passo.lista.map((l) => (
+                        <li key={l}>{l}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {passo.destaque && (
+                    <span className="block font-semibold text-vinho">{passo.destaque}</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <button
+            onClick={() => setTela(2)}
+            className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+          >
+            Fiz a tarefa: registrar
+          </button>
+          <button
+            onClick={() => setDepois(true)}
+            className="mt-3 w-full rounded-full border border-[#C6B3A2] bg-white px-6 py-3.5 text-lg font-semibold text-oliva"
+          >
+            Ainda vou fazer
+          </button>
+          {depois && (
+            <p className="mt-3 text-center text-base text-muted-foreground">
+              Tudo bem. A tarefa fica aqui até {t.ate}.
+            </p>
+          )}
+        </section>
+      )}
+
+      {tela === 2 && (
+        <section key="t2" className="fade-in-up">
+          <h1 className="font-serif text-3xl leading-snug text-vinho">Meu registro</h1>
+          <div className="mt-6 space-y-5">
+            {t.registro.map((p) => (
+              <Pergunta key={p.id} p={p} respostas={respostas} setRespostas={setRespostas} />
+            ))}
+            {t.repito && (
+              <div className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3">
+                <IconePasso src="/icones/app/digo-bolinha.png" />
+                <p className="text-lg leading-snug">
+                  Repito para mim:
+                  <span className="block font-semibold text-vinho">{t.repito}</span>
+                </p>
+              </div>
+            )}
+            {t.frase_final && (
+              <p className="rounded-2xl border border-[#C6B3A2] bg-card px-5 py-4 text-center text-lg leading-relaxed text-vinho">
+                <TextoNegrito texto={t.frase_final} />
+              </p>
+            )}
+            <button
+              onClick={() => void registrar()}
+              disabled={salvando}
+              className="w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+            >
+              Registrar
+            </button>
+            <p className="text-center text-sm text-muted-foreground">
+              As respostas ficam guardadas só no meu celular.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {tela === 3 && (
+        <section key="t3" className="fade-in-up pt-6 text-center">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-verde text-white">
+            <Check size={28} />
+          </div>
+          <h1 className="font-serif text-3xl leading-snug text-vinho">Tarefa feita. Que bom!</h1>
+          <p className="mt-3 text-lg">{t.titulo}</p>
+          <button
+            onClick={() => navigate({ to: "/inicio" })}
+            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
+          >
+            Voltar para o início
+          </button>
+        </section>
+      )}
+    </main>
+  );
+}
