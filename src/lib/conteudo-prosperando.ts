@@ -108,6 +108,16 @@ export type SemanaProsperando = {
   numero: number;
   titulo: string;
   abertura: string;
+  /** Texto do cartão da semana, na tela inicial; **trecho** fica em negrito */
+  cartao_texto: string;
+  /** Mostra as duas mentes (inconsciente e consciente) no cartão da semana */
+  mentes?: boolean;
+  /** Frase no fim do cartão da semana */
+  cartao_fechamento?: string;
+  /** Convite da semana, ao lado da espiral */
+  convite: string;
+  /** Frase da semana (fechamento da aula) */
+  frase_semana: string;
   /** Tarefa de Prosperidade (Construindo Prosperidade), liberada na quinta */
   tarefa: TarefaProsperando;
   /** Tarefa de Reforço (Maestria), liberada na terça */
@@ -147,6 +157,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     titulo: "Quem conduz a minha vida?",
     abertura:
       "Nesta semana, o convite é perceber o piloto automático. Perceber depois que aconteceu já é começar.",
+    cartao_texto:
+      "Grande parte do que fazemos no dia acontece no **piloto automático**. Quem conduz o piloto automático é a mente inconsciente: ela guarda os nossos hábitos, crenças e reações, e age sem que a gente perceba.",
+    mentes: true,
+    cartao_fechamento:
+      "Quando percebo o **piloto automático**, posso assumir a direção da minha vida.",
+    convite: "Nesta semana, o convite é perceber. Cada vez que percebo, já estou presente.",
+    frase_semana:
+      "Quem aprende a permanecer presente, diante de si mesmo, começa a recuperar a confiança para conduzir a própria vida.",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000190",
       semana: 1,
@@ -593,6 +611,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     titulo: "Despertando a presença",
     abertura:
       "Nesta semana, a bolinha da presença me acompanha. Ela é a minha consciência desperta: me mostra quando estou no piloto automático e quando estou presente.",
+    cartao_texto:
+      "Nesta semana, a bolinha da presença me acompanha. Ela é a minha **consciência desperta**: me mostra quando estou no piloto automático e quando estou presente.",
+    convite: "Nesta semana, o convite é observar. Cada vez que me observo, já estou presente.",
+    frase_semana:
+      "Enquanto não percebemos quem está segurando o volante, continuamos acreditando que estamos escolhendo o caminho.",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000290",
       semana: 2,
