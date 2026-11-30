@@ -17,7 +17,8 @@ export const Route = createFileRoute("/_authenticated/inicio")({
       { title: "Minha semana | Prosperando de Dentro para Fora" },
       {
         name: "description",
-        content: "As práticas diárias de presença da sua semana no Prosperando de Dentro para Fora.",
+        content:
+          "As práticas diárias de presença da sua semana no Prosperando de Dentro para Fora.",
       },
       { property: "og:title", content: "Minha semana | Prosperando de Dentro para Fora" },
       { property: "og:description", content: "Suas práticas diárias de presença." },
@@ -59,8 +60,7 @@ function Inicio() {
       ]);
 
       const meta = auth.user?.user_metadata as { nome?: string; full_name?: string } | undefined;
-      const nomeFallback =
-        meta?.nome ?? meta?.full_name ?? auth.user?.email?.split("@")[0] ?? "";
+      const nomeFallback = meta?.nome ?? meta?.full_name ?? auth.user?.email?.split("@")[0] ?? "";
       setNome(perfil?.nome?.trim() || nomeFallback);
       setInicioPrograma(perfil?.criado_em ?? null);
       setConcluidos(
@@ -199,16 +199,19 @@ function Inicio() {
         Tarefas da semana
       </h2>
       <div className="space-y-3">
-        {[semana.tarefa, semana.tarefa_maestria].map((t) =>
-          t ? (
-            <CartaoTarefa
-              key={t.id}
-              tarefa={t}
-              liberada={liberada({ semana: t.semana, dia: t.dia })}
-              feita={concluidos.has(t.id)}
-            />
-          ) : null,
-        )}
+        {[semana.tarefa, semana.tarefa_maestria]
+          .filter((t): t is TarefaProsperando => !!t)
+          .sort((a, b) => a.dia - b.dia)
+          .map((t) =>
+            t ? (
+              <CartaoTarefa
+                key={t.id}
+                tarefa={t}
+                liberada={liberada({ semana: t.semana, dia: t.dia })}
+                feita={concluidos.has(t.id)}
+              />
+            ) : null,
+          )}
       </div>
     </main>
   );
@@ -235,9 +238,15 @@ function CartaoTarefa({
           <Lock size={17} className="shrink-0 text-muted-foreground" />
         ) : null}
       </div>
-      <p className="mt-2 font-serif text-xl leading-snug font-semibold text-vinho">{tarefa.titulo}</p>
+      <p className="mt-2 font-serif text-xl leading-snug font-semibold text-vinho">
+        {tarefa.titulo}
+      </p>
       <p className="mt-1.5 text-sm text-muted-foreground">
-        {feita ? "Feita. Que bom!" : liberada ? `Fazer · fica aqui até ${tarefa.ate}` : `Abre na ${tarefa.dia_semana.toLowerCase()}`}
+        {feita
+          ? "Feita. Que bom!"
+          : liberada
+            ? `Fazer · fica aqui até ${tarefa.ate}`
+            : `Abre na ${tarefa.dia_semana.toLowerCase()}`}
       </p>
     </>
   );

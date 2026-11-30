@@ -55,7 +55,15 @@ function Quadradinhos({
   );
 }
 
-function CampoTexto({ valor, mudar, linhas = 3 }: { valor: string; mudar: (v: string) => void; linhas?: number }) {
+function CampoTexto({
+  valor,
+  mudar,
+  linhas = 3,
+}: {
+  valor: string;
+  mudar: (v: string) => void;
+  linhas?: number;
+}) {
   return (
     <textarea
       rows={linhas}
@@ -135,12 +143,14 @@ function Pergunta({
   }
 
   // Pessoas: nome + onde senti no corpo
-  const pessoas = (respostas[p.id] as { nome: string; onde: string[] }[]) ?? [];
-  const pessoa = (i: number) => pessoas[i] ?? { nome: "", onde: [] };
-  const mudarPessoa = (i: number, nova: { nome: string; onde: string[] }) =>
+  type Pessoa = { nome: string; onde: string[]; como: string[] };
+  const pessoas = (respostas[p.id] as Pessoa[]) ?? [];
+  const pessoa = (i: number): Pessoa => pessoas[i] ?? { nome: "", onde: [], como: [] };
+  const mudarPessoa = (i: number, nova: Pessoa) =>
     setRespostas((r) => {
-      const lista = [...((r[p.id] as { nome: string; onde: string[] }[]) ?? [])];
-      for (let k = 0; k < p.quantidade; k++) lista[k] = lista[k] ?? { nome: "", onde: [] };
+      const lista = [...((r[p.id] as Pessoa[]) ?? [])];
+      for (let k = 0; k < p.quantidade; k++)
+        lista[k] = lista[k] ?? { nome: "", onde: [], como: [] };
       lista[i] = nova;
       return { ...r, [p.id]: lista };
     });
@@ -153,7 +163,9 @@ function Pergunta({
           const atual = pessoa(i);
           return (
             <div key={i} className={cartao}>
-              <p className="text-xs font-semibold tracking-widest text-oliva uppercase">Pessoa {i + 1}</p>
+              <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
+                Pessoa {i + 1}
+              </p>
               <input
                 type="text"
                 maxLength={60}
@@ -169,10 +181,29 @@ function Pergunta({
                 alternar={(op) =>
                   mudarPessoa(i, {
                     ...atual,
-                    onde: atual.onde.includes(op) ? atual.onde.filter((v) => v !== op) : [...atual.onde, op],
+                    onde: atual.onde.includes(op)
+                      ? atual.onde.filter((v) => v !== op)
+                      : [...atual.onde, op],
                   })
                 }
               />
+              {p.opcoes_como && (
+                <>
+                  <p className="mt-5 mb-3 text-base font-semibold">Como eu senti?</p>
+                  <Quadradinhos
+                    opcoes={p.opcoes_como}
+                    marcadas={atual.como}
+                    alternar={(op) =>
+                      mudarPessoa(i, {
+                        ...atual,
+                        como: atual.como.includes(op)
+                          ? atual.como.filter((v) => v !== op)
+                          : [...atual.como, op],
+                      })
+                    }
+                  />
+                </>
+              )}
             </div>
           );
         })}
@@ -250,9 +281,13 @@ function TarefaPage() {
           <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
             Semana {t.semana} · {t.dia_semana} · {t.rotulo}
           </p>
-          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">{t.titulo}</h1>
+          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">
+            {t.titulo}
+          </h1>
           {t.quando && (
-            <p className="mt-2 text-sm font-semibold tracking-wide text-oliva uppercase">{t.quando}</p>
+            <p className="mt-2 text-sm font-semibold tracking-wide text-oliva uppercase">
+              {t.quando}
+            </p>
           )}
           <p className="mt-4 text-lg leading-relaxed">
             <TextoNegrito texto={t.intro} />
@@ -319,6 +354,11 @@ function TarefaPage() {
                   <span className="block font-semibold text-vinho">{t.repito}</span>
                 </p>
               </div>
+            )}
+            {t.acolhimento && (
+              <p className="rounded-2xl border border-[#C6B3A2] bg-card px-5 py-4 text-center text-lg leading-relaxed text-oliva">
+                {t.acolhimento}
+              </p>
             )}
             {t.frase_final && (
               <p className="rounded-2xl border border-[#C6B3A2] bg-card px-5 py-4 text-center text-lg leading-relaxed text-vinho">

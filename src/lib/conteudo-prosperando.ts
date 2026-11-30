@@ -64,7 +64,7 @@ export type PerguntaTarefa =
   | { id: string; tipo: "checkbox"; texto: string; opcoes: string[] }
   | { id: string; tipo: "texto"; texto: string; ajuda?: string }
   | { id: string; tipo: "textos"; texto: string; campos: string[] }
-  | { id: string; tipo: "pessoas"; texto: string; ajuda?: string; quantidade: number; opcoes: string[] };
+  | { id: string; tipo: "pessoas"; texto: string; ajuda?: string; quantidade: number; opcoes: string[]; opcoes_como?: string[] };
 
 export type TarefaProsperando = {
   id: string;
@@ -88,6 +88,8 @@ export type TarefaProsperando = {
   repito?: string;
   /** Frase de encerramento, no fim do registro */
   frase_final?: string;
+  /** Frase de acolhimento, para tarefas que podem mexer com as emoções */
+  acolhimento?: string;
   /** Até quando a tarefa fica disponível */
   ate: string;
 };
@@ -499,32 +501,32 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000290",
       semana: 2,
-      dia: 1,
-      dia_semana: "Quinta",
+      dia: 4,
+      dia_semana: "Terça",
       rotulo: "TAREFA DE PROSPERIDADE",
-      titulo: "Quem deixou algo de bom em mim?",
+      titulo: "Quem acrescenta algo de bom à minha vida?",
       imagem: null,
-      quando: "De quinta a domingo · uma vez",
-      intro: "Muitas pessoas deixaram algo de bom em você. Quando você lembra delas com gratidão, o **corpo também responde**: no peito, na respiração, numa alegria.",
-      convite: "Lembrar de 10 pessoas que deixaram algo de bom em mim e perceber o que o meu corpo sente.",
+      intro: "Muitas pessoas acrescentam algo de bom à sua vida: um cuidado, um ensinamento, um exemplo. Quando você lembra delas com gratidão, o **corpo também reconhece**. Você pode sentir no peito, na respiração, numa alegria.",
+      convite: "Lembrar de 10 pessoas que acrescentam algo de bom à minha vida e perceber o que o meu corpo sente.",
       passos: [
         { icone: "/icones/app/tarefa-s2q-1.png", texto: "Sente-se num lugar tranquilo e respire fundo 3 vezes." },
-        { icone: "/icones/app/tarefa-s2q-2.png", texto: "Lembre de 10 pessoas, uma de cada vez. Diga o nome em voz alta e o que ela deixou de bom em você." },
-        { icone: "/icones/app/tarefa-s2q-3.png", texto: "A cada pessoa, perceba: o corpo deu algum sinal? Onde?" },
-        { icone: "/icones/app/tarefa-s2q-4.png", texto: "No final, escolha as 3 pessoas de quem você sente que mais recebeu e anote onde o corpo sentiu." },
+        { icone: "/icones/app/tarefa-s2q-2.png", texto: "Lembre de 10 pessoas, uma de cada vez. Diga o nome em voz alta e o que ela traz de bom para você." },
+        { icone: "/icones/app/tarefa-s2q-3.png", texto: "A cada pessoa, perceba: o corpo deu algum sinal? Onde? Como?" },
+        { icone: "/icones/app/tarefa-s2q-4.png", texto: "No final, escolha as 3 pessoas de quem você sente que mais recebeu e anote o que o corpo sentiu." },
         { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu recebo e agradeço." },
       ],
       registro: [
-        { id: "pessoas", tipo: "pessoas", texto: "Das 10 pessoas, quais são as 3 de quem eu sinto que mais recebi?", ajuda: "Escreva só o nome e marque onde o corpo sentiu. Pode marcar mais de uma opção.", quantidade: 3, opcoes: ["Coração", "Peito", "Respiração", "Garganta", "Barriga", "Rosto", "Não percebi"] },
+        { id: "pessoas", tipo: "pessoas", texto: "Das 10 pessoas, quais são as 3 de quem eu sinto que mais recebi?", ajuda: "Escreva só o nome e marque o que o corpo sentiu. Pode marcar mais de uma opção.", quantidade: 3, opcoes: ["Coração", "Peito", "Respiração", "Garganta", "Barriga", "Rosto", "Não percebi"], opcoes_como: ["Expansão", "Leveza", "Calor", "Aperto", "Peso", "Não percebi"] },
       ],
-      frase_final: "Reconhecer o que recebi das pessoas é **reconhecer a abundância que já existe na minha vida**.",
-      ate: "domingo",
+      acolhimento: "Se vier emoção, tudo bem. Traga para o nosso encontro.",
+      frase_final: "Reconhecer o que recebo das pessoas é **reconhecer a abundância que já existe na minha vida**.",
+      ate: "quarta",
     },
     tarefa_maestria: {
       id: "a1b2c3d4-0000-4000-8000-000000000291",
       semana: 2,
-      dia: 4,
-      dia_semana: "Terça",
+      dia: 1,
+      dia_semana: "Quinta",
       rotulo: "TAREFA DE REFORÇO",
       titulo: "Quando eu fui piloto ou carona?",
       imagem: "/imagens/piloto-carona.jpg",
@@ -543,7 +545,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         { id: "piloto", tipo: "texto", texto: "Quando eu fui piloto?", ajuda: "O momento em que eu percebi antes de reagir" },
       ],
       frase_final: "Cada vez que percebo o piloto automático e escolho agir diferente, eu me aproximo do lugar de piloto da minha vida.",
-      ate: "quarta",
+      ate: "domingo",
     },
     olhar_atento: {
       id: "a1b2c3d4-0000-4000-8000-000000000292",
