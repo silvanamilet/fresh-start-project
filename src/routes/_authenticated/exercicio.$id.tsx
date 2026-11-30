@@ -181,7 +181,9 @@ function ExercicioPage() {
           )}
           {ex.video_url && (
             <div className="mt-6">
-              {ex.video_url.includes("youtube") || ex.video_url.includes("youtu.be") ? (
+              {ex.video_url.includes("youtube") ||
+              ex.video_url.includes("youtu.be") ||
+              ex.video_url.includes("drive.google.com") ? (
                 <iframe
                   src={ex.video_url}
                   title={ex.titulo}
