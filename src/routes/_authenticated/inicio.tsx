@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BookOpen, Headphones, Sparkles, Smile, Check, Lock, LogOut } from "lucide-react";
+import { TextoNegrito } from "@/components/TextoNegrito";
 import { supabase } from "@/integrations/supabase/client";
 import { diaLiberado } from "@/lib/programa";
 import {
@@ -34,10 +35,13 @@ function iconeTipo(tipo: string) {
   return <Sparkles size={18} />;
 }
 
-function rotuloTipo(tipo: string) {
-  if (tipo === "meditacao") return "Meditação do dia";
-  if (tipo === "ludica") return "Brincadeira do dia";
-  return "Prática do dia";
+const TOTAL_SEMANAS = 14;
+
+function saudacao() {
+  const h = new Date().getHours();
+  if (h < 12) return "Bom dia";
+  if (h < 18) return "Boa tarde";
+  return "Boa noite";
 }
 
 function Inicio() {
@@ -46,7 +50,7 @@ function Inicio() {
   const [inicioPrograma, setInicioPrograma] = useState<string | null>(null);
   const [concluidos, setConcluidos] = useState<Set<string>>(new Set());
   const [carregando, setCarregando] = useState(true);
-  const [semanaAberta, setSemanaAberta] = useState(1);
+  const [semanaEscolhida, setSemanaEscolhida] = useState<number | null>(null);
 
   useEffect(() => {
     void (async () => {
@@ -78,142 +82,204 @@ function Inicio() {
   const liberada = (p: { semana: number; dia: number }) =>
     diaLiberado(posicaoNoCurso(p), inicioPrograma);
 
+  // "Hoje" = o último dia já liberado.
   const todas = SEMANAS_PROSPERANDO.flatMap((s) => s.praticas);
-  const doDia =
-    todas.find((p) => liberada(p) && !concluidos.has(p.id)) ??
-    [...todas].reverse().find((p) => liberada(p)) ??
-    todas[0];
-
+  const hoje = [...todas].reverse().find((p) => liberada(p)) ?? todas[0]!;
+  const posHoje = posicaoNoCurso(hoje);
+  const semanaAtual = hoje.semana;
+  const numeroSemana = semanaEscolhida ?? semanaAtual;
   const semana: SemanaProsperando =
-    SEMANAS_PROSPERANDO.find((s) => s.numero === semanaAberta) ?? SEMANAS_PROSPERANDO[0]!;
+    SEMANAS_PROSPERANDO.find((s) => s.numero === numeroSemana) ?? SEMANAS_PROSPERANDO[0]!;
+  const tarefas = [semana.tarefa, semana.tarefa_maestria].filter(
+    (t): t is TarefaProsperando => !!t,
+  );
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
-      <header className="fade-in-up mb-6 flex items-start justify-between gap-4">
-        <div>
-          <p className="font-serif text-2xl leading-tight text-vinho">
-            Prosperando
+      <header className="fade-in-up">
+        <div className="flex items-center gap-3">
+          <img src="/imagens/semana/logo-maestria-emblema.png" alt="" className="h-20 w-auto" />
+          <p className="text-sm leading-relaxed font-semibold tracking-[0.25em] text-oliva">
+            MAESTRIA
             <br />
-            de Dentro para Fora
+            CORPO E MENTE
           </p>
-          <p className="mt-4 text-base text-muted-foreground">Olá,</p>
-          <h1 className="font-serif text-3xl text-ocre">{nome || "boas-vindas!"}</h1>
         </div>
-        <button
-          onClick={sair}
-          aria-label="Sair"
-          className="rounded-full bg-white p-2.5 text-oliva shadow-suave"
-        >
-          <LogOut size={20} />
-        </button>
+        <p className="mt-2 font-serif text-2xl text-ocre">Prosperando de Dentro para Fora</p>
+        <p className="mt-6 text-lg">{saudacao()},</p>
+        <h1 className="font-serif text-3xl font-semibold text-ocre">
+          {nome ? `${nome}!` : "boas-vindas!"}
+        </h1>
       </header>
 
-      {carregando ? (
-        <div className="h-48 rounded-3xl bg-white/60" />
-      ) : (
-        doDia && (
-          <section className="fade-in-up mb-8 rounded-3xl bg-card p-6 shadow-suave">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-marfim2 px-3 py-1 text-sm font-medium text-oliva">
-              {iconeTipo(doDia.tipo)} {rotuloTipo(doDia.tipo)}
-            </span>
-            <p className="mt-2 text-sm font-semibold tracking-wide text-oliva uppercase">
-              Semana {doDia.semana} · {doDia.dia_semana} · {doDia.duracao}
-            </p>
-            <p className="mt-2 font-serif font-semibold text-vinho text-2xl leading-snug">
-              {doDia.titulo}
-            </p>
-            <Link
-              to="/exercicio/$id"
-              params={{ id: doDia.id }}
-              className="mt-5 inline-block rounded-full bg-vinho px-8 py-3.5 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
-            >
-              {concluidos.has(doDia.id) ? "Fazer de novo" : "Começar"}
-            </Link>
-          </section>
-        )
-      )}
-
-      {SEMANAS_PROSPERANDO.length > 1 && (
-        <div className="mb-4 flex flex-wrap gap-2">
-          {SEMANAS_PROSPERANDO.map((s) => (
-            <button
-              key={s.numero}
-              onClick={() => setSemanaAberta(s.numero)}
-              className={`rounded-full px-4 py-2 text-base ${
-                s.numero === semana.numero
-                  ? "bg-oliva text-secondary-foreground"
-                  : "bg-white text-oliva shadow-suave"
-              }`}
-            >
-              Semana {s.numero}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <h2 className="text-base font-semibold tracking-wide text-oliva uppercase">
-        Semana {semana.numero}
-      </h2>
-      <p className="font-serif text-2xl leading-snug text-vinho">{semana.titulo}</p>
-      <p className="mt-2 mb-4 text-lg leading-relaxed">{semana.abertura}</p>
-
-      <div className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-3">
-        {semana.praticas.map((p) => {
-          const aberta = liberada(p);
-          const feito = concluidos.has(p.id);
-          const conteudo = (
-            <>
-              <div className="flex items-center justify-between">
-                <span className="text-base font-semibold text-vinho">{p.dia_semana}</span>
-                {feito ? (
-                  <Check size={18} className="text-verde" />
-                ) : aberta ? (
-                  <span className="text-oliva">{iconeTipo(p.tipo)}</span>
-                ) : (
-                  <Lock size={17} className="text-muted-foreground" />
-                )}
-              </div>
-              <p className="mt-3 text-base leading-snug font-semibold">{p.titulo}</p>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                {feito ? "Concluída" : aberta ? "Fazer" : "Ainda bloqueada"}
-              </p>
-            </>
-          );
-          const classe = `w-40 shrink-0 snap-start rounded-2xl p-4 text-left shadow-suave transition ${
-            aberta ? "bg-card" : "bg-white/50 opacity-70"
-          } ${feito ? "border border-verde/40" : ""}`;
-
-          return aberta ? (
-            <Link key={p.id} to="/exercicio/$id" params={{ id: p.id }} className={classe}>
-              {conteudo}
-            </Link>
-          ) : (
-            <div key={p.id} className={classe} aria-disabled="true">
-              {conteudo}
-            </div>
-          );
-        })}
-      </div>
-
-      <h2 className="mt-8 mb-3 text-base font-semibold tracking-wide text-oliva uppercase">
-        Tarefas da semana
-      </h2>
-      <div className="space-y-3">
-        {[semana.tarefa, semana.tarefa_maestria]
-          .filter((t): t is TarefaProsperando => !!t)
-          .sort((a, b) => a.dia - b.dia)
-          .map((t) =>
-            t ? (
-              <CartaoTarefa
-                key={t.id}
-                tarefa={t}
-                liberada={liberada({ semana: t.semana, dia: t.dia })}
-                feita={concluidos.has(t.id)}
+      <section className="mt-4">
+        <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+          Meu caminho · Semana {numeroSemana} de {TOTAL_SEMANAS}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {Array.from({ length: TOTAL_SEMANAS }, (_, i) => {
+            const n = i + 1;
+            const temConteudo = SEMANAS_PROSPERANDO.some((s) => s.numero === n);
+            const pode = temConteudo && n <= semanaAtual;
+            const atual = n === numeroSemana;
+            return (
+              <button
+                key={n}
+                type="button"
+                disabled={!pode}
+                onClick={() => setSemanaEscolhida(n)}
+                aria-label={`Semana ${n}`}
+                className={`h-5 w-5 rounded-full border ${
+                  atual
+                    ? "border-ocre bg-ocre"
+                    : pode
+                      ? "border-dourado bg-dourado/40"
+                      : "border-dourado/60 bg-transparent"
+                }`}
               />
-            ) : null,
-          )}
-      </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {carregando ? (
+        <div className="mt-6 h-48 rounded-3xl bg-white/60" />
+      ) : (
+        <>
+          <section className="fade-in-up mt-5 rounded-3xl border border-dourado bg-card p-5 shadow-suave">
+            <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+              Semana {semana.numero}
+            </p>
+            <h2 className="mt-1 text-2xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
+            <p className="mt-3 text-lg leading-relaxed">
+              <TextoNegrito texto={semana.cartao_texto} />
+            </p>
+            {semana.mentes && (
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                {[
+                  {
+                    img: "/imagens/semana/mente-inconsciente.png",
+                    nome: "Mente inconsciente",
+                    texto: "conduz o piloto automático",
+                    cor: "text-vinho",
+                    borda: "border-t-vinho",
+                  },
+                  {
+                    img: "/imagens/semana/mente-consciente.png",
+                    nome: "Mente consciente",
+                    texto: "percebe, escolhe e decide",
+                    cor: "text-verde",
+                    borda: "border-t-verde",
+                  },
+                ].map((m) => (
+                  <div
+                    key={m.nome}
+                    className={`rounded-2xl border border-t-4 border-[#C6B3A2] ${m.borda} bg-marfim2 p-3 text-center`}
+                  >
+                    <img src={m.img} alt="" className="mx-auto h-20 w-20" />
+                    <p className={`mt-1 text-base font-semibold ${m.cor}`}>{m.nome}</p>
+                    <p className="text-sm leading-snug text-muted-foreground">{m.texto}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {semana.cartao_fechamento && (
+              <p className="mt-4 text-lg leading-relaxed">
+                <TextoNegrito texto={semana.cartao_fechamento} />
+              </p>
+            )}
+          </section>
+
+          <section className="mt-6 flex items-center gap-4">
+            <img
+              src="/imagens/semana/espiral.png"
+              alt=""
+              className="h-16 w-16 shrink-0 rounded-full object-cover"
+            />
+            <p className="text-lg leading-snug font-semibold text-vinho">{semana.convite}</p>
+          </section>
+
+          <section className="mt-5 rounded-2xl border border-dourado bg-marfim2 px-5 py-5 text-center">
+            <p className="text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
+              Frase da semana
+            </p>
+            <p className="mt-3 text-lg leading-relaxed font-semibold text-vinho italic">
+              “{semana.frase_semana}”
+            </p>
+          </section>
+
+          <h2 className="mt-8 mb-3 text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
+            Os dias da semana {semana.numero}
+          </h2>
+          <div className="space-y-3">
+            {semana.praticas.map((p) => {
+              const aberta = liberada(p);
+              const feito = concluidos.has(p.id);
+              const ehHoje = posicaoNoCurso(p) === posHoje;
+              const tarefasDoDia = tarefas.filter((t) => t.dia === p.dia);
+              const conteudo = (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-lg font-semibold text-vinho">{p.dia_semana}</span>
+                      {ehHoje && <SeloHoje />}
+                    </div>
+                    {feito ? (
+                      <Check size={18} className="text-verde" />
+                    ) : aberta ? (
+                      <span className="text-ocre">{iconeTipo(p.tipo)}</span>
+                    ) : (
+                      <Lock size={17} className="text-muted-foreground" />
+                    )}
+                  </div>
+                  <p className="mt-2 text-base leading-snug">{p.titulo}</p>
+                </>
+              );
+              const classe = `block rounded-2xl border bg-card p-4 text-left transition ${
+                ehHoje ? "border-2 border-dourado" : "border-[#C6B3A2]"
+              } ${aberta ? "" : "opacity-60"}`;
+              return (
+                <div key={p.id} className="space-y-3">
+                  {aberta ? (
+                    <Link to="/exercicio/$id" params={{ id: p.id }} className={classe}>
+                      {conteudo}
+                    </Link>
+                  ) : (
+                    <div className={classe} aria-disabled="true">
+                      {conteudo}
+                    </div>
+                  )}
+                  {tarefasDoDia.map((t) => (
+                    <CartaoTarefa
+                      key={t.id}
+                      tarefa={t}
+                      liberada={liberada({ semana: t.semana, dia: t.dia })}
+                      feita={concluidos.has(t.id)}
+                      hoje={ehHoje}
+                    />
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+
+          <button
+            onClick={() => void sair()}
+            className="mt-10 inline-flex items-center gap-2 text-base text-oliva"
+          >
+            <LogOut size={18} /> Sair do aplicativo
+          </button>
+        </>
+      )}
     </main>
+  );
+}
+
+function SeloHoje() {
+  return (
+    <span className="rounded-full bg-dourado/40 px-3 py-0.5 text-sm font-semibold text-vinho">
+      Hoje
+    </span>
   );
 }
 
@@ -221,26 +287,28 @@ function CartaoTarefa({
   tarefa,
   liberada,
   feita,
+  hoje,
 }: {
   tarefa: TarefaProsperando;
   liberada: boolean;
   feita: boolean;
+  hoje: boolean;
 }) {
   const conteudo = (
     <>
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-semibold tracking-widest text-oliva uppercase">
-          {tarefa.dia_semana} · {tarefa.rotulo}
+          {tarefa.rotulo} · {tarefa.dia_semana}
         </span>
-        {feita ? (
+        {hoje && !feita && liberada ? (
+          <SeloHoje />
+        ) : feita ? (
           <Check size={18} className="shrink-0 text-verde" />
         ) : !liberada ? (
           <Lock size={17} className="shrink-0 text-muted-foreground" />
         ) : null}
       </div>
-      <p className="mt-2 font-serif text-xl leading-snug font-semibold text-vinho">
-        {tarefa.titulo}
-      </p>
+      <p className="mt-2 text-lg leading-snug font-semibold text-vinho">{tarefa.titulo}</p>
       <p className="mt-1.5 text-sm text-muted-foreground">
         {feita
           ? "Feita. Que bom!"
@@ -250,8 +318,10 @@ function CartaoTarefa({
       </p>
     </>
   );
-  const classe = `block rounded-2xl border p-5 text-left transition ${
-    liberada ? "border-dourado bg-marfim2" : "border-transparent bg-white/50 opacity-70"
+  const classe = `ml-6 block rounded-2xl border p-4 text-left transition ${
+    liberada
+      ? "border-dourado bg-marfim2"
+      : "border-dashed border-dourado/70 bg-marfim2/60 opacity-70"
   }`;
   return liberada ? (
     <Link to="/tarefa/$id" params={{ id: tarefa.id }} className={classe}>
