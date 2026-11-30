@@ -7,6 +7,7 @@ import { diaLiberado } from "@/lib/programa";
 import {
   SEMANAS_PROSPERANDO,
   INICIO_CURSO,
+  emModoTeste,
   concluidasNoCelular,
   posicaoNoCurso,
   type SemanaProsperando,
@@ -105,7 +106,7 @@ function Inicio() {
 
   // Todas começam juntas, na data de início do curso. A terapeuta vê tudo.
   const liberada = (p: { semana: number; dia: number }) =>
-    ehTerapeuta || diaLiberado(posicaoNoCurso(p), INICIO_CURSO);
+    ehTerapeuta || emModoTeste() || diaLiberado(posicaoNoCurso(p), INICIO_CURSO);
 
   // "Hoje" = o último dia já liberado.
   const todas = SEMANAS_PROSPERANDO.flatMap((s) => s.praticas);

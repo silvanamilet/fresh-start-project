@@ -1121,9 +1121,15 @@ export function buscarPratica(id: string) {
 /**
  * Data de início do curso: o dia 1 (a prática de quinta da semana 1) abre nesta data
  * para todas as participantes, e depois abre um dia por vez.
- * Decisão da Silvana (30/11/2026): começar hoje, dia da entrega do aplicativo.
+ * Antes dessa data, o aplicativo fica todo aberto, para o teste das sócias.
+ * Decisão da Silvana (30/11/2026): teste hoje, curso a partir de quinta, 3/12.
  */
-export const INICIO_CURSO = "2026-11-30T12:00:00-03:00";
+export const INICIO_CURSO = "2026-12-03T00:00:00-03:00";
+
+/** Antes do início do curso, tudo fica aberto (modo de teste). */
+export function emModoTeste(agora = new Date()) {
+  return agora < new Date(INICIO_CURSO);
+}
 
 export function posicaoNoCurso(p: { semana: number; dia: number }) {
   return (p.semana - 1) * 5 + p.dia;
