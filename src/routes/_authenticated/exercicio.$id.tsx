@@ -107,7 +107,7 @@ function ExercicioPage() {
             <img
               src={ex.imagem}
               alt=""
-              className="mb-6 h-52 w-full rounded-3xl object-cover shadow-suave"
+              className="mb-6 aspect-video w-full rounded-3xl object-cover shadow-suave"
               loading="lazy"
             />
           )}
