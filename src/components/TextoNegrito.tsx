@@ -29,3 +29,25 @@ export function IconePasso({ src }: { src: string }) {
     />
   );
 }
+
+/** Mostra em que etapa a pessoa está, para ela saber que ainda tem tela pela frente. */
+export function Etapas({ atual, nomes }: { atual: number; nomes: string[] }) {
+  return (
+    <div className="mb-6" aria-label={`Etapa ${atual} de ${nomes.length}`}>
+      <div className="flex gap-1.5">
+        {nomes.map((n, i) => (
+          <span
+            key={n}
+            className={`h-1.5 flex-1 rounded-full ${i < atual ? "bg-ocre" : "bg-dourado/30"}`}
+          />
+        ))}
+      </div>
+      <p className="mt-2 text-sm text-oliva">
+        Etapa {atual} de {nomes.length} · <span className="font-semibold">{nomes[atual - 1]}</span>
+        {atual < nomes.length && (
+          <span className="text-muted-foreground"> · depois: {nomes[atual]}</span>
+        )}
+      </p>
+    </div>
+  );
+}

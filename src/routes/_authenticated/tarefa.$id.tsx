@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { IconePasso, TextoNegrito } from "@/components/TextoNegrito";
+import { Etapas, IconePasso, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarTarefa,
   guardarRespostasTarefa,
@@ -293,6 +293,8 @@ function TarefaPage() {
       >
         <ArrowLeft size={16} /> Voltar
       </button>
+
+      <Etapas atual={tela} nomes={["A tarefa", "Meu registro", "Concluída"]} />
 
       {tela === 1 && (
         <section key="t1" className="fade-in-up">

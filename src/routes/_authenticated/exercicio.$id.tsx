@@ -4,7 +4,7 @@ import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { FraseComDestaque } from "@/components/TextoExercicio";
-import { IconePasso, TextoNegrito } from "@/components/TextoNegrito";
+import { Etapas, IconePasso, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
   guardarGratidao,
@@ -101,13 +101,15 @@ function ExercicioPage() {
         <ArrowLeft size={16} /> Voltar
       </button>
 
+      <Etapas atual={tela} nomes={["Abertura", "A prática", "Meu registro", "Pérola do dia"]} />
+
       {tela === 1 && (
         <section key="t1" className="fade-in-up">
           {ex.imagem && (
             <img
               src={ex.imagem}
               alt=""
-              className="mb-6 h-52 w-full rounded-3xl object-cover shadow-suave"
+              className="mb-6 aspect-video w-full rounded-3xl object-cover shadow-suave"
               loading="lazy"
             />
           )}
@@ -126,7 +128,9 @@ function ExercicioPage() {
             </h1>
           )}
           {ex.subtitulo && (
-            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">{ex.subtitulo}</p>
+            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
+              {ex.subtitulo}
+            </p>
           )}
           {ex.descricao_tela1 && (
             <p className="mt-4 text-lg leading-relaxed text-foreground">
@@ -151,7 +155,9 @@ function ExercicioPage() {
         <section key="t2" className="fade-in-up">
           <h1 className="font-serif text-3xl leading-snug text-vinho">{ex.titulo_tela2}</h1>
           {ex.subtitulo_tela2 && (
-            <p className="mt-1 text-xl font-semibold leading-snug text-ocre">{ex.subtitulo_tela2}</p>
+            <p className="mt-1 text-xl font-semibold leading-snug text-ocre">
+              {ex.subtitulo_tela2}
+            </p>
           )}
           {ex.aviso_pratica && (
             <p className="mt-4 rounded-2xl bg-marfim2 px-4 py-3 text-base font-semibold text-oliva">
@@ -201,9 +207,13 @@ function ExercicioPage() {
           <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5 text-center">
             <div className="flex items-center justify-center gap-3">
               <img src="/icones/app/mente-viajou.png" alt="" className="h-10 w-10 rounded-full" />
-              <p className="font-serif text-2xl font-semibold leading-snug text-vinho">A mente viajou?</p>
+              <p className="font-serif text-2xl font-semibold leading-snug text-vinho">
+                A mente viajou?
+              </p>
             </div>
-            <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">{ex.mente_viajou}</p>
+            <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">
+              {ex.mente_viajou}
+            </p>
           </div>
           <button
             onClick={() => setTela(3)}
@@ -285,7 +295,7 @@ function ExercicioPage() {
               disabled={salvando}
               className="w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
-              {"Registrar"}
+              {"Registrar e ver a pérola do dia"}
             </button>
           </form>
         </section>
@@ -299,13 +309,15 @@ function ExercicioPage() {
           <h1 className="font-serif text-3xl leading-snug text-vinho">
             {nome ? `Obrigada, ${nome}.` : "Prática concluída."}
           </h1>
-          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">{ex.mensagem_final}</p>
+          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
+            {ex.mensagem_final}
+          </p>
           {ex.perola && (
             <div className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
               <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">
+              <p className="mt-3 whitespace-pre-line font-serif text-3xl leading-snug text-vinho italic text-center">
                 “{ex.perola}”
               </p>
             </div>
@@ -354,7 +366,7 @@ function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | u
           ) : (
             <Circle size={18} className="shrink-0 text-dourado" />
           )}
-          <span className="text-lg leading-snug">
+          <span className="text-lg leading-snug whitespace-pre-line">
             <TextoNegrito texto={item} />
           </span>
         </li>

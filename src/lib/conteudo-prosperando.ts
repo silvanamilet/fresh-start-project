@@ -768,25 +768,26 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "o tempo do banho",
         tipo: "exercicio",
         imagem: "/imagens/maos-banho.jpg",
+        icones_tela2: icones("s2-d1", 6),
         titulo: "Banho com presença",
         subtitulo:
-          "Tomamos banho todos os dias quase sempre no piloto automático, pensando no trabalho, nas contas, no que vem depois. A água passa pelo corpo e a gente nem sente.",
+          "Tomamos banho todos os dias quase sempre no piloto automático. Pensamos no trabalho, nas contas, no que precisamos fazer depois. A água passa pelo corpo e a gente nem sente.",
         descricao_tela1: "Hoje, o convite é: sentir o corpo durante o banho.",
         nota_tela1: "Leia as orientações antes do banho.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Banho com presença",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
-          "Antes do banho, imagine a bolinha olhando para você: estou no piloto automático ou presente?",
+          "Antes do banho, imagine que você é a bolinha que ganhou na aula e você está observando. Fale sobre você pelo nome: Maria está sentindo a água nos ombros?",
+          "Maria está no piloto automático ou está atenta ao momento presente?",
           "Sinta a temperatura da água quando ela toca a pele.",
           "Perceba por onde a água escorre: cabeça, ombros, costas, pernas, pés.",
-          "Sinta o cheiro e a espuma do sabonete.",
-          "Passe as mãos pelo corpo com carinho, como quem cuida.",
-          "Fale de si pelo nome: Maria está sentindo a água nos ombros.",
+          "Sinta o cheiro do sabonete.",
+          "Lave cada parte do corpo com calma, como quem cuida de si.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "A bolinha percebeu: a mente foi para as tarefas. Tudo bem. Volte para a água na pele.",
+          "A bolinha “percebeu” sua mente distraída, pensando em outras coisas? Tudo bem.\nVolte a atenção para a água na pele.",
         perguntas: [
           {
             id: "como_foi",
@@ -812,7 +813,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Pensamentos",
             ],
           },
-          { id: "corpo", tipo: "texto", texto: "Que parte do meu corpo eu senti mais?" },
+          { id: "corpo", tipo: "texto", texto: "O que senti no corpo durante o banho?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -830,9 +831,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "ao longo do dia",
         tipo: "ludica",
         imagem: "/imagens/bolinha-cozinha.jpg",
+        icones_tela2: icones("s2-d2", 5),
         titulo: "Brincadeira: A bolinha narra o meu dia",
         subtitulo:
-          "Sexta é dia de leveza. Hoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
+          "Sexta é dia de leveza.\nHoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
         descricao_tela1:
           "Hoje, a brincadeira é: olhar para a bolinha e narrar o que estou fazendo, como um locutor.",
         nota_tela1:
@@ -843,9 +845,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "Coloque a bolinha num lugar onde você vai ver ao longo do dia.",
           "Cada vez que olhar para ela, pare um instante.",
-          "Narre o que você está fazendo, pelo seu nome, como um locutor: Maria pega o café! Maria está com pressa!",
+          "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!\nMaria está com sede.",
           "Perceba: estou no piloto automático ou presente?",
-          "Se der vontade de rir, ria.",
+          "Se der vontade de rir, ria muito.",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -878,8 +880,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quando me vejo de fora, até o dia comum fica diferente. Quem quiser conta no grupo a narração mais engraçada.",
-        perola: "Quem se observa com leveza aprende com alegria.",
+          "Quando me vejo, de fora, até o dia comum fica diferente. Quem quiser conta no grupo sua narração mais engraçada.",
+        perola: "Quem se observa com leveza, aprende com alegria.",
         audio_url: null,
         video_url: null,
       },
@@ -892,6 +894,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 a 4 ciclos",
         tipo: "meditacao",
         imagem: "/imagens/bracos-abertos-passaro.jpg",
+        icones_tela2: icones("s2-d3", 6),
+        icones_meditacao: icones("s2-d3-m", 6),
         titulo: "Meditação: O Pássaro Observador",
         subtitulo:
           "Na semana passada, a âncora foram os sons. Hoje, a meditação é em movimento: os braços sobem e descem devagar, como asas, e eu me observo de fora, como um pássaro.",
@@ -900,24 +904,24 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Esta meditação é feita de pé. Escolha um lugar com espaço para abrir os braços.",
         titulo_tela2: "Preparando o corpo para meditar",
         aviso_pratica:
-          "Esta meditação é feita de pé. Se você tem labirintite, mantenha os olhos abertos o tempo todo.",
+          "Esta meditação é feita em pé. Se você tem labirintite, mantenha os olhos abertos durante todo o tempo.",
         itens_tela2: [
           "Escolha um lugar tranquilo, com espaço para abrir os braços.",
           "Solte o corpo: sacuda as pernas, os braços e os ombros.",
           "Posicione os pés paralelos.",
           "Encaixe a pelve, sem curvar as costas.",
-          "Relaxe os ombros e solte o rosto.",
+          "Relaxe os ombros e o rosto.",
           "Respire fundo 3 vezes.",
         ],
         destaque_tela2: null,
-        aviso_meditacao: "Leia as orientações antes de praticar. Depois, assista ao vídeo.",
+        aviso_meditacao: "Leia as orientações abaixo e assista ao vídeo da aula depois.",
         itens_meditacao: [
           "Abra os braços bem devagar, inspirando, até lá em cima.",
-          "Desça os braços devagar, soltando o ar.",
-          "Sinta-se um pássaro voando. Observe o seu corpo de fora, sem julgar.",
+          "Desça os braços lentamente, soltando o ar.",
+          "Sinta-se como um pássaro voando. Observe o seu corpo de fora, sem julgamentos. Apenas observe.",
           "Perceba os braços, as mãos, os ombros e as emoções que chegam.",
           "Se a pelve sair do lugar, encaixe de novo, com calma.",
-          "Faça de 3 a 4 ciclos com os olhos abertos. Só no último, feche os olhos.",
+          "Faça de 3 a 4 ciclos. Para evitar tontura, mantenha os olhos abertos. No último ciclo, feche os olhos.",
         ],
         mente_viajou:
           "Se a mente foi para um pensamento, tudo bem. O pássaro percebeu. Volte para o movimento dos braços.",
@@ -950,7 +954,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quando observo, a mente deixa de me conduzir. A minha essência é quem observa o meu corpo e a minha mente.",
+          "Quando eu observo, o piloto automático deixa de me conduzir. É a minha consciência quem observa meu corpo e minha mente.",
         perola: "Eu não sou os meus pensamentos. Eu sou a consciência que observa.",
         audio_url: null,
         video_url: null,
@@ -964,6 +968,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 pausas no dia",
         tipo: "exercicio",
         imagem: "/imagens/encontro-bolinha.jpg",
+        icones_tela2: icones("s2-d4", 5),
         titulo: "Encontro com a bolinha: Onde está sua atenção?",
         subtitulo:
           "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer ou para o celular.\nA bolinha que você recebeu na aula vai funcionar como um lembrete para você.\nEla representa a sua consciência desperta, que percebe onde está a sua atenção.",
@@ -1021,9 +1026,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 minutos",
         tipo: "exercicio",
         imagem: "/imagens/respiracao-cama.jpg",
+        icones_tela2: icones("s2-d5", 6),
         titulo: "Como está o meu corpo agora?",
         subtitulo:
-          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No piloto automático, a gente só escuta quando ele grita. Hoje é dia de escutar antes.",
+          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto.\nNo piloto automático, a gente só escuta quando ele grita.\nHoje é dia de escutar antes.",
         descricao_tela1: "Hoje, o convite é: parar 3 minutos e percorrer o corpo dos pés à cabeça.",
         nota_tela1:
           "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
@@ -1034,7 +1040,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
           "Pergunte: estou no piloto automático ou estou presente?",
           "Respire 3 vezes, devagar.",
-          "Comece pelos pés. Depois, pernas, barriga, peito, costas, ombros, rosto.",
+          "Comece pelos pés. Depois: pernas, barriga, peito, costas, ombros, rosto.",
           "Em cada parte, perceba: tem tensão, cansaço ou conforto?",
           "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
         ],
@@ -1069,8 +1075,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "onde", tipo: "texto", texto: "Onde o meu corpo pediu mais atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quando escuto o corpo antes que ele grite, eu cuido de mim com presença.",
-        perola: "O meu corpo fala. Hoje, eu escutei.",
+        mensagem_final:
+          "Quando percebo e escuto meu corpo, antes que ele grite, estou cuidando de mim com presença.",
+        perola: "O meu corpo fala.\nHoje, eu escutei.",
         audio_url: null,
         video_url: null,
       },
