@@ -107,16 +107,42 @@ function Pergunta({
   }
 
   if (p.tipo === "texto") {
+    // "varios": a pessoa pode anotar mais de um momento ao longo dos dias.
+    const valores: string[] = p.varios
+      ? ((respostas[p.id] as string[] | undefined) ?? [""])
+      : [(respostas[p.id] as string | undefined) ?? ""];
+    const mudar = (i: number, v: string) =>
+      setRespostas((r) => {
+        if (!p.varios) return { ...r, [p.id]: v };
+        const lista = [...((r[p.id] as string[] | undefined) ?? [""])];
+        lista[i] = v;
+        return { ...r, [p.id]: lista };
+      });
     return (
-      <div className={cartao}>
-        <p className="text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
-        {p.ajuda && <p className="mt-0.5 text-sm text-muted-foreground">{p.ajuda}</p>}
-        <div className="mt-3">
-          <CampoTexto
-            valor={(respostas[p.id] as string) ?? ""}
-            mudar={(v) => setRespostas((r) => ({ ...r, [p.id]: v }))}
-          />
+      <div>
+        <div className={cartao}>
+          <p className="text-lg leading-snug font-semibold text-vinho">{p.texto}</p>
+          {p.ajuda && <p className="mt-0.5 text-sm text-muted-foreground">{p.ajuda}</p>}
+          <div className="mt-3 space-y-3">
+            {valores.map((v, i) => (
+              <CampoTexto key={i} valor={v} mudar={(nv) => mudar(i, nv)} />
+            ))}
+          </div>
         </div>
+        {p.varios && (
+          <button
+            type="button"
+            onClick={() =>
+              setRespostas((r) => ({
+                ...r,
+                [p.id]: [...((r[p.id] as string[] | undefined) ?? [""]), ""],
+              }))
+            }
+            className="mt-3 w-full rounded-full border border-dashed border-dourado bg-white px-6 py-3 text-base font-semibold text-oliva"
+          >
+            + Anotar outro momento
+          </button>
+        )}
       </div>
     );
   }
@@ -303,7 +329,7 @@ function TarefaPage() {
                 className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
               >
                 <IconePasso src={passo.icone} />
-                <div className="text-lg leading-snug">
+                <div className="text-lg leading-snug whitespace-pre-line">
                   {passo.texto}
                   {passo.lista && (
                     <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
@@ -342,6 +368,9 @@ function TarefaPage() {
       {tela === 2 && (
         <section key="t2" className="fade-in-up">
           <h1 className="font-serif text-3xl leading-snug text-vinho">Meu registro</h1>
+          {t.aviso_registro && (
+            <p className="mt-1 text-base text-muted-foreground">{t.aviso_registro}</p>
+          )}
           <div className="mt-6 space-y-5">
             {t.registro.map((p) => (
               <Pergunta key={p.id} p={p} respostas={respostas} setRespostas={setRespostas} />
