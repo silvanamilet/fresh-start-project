@@ -169,7 +169,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         { icone: "/icones/app/tarefa-s1t-1.png", texto: "Leia os quatro sabotadores:", lista: ["Isso eu já sabia.", "Sou assim mesmo.", "Isso é simples.", "Isso é óbvio."] },
         { icone: "/icones/app/tarefa-s1t-2.png", texto: "Pense nos dias desde a última aula e pergunte: algum deles apareceu em mim, nas práticas ou em outro momento?" },
         { icone: "/icones/app/tarefa-s1t-3.png", texto: "Se apareceu, só perceba. Perceber já é sair do piloto automático." },
-        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu escolho manter a mente aberta." },
+        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu escolho manter minha mente aberta." },
       ],
       registro: [
         { id: "sabotador", tipo: "checkbox", texto: "Qual sabotador percebi em mim?", opcoes: ["Isso eu já sabia", "Isso é óbvio", "Não percebi nenhum", "Isso é simples", "Sou assim mesmo"] },
