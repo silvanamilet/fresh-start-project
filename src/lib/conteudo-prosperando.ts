@@ -622,7 +622,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       dia: 4,
       dia_semana: "Terça",
       rotulo: "TAREFA DE PROSPERIDADE",
-      titulo: "Quem acrescenta algo de bom à minha vida?",
+      titulo: "Quem acrescenta algo de bom\u00a0à\u00a0minha\u00a0vida?",
       imagem: "/imagens/tarefa-quem-acrescenta.jpg",
       intro:
         "Muitas pessoas acrescentam algo de bom à sua vida: um cuidado, um ensinamento, um exemplo. Quando você lembra delas com gratidão, o **corpo também reconhece**. Você pode sentir no peito, na respiração, numa alegria.",
