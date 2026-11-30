@@ -940,27 +940,27 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Terça",
         duracao: "3 pausas no dia",
         tipo: "exercicio",
-        imagem: "/imagens/bolinha-cozinha.jpg",
-        titulo: "Encontro com a bolinha: onde está a sua atenção?",
+        imagem: "/imagens/encontro-bolinha.jpg",
+        titulo: "Encontro com a bolinha: Onde está sua atenção?",
         subtitulo:
-          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer, para o celular.\nA bolinha que você recebeu na aula representa a sua consciência: a parte de você que percebe onde está a sua atenção.",
+          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer ou para o celular.\nA bolinha que você recebeu na aula vai funcionar como um lembrete para você.\nEla representa a sua consciência desperta, que percebe onde está a sua atenção.",
         descricao_tela1:
           "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
         nota_tela1:
-          "Escolha 3 momentos: de manhã, à tarde e à noite. Se quiser, coloque um alarme no celular.",
+          "Escolha 3 momentos: de manhã, à tarde e à noite. Coloque um alarme no celular.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Três pausas no dia",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
           "Pare por um instante, onde estiver.",
-          "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
-          "Pergunte: onde está a minha atenção? Estou no piloto automático ou presente?",
+          "Olhe para a bolinha. Se ela não estiver por perto, lembre dela.",
+          "Pergunte: onde está a minha atenção? Estou no piloto automático ou estou presente?",
           "Fale de si pelo nome. Por exemplo: Maria está no celular sem perceber.",
-          "Respire uma vez e volte para o que estava fazendo, agora com presença.",
+          "Respire uma vez e volte para o que estava fazendo. Agora você está presente, percebendo e sentindo.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se esqueceu de parar, tudo bem. Lembrar depois também é a consciência despertando. Faça a pausa no próximo momento.",
+          "Se esqueceu de parar para observar? Tudo bem. Lembrar depois também é a consciência despertando.\nFaça a pausa no próximo momento.",
         perguntas: [
           {
             id: "pausas",
@@ -984,7 +984,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Perceber onde está a atenção é o primeiro passo para escolher onde colocá-la.",
+          "Perceber onde está a atenção é o primeiro passo para escolher onde colocar nossa atenção.",
         perola: "Quando a consciência desperta, o piloto automático deixa de conduzir sozinho.",
         audio_url: null,
         video_url: null,
