@@ -600,7 +600,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       dia_semana: "Terça",
       rotulo: "TAREFA DE PROSPERIDADE",
       titulo: "Quem acrescenta algo de bom à minha vida?",
-      imagem: null,
+      imagem: "/imagens/tarefa-quem-acrescenta.jpg",
       intro:
         "Muitas pessoas acrescentam algo de bom à sua vida: um cuidado, um ensinamento, um exemplo. Quando você lembra delas com gratidão, o **corpo também reconhece**. Você pode sentir no peito, na respiração, numa alegria.",
       convite:
@@ -652,7 +652,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       ],
       acolhimento: "Se vier emoção, tudo bem. Traga para o nosso encontro amanhã.",
       frase_final:
-        "Reconhecer o que recebo das pessoas é **reconhecer a abundância que já existe na minha vida**.",
+        "Reconhecer o que recebo das pessoas, é **reconhecer a abundância que já existe na minha vida**.",
       ate: "quarta",
     },
     tarefa_maestria: {
@@ -940,7 +940,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Terça",
         duracao: "3 pausas no dia",
         tipo: "exercicio",
-        imagem: null,
+        imagem: "/imagens/bolinha-cozinha.jpg",
         titulo: "Encontro com a bolinha: onde está a sua atenção?",
         subtitulo:
           "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer, para o celular.\nA bolinha que você recebeu na aula representa a sua consciência: a parte de você que percebe onde está a sua atenção.",
