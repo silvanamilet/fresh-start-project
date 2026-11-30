@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { FraseComDestaque } from "@/components/TextoExercicio";
+import { IconePasso, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
   guardarGratidao,
@@ -133,7 +134,7 @@ function ExercicioPage() {
             </p>
           )}
           {ex.nota_tela1 && (
-            <p className="mt-5 rounded-2xl bg-card px-4 py-3 text-base leading-relaxed shadow-suave">
+            <p className="mt-5 rounded-2xl bg-card px-4 py-3 text-center text-base leading-relaxed shadow-suave">
               {ex.nota_tela1}
             </p>
           )}
@@ -157,42 +158,33 @@ function ExercicioPage() {
               {ex.aviso_pratica}
             </p>
           )}
-          <ul className="mt-6 space-y-3">
-            {ex.itens_tela2.map((item, i) => (
-              <li key={i} className="flex gap-3 rounded-2xl bg-card py-3 px-4 shadow-suave">
-                <Circle size={18} className="mt-1 shrink-0 text-dourado" />
-                <span className="text-lg leading-relaxed">
-                  {item.split(/(\*\*[^*]+\*\*)/g).map((parte, j) =>
-                    parte.startsWith("**") ? (
-                      <span key={j} className="font-semibold">
-                        {parte.slice(2, -2)}
-                      </span>
-                    ) : (
-                      parte
-                    ),
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {ex.tipo === "meditacao" && (
-            <div className="mt-6">
-              {ex.video_url ? (
-                ex.video_url.includes("youtube") || ex.video_url.includes("youtu.be") ? (
-                  <iframe
-                    src={ex.video_url}
-                    title={ex.titulo}
-                    className="aspect-video w-full rounded-2xl"
-                    allow="autoplay; encrypted-media"
-                    allowFullScreen
-                  />
-                ) : (
-                  <video src={ex.video_url} controls className="w-full rounded-2xl" />
-                )
-              ) : (
-                <p className="rounded-2xl border border-dashed border-dourado p-5 text-center text-base text-muted-foreground">
-                  O vídeo da meditação será colocado aqui.
+          <ListaPassos itens={ex.itens_tela2} icones={ex.icones_tela2} />
+          {ex.itens_meditacao && ex.itens_meditacao.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-serif text-3xl leading-snug text-vinho">A meditação de hoje</h2>
+              <p className="mt-1 text-xl font-semibold leading-snug text-ocre">
+                {ex.titulo.includes(": ") ? ex.titulo.split(": ").slice(1).join(": ") : ex.titulo}
+              </p>
+              {ex.aviso_meditacao && (
+                <p className="mt-4 rounded-2xl bg-marfim2 px-4 py-3 text-base font-semibold text-oliva">
+                  {ex.aviso_meditacao}
                 </p>
+              )}
+              <ListaPassos itens={ex.itens_meditacao} icones={ex.icones_meditacao} />
+            </div>
+          )}
+          {ex.video_url && (
+            <div className="mt-6">
+              {ex.video_url.includes("youtube") || ex.video_url.includes("youtu.be") ? (
+                <iframe
+                  src={ex.video_url}
+                  title={ex.titulo}
+                  className="aspect-video w-full rounded-2xl"
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                />
+              ) : (
+                <video src={ex.video_url} controls className="w-full rounded-2xl" />
               )}
             </div>
           )}
@@ -201,10 +193,16 @@ function ExercicioPage() {
               <AudioPlayer src={ex.audio_url} />
             </div>
           )}
-          <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5">
-            <p className="font-serif text-2xl font-semibold leading-snug text-vinho">
-              A mente viajou?
+          {!ex.video_url && !ex.audio_url && (ex.midia_pendente || ex.tipo === "meditacao") && (
+            <p className="mt-6 rounded-2xl border border-dashed border-dourado p-5 text-center text-base text-muted-foreground">
+              {ex.midia_pendente ?? "O vídeo da meditação será colocado aqui."}
             </p>
+          )}
+          <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5 text-center">
+            <div className="flex items-center justify-center gap-3">
+              <img src="/icones/app/mente-viajou.png" alt="" className="h-10 w-10 rounded-full" />
+              <p className="font-serif text-2xl font-semibold leading-snug text-vinho">A mente viajou?</p>
+            </div>
             <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">{ex.mente_viajou}</p>
           </div>
           <button
@@ -340,5 +338,27 @@ function ExercicioPage() {
         </section>
       )}
     </main>
+  );
+}
+
+function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | undefined }) {
+  return (
+    <ul className="mt-6 space-y-3">
+      {itens.map((item, i) => (
+        <li
+          key={i}
+          className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
+        >
+          {icones?.[i] ? (
+            <IconePasso src={icones[i]} />
+          ) : (
+            <Circle size={18} className="shrink-0 text-dourado" />
+          )}
+          <span className="text-lg leading-snug">
+            <TextoNegrito texto={item} />
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

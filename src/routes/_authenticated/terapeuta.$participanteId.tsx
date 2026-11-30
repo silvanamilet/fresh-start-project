@@ -54,14 +54,17 @@ function DetalheParticipante() {
       // Práticas e tarefas do Prosperando (o conteúdo fica no código).
       PRATICAS_PROSPERANDO.forEach((e) => (mapa[e.id] = e));
       SEMANAS_PROSPERANDO.forEach((sem) => {
-        mapa[sem.tarefa.id] = {
-          ...PRATICAS_PROSPERANDO[0]!,
-          id: sem.tarefa.id,
-          semana: sem.numero,
-          dia: 0,
-          titulo: `Tarefa da Semana: ${sem.tarefa.titulo}`,
-          perguntas: [{ id: "tarefa", tipo: "texto", texto: "Tarefa" }],
-        };
+        for (const t of [sem.tarefa, sem.tarefa_maestria]) {
+          if (!t) continue;
+          mapa[t.id] = {
+            ...PRATICAS_PROSPERANDO[0]!,
+            id: t.id,
+            semana: sem.numero,
+            dia: 0,
+            titulo: `${t.rotulo === "TAREFA DE REFORÇO" ? "Tarefa de Reforço" : "Tarefa de Prosperidade"}: ${t.titulo}`,
+            perguntas: [{ id: "tarefa", tipo: "texto", texto: "Tarefa" }],
+          };
+        }
       });
       setExercicios(mapa);
       setCarregando(false);

@@ -8,6 +8,7 @@ import {
   concluidasNoCelular,
   posicaoNoCurso,
   type SemanaProsperando,
+  type TarefaProsperando,
 } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/inicio")({
@@ -85,8 +86,6 @@ function Inicio() {
 
   const semana: SemanaProsperando =
     SEMANAS_PROSPERANDO.find((s) => s.numero === semanaAberta) ?? SEMANAS_PROSPERANDO[0]!;
-  // A Tarefa da Semana aparece a partir de quinta-feira (dia 4 da semana).
-  const tarefaLiberada = liberada({ semana: semana.numero, dia: 4 });
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
@@ -196,96 +195,62 @@ function Inicio() {
         })}
       </div>
 
-      <TarefaDaSemana semana={semana} liberada={tarefaLiberada} concluidos={concluidos} />
+      <h2 className="mt-8 mb-3 text-base font-semibold tracking-wide text-oliva uppercase">
+        Tarefas da semana
+      </h2>
+      <div className="space-y-3">
+        {[semana.tarefa, semana.tarefa_maestria].map((t) =>
+          t ? (
+            <CartaoTarefa
+              key={t.id}
+              tarefa={t}
+              liberada={liberada({ semana: t.semana, dia: t.dia })}
+              feita={concluidos.has(t.id)}
+            />
+          ) : null,
+        )}
+      </div>
     </main>
   );
 }
 
-function TarefaDaSemana({
-  semana,
+function CartaoTarefa({
+  tarefa,
   liberada,
-  concluidos,
+  feita,
 }: {
-  semana: SemanaProsperando;
+  tarefa: TarefaProsperando;
   liberada: boolean;
-  concluidos: Set<string>;
+  feita: boolean;
 }) {
-  const [estado, setEstado] = useState<"fiz" | "depois" | null>(
-    concluidos.has(semana.tarefa.id) ? "fiz" : null,
-  );
-  const [enviando, setEnviando] = useState(false);
-
-  useEffect(() => {
-    setEstado(concluidos.has(semana.tarefa.id) ? "fiz" : null);
-  }, [semana.tarefa.id, concluidos]);
-
-  const marcarFiz = async () => {
-    setEnviando(true);
-    try {
-      localStorage.setItem(`prosperando:tarefa:${semana.tarefa.id}`, "fiz");
-      const lista = new Set(
-        JSON.parse(localStorage.getItem("prosperando:concluidas") ?? "[]") as string[],
-      );
-      lista.add(semana.tarefa.id);
-      localStorage.setItem("prosperando:concluidas", JSON.stringify([...lista]));
-    } catch {
-      /* ignora */
-    }
-    const { data: auth } = await supabase.auth.getUser();
-    if (auth.user) {
-      // Só o "Fiz" vai para o banco; nada do que foi escrito ou falado.
-      const { error } = await supabase.from("registros").insert({
-        usuario_id: auth.user.id,
-        exercicio_id: semana.tarefa.id,
-        respostas: { tarefa: "Fiz" },
-      });
-      if (error) console.warn("Tarefa não enviada ao banco:", error.message);
-    }
-    setEstado("fiz");
-    setEnviando(false);
-  };
-
-  return (
-    <section className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
-      <p className="text-sm font-semibold tracking-widest text-oliva uppercase">
-        Tarefa da Semana
+  const conteudo = (
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-semibold tracking-widest text-oliva uppercase">
+          {tarefa.dia_semana} · {tarefa.rotulo}
+        </span>
+        {feita ? (
+          <Check size={18} className="shrink-0 text-verde" />
+        ) : !liberada ? (
+          <Lock size={17} className="shrink-0 text-muted-foreground" />
+        ) : null}
+      </div>
+      <p className="mt-2 font-serif text-xl leading-snug font-semibold text-vinho">{tarefa.titulo}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">
+        {feita ? "Feita. Que bom!" : liberada ? `Fazer · fica aqui até ${tarefa.ate}` : `Abre na ${tarefa.dia_semana.toLowerCase()}`}
       </p>
-      <p className="mt-2 font-serif text-2xl leading-snug text-vinho">{semana.tarefa.titulo}</p>
-      {liberada ? (
-        <>
-          <p className="mt-3 text-lg leading-relaxed">{semana.tarefa.texto}</p>
-          {estado === "fiz" ? (
-            <p className="mt-5 inline-flex items-center gap-2 text-lg font-semibold text-verde">
-              <Check size={20} /> Feita. Que bom!
-            </p>
-          ) : (
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                onClick={() => void marcarFiz()}
-                disabled={enviando}
-                className="rounded-full bg-vinho px-7 py-3.5 text-lg font-semibold text-primary-foreground disabled:opacity-60"
-              >
-                Fiz
-              </button>
-              <button
-                onClick={() => setEstado("depois")}
-                className="rounded-full bg-white px-7 py-3.5 text-lg font-semibold text-oliva shadow-suave"
-              >
-                Ainda vou fazer
-              </button>
-            </div>
-          )}
-          {estado === "depois" && (
-            <p className="mt-3 text-base text-muted-foreground">
-              Tudo bem. Ela fica aqui até domingo.
-            </p>
-          )}
-        </>
-      ) : (
-        <p className="mt-3 text-base text-muted-foreground">
-          A Tarefa da Semana abre na quinta-feira.
-        </p>
-      )}
-    </section>
+    </>
+  );
+  const classe = `block rounded-2xl border p-5 text-left transition ${
+    liberada ? "border-dourado bg-marfim2" : "border-transparent bg-white/50 opacity-70"
+  }`;
+  return liberada ? (
+    <Link to="/tarefa/$id" params={{ id: tarefa.id }} className={classe}>
+      {conteudo}
+    </Link>
+  ) : (
+    <div className={classe} aria-disabled="true">
+      {conteudo}
+    </div>
   );
 }
