@@ -62,9 +62,17 @@ export type PassoTarefa = {
 
 export type PerguntaTarefa =
   | { id: string; tipo: "checkbox"; texto: string; opcoes: string[] }
-  | { id: string; tipo: "texto"; texto: string; ajuda?: string }
+  | { id: string; tipo: "texto"; texto: string; ajuda?: string; varios?: boolean }
   | { id: string; tipo: "textos"; texto: string; campos: string[] }
-  | { id: string; tipo: "pessoas"; texto: string; ajuda?: string; quantidade: number; opcoes: string[] };
+  | {
+      id: string;
+      tipo: "pessoas";
+      texto: string;
+      ajuda?: string;
+      quantidade: number;
+      opcoes: string[];
+      opcoes_como?: string[];
+    };
 
 export type TarefaProsperando = {
   id: string;
@@ -88,6 +96,10 @@ export type TarefaProsperando = {
   repito?: string;
   /** Frase de encerramento, no fim do registro */
   frase_final?: string;
+  /** Linha pequena abaixo de "Meu registro" */
+  aviso_registro?: string;
+  /** Frase de acolhimento, para tarefas que podem mexer com as emoções */
+  acolhimento?: string;
   /** Até quando a tarefa fica disponível */
   ate: string;
 };
@@ -116,7 +128,12 @@ const AVISO_FORA_DO_CELULAR = "Leia, faça a prática e volte para registrar.";
 
 function perguntas(campoLivre: string | null) {
   const lista: Exercicio["perguntas"] = [
-    { id: "como_foi", tipo: "radio", texto: "Como foi a prática de hoje?", opcoes: OPCOES_REGISTRO },
+    {
+      id: "como_foi",
+      tipo: "radio",
+      texto: "Como foi a prática de hoje?",
+      opcoes: OPCOES_REGISTRO,
+    },
   ];
   if (campoLivre) {
     lista.push({ id: "percebi", tipo: "texto", texto: `${campoLivre} (opcional)` });
@@ -143,13 +160,31 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       convite: "Perceber e agradecer o que já faz parte da minha vida.",
       passos: [
         { icone: "/icones/app/tarefa-s1q-1.png", texto: "Ande pela casa com calma." },
-        { icone: "/icones/app/tarefa-s1q-2.png", texto: "Toque 10 coisas que são importantes para você." },
-        { icone: "/icones/app/tarefa-s1q-3.png", texto: "Quando tocar cada uma, diga em voz alta:", destaque: "Eu tenho …….. e agradeço." },
-        { icone: "/icones/app/tarefa-s1q-4.png", texto: "Pode ser a cama, uma panela, o chuveiro, uma planta, a foto de alguém querido." },
-        { icone: "/icones/app/tarefa-s1q-5.png", texto: "Perceba o que você sente no corpo ao agradecer." },
+        {
+          icone: "/icones/app/tarefa-s1q-2.png",
+          texto: "Toque 10 coisas que são importantes para você.",
+        },
+        {
+          icone: "/icones/app/tarefa-s1q-3.png",
+          texto: "Quando tocar cada uma, diga em voz alta:",
+          destaque: "Eu tenho …….. e agradeço.",
+        },
+        {
+          icone: "/icones/app/tarefa-s1q-4.png",
+          texto: "Pode ser a cama, uma panela, o chuveiro, uma planta, a foto de alguém querido.",
+        },
+        {
+          icone: "/icones/app/tarefa-s1q-5.png",
+          texto: "Perceba o que você sente no corpo ao agradecer.",
+        },
       ],
       registro: [
-        { id: "senti", tipo: "checkbox", texto: "O que eu senti ao agradecer?", opcoes: ["Alegria", "Emoção", "Estranhamento", "Leveza", "Peso", "Nada em especial"] },
+        {
+          id: "senti",
+          tipo: "checkbox",
+          texto: "O que eu senti ao agradecer?",
+          opcoes: ["Alegria", "Emoção", "Estranhamento", "Leveza", "Peso", "Nada em especial"],
+        },
         { id: "agradeci", tipo: "texto", texto: "O que agradeci hoje?" },
         { id: "atencao", tipo: "texto", texto: "Percebi algo que chamou a minha atenção?" },
       ],
@@ -163,17 +198,49 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       rotulo: "TAREFA DE REFORÇO",
       titulo: "Tenho sabotadores inconscientes?",
       imagem: "/imagens/tarefa-sabotadores.jpg",
-      intro: "Na última aula, conhecemos os quatro sabotadores da aprendizagem. Eles podem aparecer para todo mundo.",
+      intro:
+        "Na última aula, conhecemos os quatro sabotadores da aprendizagem. Eles podem aparecer para todo mundo.",
       convite: "Perceber se algum deles apareceu em mim.",
       passos: [
-        { icone: "/icones/app/tarefa-s1t-1.png", texto: "Leia os quatro sabotadores:", lista: ["Isso eu já sabia.", "Sou assim mesmo.", "Isso é simples.", "Isso é óbvio."] },
-        { icone: "/icones/app/tarefa-s1t-2.png", texto: "Pense nos dias desde a última aula e pergunte: algum deles apareceu em mim, nas práticas ou em outro momento?" },
-        { icone: "/icones/app/tarefa-s1t-3.png", texto: "Se apareceu, só perceba. Perceber já é sair do piloto automático." },
-        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu escolho manter minha mente aberta." },
+        {
+          icone: "/icones/app/tarefa-s1t-1.png",
+          texto: "Leia os quatro sabotadores:",
+          lista: ["Isso eu já sabia.", "Sou assim mesmo.", "Isso é simples.", "Isso é óbvio."],
+        },
+        {
+          icone: "/icones/app/tarefa-s1t-2.png",
+          texto:
+            "Pense nos dias desde a última aula e pergunte: algum deles apareceu em mim, nas práticas ou em outro momento?",
+        },
+        {
+          icone: "/icones/app/tarefa-s1t-3.png",
+          texto: "Se apareceu, só perceba. Perceber já é sair do piloto automático.",
+        },
+        {
+          icone: "/icones/app/digo-bolinha.png",
+          texto: "Digo para mim:",
+          destaque: "Eu escolho manter minha mente aberta.",
+        },
       ],
       registro: [
-        { id: "sabotador", tipo: "checkbox", texto: "Qual sabotador percebi em mim?", opcoes: ["Isso eu já sabia", "Isso é óbvio", "Não percebi nenhum", "Isso é simples", "Sou assim mesmo"] },
-        { id: "momento", tipo: "textos", texto: "Em que momento ele apareceu?", campos: ["Isso eu já sabia", "Sou assim mesmo", "Isso é simples", "Isso é óbvio"] },
+        {
+          id: "sabotador",
+          tipo: "checkbox",
+          texto: "Qual sabotador percebi em mim?",
+          opcoes: [
+            "Isso eu já sabia",
+            "Isso é óbvio",
+            "Não percebi nenhum",
+            "Isso é simples",
+            "Sou assim mesmo",
+          ],
+        },
+        {
+          id: "momento",
+          tipo: "textos",
+          texto: "Em que momento ele apareceu?",
+          campos: ["Isso eu já sabia", "Sou assim mesmo", "Isso é simples", "Isso é óbvio"],
+        },
       ],
       repito: "Eu escolho manter minha mente aberta.",
       ate: "quarta",
@@ -195,7 +262,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         midia_pendente: "O áudio de orientação será colocado aqui.",
         subtitulo:
           "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
-        descricao_tela1: "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
+        descricao_tela1:
+          "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
         nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
         titulo_tela2: "Durante a prática, observe:",
         aviso_pratica: null,
@@ -226,9 +294,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "percebi",
             tipo: "checkbox",
             texto: "O que eu percebi?",
-            opcoes: ["Pensamentos", "Preocupações", "Emoções", "Sensações no corpo", "Nada em especial"],
+            opcoes: [
+              "Pensamentos",
+              "Preocupações",
+              "Emoções",
+              "Sensações no corpo",
+              "Nada em especial",
+            ],
           },
-          { id: "novidade", tipo: "texto", texto: "Observei algo que nunca tinha percebido antes?" },
+          {
+            id: "novidade",
+            tipo: "texto",
+            texto: "Observei algo que nunca tinha percebido antes?",
+          },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -248,8 +326,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         imagem: "/imagens/fruta.jpg",
         titulo: "Brincadeira: Comer de olhos fechados",
         icones_tela2: icones("s1-d2", 5),
-        subtitulo: "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
-        descricao_tela1: "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
+        subtitulo:
+          "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
+        descricao_tela1:
+          "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
         nota_tela1:
           "Separe um pedaço de fruta antes de começar. Se quiser, chame alguém da casa para brincar junto.",
         titulo_tela2: "A brincadeira de hoje",
@@ -281,12 +361,20 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "percebi",
             tipo: "checkbox",
             texto: "O que eu percebi?",
-            opcoes: ["O cheiro", "A textura", "O sabor", "A temperatura", "Vontade de rir", "Pensamentos"],
+            opcoes: [
+              "O cheiro",
+              "A textura",
+              "O sabor",
+              "A temperatura",
+              "Vontade de rir",
+              "Pensamentos",
+            ],
           },
           { id: "surpresa", tipo: "texto", texto: "O que mais me surpreendeu?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quando a gente desacelera, até o que é simples ganha um novo sabor. Quem quiser conta no grupo como foi essa experiência.",
+        mensagem_final:
+          "Quando a gente desacelera, até o que é simples ganha um novo sabor. Quem quiser conta no grupo como foi essa experiência.",
         perola: "Quando eu presto atenção, até um pedaço de fruta fica diferente.",
         audio_url: null,
         video_url: null,
@@ -323,7 +411,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Respire fundo 3 vezes. Depois, observe o ar entrar e sair, sem forçar.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se a mente foi para um pensamento, tudo bem. Volte para o som que lhe chama mais atenção.",
+        mente_viajou:
+          "Se a mente foi para um pensamento, tudo bem. Volte para o som que lhe chama mais atenção.",
         aviso_meditacao: "Leia as orientações antes de praticar. Depois, ouça o áudio.",
         itens_meditacao: [
           "Escute os sons ao redor, sem procurar nada.",
@@ -362,7 +451,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Cada vez que você volta para os sons, sua presença se fortalece.",
-        perola: "Os sons estão sempre no presente. Escutar é uma forma de voltar para o momento presente.",
+        perola:
+          "Os sons estão sempre no presente. Escutar é uma forma de voltar para o momento presente.",
         audio_url: null,
         video_url: null,
       },
@@ -394,7 +484,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Na rua, mantenha os olhos abertos e a atenção ao trânsito.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático. Volte sua atenção para os pés: calcanhar, planta, dedos.",
+        mente_viajou:
+          "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático. Volte sua atenção para os pés: calcanhar, planta, dedos.",
         perguntas: [
           {
             id: "como_foi",
@@ -423,8 +514,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
-        perola: "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
+        mensagem_final:
+          "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
+        perola:
+          "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
         audio_url: null,
         video_url: null,
       },
@@ -439,9 +532,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         imagem: "/imagens/poltrona-1.jpg",
         titulo: "Percebendo o lugar onde estou",
         icones_tela2: icones("s1-d5", 7),
-        subtitulo: "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, para o encontro, a prática é parar e perceber onde estou.",
+        subtitulo:
+          "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, para o encontro, a prática é parar e perceber onde estou.",
         descricao_tela1: "Hoje, o convite é: parar uns 3 minutos e perceber o lugar onde estou.",
-        nota_tela1: "Pode ser na sala, no quarto ou em qualquer lugar da casa, antes de sair para o encontro.",
+        nota_tela1:
+          "Pode ser na sala, no quarto ou em qualquer lugar da casa, antes de sair para o encontro.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Percebendo o lugar onde estou",
         aviso_pratica: null,
@@ -455,7 +550,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Perceba os tipos diferentes dos sons: mais altos, mais baixos, mais graves, mais agudos.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você escuta, vê e sente agora, neste momento.",
+        mente_viajou:
+          "Se a mente foi para o encontro de hoje à noite, tudo bem. Volte para o que você escuta, vê e sente agora, neste momento.",
         perguntas: [
           {
             id: "como_foi",
@@ -484,7 +580,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quando olho de verdade para onde estou, saio do piloto automático e volto para o agora.",
+        mensagem_final:
+          "Quando olho de verdade para onde estou, saio do piloto automático e volto para o agora.",
         perola: "Onde eu estou agora? Essa pergunta simples me traz de volta.",
         audio_url: null,
         video_url: null,
@@ -499,51 +596,136 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000290",
       semana: 2,
-      dia: 1,
-      dia_semana: "Quinta",
+      dia: 4,
+      dia_semana: "Terça",
       rotulo: "TAREFA DE PROSPERIDADE",
-      titulo: "Quem deixou algo de bom em mim?",
+      titulo: "Quem acrescenta algo de bom à minha vida?",
       imagem: null,
-      quando: "De quinta a domingo · uma vez",
-      intro: "Muitas pessoas deixaram algo de bom em você. Quando você lembra delas com gratidão, o **corpo também responde**: no peito, na respiração, numa alegria.",
-      convite: "Lembrar de 10 pessoas que deixaram algo de bom em mim e perceber o que o meu corpo sente.",
+      intro:
+        "Muitas pessoas acrescentam algo de bom à sua vida: um cuidado, um ensinamento, um exemplo. Quando você lembra delas com gratidão, o **corpo também reconhece**. Você pode sentir no peito, na respiração, numa alegria.",
+      convite:
+        "Lembrar de 10 pessoas que acrescentam algo de bom à minha vida e perceber o que o meu corpo sente.",
       passos: [
-        { icone: "/icones/app/tarefa-s2q-1.png", texto: "Sente-se num lugar tranquilo e respire fundo 3 vezes." },
-        { icone: "/icones/app/tarefa-s2q-2.png", texto: "Lembre de 10 pessoas, uma de cada vez. Diga o nome em voz alta e o que ela deixou de bom em você." },
-        { icone: "/icones/app/tarefa-s2q-3.png", texto: "A cada pessoa, perceba: o corpo deu algum sinal? Onde?" },
-        { icone: "/icones/app/tarefa-s2q-4.png", texto: "No final, escolha as 3 pessoas de quem você sente que mais recebeu e anote onde o corpo sentiu." },
-        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Eu recebo e agradeço." },
+        {
+          icone: "/icones/app/tarefa-s2q-1.png",
+          texto: "Sente-se num lugar tranquilo e respire fundo 3 vezes.",
+        },
+        {
+          icone: "/icones/app/tarefa-s2q-2.png",
+          texto:
+            "Lembre de 10 pessoas, uma de cada vez. Diga o nome em voz alta e o que ela traz de bom para você.",
+        },
+        {
+          icone: "/icones/app/tarefa-s2q-3.png",
+          texto: "A cada pessoa, perceba: o corpo deu algum sinal? Onde? Como?",
+        },
+        {
+          icone: "/icones/app/tarefa-s2q-4.png",
+          texto:
+            "No final, escolha as 3 pessoas de quem você sente que mais recebeu e anote o que o corpo sentiu.",
+        },
+        {
+          icone: "/icones/app/digo-bolinha.png",
+          texto: "Digo para mim:",
+          destaque: "Eu recebo e agradeço.",
+        },
       ],
       registro: [
-        { id: "pessoas", tipo: "pessoas", texto: "Das 10 pessoas, quais são as 3 de quem eu sinto que mais recebi?", ajuda: "Escreva só o nome e marque onde o corpo sentiu. Pode marcar mais de uma opção.", quantidade: 3, opcoes: ["Coração", "Peito", "Respiração", "Garganta", "Barriga", "Rosto", "Não percebi"] },
+        {
+          id: "pessoas",
+          tipo: "pessoas",
+          texto: "Das 10 pessoas, quais são as 3 de quem eu sinto que mais recebi?",
+          ajuda: "Escreva só o nome e marque o que o corpo sentiu. Pode marcar mais de uma opção.",
+          quantidade: 3,
+          opcoes: [
+            "Coração",
+            "Peito",
+            "Respiração",
+            "Garganta",
+            "Rosto",
+            "Barriga",
+            "Perna",
+            "Não percebi",
+          ],
+          opcoes_como: ["Expansão", "Leveza", "Calor", "Aperto", "Peso", "Não percebi"],
+        },
       ],
-      frase_final: "Reconhecer o que recebi das pessoas é **reconhecer a abundância que já existe na minha vida**.",
-      ate: "domingo",
+      acolhimento: "Se vier emoção, tudo bem. Traga para o nosso encontro amanhã.",
+      frase_final:
+        "Reconhecer o que recebo das pessoas é **reconhecer a abundância que já existe na minha vida**.",
+      ate: "quarta",
     },
     tarefa_maestria: {
       id: "a1b2c3d4-0000-4000-8000-000000000291",
       semana: 2,
-      dia: 4,
-      dia_semana: "Terça",
+      dia: 1,
+      dia_semana: "Quinta",
       rotulo: "TAREFA DE REFORÇO",
       titulo: "Quando eu fui piloto ou carona?",
       imagem: "/imagens/piloto-carona.jpg",
-      intro: "Na última aula, vimos que muitas das nossas reações acontecem no **piloto automático**. Quando isso acontece, sentamos no **banco do carona da nossa vida**.",
-      convite: "Lembrar de um momento em que eu reagi no automático e de um momento em que eu percebi antes de reagir.",
+      intro:
+        "Na última aula, vimos que muitas das nossas reações acontecem no **piloto automático**. Quando isso acontece, sentamos no **banco do carona da nossa vida**.",
+      convite:
+        "Lembrar de um momento em que eu reagi no automático e de um momento em que eu percebi antes de reagir.",
       passos: [
-        { icone: "/icones/app/tarefa-s2t-1.png", texto: "À noite, sente-se e respire profundamente 3 vezes." },
-        { icone: "/icones/app/tarefa-s2t-2.png", texto: "Lembre de um momento do dia em que você reagiu no automático: falou ou fez algo sem perceber." },
-        { icone: "/icones/app/tarefa-s2t-3.png", texto: "Perceba: o que aconteceu no seu corpo naquele momento?" },
-        { icone: "/icones/app/tarefa-s2t-4.png", texto: "Agora, lembre de um momento em que você percebeu antes de reagir." },
-        { icone: "/icones/app/digo-bolinha.png", texto: "Digo para mim:", destaque: "Quando percebo, eu posso escolher." },
+        {
+          icone: "/icones/app/tarefa-s2t-1.png",
+          texto: "À noite, sente-se e respire profundamente 3 vezes.",
+        },
+        {
+          icone: "/icones/app/tarefa-s2t-2.png",
+          texto:
+            "Lembre de um momento do dia em que você reagiu no automático: falou ou fez algo sem perceber.\nSe perceber outros momentos nos próximos dias, anote também.",
+        },
+        {
+          icone: "/icones/app/tarefa-s2t-3.png",
+          texto: "Perceba: o que aconteceu no seu corpo naquele momento?",
+        },
+        {
+          icone: "/icones/app/tarefa-s2t-4.png",
+          texto: "Agora, lembre de um momento em que você percebeu antes de reagir.",
+        },
+        {
+          icone: "/icones/app/digo-bolinha.png",
+          texto: "Digo para mim:",
+          destaque: "Quando percebo, eu posso escolher.",
+        },
       ],
       registro: [
-        { id: "carona", tipo: "texto", texto: "Quando eu fui carona?", ajuda: "O momento em que eu reagi no automático" },
-        { id: "corpo", tipo: "checkbox", texto: "Onde eu senti no corpo?", opcoes: ["Peito", "Garganta", "Barriga", "Ombros", "Perna", "Rosto", "Costas", "Não percebi"] },
-        { id: "piloto", tipo: "texto", texto: "Quando eu fui piloto?", ajuda: "O momento em que eu percebi antes de reagir" },
+        {
+          id: "carona",
+          tipo: "texto",
+          texto: "Quando eu fui carona?",
+          ajuda: "O momento em que eu reagi no automático",
+          varios: true,
+        },
+        {
+          id: "corpo",
+          tipo: "checkbox",
+          texto: "Onde eu senti no corpo?",
+          opcoes: [
+            "Peito",
+            "Garganta",
+            "Barriga",
+            "Ombros",
+            "Perna",
+            "Rosto",
+            "Costas",
+            "Não percebi",
+          ],
+        },
+        {
+          id: "piloto",
+          tipo: "texto",
+          texto: "Quando eu fui piloto?",
+          ajuda: "O momento em que eu percebi antes de reagir",
+          varios: true,
+        },
       ],
-      frase_final: "Cada vez que percebo o piloto automático e escolho agir diferente, eu me aproximo do lugar de piloto da minha vida.",
-      ate: "quarta",
+      aviso_registro: "Pode registrar de quinta até domingo",
+      frase_final:
+        "Cada vez que percebo o piloto automático e escolho agir diferente, eu me aproximo do lugar de piloto da minha vida.",
+      ate: "domingo",
     },
     olhar_atento: {
       id: "a1b2c3d4-0000-4000-8000-000000000292",
@@ -587,18 +769,31 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "como_foi",
             tipo: "radio",
             texto: "Como foi tomar banho com presença?",
-            opcoes: ["Foi fácil ficar presente", "Consegui em alguns momentos", "A mente foi para outros lugares", "Não consegui perceber"],
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
           },
           {
             id: "percebi",
             tipo: "checkbox",
             texto: "O que eu percebi?",
-            opcoes: ["A temperatura da água", "A água escorrendo pelo corpo", "O cheiro do sabonete", "Partes do corpo tensas", "Pressa", "Pensamentos"],
+            opcoes: [
+              "A temperatura da água",
+              "A água escorrendo pelo corpo",
+              "O cheiro do sabonete",
+              "Partes do corpo tensas",
+              "Pressa",
+              "Pensamentos",
+            ],
           },
           { id: "corpo", tipo: "texto", texto: "Que parte do meu corpo eu senti mais?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quando percebo e sinto o corpo, saio do piloto automático e volto a habitar a minha casa interior.",
+        mensagem_final:
+          "Quando percebo e sinto o corpo, saio do piloto automático e volto a habitar a minha casa interior.",
         perola: "O meu corpo é a minha primeira casa.",
         audio_url: null,
         video_url: null,
@@ -615,8 +810,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Brincadeira: A bolinha narra o meu dia",
         subtitulo:
           "Sexta é dia de leveza. Hoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
-        descricao_tela1: "Hoje, a brincadeira é: olhar para a bolinha e narrar o que estou fazendo, como um locutor.",
-        nota_tela1: "Deixe a bolinha num lugar onde você veja várias vezes no dia: na cozinha, na mesa, perto do celular.",
+        descricao_tela1:
+          "Hoje, a brincadeira é: olhar para a bolinha e narrar o que estou fazendo, como um locutor.",
+        nota_tela1:
+          "Deixe a bolinha num lugar onde você veja várias vezes no dia: na cozinha, na mesa, perto do celular.",
         titulo_tela2: "A brincadeira de hoje",
         subtitulo_tela2: "A bolinha narra o meu dia",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
@@ -628,7 +825,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Se der vontade de rir, ria.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se esqueceu de narrar, tudo bem. A bolinha está esperando. Na próxima vez que olhar para ela, comece de novo.",
+        mente_viajou:
+          "Se esqueceu de narrar, tudo bem. A bolinha está esperando. Na próxima vez que olhar para ela, comece de novo.",
         perguntas: [
           {
             id: "vezes",
@@ -640,12 +838,24 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "percebi",
             tipo: "checkbox",
             texto: "O que eu percebi?",
-            opcoes: ["Vontade de rir", "Que eu estava no piloto automático", "Que eu estava presente", "Pressa", "Vergonha de falar em voz alta", "Pensamentos"],
+            opcoes: [
+              "Vontade de rir",
+              "Que eu estava no piloto automático",
+              "Que eu estava presente",
+              "Pressa",
+              "Vergonha de falar em voz alta",
+              "Pensamentos",
+            ],
           },
-          { id: "narracao", tipo: "texto", texto: "Qual foi a narração mais engraçada do meu dia?" },
+          {
+            id: "narracao",
+            tipo: "texto",
+            texto: "Qual foi a narração mais engraçada do meu dia?",
+          },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quando me vejo de fora, até o dia comum fica diferente. Quem quiser conta no grupo a narração mais engraçada.",
+        mensagem_final:
+          "Quando me vejo de fora, até o dia comum fica diferente. Quem quiser conta no grupo a narração mais engraçada.",
         perola: "Quem se observa com leveza aprende com alegria.",
         audio_url: null,
         video_url: null,
@@ -663,9 +873,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "Na semana passada, a âncora foram os sons. Hoje, a meditação é em movimento: os braços sobem e descem devagar, como asas, e eu me observo de fora, como um pássaro.",
         descricao_tela1: "O convite é: voar devagar e me observar, como o pássaro observador.",
-        nota_tela1: "Esta meditação é feita de pé. Escolha um lugar com espaço para abrir os braços.",
+        nota_tela1:
+          "Esta meditação é feita de pé. Escolha um lugar com espaço para abrir os braços.",
         titulo_tela2: "Preparando o corpo para meditar",
-        aviso_pratica: "Esta meditação é feita de pé. Se você tem labirintite, mantenha os olhos abertos o tempo todo.",
+        aviso_pratica:
+          "Esta meditação é feita de pé. Se você tem labirintite, mantenha os olhos abertos o tempo todo.",
         itens_tela2: [
           "Escolha um lugar tranquilo, com espaço para abrir os braços.",
           "Solte o corpo: sacuda as pernas, os braços e os ombros.",
@@ -684,24 +896,38 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Se a pelve sair do lugar, encaixe de novo, com calma.",
           "Faça de 3 a 4 ciclos com os olhos abertos. Só no último, feche os olhos.",
         ],
-        mente_viajou: "Se a mente foi para um pensamento, tudo bem. O pássaro percebeu. Volte para o movimento dos braços.",
+        mente_viajou:
+          "Se a mente foi para um pensamento, tudo bem. O pássaro percebeu. Volte para o movimento dos braços.",
         perguntas: [
           {
             id: "como_foi",
             tipo: "radio",
             texto: "Como foi meditar como o pássaro observador?",
-            opcoes: ["Foi fácil ficar presente", "Consegui em alguns momentos", "A mente foi para outros lugares", "Não consegui perceber"],
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
           },
           {
             id: "percebi",
             tipo: "checkbox",
             texto: "O que eu percebi?",
-            opcoes: ["Os braços subindo e descendo", "Sensações no corpo", "Leveza", "Emoções", "Vontade de acelerar o movimento", "Pensamentos"],
+            opcoes: [
+              "Os braços subindo e descendo",
+              "Sensações no corpo",
+              "Leveza",
+              "Emoções",
+              "Vontade de acelerar o movimento",
+              "Pensamentos",
+            ],
           },
           { id: "de_fora", tipo: "texto", texto: "O que eu percebi quando me observei de fora?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Quando observo, a mente deixa de me conduzir. A minha essência é quem observa o meu corpo e a minha mente.",
+        mensagem_final:
+          "Quando observo, a mente deixa de me conduzir. A minha essência é quem observa o meu corpo e a minha mente.",
         perola: "Eu não sou os meus pensamentos. Eu sou a consciência que observa.",
         audio_url: null,
         video_url: null,
@@ -718,8 +944,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Encontro com a bolinha: onde está a sua atenção?",
         subtitulo:
           "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer, para o celular.\nA bolinha que você recebeu na aula representa a sua consciência: a parte de você que percebe onde está a sua atenção.",
-        descricao_tela1: "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
-        nota_tela1: "Escolha 3 momentos: de manhã, à tarde e à noite. Se quiser, coloque um alarme no celular.",
+        descricao_tela1:
+          "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
+        nota_tela1:
+          "Escolha 3 momentos: de manhã, à tarde e à noite. Se quiser, coloque um alarme no celular.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Três pausas no dia",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
@@ -731,7 +959,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Respire uma vez e volte para o que estava fazendo, agora com presença.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Se esqueceu de parar, tudo bem. Lembrar depois também é a consciência despertando. Faça a pausa no próximo momento.",
+        mente_viajou:
+          "Se esqueceu de parar, tudo bem. Lembrar depois também é a consciência despertando. Faça a pausa no próximo momento.",
         perguntas: [
           {
             id: "pausas",
@@ -743,12 +972,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "atencao",
             tipo: "checkbox",
             texto: "Onde estava a minha atenção?",
-            opcoes: ["No que já passou", "No que ainda vai acontecer", "Numa preocupação", "No celular", "No que eu estava fazendo"],
+            opcoes: [
+              "No que já passou",
+              "No que ainda vai acontecer",
+              "Numa preocupação",
+              "No celular",
+              "No que eu estava fazendo",
+            ],
           },
           { id: "percebi", tipo: "texto", texto: "O que eu percebi sobre a minha atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
-        mensagem_final: "Perceber onde está a atenção é o primeiro passo para escolher onde colocá-la.",
+        mensagem_final:
+          "Perceber onde está a atenção é o primeiro passo para escolher onde colocá-la.",
         perola: "Quando a consciência desperta, o piloto automático deixa de conduzir sozinho.",
         audio_url: null,
         video_url: null,
@@ -766,7 +1002,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No piloto automático, a gente só escuta quando ele grita. Hoje é dia de escutar antes.",
         descricao_tela1: "Hoje, o convite é: parar 3 minutos e percorrer o corpo dos pés à cabeça.",
-        nota_tela1: "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
+        nota_tela1:
+          "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Percorrendo o corpo",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
@@ -779,19 +1016,32 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
         ],
         destaque_tela2: null,
-        mente_viajou: "A mente foi para o dia que vai começar? Tudo bem, a bolinha percebeu. Volte para a parte do corpo onde você parou.",
+        mente_viajou:
+          "A mente foi para o dia que vai começar? Tudo bem, a bolinha percebeu. Volte para a parte do corpo onde você parou.",
         perguntas: [
           {
             id: "como_foi",
             tipo: "radio",
             texto: "Como foi percorrer o meu corpo?",
-            opcoes: ["Foi fácil ficar presente", "Consegui em alguns momentos", "A mente foi para outros lugares", "Não consegui perceber"],
+            opcoes: [
+              "Foi fácil ficar presente",
+              "Consegui em alguns momentos",
+              "A mente foi para outros lugares",
+              "Não consegui perceber",
+            ],
           },
           {
             id: "percebi",
             tipo: "checkbox",
             texto: "O que eu percebi no corpo?",
-            opcoes: ["Tensão", "Cansaço", "Dor", "Conforto", "Calor ou frio", "Vontade de me espreguiçar"],
+            opcoes: [
+              "Tensão",
+              "Cansaço",
+              "Dor",
+              "Conforto",
+              "Calor ou frio",
+              "Vontade de me espreguiçar",
+            ],
           },
           { id: "onde", tipo: "texto", texto: "Onde o meu corpo pediu mais atenção?" },
         ],

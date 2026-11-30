@@ -55,7 +55,15 @@ function Quadradinhos({
   );
 }
 
-function CampoTexto({ valor, mudar, linhas = 3 }: { valor: string; mudar: (v: string) => void; linhas?: number }) {
+function CampoTexto({
+  valor,
+  mudar,
+  linhas = 3,
+}: {
+  valor: string;
+  mudar: (v: string) => void;
+  linhas?: number;
+}) {
   return (
     <textarea
       rows={linhas}
@@ -99,16 +107,42 @@ function Pergunta({
   }
 
   if (p.tipo === "texto") {
+    // "varios": a pessoa pode anotar mais de um momento ao longo dos dias.
+    const valores: string[] = p.varios
+      ? ((respostas[p.id] as string[] | undefined) ?? [""])
+      : [(respostas[p.id] as string | undefined) ?? ""];
+    const mudar = (i: number, v: string) =>
+      setRespostas((r) => {
+        if (!p.varios) return { ...r, [p.id]: v };
+        const lista = [...((r[p.id] as string[] | undefined) ?? [""])];
+        lista[i] = v;
+        return { ...r, [p.id]: lista };
+      });
     return (
-      <div className={cartao}>
-        <p className="text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
-        {p.ajuda && <p className="mt-0.5 text-sm text-muted-foreground">{p.ajuda}</p>}
-        <div className="mt-3">
-          <CampoTexto
-            valor={(respostas[p.id] as string) ?? ""}
-            mudar={(v) => setRespostas((r) => ({ ...r, [p.id]: v }))}
-          />
+      <div>
+        <div className={cartao}>
+          <p className="text-lg leading-snug font-semibold text-vinho">{p.texto}</p>
+          {p.ajuda && <p className="mt-0.5 text-sm text-muted-foreground">{p.ajuda}</p>}
+          <div className="mt-3 space-y-3">
+            {valores.map((v, i) => (
+              <CampoTexto key={i} valor={v} mudar={(nv) => mudar(i, nv)} />
+            ))}
+          </div>
         </div>
+        {p.varios && (
+          <button
+            type="button"
+            onClick={() =>
+              setRespostas((r) => ({
+                ...r,
+                [p.id]: [...((r[p.id] as string[] | undefined) ?? [""]), ""],
+              }))
+            }
+            className="mt-3 w-full rounded-full border border-dashed border-dourado bg-white px-6 py-3 text-base font-semibold text-oliva"
+          >
+            + Anotar outro momento
+          </button>
+        )}
       </div>
     );
   }
@@ -135,12 +169,14 @@ function Pergunta({
   }
 
   // Pessoas: nome + onde senti no corpo
-  const pessoas = (respostas[p.id] as { nome: string; onde: string[] }[]) ?? [];
-  const pessoa = (i: number) => pessoas[i] ?? { nome: "", onde: [] };
-  const mudarPessoa = (i: number, nova: { nome: string; onde: string[] }) =>
+  type Pessoa = { nome: string; onde: string[]; como: string[] };
+  const pessoas = (respostas[p.id] as Pessoa[]) ?? [];
+  const pessoa = (i: number): Pessoa => pessoas[i] ?? { nome: "", onde: [], como: [] };
+  const mudarPessoa = (i: number, nova: Pessoa) =>
     setRespostas((r) => {
-      const lista = [...((r[p.id] as { nome: string; onde: string[] }[]) ?? [])];
-      for (let k = 0; k < p.quantidade; k++) lista[k] = lista[k] ?? { nome: "", onde: [] };
+      const lista = [...((r[p.id] as Pessoa[]) ?? [])];
+      for (let k = 0; k < p.quantidade; k++)
+        lista[k] = lista[k] ?? { nome: "", onde: [], como: [] };
       lista[i] = nova;
       return { ...r, [p.id]: lista };
     });
@@ -153,7 +189,9 @@ function Pergunta({
           const atual = pessoa(i);
           return (
             <div key={i} className={cartao}>
-              <p className="text-xs font-semibold tracking-widest text-oliva uppercase">Pessoa {i + 1}</p>
+              <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
+                Pessoa {i + 1}
+              </p>
               <input
                 type="text"
                 maxLength={60}
@@ -169,10 +207,29 @@ function Pergunta({
                 alternar={(op) =>
                   mudarPessoa(i, {
                     ...atual,
-                    onde: atual.onde.includes(op) ? atual.onde.filter((v) => v !== op) : [...atual.onde, op],
+                    onde: atual.onde.includes(op)
+                      ? atual.onde.filter((v) => v !== op)
+                      : [...atual.onde, op],
                   })
                 }
               />
+              {p.opcoes_como && (
+                <>
+                  <p className="mt-5 mb-3 text-base font-semibold">Como eu senti?</p>
+                  <Quadradinhos
+                    opcoes={p.opcoes_como}
+                    marcadas={atual.como}
+                    alternar={(op) =>
+                      mudarPessoa(i, {
+                        ...atual,
+                        como: atual.como.includes(op)
+                          ? atual.como.filter((v) => v !== op)
+                          : [...atual.como, op],
+                      })
+                    }
+                  />
+                </>
+              )}
             </div>
           );
         })}
@@ -250,9 +307,13 @@ function TarefaPage() {
           <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
             Semana {t.semana} · {t.dia_semana} · {t.rotulo}
           </p>
-          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">{t.titulo}</h1>
+          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">
+            {t.titulo}
+          </h1>
           {t.quando && (
-            <p className="mt-2 text-sm font-semibold tracking-wide text-oliva uppercase">{t.quando}</p>
+            <p className="mt-2 text-sm font-semibold tracking-wide text-oliva uppercase">
+              {t.quando}
+            </p>
           )}
           <p className="mt-4 text-lg leading-relaxed">
             <TextoNegrito texto={t.intro} />
@@ -268,7 +329,7 @@ function TarefaPage() {
                 className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
               >
                 <IconePasso src={passo.icone} />
-                <div className="text-lg leading-snug">
+                <div className="text-lg leading-snug whitespace-pre-line">
                   {passo.texto}
                   {passo.lista && (
                     <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
@@ -307,6 +368,9 @@ function TarefaPage() {
       {tela === 2 && (
         <section key="t2" className="fade-in-up">
           <h1 className="font-serif text-3xl leading-snug text-vinho">Meu registro</h1>
+          {t.aviso_registro && (
+            <p className="mt-1 text-base text-muted-foreground">{t.aviso_registro}</p>
+          )}
           <div className="mt-6 space-y-5">
             {t.registro.map((p) => (
               <Pergunta key={p.id} p={p} respostas={respostas} setRespostas={setRespostas} />
@@ -319,6 +383,11 @@ function TarefaPage() {
                   <span className="block font-semibold text-vinho">{t.repito}</span>
                 </p>
               </div>
+            )}
+            {t.acolhimento && (
+              <p className="rounded-2xl border border-[#C6B3A2] bg-card px-5 py-4 text-center text-lg leading-relaxed text-oliva">
+                {t.acolhimento}
+              </p>
             )}
             {t.frase_final && (
               <p className="rounded-2xl border border-[#C6B3A2] bg-card px-5 py-4 text-center text-lg leading-relaxed text-vinho">
