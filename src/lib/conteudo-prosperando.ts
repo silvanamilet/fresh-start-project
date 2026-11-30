@@ -162,7 +162,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     mentes: true,
     cartao_fechamento:
       "Quando percebo o **piloto automático**, posso assumir a direção da minha vida.",
-    convite: "Nesta semana, o convite é perceber. Cada vez que percebo, já estou presente.",
+    convite: "Nesta semana, o convite é perceber.\nCada vez que percebo, já estou presente.",
     frase_semana:
       "Quem aprende a permanecer presente, diante de si mesmo, começa a recuperar a confiança para conduzir a própria vida.",
     tarefa: {
@@ -613,7 +613,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Nesta semana, a bolinha da presença me acompanha. Ela é a minha consciência desperta: me mostra quando estou no piloto automático e quando estou presente.",
     cartao_texto:
       "Nesta semana, a bolinha da presença me acompanha. Ela é a minha **consciência desperta**: me mostra quando estou no piloto automático e quando estou presente.",
-    convite: "Nesta semana, o convite é observar. Cada vez que me observo, já estou presente.",
+    convite: "Nesta semana, o convite é observar.\nCada vez que me observo, já estou presente.",
     frase_semana:
       "Enquanto não percebemos quem está segurando o volante, continuamos acreditando que estamos escolhendo o caminho.",
     tarefa: {
@@ -1118,6 +1118,13 @@ export function buscarPratica(id: string) {
  * Cada semana do aplicativo começa no dia seguinte à aula (quarta):
  * quinta, sexta, segunda, terça e quarta (dia do encontro seguinte).
  */
+/**
+ * Data de início do curso: o dia 1 (a prática de quinta da semana 1) abre nesta data
+ * para todas as participantes, e depois abre um dia por vez.
+ * Decisão da Silvana (30/11/2026): começar hoje, dia da entrega do aplicativo.
+ */
+export const INICIO_CURSO = "2026-11-30T12:00:00-03:00";
+
 export function posicaoNoCurso(p: { semana: number; dia: number }) {
   return (p.semana - 1) * 5 + p.dia;
 }

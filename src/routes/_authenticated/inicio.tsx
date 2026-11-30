@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { diaLiberado } from "@/lib/programa";
 import {
   SEMANAS_PROSPERANDO,
+  INICIO_CURSO,
   concluidasNoCelular,
   posicaoNoCurso,
   type SemanaProsperando,
@@ -47,10 +48,27 @@ function saudacao() {
 function Inicio() {
   const navigate = useNavigate();
   const [nome, setNome] = useState("");
-  const [inicioPrograma, setInicioPrograma] = useState<string | null>(null);
+  const [ehTerapeuta, setEhTerapeuta] = useState(false);
   const [concluidos, setConcluidos] = useState<Set<string>>(new Set());
   const [carregando, setCarregando] = useState(true);
-  const [semanaEscolhida, setSemanaEscolhida] = useState<number | null>(null);
+  // A semana escolhida fica guardada enquanto o app está aberto,
+  // para não voltar para a semana atual ao sair de uma prática.
+  const [semanaEscolhida, setSemanaEscolhidaEstado] = useState<number | null>(() => {
+    try {
+      const v = sessionStorage.getItem("prosperando:semana");
+      return v ? Number(v) : null;
+    } catch {
+      return null;
+    }
+  });
+  const setSemanaEscolhida = (n: number) => {
+    setSemanaEscolhidaEstado(n);
+    try {
+      sessionStorage.setItem("prosperando:semana", String(n));
+    } catch {
+      /* sem armazenamento */
+    }
+  };
 
   useEffect(() => {
     void (async () => {
@@ -58,15 +76,21 @@ function Inicio() {
       const uid = auth.user?.id;
       if (!uid) return;
 
-      const [{ data: perfil }, { data: regs }] = await Promise.all([
-        supabase.from("usuarios").select("nome, criado_em").eq("id", uid).maybeSingle(),
+      const [{ data: perfil }, { data: regs }, { data: papel }] = await Promise.all([
+        supabase.from("usuarios").select("nome").eq("id", uid).maybeSingle(),
         supabase.from("registros").select("exercicio_id").eq("usuario_id", uid),
+        supabase
+          .from("papeis_usuario")
+          .select("role")
+          .eq("user_id", uid)
+          .eq("role", "terapeuta")
+          .maybeSingle(),
       ]);
 
       const meta = auth.user?.user_metadata as { nome?: string; full_name?: string } | undefined;
       const nomeFallback = meta?.nome ?? meta?.full_name ?? auth.user?.email?.split("@")[0] ?? "";
       setNome(perfil?.nome?.trim() || nomeFallback);
-      setInicioPrograma(perfil?.criado_em ?? null);
+      setEhTerapeuta(!!papel);
       setConcluidos(
         new Set([...(regs ?? []).map((r) => r.exercicio_id), ...concluidasNoCelular()]),
       );
@@ -79,8 +103,9 @@ function Inicio() {
     void navigate({ to: "/", replace: true });
   };
 
+  // Todas começam juntas, na data de início do curso. A terapeuta vê tudo.
   const liberada = (p: { semana: number; dia: number }) =>
-    diaLiberado(posicaoNoCurso(p), inicioPrograma);
+    ehTerapeuta || diaLiberado(posicaoNoCurso(p), INICIO_CURSO);
 
   // "Hoje" = o último dia já liberado.
   const todas = SEMANAS_PROSPERANDO.flatMap((s) => s.praticas);
@@ -196,7 +221,9 @@ function Inicio() {
               alt=""
               className="h-16 w-16 shrink-0 rounded-full object-cover"
             />
-            <p className="text-lg leading-snug font-semibold text-vinho">{semana.convite}</p>
+            <p className="whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+              {semana.convite}
+            </p>
           </section>
 
           <section className="mt-5 rounded-2xl border border-dourado bg-marfim2 px-5 py-5 text-center">
