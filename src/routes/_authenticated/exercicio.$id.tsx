@@ -317,7 +317,7 @@ function ExercicioPage() {
               <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 font-serif text-3xl leading-snug text-vinho italic text-center">
+              <p className="mt-3 whitespace-pre-line font-serif text-3xl leading-snug text-vinho italic text-center">
                 “{ex.perola}”
               </p>
             </div>
@@ -366,7 +366,7 @@ function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | u
           ) : (
             <Circle size={18} className="shrink-0 text-dourado" />
           )}
-          <span className="text-lg leading-snug">
+          <span className="text-lg leading-snug whitespace-pre-line">
             <TextoNegrito texto={item} />
           </span>
         </li>
