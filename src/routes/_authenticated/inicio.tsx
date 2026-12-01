@@ -110,7 +110,9 @@ function Inicio() {
 
   // "Hoje" = o último dia já liberado.
   const todas = SEMANAS_PROSPERANDO.flatMap((s) => s.praticas);
-  const hoje = [...todas].reverse().find((p) => liberada(p)) ?? todas[0]!;
+  // "Hoje" segue o calendário do curso (no modo de teste, antes do início, é o dia 1).
+  const hoje =
+    [...todas].reverse().find((p) => diaLiberado(posicaoNoCurso(p), INICIO_CURSO)) ?? todas[0]!;
   const posHoje = posicaoNoCurso(hoje);
   const semanaAtual = hoje.semana;
   const numeroSemana = semanaEscolhida ?? semanaAtual;
@@ -146,7 +148,11 @@ function Inicio() {
           {Array.from({ length: TOTAL_SEMANAS }, (_, i) => {
             const n = i + 1;
             const temConteudo = SEMANAS_PROSPERANDO.some((s) => s.numero === n);
-            const pode = temConteudo && n <= semanaAtual;
+            const pode =
+              temConteudo &&
+              SEMANAS_PROSPERANDO.some(
+                (s) => s.numero === n && s.praticas.some((p) => liberada(p)),
+              );
             const atual = n === numeroSemana;
             return (
               <button
