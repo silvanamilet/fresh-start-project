@@ -121,7 +121,7 @@ export function CartoesIcones({
                   <img
                     src={ICONE_REGISTRO[op]}
                     alt=""
-                    className={`rounded-full ${grande ? "h-20 w-20" : "h-16 w-16"}`}
+                    className={`rounded-full ${grande ? "h-[104px] w-[104px]" : "h-[84px] w-[84px]"}`}
                     loading="lazy"
                   />
                   <span

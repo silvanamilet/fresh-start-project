@@ -211,7 +211,7 @@ function ExercicioPage() {
             <img
               src="/icones/app/mente-viajou.png"
               alt=""
-              className="mx-auto h-24 w-24 rounded-full drop-shadow-sm"
+              className="mx-auto h-28 w-28 rounded-full drop-shadow-sm"
             />
             <p className="mt-2 font-serif text-2xl font-semibold leading-snug text-vinho">
               A mente viajou?
