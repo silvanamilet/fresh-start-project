@@ -107,20 +107,24 @@ function Login() {
       <div className="fade-in-up w-full max-w-sm">
         <div className="mb-8 text-center">
           <img
-            src="/logo-silvana.png"
-            alt="Silvana Milet"
-            className="mx-auto mb-4 w-[246px] object-contain"
+            src="/imagens/semana/logo-maestria-emblema.png"
+            alt="Maestria Corpo e Mente"
+            className="mx-auto h-36 w-auto object-contain"
           />
-          <p
-            className="text-sm font-semibold tracking-[0.25em] uppercase"
-            style={{ color: "#5A5230" }}
-          >
-            Maestria Corpo e Mente
-          </p>
-          <h1 className="mt-1 font-serif text-[28px] leading-tight font-semibold text-vinho">
-            Prosperando
+          {MARCA_ENTRADA === "uma-linha" ? (
+            <p className="mt-3 text-lg font-semibold tracking-[0.25em] text-oliva uppercase">
+              Maestria Corpo e Mente
+            </p>
+          ) : (
+            <div className="mt-3 font-semibold text-oliva uppercase">
+              <p className="text-3xl tracking-[0.3em]">Maestria</p>
+              <p className="mt-0.5 text-lg tracking-[0.25em]">Corpo e Mente</p>
+            </div>
+          )}
+          <h1 className="mt-10 font-serif text-[30px] leading-tight font-semibold text-vinho">
+            Prosperando de
             <br />
-            de Dentro para Fora
+            Dentro para Fora
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Um espaço de presença, cuidado e escuta.
@@ -198,3 +202,6 @@ function Login() {
     </main>
   );
 }
+
+/** Como aparece a marca na tela de entrada: numa linha só ou em duas. */
+const MARCA_ENTRADA: "uma-linha" | "duas-linhas" = "duas-linhas";
