@@ -2,7 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Etapas, IconePasso, TextoNegrito } from "@/components/TextoNegrito";
+import { CartoesIcones, temIcones } from "@/components/CartoesRegistro";
+import { Etapas, IconePasso, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarTarefa,
   guardarRespostasTarefa,
@@ -33,6 +34,9 @@ function Quadradinhos({
   marcadas: string[];
   alternar: (op: string) => void;
 }) {
+  if (temIcones(opcoes)) {
+    return <CartoesIcones opcoes={opcoes} marcadas={marcadas} alternar={alternar} />;
+  }
   // Duas colunas, preenchidas de cima para baixo, como no modelo aprovado.
   const linhas = Math.ceil(opcoes.length / 2);
   return (
@@ -326,12 +330,8 @@ function TarefaPage() {
           </p>
           <ul className="mt-6 space-y-3">
             {t.passos.map((passo, i) => (
-              <li
-                key={i}
-                className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
-              >
-                <IconePasso src={passo.icone} />
-                <div className="text-lg leading-snug whitespace-pre-line">
+              <PassoComIcone key={i} icone={passo.icone}>
+                <div>
                   {passo.texto}
                   {passo.lista && (
                     <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
@@ -344,7 +344,7 @@ function TarefaPage() {
                     <span className="block font-semibold text-vinho">{passo.destaque}</span>
                   )}
                 </div>
-              </li>
+              </PassoComIcone>
             ))}
           </ul>
           <button

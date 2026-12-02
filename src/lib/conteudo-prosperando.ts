@@ -235,7 +235,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           texto: "Se apareceu, só perceba. Perceber já é sair do piloto automático.",
         },
         {
-          icone: "/icones/app/digo-bolinha.png",
+          icone: "/icones/app/tarefa-s1t-4.png",
           texto: "Digo para mim:",
           destaque: "Eu escolho manter minha mente aberta.",
         },
@@ -648,7 +648,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "No final, escolha as 3 pessoas de quem você sente que mais recebeu e anote o que o corpo sentiu.",
         },
         {
-          icone: "/icones/app/digo-bolinha.png",
+          icone: "/icones/app/tarefa-s2q-5.png",
           texto: "Digo para mim:",
           destaque: "Eu recebo e agradeço.",
         },
@@ -709,7 +709,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           texto: "Agora, lembre de um momento em que você percebeu antes de reagir.",
         },
         {
-          icone: "/icones/app/digo-bolinha.png",
+          icone: "/icones/app/tarefa-s2t-5.png",
           texto: "Digo para mim:",
           destaque: "Quando percebo, eu posso escolher.",
         },
