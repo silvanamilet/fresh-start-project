@@ -84,42 +84,55 @@ export function CartoesIcones({
   opcoes,
   marcadas,
   alternar,
-  colunas = 3,
 }: {
   opcoes: string[];
   marcadas: string[];
   alternar: (op: string) => void;
-  colunas?: 2 | 3;
 }) {
+  // Linhas: 5 opções = 2 maiores em cima + 3 embaixo; 4 = 2 + 2; senão, de 3 em 3.
+  const n = opcoes.length;
+  const linhas: string[][] = [];
+  if (n === 5) linhas.push(opcoes.slice(0, 2), opcoes.slice(2));
+  else if (n === 4) linhas.push(opcoes.slice(0, 2), opcoes.slice(2));
+  else for (let i = 0; i < n; i += 3) linhas.push(opcoes.slice(i, i + 3));
   return (
-    <div className={`grid gap-2.5 ${colunas === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-      {opcoes.map((op) => {
-        const sel = marcadas.includes(op);
+    <div className="space-y-2">
+      {linhas.map((linha, li) => {
+        const grande = linha.length <= 2;
         return (
-          <button
-            key={op}
-            type="button"
-            onClick={() => alternar(op)}
-            aria-pressed={sel}
-            className={`relative flex flex-col items-center gap-1.5 rounded-2xl border-2 px-0.5 pt-2.5 pb-2.5 text-center transition active:scale-[0.97] ${
-              sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"
-            }`}
-          >
-            {sel && (
-              <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-vinho text-white">
-                <Check size={13} strokeWidth={3} />
-              </span>
-            )}
-            <img
-              src={ICONE_REGISTRO[op]}
-              alt=""
-              className="h-14 w-14 rounded-full"
-              loading="lazy"
-            />
-            <span className={`text-[15px] leading-tight ${sel ? "font-semibold text-vinho" : ""}`}>
-              {op}
-            </span>
-          </button>
+          <div key={li} className={`grid gap-2 ${grande ? "grid-cols-2" : "grid-cols-3"}`}>
+            {linha.map((op) => {
+              const sel = marcadas.includes(op);
+              return (
+                <button
+                  key={op}
+                  type="button"
+                  onClick={() => alternar(op)}
+                  aria-pressed={sel}
+                  className={`relative flex flex-col items-center gap-1.5 rounded-2xl border-2 px-1 pt-3 pb-3 text-center transition active:scale-[0.97] ${
+                    sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"
+                  }`}
+                >
+                  {sel && (
+                    <span className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-vinho text-white">
+                      <Check size={13} strokeWidth={3} />
+                    </span>
+                  )}
+                  <img
+                    src={ICONE_REGISTRO[op]}
+                    alt=""
+                    className={`rounded-full ${grande ? "h-20 w-20" : "h-16 w-16"}`}
+                    loading="lazy"
+                  />
+                  <span
+                    className={`w-full leading-tight ${grande ? "text-[17px]" : "text-[14px]"} ${sel ? "font-semibold text-vinho" : ""}`}
+                  >
+                    {op}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         );
       })}
     </div>

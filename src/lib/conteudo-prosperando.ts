@@ -162,9 +162,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     mentes: true,
     cartao_fechamento:
       "Quando percebo o **piloto automático**, posso assumir a direção da minha vida.",
-    convite: "Nesta semana, o convite é perceber.\nCada vez que percebo, já estou presente.",
+    convite: "Nesta semana, o convite é perceber.\nCada vez que percebo,\njá estou presente.",
     frase_semana:
-      "Quem aprende a permanecer presente, diante de si mesmo, começa a recuperar a confiança para conduzir a própria vida.",
+      "Quem aprende a permanecer\npresente diante de si mesmo,\ncomeça a recuperar a confiança\npara conduzir a própria vida.",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000190",
       semana: 1,
@@ -279,7 +279,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s1-d1", 6),
         midia_pendente: "O áudio de orientação será colocado aqui.",
         subtitulo:
-          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É o piloto automático cuidando da gente.",
+          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É **o piloto automático cuidando da gente**.",
         descricao_tela1:
           "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
         nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
@@ -295,7 +295,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro lugar, tudo bem: é o piloto automático. Ao perceber, você já está desenvolvendo presença. Volte com calma para a escovação.",
+          "Se a mente foi para outro lugar,\ntudo bem: é o piloto automático.\nAo perceber, você já está\ndesenvolvendo presença.\nVolte com calma para a escovação.",
         perguntas: [
           {
             id: "como_foi",
@@ -362,7 +362,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se der vontade de mastigar rápido e engolir, é o piloto automático.\nBrinque com essa vontade, mastigue devagar e volte a atenção para o sabor.",
+          "Se der vontade de mastigar rápido\ne engolir, é o piloto automático.\nBrinque com essa vontade,\nmastigue devagar e volte\na atenção para o sabor.",
         perguntas: [
           {
             id: "como_foi",

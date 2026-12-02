@@ -38,14 +38,14 @@ export function IconePasso({ src }: { src: string }) {
  */
 export function PassoComIcone({ icone, children }: { icone: string; children: React.ReactNode }) {
   return (
-    <li className="relative flex min-h-[84px] items-center">
+    <li className="relative flex min-h-[96px] items-center">
       <img
         src={icone}
         alt=""
         loading="lazy"
-        className="absolute left-0 top-1/2 z-10 h-[78px] w-[78px] -translate-y-1/2 rounded-full drop-shadow-sm"
+        className="absolute left-0 top-1/2 z-10 h-[90px] w-[90px] -translate-y-1/2 rounded-full drop-shadow-sm"
       />
-      <div className="ml-[39px] flex min-h-[74px] flex-1 items-center rounded-2xl border border-[#C6B3A2] bg-card py-3 pl-[50px] pr-4 text-lg leading-snug">
+      <div className="ml-[45px] flex min-h-[84px] flex-1 items-center rounded-2xl border border-[#C6B3A2] bg-card py-3 pl-[56px] pr-4 text-lg leading-snug">
         <div className="w-full whitespace-pre-line">{children}</div>
       </div>
     </li>
