@@ -6,16 +6,17 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Entrar | Harmonizando Corpo e Mente" },
+      { title: "Entrar | Prosperando de Dentro para Fora" },
       {
         name: "description",
         content:
-          "Acesse a plataforma Harmonizando Corpo e Mente para praticar presença e registrar suas experiências.",
+          "Acesse o aplicativo Prosperando de Dentro para Fora, da Maestria Corpo e Mente, para praticar presença e registrar suas experiências.",
       },
-      { property: "og:title", content: "Entrar | Harmonizando Corpo e Mente" },
+      { property: "og:title", content: "Entrar | Prosperando de Dentro para Fora" },
       {
         property: "og:description",
-        content: "Acesse a plataforma Harmonizando Corpo e Mente para praticar presença e registrar suas experiências.",
+        content:
+          "Acesse o aplicativo Prosperando de Dentro para Fora, da Maestria Corpo e Mente, para praticar presença e registrar suas experiências.",
       },
     ],
   }),
@@ -110,11 +111,16 @@ function Login() {
             alt="Silvana Milet"
             className="mx-auto mb-4 w-[246px] object-contain"
           />
-          <p className="font-serif text-[24px] tracking-wide font-semibold" style={{ color: "#5A5230" }}>
-            Projeto
+          <p
+            className="text-sm font-semibold tracking-[0.25em] uppercase"
+            style={{ color: "#5A5230" }}
+          >
+            Maestria Corpo e Mente
           </p>
-          <h1 className="font-serif text-[28px] leading-tight text-vinho font-semibold">
-            Harmonizando Corpo e Mente
+          <h1 className="mt-1 font-serif text-[28px] leading-tight font-semibold text-vinho">
+            Prosperando
+            <br />
+            de Dentro para Fora
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Um espaço de presença, cuidado e escuta.
