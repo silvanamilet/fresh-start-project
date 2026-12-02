@@ -130,7 +130,7 @@ function ExercicioPage() {
           )}
           {ex.subtitulo && (
             <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
-              {ex.subtitulo}
+              <TextoNegrito texto={ex.subtitulo} />
             </p>
           )}
           {ex.descricao_tela1 && (
@@ -208,12 +208,14 @@ function ExercicioPage() {
             </p>
           )}
           <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5 text-center">
-            <div className="flex items-center justify-center gap-3">
-              <img src="/icones/app/mente-viajou.png" alt="" className="h-10 w-10 rounded-full" />
-              <p className="font-serif text-2xl font-semibold leading-snug text-vinho">
-                A mente viajou?
-              </p>
-            </div>
+            <img
+              src="/icones/app/mente-viajou.png"
+              alt=""
+              className="mx-auto h-28 w-28 rounded-full drop-shadow-sm"
+            />
+            <p className="mt-2 font-serif text-2xl font-semibold leading-snug text-vinho">
+              A mente viajou?
+            </p>
             <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">
               {ex.mente_viajou}
             </p>
@@ -300,7 +302,7 @@ function ExercicioPage() {
 
                 {p.tipo === "texto" && (
                   <textarea
-                    rows={3}
+                    rows={4}
                     maxLength={1000}
                     value={(respostas[p.id] as string) ?? ""}
                     onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
@@ -350,7 +352,7 @@ function ExercicioPage() {
               {ex.gratidao} Escreva em até 2 linhas ou use o microfone do teclado.
             </p>
             <textarea
-              rows={2}
+              rows={4}
               maxLength={200}
               value={gratidao}
               onChange={(e) => setGratidao(e.target.value)}

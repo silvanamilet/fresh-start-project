@@ -125,13 +125,12 @@ function Inicio() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
       <header className="fade-in-up">
-        <div className="flex items-center gap-3">
-          <img src="/imagens/semana/logo-maestria-emblema.png" alt="" className="h-20 w-auto" />
-          <p className="text-sm leading-relaxed font-semibold tracking-[0.25em] text-oliva">
-            MAESTRIA
-            <br />
-            CORPO E MENTE
-          </p>
+        <div className="flex items-center gap-4">
+          <img src="/imagens/semana/logo-maestria-emblema.png" alt="" className="h-28 w-auto" />
+          <div className="text-center font-semibold text-oliva">
+            <p className="text-2xl tracking-[0.3em]">MAESTRIA</p>
+            <p className="mt-0.5 text-base tracking-[0.25em]">CORPO E MENTE</p>
+          </div>
         </div>
         <p className="mt-2 font-serif text-2xl text-ocre">Prosperando de Dentro para Fora</p>
         <p className="mt-6 text-lg">{saudacao()},</p>
@@ -186,7 +185,8 @@ function Inicio() {
             <p className="mt-3 text-lg leading-relaxed">
               <TextoNegrito texto={semana.cartao_texto} />
             </p>
-            {semana.mentes && (
+            {semana.mentes && VISUAL_SEMANA1 === "carros" && <CarrosQuemConduz />}
+            {semana.mentes && VISUAL_SEMANA1 === "mentes" && (
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {[
                   {
@@ -208,7 +208,7 @@ function Inicio() {
                     key={m.nome}
                     className={`rounded-2xl border border-t-4 border-[#C6B3A2] ${m.borda} bg-marfim2 p-3 text-center`}
                   >
-                    <img src={m.img} alt="" className="mx-auto h-20 w-20" />
+                    <img src={m.img} alt="" className="mx-auto h-24 w-24 rounded-full" />
                     <p className={`mt-1 text-base font-semibold ${m.cor}`}>{m.nome}</p>
                     <p className="text-sm leading-snug text-muted-foreground">{m.texto}</p>
                   </div>
@@ -230,10 +230,10 @@ function Inicio() {
             >
               “
             </span>
-            <p className="text-sm font-semibold tracking-[0.2em] text-dourado uppercase">
+            <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-sm font-bold tracking-[0.2em] text-vinho uppercase">
               Frase da semana
             </p>
-            <p className="mt-3 text-lg leading-relaxed font-semibold text-white italic">
+            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed font-semibold text-white italic">
               {semana.frase_semana}
             </p>
           </section>
@@ -381,6 +381,42 @@ function ConviteDaSemana({ texto }: { texto: string }) {
           {depois}
         </p>
       )}
+    </div>
+  );
+}
+
+/** Qual imagem aparece no cartão da Semana 1: os dois carros ou as duas mentes. */
+const VISUAL_SEMANA1: "carros" | "mentes" = "carros";
+
+/** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
+function CarrosQuemConduz() {
+  return (
+    <div className="mt-5 grid grid-cols-2 gap-3">
+      {[
+        {
+          img: "/imagens/semana/carro-piloto-automatico.png",
+          titulo: "Piloto automático",
+          legenda: "Algo me conduz",
+          cor: "text-vinho",
+          borda: "border-t-vinho",
+        },
+        {
+          img: "/imagens/semana/carro-eu-conduzo.png",
+          titulo: "Presença",
+          legenda: "Eu conduzo",
+          cor: "text-verde",
+          borda: "border-t-verde",
+        },
+      ].map((c) => (
+        <div
+          key={c.titulo}
+          className={`rounded-2xl border border-t-4 border-[#C6B3A2] ${c.borda} bg-marfim2 p-3 text-center`}
+        >
+          <img src={c.img} alt="" className="mx-auto w-full max-w-[150px] rounded-full" />
+          <p className={`mt-2 text-base font-semibold ${c.cor}`}>{c.titulo}</p>
+          <p className="text-base leading-snug font-semibold text-foreground">{c.legenda}</p>
+        </div>
+      ))}
     </div>
   );
 }
