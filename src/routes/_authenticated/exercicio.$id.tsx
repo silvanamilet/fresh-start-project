@@ -208,12 +208,14 @@ function ExercicioPage() {
             </p>
           )}
           <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5 text-center">
-            <div className="flex items-center justify-center gap-3">
-              <img src="/icones/app/mente-viajou.png" alt="" className="h-10 w-10 rounded-full" />
-              <p className="font-serif text-2xl font-semibold leading-snug text-vinho">
-                A mente viajou?
-              </p>
-            </div>
+            <img
+              src="/icones/app/mente-viajou.png"
+              alt=""
+              className="mx-auto h-24 w-24 rounded-full drop-shadow-sm"
+            />
+            <p className="mt-2 font-serif text-2xl font-semibold leading-snug text-vinho">
+              A mente viajou?
+            </p>
             <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">
               {ex.mente_viajou}
             </p>
