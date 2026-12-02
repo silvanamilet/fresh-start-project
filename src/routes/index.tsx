@@ -119,7 +119,7 @@ function Login() {
             <p>Corpo e Mente</p>
           </div>
           <p className="mt-10 text-[19px] font-semibold" style={{ color: "#5A5230" }}>
-            Projeto
+            Projeto Piloto
           </p>
           <h1 className="text-[29px] leading-tight font-semibold text-vinho">
             Prosperando de
