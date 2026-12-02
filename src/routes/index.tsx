@@ -121,7 +121,10 @@ function Login() {
               <p className="mt-0.5 text-lg tracking-[0.25em]">Corpo e Mente</p>
             </div>
           )}
-          <h1 className="mt-10 font-serif text-[30px] leading-tight font-semibold text-vinho">
+          <p className="mt-10 font-serif text-xl" style={{ color: "#5A5230" }}>
+            Projeto
+          </p>
+          <h1 className="font-serif text-[30px] leading-tight font-semibold text-vinho">
             Prosperando de
             <br />
             Dentro para Fora
