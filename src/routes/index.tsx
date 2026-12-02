@@ -109,28 +109,27 @@ function Login() {
           <img
             src="/imagens/semana/logo-maestria-emblema.png"
             alt="Maestria Corpo e Mente"
-            className="mx-auto h-36 w-auto object-contain"
+            className="mx-auto -mb-1 h-[140px] w-auto object-contain"
           />
-          {MARCA_ENTRADA === "uma-linha" ? (
-            <p className="mt-3 text-lg font-semibold tracking-[0.25em] text-oliva uppercase">
-              Maestria Corpo e Mente
-            </p>
-          ) : (
-            <div className="mt-3 font-semibold text-oliva uppercase">
-              <p className="text-3xl tracking-[0.3em]">Maestria</p>
-              <p className="mt-0.5 text-lg tracking-[0.25em]">Corpo e Mente</p>
-            </div>
-          )}
-          <p className="mt-10 font-serif text-xl" style={{ color: "#5A5230" }}>
+          <div
+            className="text-[21px] leading-[1.3] font-bold tracking-[0.24em] uppercase"
+            style={{ color: "#5A5230" }}
+          >
+            <p>Maestria</p>
+            <p>Corpo e Mente</p>
+          </div>
+          <p className="mt-10 text-[19px] font-semibold" style={{ color: "#5A5230" }}>
             Projeto
           </p>
-          <h1 className="font-serif text-[30px] leading-tight font-semibold text-vinho">
+          <h1 className="text-[29px] leading-tight font-semibold text-vinho">
             Prosperando de
             <br />
             Dentro para Fora
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Um espaço de presença, cuidado e escuta.
+          <p className="mt-2 text-sm leading-snug" style={{ color: "#5A5230" }}>
+            Um espaço para desenvolver
+            <br />
+            presença, cuidado e escuta.
           </p>
         </div>
 
@@ -205,6 +204,3 @@ function Login() {
     </main>
   );
 }
-
-/** Como aparece a marca na tela de entrada: numa linha só ou em duas. */
-const MARCA_ENTRADA: "uma-linha" | "duas-linhas" = "duas-linhas";
