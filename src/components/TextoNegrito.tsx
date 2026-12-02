@@ -1,3 +1,5 @@
+import type React from "react";
+
 /** Mostra o texto com os trechos entre **asteriscos** em negrito. */
 export function TextoNegrito({ texto }: { texto: string }) {
   return (
@@ -27,6 +29,26 @@ export function IconePasso({ src }: { src: string }) {
       className="h-11 w-11 shrink-0 rounded-full border border-dourado/60 bg-marfim2 object-cover"
       loading="lazy"
     />
+  );
+}
+
+/**
+ * Passo com ícone grande "na frente da caixa" (formato aprovado pela Silvana no protótipo):
+ * o círculo colorido fica à esquerda e a caixa do texto começa por trás dele.
+ */
+export function PassoComIcone({ icone, children }: { icone: string; children: React.ReactNode }) {
+  return (
+    <li className="relative flex min-h-[84px] items-center">
+      <img
+        src={icone}
+        alt=""
+        loading="lazy"
+        className="absolute left-0 top-1/2 z-10 h-[78px] w-[78px] -translate-y-1/2 rounded-full drop-shadow-sm"
+      />
+      <div className="ml-[39px] flex min-h-[74px] flex-1 items-center rounded-2xl border border-[#C6B3A2] bg-card py-3 pl-[50px] pr-4 text-lg leading-snug">
+        <div className="w-full whitespace-pre-line">{children}</div>
+      </div>
+    </li>
   );
 }
 

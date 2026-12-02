@@ -4,7 +4,8 @@ import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { FraseComDestaque } from "@/components/TextoExercicio";
-import { Etapas, IconePasso, TextoNegrito } from "@/components/TextoNegrito";
+import { CartoesIcones, temIcones } from "@/components/CartoesRegistro";
+import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
   guardarGratidao,
@@ -255,7 +256,26 @@ function ExercicioPage() {
                     </label>
                   ))}
 
+                {p.tipo === "checkbox" && p.opcoes && temIcones(p.opcoes) && (
+                  <CartoesIcones
+                    opcoes={p.opcoes}
+                    marcadas={(respostas[p.id] as string[]) ?? []}
+                    alternar={(op) =>
+                      setRespostas((r) => {
+                        const atual = (r[p.id] as string[]) ?? [];
+                        return {
+                          ...r,
+                          [p.id]: atual.includes(op)
+                            ? atual.filter((v) => v !== op)
+                            : [...atual, op],
+                        };
+                      })
+                    }
+                  />
+                )}
+
                 {p.tipo === "checkbox" &&
+                  !(p.opcoes && temIcones(p.opcoes)) &&
                   p.opcoes?.map((op) => {
                     const atual = (respostas[p.id] as string[]) ?? [];
                     return (
@@ -358,21 +378,23 @@ function ExercicioPage() {
 function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | undefined }) {
   return (
     <ul className="mt-6 space-y-3">
-      {itens.map((item, i) => (
-        <li
-          key={i}
-          className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
-        >
-          {icones?.[i] ? (
-            <IconePasso src={icones[i]} />
-          ) : (
-            <Circle size={18} className="shrink-0 text-dourado" />
-          )}
-          <span className="text-lg leading-snug whitespace-pre-line">
+      {itens.map((item, i) =>
+        icones?.[i] ? (
+          <PassoComIcone key={i} icone={icones[i]}>
             <TextoNegrito texto={item} />
-          </span>
-        </li>
-      ))}
+          </PassoComIcone>
+        ) : (
+          <li
+            key={i}
+            className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
+          >
+            <Circle size={18} className="shrink-0 text-dourado" />
+            <span className="text-lg leading-snug whitespace-pre-line">
+              <TextoNegrito texto={item} />
+            </span>
+          </li>
+        ),
+      )}
     </ul>
   );
 }

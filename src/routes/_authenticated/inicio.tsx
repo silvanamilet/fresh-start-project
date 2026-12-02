@@ -110,7 +110,9 @@ function Inicio() {
 
   // "Hoje" = o último dia já liberado.
   const todas = SEMANAS_PROSPERANDO.flatMap((s) => s.praticas);
-  const hoje = [...todas].reverse().find((p) => liberada(p)) ?? todas[0]!;
+  // "Hoje" segue o calendário do curso (no modo de teste, antes do início, é o dia 1).
+  const hoje =
+    [...todas].reverse().find((p) => diaLiberado(posicaoNoCurso(p), INICIO_CURSO)) ?? todas[0]!;
   const posHoje = posicaoNoCurso(hoje);
   const semanaAtual = hoje.semana;
   const numeroSemana = semanaEscolhida ?? semanaAtual;
@@ -146,7 +148,11 @@ function Inicio() {
           {Array.from({ length: TOTAL_SEMANAS }, (_, i) => {
             const n = i + 1;
             const temConteudo = SEMANAS_PROSPERANDO.some((s) => s.numero === n);
-            const pode = temConteudo && n <= semanaAtual;
+            const pode =
+              temConteudo &&
+              SEMANAS_PROSPERANDO.some(
+                (s) => s.numero === n && s.praticas.some((p) => liberada(p)),
+              );
             const atual = n === numeroSemana;
             return (
               <button
@@ -214,25 +220,21 @@ function Inicio() {
                 <TextoNegrito texto={semana.cartao_fechamento} />
               </p>
             )}
+            <ConviteDaSemana texto={semana.convite} />
           </section>
 
-          <section className="mt-6 flex items-center gap-4">
-            <img
-              src="/imagens/semana/espiral.png"
-              alt=""
-              className="h-16 w-16 shrink-0 rounded-full object-cover"
-            />
-            <p className="whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
-              {semana.convite}
-            </p>
-          </section>
-
-          <section className="mt-5 rounded-2xl border border-dourado bg-marfim2 px-5 py-5 text-center">
-            <p className="text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
+          <section className="relative mt-5 overflow-hidden rounded-2xl bg-vinho px-6 pt-5 pb-6 text-center shadow-suave">
+            <span
+              aria-hidden
+              className="absolute top-0 left-3 font-serif text-7xl leading-none text-dourado/80"
+            >
+              “
+            </span>
+            <p className="text-sm font-semibold tracking-[0.2em] text-dourado uppercase">
               Frase da semana
             </p>
-            <p className="mt-3 text-lg leading-relaxed font-semibold text-vinho italic">
-              “{semana.frase_semana}”
+            <p className="mt-3 text-lg leading-relaxed font-semibold text-white italic">
+              {semana.frase_semana}
             </p>
           </section>
 
@@ -358,6 +360,27 @@ function CartaoTarefa({
   ) : (
     <div className={classe} aria-disabled="true">
       {conteudo}
+    </div>
+  );
+}
+
+/** Convite da semana numa faixa ocre dentro do cartão: a palavra-chave em destaque e a frase embaixo. */
+function ConviteDaSemana({ texto }: { texto: string }) {
+  const [primeira, ...resto] = texto.split("\n");
+  const m = /o convite é\s+([^.]+)\./i.exec(primeira ?? "");
+  const palavra = m?.[1] ? m[1].charAt(0).toUpperCase() + m[1].slice(1) + "." : null;
+  const depois = palavra ? resto.join("\n") : texto;
+  return (
+    <div className="mt-5 rounded-2xl bg-ocre/15 px-5 py-4 text-center">
+      <p className="text-xs font-semibold tracking-[0.2em] text-ocre uppercase">
+        O convite da semana
+      </p>
+      {palavra && <p className="mt-1 font-serif text-3xl font-semibold text-vinho">{palavra}</p>}
+      {depois && (
+        <p className="mt-1 whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+          {depois}
+        </p>
+      )}
     </div>
   );
 }
