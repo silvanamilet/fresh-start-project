@@ -7,12 +7,12 @@ import { formatarDataHora } from "@/lib/programa";
 export const Route = createFileRoute("/_authenticated/terapeuta/")({
   head: () => ({
     meta: [
-      { title: "Painel da terapeuta | Harmonizando Corpo e Mente" },
+      { title: "Painel da terapeuta | Prosperando de Dentro para Fora" },
       {
         name: "description",
-        content: "Acompanhe os registros das participantes do programa Harmonizando Corpo e Mente.",
+        content: "Acompanhe os registros das participantes do programa Prosperando de Dentro para Fora.",
       },
-      { property: "og:title", content: "Painel da terapeuta | Harmonizando Corpo e Mente" },
+      { property: "og:title", content: "Painel da terapeuta | Prosperando de Dentro para Fora" },
       { property: "og:description", content: "Acompanhamento dos registros das participantes." },
     ],
   }),

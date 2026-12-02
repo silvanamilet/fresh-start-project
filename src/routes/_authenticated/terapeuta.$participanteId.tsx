@@ -8,7 +8,7 @@ import { PRATICAS_PROSPERANDO, SEMANAS_PROSPERANDO } from "@/lib/conteudo-prospe
 export const Route = createFileRoute("/_authenticated/terapeuta/$participanteId")({
   head: () => ({
     meta: [
-      { title: "Registros da participante | Harmonizando Corpo e Mente" },
+      { title: "Registros da participante | Prosperando de Dentro para Fora" },
       {
         name: "description",
         content: "Veja todos os registros de uma participante, do mais recente ao mais antigo.",

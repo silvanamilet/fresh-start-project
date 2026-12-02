@@ -6,16 +6,17 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Entrar | Harmonizando Corpo e Mente" },
+      { title: "Entrar | Prosperando de Dentro para Fora" },
       {
         name: "description",
         content:
-          "Acesse a plataforma Harmonizando Corpo e Mente para praticar presença e registrar suas experiências.",
+          "Acesse o aplicativo Prosperando de Dentro para Fora, da Maestria Corpo e Mente, para praticar presença e registrar suas experiências.",
       },
-      { property: "og:title", content: "Entrar | Harmonizando Corpo e Mente" },
+      { property: "og:title", content: "Entrar | Prosperando de Dentro para Fora" },
       {
         property: "og:description",
-        content: "Acesse a plataforma Harmonizando Corpo e Mente para praticar presença e registrar suas experiências.",
+        content:
+          "Acesse o aplicativo Prosperando de Dentro para Fora, da Maestria Corpo e Mente, para praticar presença e registrar suas experiências.",
       },
     ],
   }),
@@ -106,18 +107,29 @@ function Login() {
       <div className="fade-in-up w-full max-w-sm">
         <div className="mb-8 text-center">
           <img
-            src="/logo-silvana.png"
-            alt="Silvana Milet"
-            className="mx-auto mb-4 w-[246px] object-contain"
+            src="/imagens/semana/logo-maestria-emblema.png"
+            alt="Maestria Corpo e Mente"
+            className="mx-auto -mb-1 h-[140px] w-auto object-contain"
           />
-          <p className="font-serif text-[24px] tracking-wide font-semibold" style={{ color: "#5A5230" }}>
+          <div
+            className="text-[21px] leading-[1.3] font-bold tracking-[0.24em] uppercase"
+            style={{ color: "#5A5230" }}
+          >
+            <p>Maestria</p>
+            <p>Corpo e Mente</p>
+          </div>
+          <p className="mt-10 text-[19px] font-semibold" style={{ color: "#5A5230" }}>
             Projeto
           </p>
-          <h1 className="font-serif text-[28px] leading-tight text-vinho font-semibold">
-            Harmonizando Corpo e Mente
+          <h1 className="text-[29px] leading-tight font-semibold text-vinho">
+            Prosperando de
+            <br />
+            Dentro para Fora
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Um espaço de presença, cuidado e escuta.
+          <p className="mt-2 text-sm leading-snug" style={{ color: "#5A5230" }}>
+            Um espaço para desenvolver
+            <br />
+            presença, cuidado e escuta.
           </p>
         </div>
 
