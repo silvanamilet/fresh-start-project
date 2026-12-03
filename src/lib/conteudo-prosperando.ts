@@ -118,6 +118,8 @@ export type SemanaProsperando = {
   convite: string;
   /** Frase da semana (fechamento da aula) */
   frase_semana: string;
+  /** Autor da frase da semana, quando houver (aparece embaixo da frase). */
+  autor_frase?: string;
   /** Tarefa de Prosperidade (Construindo Prosperidade), liberada na quinta */
   tarefa: TarefaProsperando;
   /** Tarefa de Reforço (Maestria), liberada na terça */
@@ -161,10 +163,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Grande parte do que fazemos no dia acontece no **piloto automático**. Quem conduz o piloto automático é a mente inconsciente: ela guarda os nossos hábitos, crenças e reações, e age sem que a gente perceba.",
     mentes: true,
     cartao_fechamento:
-      "Quando percebo o **piloto automático**, posso assumir a direção da minha vida.",
-    convite: "Nesta semana, o convite é perceber.\nCada vez que percebo,\njá estou presente.",
+      "Quando **percebo** o piloto automático, posso **assumir a direção da minha vida.**",
+    convite: "Nesta semana, o convite é perceber.\nToda vez que percebo,\njá estou presente.",
     frase_semana:
       "Quem aprende a permanecer\npresente diante de si mesmo,\ncomeça a recuperar a confiança\npara conduzir a própria vida.",
+    autor_frase: "Ralph Waldo",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000190",
       semana: 1,

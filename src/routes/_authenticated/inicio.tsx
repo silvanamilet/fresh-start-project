@@ -124,25 +124,28 @@ function Inicio() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
       <header className="fade-in-up">
-        <div className="flex items-center gap-4">
-          <img src="/imagens/semana/logo-maestria-emblema.png" alt="" className="h-28 w-auto" />
-          <div className="text-center font-semibold text-oliva">
-            <p className="text-2xl tracking-[0.3em]">MAESTRIA</p>
-            <p className="mt-0.5 text-base tracking-[0.25em]">CORPO E MENTE</p>
-          </div>
-        </div>
-        <p className="mt-2 font-serif text-2xl text-ocre">Prosperando de Dentro para Fora</p>
-        <p className="mt-6 text-lg">{saudacao()},</p>
+        <img
+          src="/imagens/semana/logo-maestria-completo.png"
+          alt="Maestria Corpo e Mente"
+          className="h-[100px] w-auto"
+        />
+        <p className="mt-3 text-[13px] text-oliva">Projeto</p>
+        <p className="text-[21px] leading-tight font-semibold text-vinho">
+          Prosperando de
+          <br />
+          Dentro para Fora
+        </p>
+        <p className="mt-4 text-[15px]">{saudacao()},</p>
         <h1 className="font-serif text-3xl font-semibold text-ocre">
           {nome ? `${nome}!` : "boas-vindas!"}
         </h1>
       </header>
 
       <section className="mt-4">
-        <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+        <p className="text-[11px] font-bold tracking-wider text-oliva uppercase">
           Meu caminho · Semana {numeroSemana} de {TOTAL_SEMANAS}
         </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap gap-[7px]">
           {Array.from({ length: TOTAL_SEMANAS }, (_, i) => {
             const n = i + 1;
             const temConteudo = SEMANAS_PROSPERANDO.some((s) => s.numero === n);
@@ -159,7 +162,7 @@ function Inicio() {
                 disabled={!pode}
                 onClick={() => setSemanaEscolhida(n)}
                 aria-label={`Semana ${n}`}
-                className={`h-5 w-5 rounded-full border ${
+                className={`h-4 w-4 rounded-full border ${
                   atual
                     ? "border-ocre bg-ocre"
                     : pode
@@ -176,65 +179,31 @@ function Inicio() {
         <div className="mt-6 h-48 rounded-3xl bg-white/60" />
       ) : (
         <>
-          <section className="fade-in-up mt-5 rounded-3xl border border-dourado bg-card p-5 shadow-suave">
-            <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
-              Semana {semana.numero}
-            </p>
-            <h2 className="mt-1 text-2xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
-            <p className="mt-3 text-lg leading-relaxed">
+          <ConviteDaSemana texto={semana.convite} numero={semana.numero} />
+
+          <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
+            <h2 className="text-lg leading-snug font-semibold text-vinho">{semana.titulo}</h2>
+            <p className="mt-3 text-[13.5px] leading-relaxed">
               <TextoNegrito texto={semana.cartao_texto} />
             </p>
-            {semana.mentes && VISUAL_SEMANA1 === "carros" && <CarrosQuemConduz />}
-            {semana.mentes && VISUAL_SEMANA1 === "mentes" && (
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                {[
-                  {
-                    img: "/imagens/semana/mente-inconsciente.png",
-                    nome: "Mente inconsciente",
-                    texto: "conduz o piloto automático",
-                    cor: "text-vinho",
-                    borda: "border-t-vinho",
-                  },
-                  {
-                    img: "/imagens/semana/mente-consciente.png",
-                    nome: "Mente consciente",
-                    texto: "percebe, escolhe e decide",
-                    cor: "text-verde",
-                    borda: "border-t-verde",
-                  },
-                ].map((m) => (
-                  <div
-                    key={m.nome}
-                    className={`rounded-2xl border border-t-4 border-[#C6B3A2] ${m.borda} bg-marfim2 p-3 text-center`}
-                  >
-                    <img src={m.img} alt="" className="mx-auto h-24 w-24 rounded-full" />
-                    <p className={`mt-1 text-base font-semibold ${m.cor}`}>{m.nome}</p>
-                    <p className="text-sm leading-snug text-muted-foreground">{m.texto}</p>
-                  </div>
-                ))}
-              </div>
-            )}
+            {semana.mentes && <CarrosQuemConduz />}
             {semana.cartao_fechamento && (
-              <p className="mt-4 text-lg leading-relaxed">
+              <p className="mt-5 text-[14px] leading-relaxed">
                 <TextoNegrito texto={semana.cartao_fechamento} />
               </p>
             )}
-            <ConviteDaSemana texto={semana.convite} />
           </section>
 
-          <section className="relative mt-5 overflow-hidden rounded-2xl bg-vinho px-6 pt-5 pb-6 text-center shadow-suave">
-            <span
-              aria-hidden
-              className="absolute top-0 left-3 font-serif text-7xl leading-none text-dourado/80"
-            >
-              “
-            </span>
-            <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-sm font-bold tracking-[0.2em] text-vinho uppercase">
+          <section className="mt-5 rounded-3xl border-2 border-[#7A2E2E] bg-[#385623] px-5 pt-5 pb-5 text-center shadow-suave">
+            <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-[11px] font-bold tracking-[0.2em] text-vinho uppercase">
               Frase da semana
             </p>
-            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed font-semibold text-white italic">
+            <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed font-semibold text-white italic">
               {semana.frase_semana}
             </p>
+            {semana.autor_frase && (
+              <p className="mt-2 text-[13px] text-[#F3D9A4]">{semana.autor_frase}</p>
+            )}
           </section>
 
           <h2 className="mt-8 mb-3 text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
@@ -364,29 +333,28 @@ function CartaoTarefa({
   );
 }
 
-/** Convite da semana numa faixa ocre dentro do cartão: a palavra-chave em destaque e a frase embaixo. */
-function ConviteDaSemana({ texto }: { texto: string }) {
+/** Convite da semana num cartão branco com borda dourada: "Na Semana N, o convite é", a palavra em destaque e a frase. */
+function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
   const [primeira, ...resto] = texto.split("\n");
   const m = /o convite é\s+([^.]+)\./i.exec(primeira ?? "");
   const palavra = m?.[1] ? m[1].charAt(0).toUpperCase() + m[1].slice(1) + "." : null;
   const depois = palavra ? resto.join("\n") : texto;
   return (
-    <div className="mt-5 rounded-2xl bg-ocre/15 px-5 py-4 text-center">
-      <p className="text-xs font-semibold tracking-[0.2em] text-ocre uppercase">
-        O convite da semana
-      </p>
-      {palavra && <p className="mt-1 font-serif text-3xl font-semibold text-vinho">{palavra}</p>}
+    <section className="fade-in-up mt-5 rounded-3xl border border-dourado bg-card px-5 py-5 text-center shadow-suave">
+      {palavra && (
+        <>
+          <p className="text-[13px] font-semibold text-oliva">Na Semana {numero}, o convite é</p>
+          <p className="text-[32px] leading-tight font-semibold text-vinho">{palavra}</p>
+        </>
+      )}
       {depois && (
-        <p className="mt-1 whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+        <p className="mt-1 whitespace-pre-line text-base leading-snug font-semibold text-oliva">
           {depois}
         </p>
       )}
-    </div>
+    </section>
   );
 }
-
-/** Qual imagem aparece no cartão da Semana 1: os dois carros ou as duas mentes. */
-const VISUAL_SEMANA1: "carros" | "mentes" = "carros";
 
 /** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
 function CarrosQuemConduz() {
@@ -396,25 +364,25 @@ function CarrosQuemConduz() {
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "Piloto automático",
-          legenda: "Algo me conduz",
+          legenda: "Sou conduzida",
           cor: "text-vinho",
-          borda: "border-t-vinho",
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
           titulo: "Presença",
           legenda: "Eu conduzo",
           cor: "text-verde",
-          borda: "border-t-verde",
         },
       ].map((c) => (
         <div
           key={c.titulo}
-          className={`rounded-2xl border border-t-4 border-[#C6B3A2] ${c.borda} bg-marfim2 p-3 text-center`}
+          className="flex flex-col items-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 pt-3 pb-4"
         >
-          <img src={c.img} alt="" className="mx-auto w-full max-w-[150px] rounded-full" />
-          <p className={`mt-2 text-base font-semibold ${c.cor}`}>{c.titulo}</p>
-          <p className="text-base leading-snug font-semibold text-foreground">{c.legenda}</p>
+          <img src={c.img} alt="" className="w-full max-w-[140px] rounded-full" />
+          <div className="mt-2 flex min-h-[48px] flex-col justify-center text-[14px] leading-snug font-semibold">
+            <p className={c.cor}>{c.titulo}</p>
+            <p className="text-foreground">{c.legenda}</p>
+          </div>
         </div>
       ))}
     </div>
