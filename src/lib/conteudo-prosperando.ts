@@ -616,9 +616,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Nesta semana, a bolinha da presença me acompanha. Ela é a minha consciência desperta: me mostra quando estou no piloto automático e quando estou presente.",
     cartao_texto:
       "Nesta semana, a bolinha da presença me acompanha. Ela é a minha **consciência desperta**: me mostra quando estou no piloto automático e quando estou presente.",
-    convite: "Nesta semana, o convite é observar.\nCada vez que me observo, já estou presente.",
+    convite: "Nesta semana, o convite é observar.\nCada vez que me observo,\njá estou presente.",
     frase_semana:
-      "Enquanto não percebemos quem está segurando o volante, continuamos acreditando que estamos escolhendo o caminho.",
+      "Enquanto não percebemos\nquem está segurando o volante,\ncontinuamos acreditando\nque estamos escolhendo o caminho.",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000290",
       semana: 2,
