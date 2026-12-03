@@ -118,6 +118,8 @@ export type SemanaProsperando = {
   convite: string;
   /** Frase da semana (fechamento da aula) */
   frase_semana: string;
+  /** Autor da frase da semana, quando houver (aparece embaixo da frase). */
+  autor_frase?: string;
   /** Tarefa de Prosperidade (Construindo Prosperidade), liberada na quinta */
   tarefa: TarefaProsperando;
   /** Tarefa de Reforço (Maestria), liberada na terça */
@@ -161,10 +163,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Grande parte do que fazemos no dia acontece no **piloto automático**. Quem conduz o piloto automático é a mente inconsciente: ela guarda os nossos hábitos, crenças e reações, e age sem que a gente perceba.",
     mentes: true,
     cartao_fechamento:
-      "Quando percebo o **piloto automático**, posso assumir a direção da minha vida.",
-    convite: "Nesta semana, o convite é perceber.\nCada vez que percebo,\njá estou presente.",
+      "Quando **percebo** o piloto automático, posso **assumir a direção da minha vida.**",
+    convite: "Nesta semana, o convite é perceber.\nToda vez que percebo,\njá estou presente.",
     frase_semana:
       "Quem aprende a permanecer\npresente diante de si mesmo,\ncomeça a recuperar a confiança\npara conduzir a própria vida.",
+    autor_frase: "Ralph Waldo",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000190",
       semana: 1,
@@ -1130,6 +1133,34 @@ export const INICIO_CURSO = "2026-12-03T00:00:00-03:00";
 /** Antes do início do curso, tudo fica aberto (modo de teste). */
 export function emModoTeste(agora = new Date()) {
   return agora < new Date(INICIO_CURSO);
+}
+
+/**
+ * Dias de prática na semana do curso: Quinta (dia 1), Sexta (2), Segunda (3), Terça (4), Quarta (5).
+ * Quantos dias depois da quinta-feira de início de cada semana cada um cai.
+ */
+const DIAS_APOS_QUINTA: Record<number, number> = { 1: 0, 2: 1, 3: 4, 4: 5, 5: 6 };
+
+/** Data (AAAA-MM-DD, horário de Brasília) em que a prática ou tarefa é liberada. */
+export function dataDaPratica(p: { semana: number; dia: number }) {
+  const d = new Date(`${INICIO_CURSO.slice(0, 10)}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + (p.semana - 1) * 7 + (DIAS_APOS_QUINTA[p.dia] ?? 0));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Data de hoje no horário de Brasília, seja qual for o fuso configurado no celular. */
+export function hojeNoBrasil(agora = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(agora);
+}
+
+/** A prática já pode ser feita? Segue o calendário real (sem sábado e domingo) e o horário de Brasília. */
+export function praticaLiberada(p: { semana: number; dia: number }, agora = new Date()) {
+  return hojeNoBrasil(agora) >= dataDaPratica(p);
 }
 
 export function posicaoNoCurso(p: { semana: number; dia: number }) {
