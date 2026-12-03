@@ -342,11 +342,19 @@ function ExercicioPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-verde text-white">
             <Check size={28} />
           </div>
-          <h1 className="font-serif text-3xl leading-snug text-vinho">
-            {nome ? `Obrigada, ${nome}.` : "Prática concluída."}
+          <h1 className="font-serif text-2xl leading-snug text-vinho">
+            {nome ? (
+              <>
+                Obrigada,
+                <br />
+                {nomeCurto(nome)}.
+              </>
+            ) : (
+              "Prática concluída."
+            )}
           </h1>
           <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
-            {ex.mensagem_final}
+            <TextoNegrito texto={ex.mensagem_final ?? ""} />
           </p>
           {ex.perola && (
             <div className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
@@ -368,13 +376,19 @@ function ExercicioPage() {
               onChange={(e) => setGratidao(e.target.value)}
               className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
             />
-            <p className="mt-2 text-sm text-muted-foreground">
-              A gratidão fica guardada só no meu celular.
-            </p>
           </div>
           <button
             onClick={() => {
               guardarGratidao(ex.id, gratidao);
+              if (gratidao.trim())
+                void supabase.auth.getUser().then(({ data }) => {
+                  if (data.user)
+                    void supabase.from("registros").insert({
+                      usuario_id: data.user.id,
+                      exercicio_id: ex.id,
+                      respostas: { gratidao: gratidao.trim() },
+                    });
+                });
               void navigate({ to: "/inicio" });
             }}
             className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
@@ -409,4 +423,14 @@ function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | u
       )}
     </ul>
   );
+}
+
+/** Primeiro e segundo nome, com só a primeira letra maiúscula. */
+function nomeCurto(nome: string) {
+  return nome
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+    .join(" ");
 }

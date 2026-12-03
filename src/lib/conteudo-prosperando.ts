@@ -251,9 +251,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           opcoes: [
             "Isso eu já sabia",
             "Isso é óbvio",
-            "Não percebi nenhum",
             "Isso é simples",
             "Sou assim mesmo",
+            "Não percebi nenhum",
           ],
         },
         {
@@ -282,7 +282,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s1-d1", 6),
         midia_pendente: "O áudio de orientação será colocado aqui.",
         subtitulo:
-          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É **o piloto automático cuidando da gente**.",
+          "Escovar os dentes é algo que fazemos todos os dias sem pensar. **É o piloto automático cuidando da gente.**",
         descricao_tela1:
           "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
         nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
@@ -331,7 +331,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.",
+          "**Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.**",
         perola: "Perceber é o primeiro gesto de liberdade.",
         audio_url: null,
         video_url: null,
@@ -419,7 +419,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         nota_tela1: "Se puder, use fone de ouvido.",
         titulo_tela2: "Preparando o corpo para meditar",
         aviso_pratica:
-          "Para quem está começando, meditar numa cadeira, com os pés no chão, ajuda a manter a atenção.",
+          "Para quem está começando a meditar, recomendamos fazer sentada numa cadeira com os pés no chão.",
         itens_tela2: [
           "Escolha um lugar com luz suave.",
           "E com pouco barulho.",
@@ -428,7 +428,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Apoie a sola dos pés no chão.",
           "Coluna ereta e ombros relaxados.",
           "Apoie as mãos sobre as coxas, palmas para cima ou para baixo.",
-          "Olhos abertos, olhando suavemente para a frente ou, se preferir, feche os olhos.",
+          "Olhos abertos, olhando suavemente para a frente. Os olhos abertos ajudam a mente a ficar atenta.",
           "Respire fundo 3 vezes. Depois, observe o ar entrar e sair, sem forçar.",
         ],
         destaque_tela2: null,
@@ -506,7 +506,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático.\nVolte sua atenção para os pés: calcanhar, planta, dedos.",
+          "Se percebeu que está pensando em outra coisa, tudo bem, é normal.\nVolte sua atenção para os pés e perceba o contato dos pés no chão.",
         perguntas: [
           {
             id: "como_foi",
@@ -536,7 +536,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
+          "Quantos caminhos já fiz sem estar presente? Hoje senti o chão e os meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
         perola:
           "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
         audio_url: null,

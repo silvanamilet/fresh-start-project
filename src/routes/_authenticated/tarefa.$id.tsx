@@ -278,7 +278,6 @@ function TarefaPage() {
 
   const registrar = async () => {
     setSalvando(true);
-    // As respostas ficam só no celular; para o banco vai apenas o "Fiz".
     guardarRespostasTarefa(t.id, respostas);
     marcarConcluidaNoCelular(t.id);
     setVezes(somarVez(t.id));
@@ -291,7 +290,9 @@ function TarefaPage() {
           respostas: {
             tarefa: "Fiz",
             ...Object.fromEntries(
-              Object.entries(respostas).filter(([k, v]) => k.startsWith("aval_") && v),
+              Object.entries(respostas).filter(
+                ([, v]) => v !== "" && v !== undefined && !(Array.isArray(v) && v.length === 0),
+              ),
             ),
           },
         });
@@ -393,7 +394,12 @@ function TarefaPage() {
             ))}
             {t.repito && (
               <div className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3">
-                <IconePasso src="/icones/app/digo-bolinha.png" />
+                <IconePasso
+                  src={
+                    t.passos.find((p) => p.texto.startsWith("Digo para mim"))?.icone ??
+                    "/icones/app/digo-bolinha.png"
+                  }
+                />
                 <p className="text-lg leading-snug">
                   Repito para mim:
                   <span className="block font-semibold text-vinho">{t.repito}</span>
@@ -421,9 +427,6 @@ function TarefaPage() {
             >
               Registrar
             </button>
-            <p className="text-center text-sm text-muted-foreground">
-              As respostas ficam guardadas só no meu celular.
-            </p>
           </div>
         </section>
       )}
@@ -434,7 +437,7 @@ function TarefaPage() {
             <Check size={28} />
           </div>
           <h1 className="font-serif text-3xl leading-snug text-vinho">Tarefa feita. Que bom!</h1>
-          <p className="mt-3 text-lg">{t.titulo}</p>
+          <p className="mt-4 text-2xl font-bold leading-snug text-vinho">{t.titulo}</p>
           {t.quando?.includes("domingo") && (
             <div className="mt-6 rounded-2xl border border-dourado bg-card p-5">
               <p className="text-lg">
