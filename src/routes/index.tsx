@@ -109,24 +109,24 @@ function Login() {
           <img
             src="/imagens/semana/logo-maestria-emblema.png"
             alt="Maestria Corpo e Mente"
-            className="mx-auto -mb-1 h-[140px] w-auto object-contain"
+            className="mx-auto -mb-2 h-[132px] w-auto object-contain"
           />
           <div
-            className="text-[21px] leading-[1.3] font-bold tracking-[0.24em] uppercase"
+            className="text-[20px] leading-[1.25] font-bold tracking-[0.25em] uppercase"
             style={{ color: "#5A5230" }}
           >
             <p>Maestria</p>
             <p>Corpo e Mente</p>
           </div>
-          <p className="mt-10 text-[19px] font-semibold" style={{ color: "#5A5230" }}>
+          <p className="mt-12 text-[18px] font-semibold" style={{ color: "#5A5230" }}>
             Projeto Piloto
           </p>
-          <h1 className="text-[29px] leading-tight font-semibold text-vinho">
+          <h1 className="text-[28px] leading-tight font-semibold text-vinho">
             Prosperando de
             <br />
             Dentro para Fora
           </h1>
-          <p className="mt-2 text-sm leading-snug" style={{ color: "#5A5230" }}>
+          <p className="mt-1 text-[13px] leading-snug" style={{ color: "#5A5230" }}>
             Um espaço para desenvolver
             <br />
             presença, cuidado e escuta.
