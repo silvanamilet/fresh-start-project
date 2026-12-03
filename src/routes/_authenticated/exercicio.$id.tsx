@@ -222,7 +222,9 @@ function ExercicioPage() {
               </p>
             </div>
             <p className="mt-4 whitespace-pre-line text-center text-lg leading-relaxed text-oliva">
-              {ex.mente_viajou}
+              <TextoNegrito
+                texto={ex.mente_viajou.replace(/piloto automático/g, "**piloto automático**")}
+              />
             </p>
           </div>
           <button
