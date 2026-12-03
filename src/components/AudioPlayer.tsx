@@ -45,7 +45,7 @@ export function AudioPlayer({ src }: { src: string }) {
         type="button"
         onClick={toggle}
         aria-label={tocando ? "Pausar áudio" : "Tocar áudio"}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-vinho text-primary-foreground transition-transform active:scale-95"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-oliva text-primary-foreground transition-transform active:scale-95"
       >
         {tocando ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
       </button>

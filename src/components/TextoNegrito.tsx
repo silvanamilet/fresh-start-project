@@ -73,3 +73,30 @@ export function Etapas({ atual, nomes }: { atual: number; nomes: string[] }) {
     </div>
   );
 }
+
+const VERBOS_INICIAIS = [
+  "Perceba",
+  "Observe",
+  "Sinta",
+  "Note",
+  "Repare",
+  "Escute",
+  "Respire",
+  "Olhe",
+  "Imagine",
+  "Feche",
+];
+
+/** Deixa em semi-negrito o verbo que abre o passo (Perceba, Observe, Sinta...). */
+export function VerboInicial({ texto }: { texto: string }) {
+  const m = texto.match(/^(\S+?)([\s,:].*)$/s);
+  const verbo = m?.[1] ?? "";
+  const resto = m?.[2] ?? "";
+  if (!m || !VERBOS_INICIAIS.includes(verbo)) return <TextoNegrito texto={texto} />;
+  return (
+    <>
+      <span className="font-semibold">{verbo}</span>
+      <TextoNegrito texto={resto} />
+    </>
+  );
+}

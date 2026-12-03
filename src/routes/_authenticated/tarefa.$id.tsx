@@ -2,8 +2,15 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartoesIcones, temIcones } from "@/components/CartoesRegistro";
-import { Etapas, IconePasso, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
+import {
+  Etapas,
+  IconePasso,
+  PassoComIcone,
+  TextoNegrito,
+  VerboInicial,
+} from "@/components/TextoNegrito";
 import {
   buscarTarefa,
   guardarRespostasTarefa,
@@ -95,7 +102,7 @@ function Pergunta({
     return (
       <div className={cartao}>
         <p className="text-lg font-semibold leading-snug">{p.texto}</p>
-        <p className="mb-4 text-sm text-muted-foreground">Pode marcar mais de uma opção</p>
+        <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <Quadradinhos
           opcoes={p.opcoes}
           marcadas={marcadas}
@@ -248,6 +255,7 @@ function TarefaPage() {
   const t = buscarTarefa(id);
   const [tela, setTela] = useState(1);
   const [respostas, setRespostas] = useState<Respostas>({});
+  const [vezes, setVezes] = useState(() => vezesFeitas(id));
   const [salvando, setSalvando] = useState(false);
   const [depois, setDepois] = useState(false);
 
@@ -261,7 +269,7 @@ function TarefaPage() {
         <p className="text-base">Esta tarefa não foi encontrada.</p>
         <button
           onClick={() => navigate({ to: "/inicio" })}
-          className="mt-6 rounded-full bg-vinho px-6 py-3 font-semibold text-primary-foreground"
+          className="mt-6 rounded-full bg-oliva px-6 py-3 font-semibold text-primary-foreground"
         >
           Voltar para o início
         </button>
@@ -273,13 +281,19 @@ function TarefaPage() {
     // As respostas ficam só no celular; para o banco vai apenas o "Fiz".
     guardarRespostasTarefa(t.id, respostas);
     marcarConcluidaNoCelular(t.id);
+    setVezes(somarVez(t.id));
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (auth.user) {
         const { error } = await supabase.from("registros").insert({
           usuario_id: auth.user.id,
           exercicio_id: t.id,
-          respostas: { tarefa: "Fiz" },
+          respostas: {
+            tarefa: "Fiz",
+            ...Object.fromEntries(
+              Object.entries(respostas).filter(([k, v]) => k.startsWith("aval_") && v),
+            ),
+          },
         });
         if (error) console.warn("Tarefa não enviada ao banco:", error.message);
       }
@@ -321,7 +335,7 @@ function TarefaPage() {
               {t.quando}
             </p>
           )}
-          <p className="mt-4 text-lg leading-relaxed">
+          <p className="mt-8 text-lg leading-relaxed">
             <TextoNegrito texto={t.intro} />
           </p>
           <p className="mt-4 text-lg leading-relaxed">
@@ -332,7 +346,7 @@ function TarefaPage() {
             {t.passos.map((passo, i) => (
               <PassoComIcone key={i} icone={passo.icone}>
                 <div>
-                  {passo.texto}
+                  <VerboInicial texto={passo.texto} />
                   {passo.lista && (
                     <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
                       {passo.lista.map((l) => (
@@ -349,7 +363,7 @@ function TarefaPage() {
           </ul>
           <button
             onClick={() => setTela(2)}
-            className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Fiz a tarefa, agora vamos registrar
           </button>
@@ -396,10 +410,14 @@ function TarefaPage() {
                 <TextoNegrito texto={t.frase_final} />
               </p>
             )}
+            <AvaliacaoPiloto
+              valores={respostas}
+              mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
+            />
             <button
               onClick={() => void registrar()}
               disabled={salvando}
-              className="w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+              className="w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
               Registrar
             </button>
@@ -417,6 +435,33 @@ function TarefaPage() {
           </div>
           <h1 className="font-serif text-3xl leading-snug text-vinho">Tarefa feita. Que bom!</h1>
           <p className="mt-3 text-lg">{t.titulo}</p>
+          {t.quando?.includes("domingo") && (
+            <div className="mt-6 rounded-2xl border border-dourado bg-card p-5">
+              <p className="text-lg">
+                Nesta semana você já fez esta tarefa{" "}
+                <span className="font-semibold text-vinho">
+                  {vezes} {vezes === 1 ? "vez" : "vezes"}
+                </span>
+                .
+              </p>
+              <button
+                onClick={() => {
+                  setVezes(somarVez(t.id));
+                  void supabase.auth.getUser().then(({ data }) => {
+                    if (data.user)
+                      void supabase.from("registros").insert({
+                        usuario_id: data.user.id,
+                        exercicio_id: t.id,
+                        respostas: { repeticao: "Fiz de novo hoje" },
+                      });
+                  });
+                }}
+                className="mt-4 w-full rounded-full border-2 border-oliva bg-white px-6 py-3 text-lg font-semibold text-oliva transition active:scale-[0.98]"
+              >
+                Fiz de novo hoje
+              </button>
+            </div>
+          )}
           <button
             onClick={() => navigate({ to: "/inicio" })}
             className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"

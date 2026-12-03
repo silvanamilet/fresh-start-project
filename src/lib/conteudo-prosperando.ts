@@ -204,7 +204,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           id: "senti",
           tipo: "checkbox",
           texto: "O que eu senti ao agradecer?",
-          opcoes: ["Alegria", "Emoção", "Estranhamento", "Leveza", "Peso", "Nada em especial"],
+          opcoes: ["Alegria", "Emoção", "Incômodo", "Leveza", "Peso", "Nada em especial"],
         },
         { id: "agradeci", tipo: "texto", texto: "O que agradeci hoje?" },
         { id: "atencao", tipo: "texto", texto: "Percebi algo que chamou a minha atenção?" },
@@ -294,11 +294,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Perceba o cheiro e o sabor da pasta.",
           "Perceba o contato da escova com os dentes e a gengiva.",
           "Quais dentes você escova primeiro? Perceba os movimentos.",
-          "Observe os pensamentos que aparecem. Tudo bem!",
+          "Observe os pensamentos que aparecem. Tudo bem se eles chegarem. É normal!",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro lugar,\ntudo bem: é o piloto automático.\nAo perceber, você já está\ndesenvolvendo presença.\nVolte com calma para a escovação.",
+          "Se a mente foi para outro lugar, tudo bem: é o piloto automático.\nAo perceber, você já está desenvolvendo presença.\nVolte com calma para a escovação.",
         perguntas: [
           {
             id: "como_foi",
@@ -348,7 +348,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Brincadeira: Comer de olhos fechados",
         icones_tela2: icones("s1-d2", 5),
         subtitulo:
-          "Sexta é dia de leveza. Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
+          "**Sexta é dia de leveza.** Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
         descricao_tela1:
           "Hoje, a brincadeira é: comer de olhos fechados e descobrir os sabores com calma.",
         nota_tela1:
@@ -365,7 +365,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se der vontade de mastigar rápido\ne engolir, é o piloto automático.\nBrinque com essa vontade,\nmastigue devagar e volte\na atenção para o sabor.",
+          "Se der vontade de mastigar rápido e engolir, é o piloto automático.\nBrinque com essa vontade, mastigue devagar e volte a atenção para o sabor.",
         perguntas: [
           {
             id: "como_foi",
@@ -414,7 +414,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_meditacao: icones("s1-d3-m", 6),
         midia_pendente: "O áudio da meditação será colocado aqui. Se puder, use fone de ouvido.",
         subtitulo:
-          "Hoje a prática é a meditação. Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.\nMeditar é exercitar a presença, no momento presente.",
+          "**Hoje a prática é a meditação.** Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.\nMeditar é exercitar a presença, no momento presente.",
         descricao_tela1: "O convite é: escutar os sons e voltar para o agora.",
         nota_tela1: "Se puder, use fone de ouvido.",
         titulo_tela2: "Preparando o corpo para meditar",
@@ -433,7 +433,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para um pensamento,\ntudo bem.\nVolte para o som que\nlhe chama mais atenção.",
+          "Se a mente foi para um pensamento, tudo bem.\nVolte para o som que lhe chama mais atenção.",
         aviso_meditacao: "Leia as orientações antes de praticar. Depois, ouça o áudio.",
         itens_meditacao: [
           "Escute os sons ao redor, sem procurar nada.",
@@ -497,7 +497,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Caminhar sentindo os pés",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
-          "Fique de pé e sinta os pés apoiados no chão e respire profundamente.",
+          "Fique em pé e sinta os pés apoiados no chão e respire profundamente.",
           "Caminhe um pouco mais devagar, por cerca de 2 a 3 minutos.",
           "Sinta o calcanhar tocando o chão, depois a planta, depois os dedos.",
           "Perceba o peso do corpo passando de um pé para o outro.",
@@ -506,7 +506,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se percebeu que estava pensando\nem outra coisa, ótimo:\né o piloto automático.\nVolte sua atenção para os pés:\ncalcanhar, planta, dedos.",
+          "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático.\nVolte sua atenção para os pés: calcanhar, planta, dedos.",
         perguntas: [
           {
             id: "como_foi",
@@ -572,7 +572,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para o encontro\nde hoje à noite, tudo bem.\nVolte para o que você escuta,\nvê e sente agora,\nneste momento.",
+          "Se a mente foi para o encontro de hoje à noite, tudo bem.\nVolte para o que você escuta, vê e sente agora, neste momento.",
         perguntas: [
           {
             id: "como_foi",
@@ -790,7 +790,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "A bolinha “percebeu” sua mente\ndistraída, pensando em outras\ncoisas? Tudo bem.\nVolte a atenção para a água na pele.",
+          "A bolinha “percebeu” sua mente distraída, pensando em outras coisas?\nTudo bem.\nVolte a atenção para a água na pele.",
         perguntas: [
           {
             id: "como_foi",
@@ -837,7 +837,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s2-d2", 5),
         titulo: "Brincadeira: A bolinha narra o meu dia",
         subtitulo:
-          "Sexta é dia de leveza.\nHoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
+          "**Sexta é dia de leveza.**\nHoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
         descricao_tela1:
           "Hoje, a brincadeira é: olhar para a bolinha e narrar o que estou fazendo, como um locutor.",
         nota_tela1:
@@ -854,7 +854,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se esqueceu de narrar, tudo bem.\nA bolinha está esperando.\nNa próxima vez que olhar para ela,\ncomece de novo.",
+          "Se esqueceu de narrar, tudo bem.\nA bolinha está esperando.\nNa próxima vez que olhar para ela, comece de novo.",
         perguntas: [
           {
             id: "vezes",
@@ -904,7 +904,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Na semana passada, a âncora foram os sons. Hoje, a meditação é em movimento: os braços sobem e descem devagar, como asas, e eu me observo de fora, como um pássaro.",
         descricao_tela1: "O convite é: voar devagar e me observar, como o pássaro observador.",
         nota_tela1:
-          "Esta meditação é feita de pé. Escolha um lugar com espaço para abrir os braços.",
+          "Esta meditação é feita em pé. Escolha um lugar com espaço para abrir os braços.",
         titulo_tela2: "Preparando o corpo para meditar",
         aviso_pratica:
           "Esta meditação é feita em pé. Se você tem labirintite, mantenha os olhos abertos durante todo o tempo.",
@@ -927,7 +927,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Faça de 3 a 4 ciclos. Para evitar tontura, mantenha os olhos abertos. No último ciclo, feche os olhos.",
         ],
         mente_viajou:
-          "Se a mente foi para um pensamento,\ntudo bem. O pássaro percebeu.\nVolte para o movimento\ndos braços.",
+          "Se a mente foi para um pensamento, tudo bem.\nO pássaro percebeu.\nVolte para o movimento dos braços.",
         perguntas: [
           {
             id: "como_foi",
@@ -992,7 +992,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se esqueceu de parar para observar?\nTudo bem. Lembrar depois também\né a consciência despertando.\nFaça a pausa no próximo momento.",
+          "Se esqueceu de parar para observar?\nTudo bem.\nLembrar depois também é a consciência despertando.\nFaça a pausa no próximo momento.",
         perguntas: [
           {
             id: "pausas",
@@ -1050,7 +1050,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "A mente foi para o dia que vai\ncomeçar? Tudo bem,\na bolinha percebeu.\nVolte para a parte do corpo\nonde você parou.",
+          "A mente foi para o dia que vai começar?\nTudo bem, a bolinha percebeu.\nVolte para a parte do corpo onde você parou.",
         perguntas: [
           {
             id: "como_foi",
