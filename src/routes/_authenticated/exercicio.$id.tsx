@@ -219,7 +219,7 @@ function ExercicioPage() {
                 A mente viajou?
               </p>
             </div>
-            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-oliva">
+            <p className="mt-4 whitespace-pre-line text-center text-lg leading-relaxed text-oliva">
               {ex.mente_viajou}
             </p>
           </div>
