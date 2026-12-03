@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { FraseComDestaque } from "@/components/TextoExercicio";
 import { CartoesIcones, temIcones } from "@/components/CartoesRegistro";
+import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
@@ -64,7 +65,7 @@ function ExercicioPage() {
         <p className="text-base">Esta prática não foi encontrada.</p>
         <button
           onClick={() => navigate({ to: "/inicio" })}
-          className="mt-6 rounded-full bg-vinho px-6 py-3 font-semibold text-primary-foreground"
+          className="mt-6 rounded-full bg-oliva px-6 py-3 font-semibold text-primary-foreground"
         >
           Voltar para o início
         </button>
@@ -139,13 +140,13 @@ function ExercicioPage() {
             </p>
           )}
           {ex.nota_tela1 && (
-            <p className="mt-5 rounded-2xl bg-card px-4 py-3 text-center text-base leading-relaxed shadow-suave">
+            <p className="mt-5 rounded-2xl border border-vinho/40 bg-card px-4 py-3 text-center text-lg font-semibold leading-relaxed text-vinho shadow-suave">
               {ex.nota_tela1}
             </p>
           )}
           <button
             onClick={() => setTela(2)}
-            className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Começar
           </button>
@@ -207,22 +208,24 @@ function ExercicioPage() {
               {ex.midia_pendente ?? "O vídeo da meditação será colocado aqui."}
             </p>
           )}
-          <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5 text-center">
-            <img
-              src="/icones/app/mente-viajou.png"
-              alt=""
-              className="mx-auto h-28 w-28 rounded-full drop-shadow-sm"
-            />
-            <p className="mt-2 font-serif text-2xl font-semibold leading-snug text-vinho">
-              A mente viajou?
-            </p>
-            <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-oliva">
+          <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5">
+            <div className="flex items-center gap-3">
+              <img
+                src="/icones/app/mente-viajou.png"
+                alt=""
+                className="h-24 w-24 shrink-0 rounded-full drop-shadow-sm"
+              />
+              <p className="text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
+                A mente viajou?
+              </p>
+            </div>
+            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-oliva">
               {ex.mente_viajou}
             </p>
           </div>
           <button
             onClick={() => setTela(3)}
-            className="mt-8 w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Fiz a prática, agora vamos registrar
           </button>
@@ -312,12 +315,17 @@ function ExercicioPage() {
               </div>
             ))}
 
+            <AvaliacaoPiloto
+              valores={respostas}
+              mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
+            />
+
             {erro && <p className="text-base text-destructive">{erro}</p>}
 
             <button
               type="submit"
               disabled={salvando}
-              className="w-full rounded-full bg-vinho px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+              className="w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
               {"Registrar e ver a pérola do dia"}
             </button>
@@ -338,22 +346,20 @@ function ExercicioPage() {
           </p>
           {ex.perola && (
             <div className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
-              <p className="text-xs font-semibold tracking-widest text-oliva uppercase">
+              <p className="text-lg font-bold tracking-widest text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 whitespace-pre-line font-serif text-3xl leading-snug text-vinho italic text-center">
+              <p className="mt-3 whitespace-pre-line font-serif text-3xl font-bold leading-snug text-[#5E1F1F] italic text-center">
                 “{ex.perola}”
               </p>
             </div>
           )}
           <div className="mt-8 rounded-2xl bg-card p-5 text-left shadow-suave">
             <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
-            <p className="mb-4 text-base leading-snug text-muted-foreground">
-              {ex.gratidao} Escreva em até 2 linhas ou use o microfone do teclado.
-            </p>
+            <p className="mb-4 text-base leading-snug text-muted-foreground">{ex.gratidao}</p>
             <textarea
-              rows={4}
-              maxLength={200}
+              rows={5}
+              maxLength={1000}
               value={gratidao}
               onChange={(e) => setGratidao(e.target.value)}
               className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"

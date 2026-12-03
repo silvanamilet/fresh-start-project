@@ -183,7 +183,7 @@ function Login() {
           <button
             type="submit"
             disabled={carregando}
-            className="w-full rounded-full bg-vinho px-6 py-3.5 text-base font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+            className="w-full rounded-full bg-oliva px-6 py-3.5 text-base font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
           >
             {carregando ? "Aguarde..." : modo === "entrar" ? "Entrar" : "Criar conta"}
           </button>

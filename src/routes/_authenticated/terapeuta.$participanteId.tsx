@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ROTULOS_AVALIACAO } from "@/components/AvaliacaoPiloto";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -77,7 +78,9 @@ function DetalheParticipante() {
   );
 
   const rotuloPergunta = (ex: Exercicio | undefined, chave: string) =>
-    ex?.perguntas?.find((p: Pergunta) => p.id === chave)?.texto ?? chave;
+    ex?.perguntas?.find((p: Pergunta) => p.id === chave)?.texto ??
+    ROTULOS_AVALIACAO[chave] ??
+    chave;
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-2xl px-5 pb-16 pt-6">

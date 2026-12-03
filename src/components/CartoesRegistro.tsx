@@ -46,7 +46,7 @@ export const ICONE_REGISTRO: Record<string, string> = {
   "Sou assim mesmo": "/icones/registro/sou-assim-mesmo.png",
   Alegria: "/icones/registro/alegria.png",
   Emoção: "/icones/registro/emocao.png",
-  Estranhamento: "/icones/registro/estranhamento.png",
+  Incômodo: "/icones/registro/estranhamento.png",
   "Partes do corpo tensas": "/icones/registro/partes-do-corpo-tensas.png",
   "Que eu estava no piloto automático": "/icones/registro/que-eu-estava-no-piloto-automatico.png",
   "Que eu estava presente": "/icones/registro/que-eu-estava-presente.png",
