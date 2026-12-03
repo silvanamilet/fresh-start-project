@@ -96,6 +96,8 @@ export type TarefaProsperando = {
   repito?: string;
   /** Frase de encerramento, no fim do registro */
   frase_final?: string;
+  /** Ícone que aparece no quadro da frase final. */
+  icone_final?: string;
   /** Linha pequena abaixo de "Meu registro" */
   aviso_registro?: string;
   /** Frase de acolhimento, para tarefas que podem mexer com as emoções */
@@ -554,7 +556,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Percebendo o lugar onde estou",
         icones_tela2: icones("s1-d5", 7),
         subtitulo:
-          "Hoje é dia de encontro. Passamos pelos lugares quase sempre no piloto automático, sem ver o que está ao redor. Antes de sair de casa, para o encontro, a prática é parar e perceber onde estou.",
+          "Hoje é dia de encontro. Passamos pelos lugares quase sempre no **piloto automático**, sem ver o que está ao redor. Antes de sair de casa, para o encontro, a prática é parar e perceber onde estou.",
         descricao_tela1: "Hoje, o convite é: parar uns 3 minutos e perceber o lugar onde estou.",
         nota_tela1:
           "Pode ser na sala, no quarto ou em qualquer lugar da casa, antes de sair para o encontro.",
@@ -567,7 +569,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Preste atenção ao ar saindo e ao ar entrando pelo nariz.",
           "Perceba como estão apoiados: os pés, as pernas, as costas e as mãos.",
           "Perceba 3 coisas que você está vendo. Observe a **forma**, a **cor** e o **material**.",
-          "Depois, perceba 3 sons que você consegue perceber.",
+          "Depois, perceba 3 sons que você consegue ouvir.",
           "Perceba os tipos diferentes dos sons: mais altos, mais baixos, mais graves, mais agudos.",
         ],
         destaque_tela2: null,
@@ -613,9 +615,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 2,
     titulo: "Despertando a presença",
     abertura:
-      "Nesta semana, a bolinha da presença me acompanha. Ela é a minha consciência desperta: me mostra quando estou no piloto automático e quando estou presente.",
+      "Na semana passada, aprendemos a perceber o piloto automático. Agora, o convite é dar um passo a mais: observar.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a bolinha da presença.",
     cartao_texto:
-      "Nesta semana, a bolinha da presença me acompanha. Ela é a minha **consciência desperta**: me mostra quando estou no piloto automático e quando estou presente.",
+      "Na semana passada, aprendemos a **perceber** o piloto automático. Agora, o convite é dar um passo a mais: **observar**.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a **bolinha da presença**.",
     convite: "Nesta semana, o convite é observar.\nCada vez que me observo,\njá estou presente.",
     frase_semana:
       "Enquanto não percebemos\nquem está segurando o volante,\ncontinuamos acreditando\nque estamos escolhendo o caminho.",
@@ -678,7 +680,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       ],
       acolhimento: "Se vier emoção, tudo bem. Traga para o nosso encontro amanhã.",
       frase_final:
-        "Reconhecer o que recebo das pessoas, é **reconhecer a abundância que já existe na minha vida**.",
+        "Cada pessoa que lembrei hoje é um presente na minha vida.\n**Reconhecer o que recebo é perceber a abundância que já existe em mim e ao meu redor.**",
       ate: "quarta",
     },
     tarefa_maestria: {
@@ -701,11 +703,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           icone: "/icones/app/tarefa-s2t-2.png",
           texto:
-            "Lembre de um momento do dia em que você reagiu no automático: falou ou fez algo sem perceber.\nSe perceber outros momentos nos próximos dias, anote também.",
+            "Lembre de um momento do dia em que você reagiu no automático: falou ou fez algo sem perceber. **Anote o que lembrou.**\nSe nos próximos dias perceber outros momentos, anote também.",
         },
         {
           icone: "/icones/app/tarefa-s2t-3.png",
-          texto: "Perceba: o que aconteceu no seu corpo naquele momento?",
+          texto:
+            "Da próxima vez que perceber que está reagindo no automático, observe também o seu corpo: ele reage? Fica tenso, aperta, esquenta?",
         },
         {
           icone: "/icones/app/tarefa-s2t-4.png",
@@ -722,13 +725,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           id: "carona",
           tipo: "texto",
           texto: "Quando eu fui carona?",
-          ajuda: "O momento em que eu reagi no automático",
+          ajuda: "Qual o momento em que eu percebi que reagi no automático?",
           varios: true,
         },
         {
           id: "corpo",
           tipo: "checkbox",
-          texto: "Onde eu senti no corpo?",
+          texto:
+            "Quando percebi que estava no automático, senti algo no meu corpo? Se sim, marque onde:",
           opcoes: [
             "Peito",
             "Garganta",
@@ -751,6 +755,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       aviso_registro: "Pode registrar de quinta até domingo",
       frase_final:
         "Cada vez que percebo o piloto automático e escolho agir diferente, eu me aproximo do lugar de piloto da minha vida.",
+      icone_final: "/imagens/semana/carro-eu-conduzo.png",
       ate: "domingo",
     },
     olhar_atento: {
@@ -774,7 +779,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s2-d1", 6),
         titulo: "Banho com presença",
         subtitulo:
-          "Tomamos banho todos os dias quase sempre no piloto automático. Pensamos no trabalho, nas contas, no que precisamos fazer depois. A água passa pelo corpo e a gente nem sente.",
+          "Tomamos banho todos os dias quase sempre no **piloto automático**. Pensamos no trabalho, nas contas, no que precisamos fazer depois. A água passa pelo corpo e a gente nem sente.",
         descricao_tela1: "Hoje, o convite é: sentir o corpo durante o banho.",
         nota_tela1: "Leia as orientações antes do banho.",
         titulo_tela2: "A prática de hoje",
@@ -790,7 +795,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "A bolinha “percebeu” sua mente distraída, pensando em outras coisas?\nTudo bem.\nVolte a atenção para a água na pele.",
+          "Percebeu a mente distraída, pensando em outras coisas? Tudo bem.\nVolte a atenção para a água tocando a sua pele.",
         perguntas: [
           {
             id: "como_foi",
@@ -854,7 +859,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se esqueceu de narrar, tudo bem.\nA bolinha está esperando.\nNa próxima vez que olhar para ela, comece de novo.",
+          "Esqueceu da bolinha? Tudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
         perguntas: [
           {
             id: "vezes",
@@ -1033,8 +1038,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s2-d5", 6),
         titulo: "Como está o meu corpo agora?",
         subtitulo:
-          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto.\nNo piloto automático, a gente só escuta quando ele grita.\nHoje é dia de escutar antes.",
-        descricao_tela1: "Hoje, o convite é: parar 3 minutos e percorrer o corpo dos pés à cabeça.",
+          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No **piloto automático**, a gente só escuta quando ele grita. **Hoje é dia de escutar antes.**",
+        descricao_tela1:
+          "Hoje, o convite é: parar 3 minutos e percorrer o corpo com a ajuda da bolinha da presença.\nPercorrer o corpo é levar a atenção, devagar, de uma parte para a outra, como se a bolinha fosse olhando cada parte: primeiro os pés, depois as pernas, a barriga, o peito, as costas, os ombros e o rosto.",
         nota_tela1:
           "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
         titulo_tela2: "A prática de hoje",
@@ -1044,13 +1050,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
           "Pergunte: estou no piloto automático ou estou presente?",
           "Respire 3 vezes, devagar.",
-          "Comece pelos pés. Depois: pernas, barriga, peito, costas, ombros, rosto.",
+          "Imagine a bolinha olhando para os seus pés. Depois, ela sobe devagar: pernas, barriga, peito, costas, ombros e rosto.",
           "Em cada parte, perceba: tem tensão, cansaço ou conforto?",
           "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "A mente foi para o dia que vai começar?\nTudo bem, a bolinha percebeu.\nVolte para a parte do corpo onde você parou.",
+          "Percebeu que a mente foi para outro lugar? Tudo bem, perceber já é voltar.\nImagine a bolinha olhando de novo para a parte do corpo onde você parou e continue dali.",
         perguntas: [
           {
             id: "como_foi",
@@ -1081,7 +1087,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
           "Quando percebo e escuto meu corpo, antes que ele grite, estou cuidando de mim com presença.",
-        perola: "O meu corpo fala.\nHoje, eu escutei.",
+        perola: "O corpo fala.\nHoje, eu parei para escutá-lo.",
         audio_url: null,
         video_url: null,
       },

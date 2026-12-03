@@ -137,9 +137,20 @@ function ExercicioPage() {
             </p>
           )}
           {ex.descricao_tela1 && (
-            <p className="mt-4 text-lg leading-relaxed text-foreground">
-              <FraseComDestaque texto={ex.descricao_tela1} peso={700} novaLinha={true} />
-            </p>
+            <>
+              <p className="mt-4 text-lg leading-relaxed font-bold text-foreground">
+                <FraseComDestaque
+                  texto={ex.descricao_tela1.split("\n")[0] ?? ""}
+                  peso={700}
+                  novaLinha={true}
+                />
+              </p>
+              {ex.descricao_tela1.includes("\n") && (
+                <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-foreground">
+                  {ex.descricao_tela1.split("\n").slice(1).join("\n")}
+                </p>
+              )}
+            </>
           )}
           {ex.nota_tela1 && (
             <p className="mt-5 rounded-2xl border border-vinho/40 bg-card px-4 py-3 text-center text-lg font-semibold leading-relaxed text-vinho shadow-suave">
@@ -311,7 +322,7 @@ function ExercicioPage() {
 
                 {p.tipo === "texto" && (
                   <textarea
-                    rows={4}
+                    rows={3}
                     maxLength={1000}
                     value={(respostas[p.id] as string) ?? ""}
                     onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
@@ -355,7 +366,7 @@ function ExercicioPage() {
               "Prática concluída."
             )}
           </h1>
-          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
+          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed font-bold text-foreground">
             <TextoNegrito texto={ex.mensagem_final ?? ""} />
           </p>
           {ex.perola && (
@@ -372,7 +383,7 @@ function ExercicioPage() {
             <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
             <p className="mb-4 text-base leading-snug text-muted-foreground">{ex.gratidao}</p>
             <textarea
-              rows={5}
+              rows={3}
               maxLength={1000}
               value={gratidao}
               onChange={(e) => setGratidao(e.target.value)}

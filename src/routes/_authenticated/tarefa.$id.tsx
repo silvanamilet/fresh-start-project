@@ -6,7 +6,6 @@ import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPi
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import {
   Etapas,
-  IconePasso,
   PassoComIcone,
   TextoNegrito,
   VerboInicial,
@@ -341,7 +340,7 @@ function TarefaPage() {
             <TextoNegrito texto={t.intro} />
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            <span className="block font-semibold">Hoje, o convite é:</span>
+            <span className="block font-bold">Hoje, o convite é:</span>
             {t.convite}
           </p>
           <ul className="mt-6 space-y-3">
@@ -395,15 +394,17 @@ function TarefaPage() {
             ))}
             {t.repito && (
               <div className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3">
-                <IconePasso
+                <img
                   src={
                     t.passos.find((p) => p.texto.startsWith("Digo para mim"))?.icone ??
                     "/icones/app/digo-bolinha.png"
                   }
+                  alt=""
+                  className="h-[90px] w-[90px] shrink-0 rounded-full"
                 />
                 <p className="text-lg leading-snug">
                   Repito para mim:
-                  <span className="block font-semibold text-vinho">{t.repito}</span>
+                  <span className="block font-bold text-vinho">{t.repito}</span>
                 </p>
               </div>
             )}
@@ -413,9 +414,18 @@ function TarefaPage() {
               </p>
             )}
             {t.frase_final && (
-              <p className="rounded-2xl border border-[#C6B3A2] bg-card px-5 py-4 text-center text-lg leading-relaxed text-vinho">
-                <TextoNegrito texto={t.frase_final} />
-              </p>
+              <div className="rounded-2xl border-2 border-dourado bg-[#FBF1DC] px-5 py-5 text-center shadow-suave">
+                {t.icone_final && (
+                  <img
+                    src={t.icone_final}
+                    alt=""
+                    className="mx-auto mb-3 h-28 w-28 rounded-full object-cover"
+                  />
+                )}
+                <p className="whitespace-pre-line text-lg leading-relaxed text-vinho">
+                  <TextoNegrito texto={t.frase_final} />
+                </p>
+              </div>
             )}
             <AvaliacaoPiloto
               valores={respostas}
