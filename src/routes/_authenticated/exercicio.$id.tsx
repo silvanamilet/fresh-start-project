@@ -4,7 +4,7 @@ import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { FraseComDestaque } from "@/components/TextoExercicio";
-import { CartoesIcones, temIcones } from "@/components/CartoesRegistro";
+import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
@@ -34,6 +34,7 @@ function ExercicioPage() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
   const ex = buscarPratica(id);
+  definirAulaAtual(id);
   const [tela, setTela] = useState(1);
   const [respostas, setRespostas] = useState<Respostas>({});
   const [salvando, setSalvando] = useState(false);

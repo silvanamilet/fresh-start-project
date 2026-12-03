@@ -74,6 +74,82 @@ export const ICONE_REGISTRO: Record<string, string> = {
   "O cheiro do sabonete": "/icones/app/s2-d1-5.png",
 };
 
+/** Ícones com a mesma mulher da explicação de cada aula (vale antes do ICONE_REGISTRO). */
+const ICONE_POR_AULA: Record<string, Record<string, string>> = {
+  "a1b2c3d4-0000-4000-8000-000000000101": {
+    Preocupações: "/icones/registro/aula/a01-1.png",
+    "Sensações no corpo": "/icones/registro/aula/a01-2.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000105": {
+    "O cheiro": "/icones/registro/aula/a02-1.png",
+    "A textura": "/icones/registro/aula/a02-2.png",
+    "O sabor": "/icones/registro/aula/a02-3.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000104": {
+    "Sons perto de mim": "/icones/registro/aula/a03-1.png",
+    "Sons do meu corpo": "/icones/registro/aula/a03-3.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000102": {
+    "O calcanhar tocando o chão": "/icones/registro/aula/a04-1.png",
+    "O peso passando de um pé para o outro": "/icones/registro/aula/a04-2.png",
+    "Sensações no corpo": "/icones/registro/aula/a04-3.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000190": {
+    Alegria: "/icones/registro/aula/a06-1.png",
+    Emoção: "/icones/registro/aula/a06-2.png",
+    Incômodo: "/icones/registro/aula/a06-3.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000191": {
+    "Isso eu já sabia": "/icones/registro/aula/a07-5.png",
+    "Sou assim mesmo": "/icones/registro/aula/a07-6.png",
+    "Não percebi nenhum": "/icones/registro/aula/a07-7.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000201": {
+    "Partes do corpo tensas": "/icones/registro/aula/a08-1.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000205": {
+    "Que eu estava presente": "/icones/registro/aula/a09-1.png",
+    "Vergonha de falar em voz alta": "/icones/registro/aula/a09-2.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000204": {
+    "Os braços subindo e descendo": "/icones/registro/aula/a10-1.png",
+    "Sensações no corpo": "/icones/registro/aula/a10-2.png",
+    "Vontade de acelerar o movimento": "/icones/registro/aula/a10-3.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000203": {
+    Cansaço: "/icones/registro/aula/a12-1.png",
+    Dor: "/icones/registro/aula/a12-2.png",
+    "Vontade de me espreguiçar": "/icones/registro/aula/a12-3.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000290": {
+    Coração: "/icones/registro/aula/a13-1.png",
+    Peito: "/icones/registro/aula/a13-2.png",
+    Respiração: "/icones/registro/aula/a13-3.png",
+    Garganta: "/icones/registro/aula/a13-4.png",
+    Rosto: "/icones/registro/aula/a13-5.png",
+    Barriga: "/icones/registro/aula/a13-6.png",
+    Perna: "/icones/registro/aula/a13-7.png",
+  },
+  "a1b2c3d4-0000-4000-8000-000000000291": {
+    Peito: "/icones/registro/aula/a14-1.png",
+    Garganta: "/icones/registro/aula/a14-2.png",
+    Barriga: "/icones/registro/aula/a14-3.png",
+    Ombros: "/icones/registro/aula/a14-4.png",
+    Perna: "/icones/registro/aula/a14-5.png",
+    Rosto: "/icones/registro/aula/a14-6.png",
+    Costas: "/icones/registro/aula/a14-7.png",
+  },
+};
+
+let aulaAtual = "";
+/** A página da prática/tarefa informa qual aula está aberta. */
+export function definirAulaAtual(id: string) {
+  aulaAtual = id;
+}
+export function iconeDoRegistro(op: string) {
+  return ICONE_POR_AULA[aulaAtual]?.[op] ?? ICONE_REGISTRO[op];
+}
+
 /** Verdadeiro quando todas as opções têm ícone: aí o registro aparece em cartões. */
 export function temIcones(opcoes: string[]) {
   return opcoes.length > 0 && opcoes.every((o) => ICONE_REGISTRO[o]);
@@ -119,7 +195,7 @@ export function CartoesIcones({
                     </span>
                   )}
                   <img
-                    src={ICONE_REGISTRO[op]}
+                    src={iconeDoRegistro(op)}
                     alt=""
                     className={`rounded-full ${grande ? "h-[104px] w-[104px]" : "h-[84px] w-[84px]"}`}
                     loading="lazy"

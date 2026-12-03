@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
-import { CartoesIcones, temIcones } from "@/components/CartoesRegistro";
+import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import {
   Etapas,
   IconePasso,
@@ -253,6 +253,7 @@ function TarefaPage() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
   const t = buscarTarefa(id);
+  definirAulaAtual(id);
   const [tela, setTela] = useState(1);
   const [respostas, setRespostas] = useState<Respostas>({});
   const [vezes, setVezes] = useState(() => vezesFeitas(id));
