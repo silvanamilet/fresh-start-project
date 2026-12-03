@@ -3,13 +3,13 @@ import { useEffect, useState } from "react";
 import { BookOpen, Headphones, Sparkles, Smile, Check, Lock, LogOut } from "lucide-react";
 import { TextoNegrito } from "@/components/TextoNegrito";
 import { supabase } from "@/integrations/supabase/client";
-import { diaLiberado } from "@/lib/programa";
 import {
   SEMANAS_PROSPERANDO,
-  INICIO_CURSO,
   emModoTeste,
   concluidasNoCelular,
-  posicaoNoCurso,
+  praticaLiberada,
+  dataDaPratica,
+  hojeNoBrasil,
   type SemanaProsperando,
   type TarefaProsperando,
 } from "@/lib/conteudo-prosperando";
@@ -106,14 +106,13 @@ function Inicio() {
 
   // Todas começam juntas, na data de início do curso. A terapeuta vê tudo.
   const liberada = (p: { semana: number; dia: number }) =>
-    ehTerapeuta || emModoTeste() || diaLiberado(posicaoNoCurso(p), INICIO_CURSO);
+    ehTerapeuta || emModoTeste() || praticaLiberada(p);
 
   // "Hoje" = o último dia já liberado.
   const todas = SEMANAS_PROSPERANDO.flatMap((s) => s.praticas);
   // "Hoje" segue o calendário do curso (no modo de teste, antes do início, é o dia 1).
-  const hoje =
-    [...todas].reverse().find((p) => diaLiberado(posicaoNoCurso(p), INICIO_CURSO)) ?? todas[0]!;
-  const posHoje = posicaoNoCurso(hoje);
+  const hoje = [...todas].reverse().find((p) => praticaLiberada(p)) ?? todas[0]!;
+  const dataDeHoje = hojeNoBrasil();
   const semanaAtual = hoje.semana;
   const numeroSemana = semanaEscolhida ?? semanaAtual;
   const semana: SemanaProsperando =
@@ -245,7 +244,8 @@ function Inicio() {
             {semana.praticas.map((p) => {
               const aberta = liberada(p);
               const feito = concluidos.has(p.id);
-              const ehHoje = posicaoNoCurso(p) === posHoje;
+              // "Hoje" só no dia exato da prática (sábado e domingo não marcam nenhum dia).
+              const ehHoje = dataDaPratica(p) === dataDeHoje;
               const tarefasDoDia = tarefas.filter((t) => t.dia === p.dia);
               const conteudo = (
                 <>

@@ -1132,6 +1132,34 @@ export function emModoTeste(agora = new Date()) {
   return agora < new Date(INICIO_CURSO);
 }
 
+/**
+ * Dias de prática na semana do curso: Quinta (dia 1), Sexta (2), Segunda (3), Terça (4), Quarta (5).
+ * Quantos dias depois da quinta-feira de início de cada semana cada um cai.
+ */
+const DIAS_APOS_QUINTA: Record<number, number> = { 1: 0, 2: 1, 3: 4, 4: 5, 5: 6 };
+
+/** Data (AAAA-MM-DD, horário de Brasília) em que a prática ou tarefa é liberada. */
+export function dataDaPratica(p: { semana: number; dia: number }) {
+  const d = new Date(`${INICIO_CURSO.slice(0, 10)}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + (p.semana - 1) * 7 + (DIAS_APOS_QUINTA[p.dia] ?? 0));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Data de hoje no horário de Brasília, seja qual for o fuso configurado no celular. */
+export function hojeNoBrasil(agora = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(agora);
+}
+
+/** A prática já pode ser feita? Segue o calendário real (sem sábado e domingo) e o horário de Brasília. */
+export function praticaLiberada(p: { semana: number; dia: number }, agora = new Date()) {
+  return hojeNoBrasil(agora) >= dataDaPratica(p);
+}
+
 export function posicaoNoCurso(p: { semana: number; dia: number }) {
   return (p.semana - 1) * 5 + p.dia;
 }
