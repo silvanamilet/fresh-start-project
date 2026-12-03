@@ -1136,7 +1136,7 @@ export const INICIO_CURSO = "2026-12-03T00:00:00-03:00";
  * Só abre os dias; não dá acesso aos registros das participantes.
  */
 const EMAILS_REVISAO = [
-  "silvana_mma@hotmail.com",
+  "maestriacorpoemente@gmail.com",
   "joseliarc2020@gmail.com",
   "terezanogueiradelegada@gmail.com",
 ];
