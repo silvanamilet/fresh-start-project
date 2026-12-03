@@ -13,6 +13,7 @@ import {
   hojeNoBrasil,
   type SemanaProsperando,
   type TarefaProsperando,
+  nomeCurto,
 } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/inicio")({
@@ -137,8 +138,8 @@ function Inicio() {
           Dentro para Fora
         </p>
         <p className="mt-4 text-[15px]">{saudacao()},</p>
-        <h1 className="font-serif text-3xl font-semibold text-ocre">
-          {nome ? `${nome}!` : "boas-vindas!"}
+        <h1 className="text-2xl font-semibold text-ocre">
+          {nome ? `${nomeCurto(nome)}!` : "boas-vindas!"}
         </h1>
       </header>
 
