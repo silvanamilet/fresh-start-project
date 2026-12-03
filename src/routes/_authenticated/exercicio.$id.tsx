@@ -344,7 +344,7 @@ function ExercicioPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-verde text-white">
             <Check size={28} />
           </div>
-          <h1 className="text-2xl font-semibold leading-snug text-vinho">
+          <h1 className="text-[19px] font-semibold leading-snug text-ocre">
             {nome ? (
               <>
                 Obrigada,
