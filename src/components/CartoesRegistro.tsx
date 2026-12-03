@@ -68,7 +68,7 @@ export const ICONE_REGISTRO: Record<string, string> = {
   "Não percebi": "/icones/registro/nada-em-especial.png",
   "Calor ou frio": "/icones/registro/calor.png",
   "A respiração": "/icones/registro/respiracao.png",
-  "A minha respiração": "/icones/registro/respiracao.png",
+  "Sons do meu corpo": "/icones/registro/sons-do-meu-corpo.png",
   "A temperatura da água": "/icones/app/s2-d1-3.png",
   "A água escorrendo pelo corpo": "/icones/app/s2-d1-4.png",
   "O cheiro do sabonete": "/icones/app/s2-d1-5.png",

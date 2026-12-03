@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { acessoLiberado, AVISO_SEM_ACESSO } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -45,11 +46,15 @@ function Login() {
   const [verificando, setVerificando] = useState(true);
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("bloqueado")) setErro(AVISO_SEM_ACESSO);
+  }, []);
+
+  useEffect(() => {
     let ativo = true;
     void (async () => {
       const { data } = await supabase.auth.getSession();
       if (!ativo) return;
-      if (data.session) {
+      if (data.session && acessoLiberado(data.session.user.email)) {
         const destino = await rotaPorPapel(data.session.user.id);
         void navigate({ to: destino, replace: true });
         return;
@@ -67,6 +72,10 @@ function Login() {
     setAviso(null);
     setCarregando(true);
     try {
+      if (!acessoLiberado(email)) {
+        setErro(AVISO_SEM_ACESSO);
+        return;
+      }
       if (modo === "criar") {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),

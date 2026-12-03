@@ -465,7 +465,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Da natureza (pássaros, vento, chuva)",
               "Da casa",
               "Da rua",
-              "A minha respiração",
+              "Sons do meu corpo",
             ],
           },
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
@@ -1140,6 +1140,24 @@ const EMAILS_REVISAO = [
   "joseliarc2020@gmail.com",
   "terezanogueiradelegada@gmail.com",
 ];
+
+/**
+ * Quem pode entrar no aplicativo além da equipe (EMAILS_REVISAO).
+ * "ate" = último dia de acesso (AAAA-MM-DD, horário de Brasília). Sem "ate", não expira.
+ * Para tirar alguém, basta apagar a linha.
+ */
+export const ACESSOS_LIBERADOS: { email: string; ate?: string }[] = [];
+
+export function acessoLiberado(email: string | null | undefined, agora = new Date()) {
+  if (!email) return false;
+  const e = email.trim().toLowerCase();
+  if (EMAILS_REVISAO.includes(e)) return true;
+  const item = ACESSOS_LIBERADOS.find((a) => a.email.trim().toLowerCase() === e);
+  return !!item && (!item.ate || hojeNoBrasil(agora) <= item.ate);
+}
+
+export const AVISO_SEM_ACESSO =
+  "Seu e-mail não está liberado para este aplicativo. Fale com a equipe do Prosperando.";
 
 export function temAcessoRevisao(email: string | null | undefined) {
   return !!email && EMAILS_REVISAO.includes(email.trim().toLowerCase());
