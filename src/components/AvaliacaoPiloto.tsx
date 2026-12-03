@@ -6,6 +6,7 @@ export const ROTULOS_AVALIACAO: Record<string, string> = {
   aval_como_foi: "Avaliação: como foi fazer",
   aval_sentido: "Avaliação: fez sentido",
   aval_comentario: "Avaliação: comentário",
+  gratidao: "Gratidão do dia",
 };
 
 const PERGUNTAS = [
@@ -14,7 +15,7 @@ const PERGUNTAS = [
     texto: "Como foi fazer esta prática?",
     opcoes: [
       { emoji: "😊", rotulo: "Fácil" },
-      { emoji: "🙂", rotulo: "Tranquila" },
+      { emoji: "😐", rotulo: "Médio" },
       { emoji: "😕", rotulo: "Difícil" },
     ],
   },

@@ -251,9 +251,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           opcoes: [
             "Isso eu já sabia",
             "Isso é óbvio",
-            "Não percebi nenhum",
             "Isso é simples",
             "Sou assim mesmo",
+            "Não percebi nenhum",
           ],
         },
         {
@@ -282,7 +282,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s1-d1", 6),
         midia_pendente: "O áudio de orientação será colocado aqui.",
         subtitulo:
-          "Escovar os dentes é algo que fazemos todos os dias sem pensar. É **o piloto automático cuidando da gente**.",
+          "Escovar os dentes é algo que fazemos todos os dias sem pensar. **É o piloto automático cuidando da gente.**",
         descricao_tela1:
           "Hoje, o convite é: transformar um gesto automático do dia em um momento de presença.",
         nota_tela1: "Antes de começar a prática, leia as orientações e depois ouça o áudio.",
@@ -331,7 +331,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.",
+          "**Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.**",
         perola: "Perceber é o primeiro gesto de liberdade.",
         audio_url: null,
         video_url: null,
@@ -412,14 +412,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Meditação: Presença através dos sons",
         icones_tela2: icones("s1-d3", 9),
         icones_meditacao: icones("s1-d3-m", 6),
-        midia_pendente: "O áudio da meditação será colocado aqui. Se puder, use fone de ouvido.",
+        midia_pendente: "O áudio da meditação será colocado aqui.",
         subtitulo:
           "**Hoje a prática é a meditação.** Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.\nMeditar é exercitar a presença, no momento presente.",
         descricao_tela1: "O convite é: escutar os sons e voltar para o agora.",
-        nota_tela1: "Se puder, use fone de ouvido.",
+        nota_tela1: "Não use fone de ouvido: a prática é escutar os sons ao seu redor.",
         titulo_tela2: "Preparando o corpo para meditar",
         aviso_pratica:
-          "Para quem está começando, meditar numa cadeira, com os pés no chão, ajuda a manter a atenção.",
+          "Para quem está começando a meditar, recomendamos fazer sentada numa cadeira com os pés no chão.",
         itens_tela2: [
           "Escolha um lugar com luz suave.",
           "E com pouco barulho.",
@@ -428,7 +428,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Apoie a sola dos pés no chão.",
           "Coluna ereta e ombros relaxados.",
           "Apoie as mãos sobre as coxas, palmas para cima ou para baixo.",
-          "Olhos abertos, olhando suavemente para a frente ou, se preferir, feche os olhos.",
+          "Olhos abertos, olhando suavemente para a frente. Os olhos abertos ajudam a mente a ficar atenta.",
           "Respire fundo 3 vezes. Depois, observe o ar entrar e sair, sem forçar.",
         ],
         destaque_tela2: null,
@@ -465,7 +465,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Da natureza (pássaros, vento, chuva)",
               "Da casa",
               "Da rua",
-              "A minha respiração",
+              "Sons do meu corpo",
             ],
           },
           { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
@@ -506,7 +506,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se percebeu que estava pensando em outra coisa, ótimo: é o piloto automático.\nVolte sua atenção para os pés: calcanhar, planta, dedos.",
+          "Se percebeu que está pensando em outra coisa, tudo bem, é normal.\nVolte sua atenção para os pés e perceba o contato dos pés no chão.",
         perguntas: [
           {
             id: "como_foi",
@@ -536,7 +536,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quantos caminhos eu já fiz sem estar presente? Hoje, eu senti o chão e meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
+          "Quantos caminhos já fiz sem estar presente? Hoje senti o chão e os meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
         perola:
           "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
         audio_url: null,
@@ -1140,6 +1140,24 @@ const EMAILS_REVISAO = [
   "joseliarc2020@gmail.com",
   "terezanogueiradelegada@gmail.com",
 ];
+
+/**
+ * Quem pode entrar no aplicativo além da equipe (EMAILS_REVISAO).
+ * "ate" = último dia de acesso (AAAA-MM-DD, horário de Brasília). Sem "ate", não expira.
+ * Para tirar alguém, basta apagar a linha.
+ */
+export const ACESSOS_LIBERADOS: { email: string; ate?: string }[] = [];
+
+export function acessoLiberado(email: string | null | undefined, agora = new Date()) {
+  if (!email) return false;
+  const e = email.trim().toLowerCase();
+  if (EMAILS_REVISAO.includes(e)) return true;
+  const item = ACESSOS_LIBERADOS.find((a) => a.email.trim().toLowerCase() === e);
+  return !!item && (!item.ate || hojeNoBrasil(agora) <= item.ate);
+}
+
+export const AVISO_SEM_ACESSO =
+  "Seu e-mail não está liberado para este aplicativo. Fale com a equipe do Prosperando.";
 
 export function temAcessoRevisao(email: string | null | undefined) {
   return !!email && EMAILS_REVISAO.includes(email.trim().toLowerCase());
