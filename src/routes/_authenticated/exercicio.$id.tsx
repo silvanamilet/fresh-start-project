@@ -67,7 +67,7 @@ function ExercicioPage() {
         <p className="text-base">Esta prática não foi encontrada.</p>
         <button
           onClick={() => navigate({ to: "/inicio" })}
-          className="mt-6 rounded-full bg-oliva px-6 py-3 font-semibold text-primary-foreground"
+          className="mt-6 rounded-full bg-verde px-6 py-3 font-semibold text-primary-foreground"
         >
           Voltar para o início
         </button>
@@ -148,7 +148,7 @@ function ExercicioPage() {
           )}
           <button
             onClick={() => setTela(2)}
-            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Começar
           </button>
@@ -231,7 +231,7 @@ function ExercicioPage() {
           </div>
           <button
             onClick={() => setTela(3)}
-            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Fiz a prática, agora vamos registrar
           </button>
@@ -331,7 +331,7 @@ function ExercicioPage() {
             <button
               type="submit"
               disabled={salvando}
-              className="w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+              className="w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
               {"Registrar e ver a pérola do dia"}
             </button>
@@ -393,7 +393,7 @@ function ExercicioPage() {
                 });
               void navigate({ to: "/inicio" });
             }}
-            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
           >
             Concluir e voltar para o início
           </button>
