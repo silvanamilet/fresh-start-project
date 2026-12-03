@@ -215,8 +215,10 @@ function ExercicioPage() {
                 alt=""
                 className="h-24 w-24 shrink-0 rounded-full drop-shadow-sm"
               />
-              <p className="text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
-                A mente viajou?
+              <p className="shrink-0 text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
+                A mente
+                <br />
+                viajou?
               </p>
             </div>
             <p className="mt-4 whitespace-pre-line text-center text-lg leading-relaxed text-oliva">
