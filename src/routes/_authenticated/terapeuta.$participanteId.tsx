@@ -94,7 +94,7 @@ function DetalheParticipante() {
       <div className="mt-6 mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setSemana("todas")}
-          className={`rounded-full px-4 py-2 text-sm ${semana === "todas" ? "bg-oliva text-secondary-foreground" : "bg-white text-oliva shadow-suave"}`}
+          className={`rounded-full px-4 py-2 text-sm ${semana === "todas" ? "bg-verde text-secondary-foreground" : "bg-white text-oliva shadow-suave"}`}
         >
           Todas as semanas
         </button>
@@ -102,7 +102,7 @@ function DetalheParticipante() {
           <button
             key={s}
             onClick={() => setSemana(s)}
-            className={`rounded-full px-4 py-2 text-sm ${semana === s ? "bg-oliva text-secondary-foreground" : "bg-white text-oliva shadow-suave"}`}
+            className={`rounded-full px-4 py-2 text-sm ${semana === s ? "bg-verde text-secondary-foreground" : "bg-white text-oliva shadow-suave"}`}
           >
             Semana {s}
           </button>

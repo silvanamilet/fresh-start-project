@@ -196,7 +196,7 @@ function Inicio() {
             )}
           </section>
 
-          <section className="mt-5 rounded-3xl border-2 border-[#7A2E2E] bg-[#385623] px-5 pt-5 pb-5 text-center shadow-suave">
+          <section className="mt-5 rounded-3xl border-2 border-[#7A2E2E] bg-verde px-5 pt-5 pb-5 text-center shadow-suave">
             <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-[11px] font-bold tracking-[0.2em] text-vinho uppercase">
               Frase da semana
             </p>

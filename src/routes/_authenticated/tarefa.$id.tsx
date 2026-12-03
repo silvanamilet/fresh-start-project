@@ -270,7 +270,7 @@ function TarefaPage() {
         <p className="text-base">Esta tarefa não foi encontrada.</p>
         <button
           onClick={() => navigate({ to: "/inicio" })}
-          className="mt-6 rounded-full bg-oliva px-6 py-3 font-semibold text-primary-foreground"
+          className="mt-6 rounded-full bg-verde px-6 py-3 font-semibold text-primary-foreground"
         >
           Voltar para o início
         </button>
@@ -365,7 +365,7 @@ function TarefaPage() {
           </ul>
           <button
             onClick={() => setTela(2)}
-            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Fiz a tarefa, agora vamos registrar
           </button>
@@ -424,7 +424,7 @@ function TarefaPage() {
             <button
               onClick={() => void registrar()}
               disabled={salvando}
-              className="w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+              className="w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
             >
               Registrar
             </button>
@@ -460,7 +460,7 @@ function TarefaPage() {
                       });
                   });
                 }}
-                className="mt-4 w-full rounded-full border-2 border-oliva bg-white px-6 py-3 text-lg font-semibold text-oliva transition active:scale-[0.98]"
+                className="mt-4 w-full rounded-full border-2 border-verde bg-white px-6 py-3 text-lg font-semibold text-verde transition active:scale-[0.98]"
               >
                 Fiz de novo hoje
               </button>
@@ -468,7 +468,7 @@ function TarefaPage() {
           )}
           <button
             onClick={() => navigate({ to: "/inicio" })}
-            className="mt-8 w-full rounded-full bg-oliva px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
+            className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"
           >
             Voltar para o início
           </button>
