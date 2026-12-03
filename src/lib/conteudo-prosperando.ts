@@ -412,11 +412,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Meditação: Presença através dos sons",
         icones_tela2: icones("s1-d3", 9),
         icones_meditacao: icones("s1-d3-m", 6),
-        midia_pendente: "O áudio da meditação será colocado aqui. Se puder, use fone de ouvido.",
+        midia_pendente: "O áudio da meditação será colocado aqui.",
         subtitulo:
           "**Hoje a prática é a meditação.** Meditar através dos sons é escutar o que está ao redor, sem julgar e sem procurar nada. Não existe meditação certa ou errada.\nMeditar é exercitar a presença, no momento presente.",
         descricao_tela1: "O convite é: escutar os sons e voltar para o agora.",
-        nota_tela1: "Se puder, use fone de ouvido.",
+        nota_tela1: "Não use fone de ouvido: a prática é escutar os sons ao seu redor.",
         titulo_tela2: "Preparando o corpo para meditar",
         aviso_pratica:
           "Para quem está começando a meditar, recomendamos fazer sentada numa cadeira com os pés no chão.",
