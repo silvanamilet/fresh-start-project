@@ -11,6 +11,7 @@ import {
   buscarPratica,
   guardarGratidao,
   marcarConcluidaNoCelular,
+  nomeCurto,
 } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/exercicio/$id")({
@@ -343,7 +344,7 @@ function ExercicioPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-verde text-white">
             <Check size={28} />
           </div>
-          <h1 className="font-serif text-2xl leading-snug text-vinho">
+          <h1 className="text-[19px] font-semibold leading-snug text-ocre">
             {nome ? (
               <>
                 Obrigada,
@@ -362,7 +363,7 @@ function ExercicioPage() {
               <p className="text-lg font-bold tracking-widest text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 whitespace-pre-line font-serif text-3xl font-bold leading-snug text-[#5E1F1F] italic text-center">
+              <p className="mt-3 whitespace-pre-line text-2xl font-semibold leading-snug text-[#5E1F1F] text-center">
                 “{ex.perola}”
               </p>
             </div>
@@ -424,14 +425,4 @@ function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | u
       )}
     </ul>
   );
-}
-
-/** Primeiro e segundo nome, com só a primeira letra maiúscula. */
-function nomeCurto(nome: string) {
-  return nome
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
-    .join(" ");
 }

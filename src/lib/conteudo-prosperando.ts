@@ -332,7 +332,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
           "**Cada vez que você percebe que se distraiu e retorna, está saindo do piloto automático e voltando a sua presença.**",
-        perola: "Perceber é o primeiro gesto de liberdade.",
+        perola: "Perceber é o primeiro\ngesto de liberdade.",
         audio_url: null,
         video_url: null,
       },
@@ -1158,6 +1158,16 @@ export function acessoLiberado(email: string | null | undefined, agora = new Dat
 
 export const AVISO_SEM_ACESSO =
   "Seu e-mail não está liberado para este aplicativo. Fale com a equipe do Prosperando.";
+
+/** Primeiro e segundo nome, com só a primeira letra de cada um maiúscula. */
+export function nomeCurto(nome: string) {
+  return nome
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+    .join(" ");
+}
 
 export function temAcessoRevisao(email: string | null | undefined) {
   return !!email && EMAILS_REVISAO.includes(email.trim().toLowerCase());
