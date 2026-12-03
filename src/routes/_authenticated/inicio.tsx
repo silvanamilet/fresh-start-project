@@ -8,6 +8,7 @@ import {
   emModoTeste,
   concluidasNoCelular,
   praticaLiberada,
+  temAcessoRevisao,
   dataDaPratica,
   hojeNoBrasil,
   type SemanaProsperando,
@@ -91,7 +92,7 @@ function Inicio() {
       const meta = auth.user?.user_metadata as { nome?: string; full_name?: string } | undefined;
       const nomeFallback = meta?.nome ?? meta?.full_name ?? auth.user?.email?.split("@")[0] ?? "";
       setNome(perfil?.nome?.trim() || nomeFallback);
-      setEhTerapeuta(!!papel);
+      setEhTerapeuta(!!papel || temAcessoRevisao(auth.user?.email));
       setConcluidos(
         new Set([...(regs ?? []).map((r) => r.exercicio_id), ...concluidasNoCelular()]),
       );
@@ -104,7 +105,7 @@ function Inicio() {
     void navigate({ to: "/", replace: true });
   };
 
-  // Todas começam juntas, na data de início do curso. A terapeuta vê tudo.
+  // Todas começam juntas, na data de início do curso. A terapeuta e quem revisa veem tudo.
   const liberada = (p: { semana: number; dia: number }) =>
     ehTerapeuta || emModoTeste() || praticaLiberada(p);
 

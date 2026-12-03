@@ -1131,6 +1131,20 @@ export function buscarPratica(id: string) {
 export const INICIO_CURSO = "2026-12-03T00:00:00-03:00";
 
 /** Antes do início do curso, tudo fica aberto (modo de teste). */
+/**
+ * Acesso de revisão: estes e-mails veem todos os dias e semanas abertos.
+ * Só abre os dias; não dá acesso aos registros das participantes.
+ */
+const EMAILS_REVISAO = [
+  "silvana_mma@hotmail.com",
+  "joseliarc2020@gmail.com",
+  "terezanogueiradelegada@gmail.com",
+];
+
+export function temAcessoRevisao(email: string | null | undefined) {
+  return !!email && EMAILS_REVISAO.includes(email.trim().toLowerCase());
+}
+
 export function emModoTeste(agora = new Date()) {
   return agora < new Date(INICIO_CURSO);
 }
