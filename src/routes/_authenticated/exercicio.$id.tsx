@@ -209,7 +209,7 @@ function ExercicioPage() {
             </p>
           )}
           <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3">
               <img
                 src="/icones/app/mente-viajou.png"
                 alt=""
