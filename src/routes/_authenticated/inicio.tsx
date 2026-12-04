@@ -207,11 +207,13 @@ function Inicio() {
                 )}
               </>
             )}
-            {semana.cartao_texto.split("\n").map((par, i) => (
-              <p key={i} className="mt-3 text-[13.5px] leading-relaxed">
-                <TextoNegrito texto={par} />
-              </p>
-            ))}
+            {semana.cartao_texto
+              .split(semana.cartao_texto.includes("\n\n") ? "\n\n" : "\n")
+              .map((par, i) => (
+                <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed">
+                  <TextoNegrito texto={par} />
+                </p>
+              ))}
             {semana.mentes && <CarrosQuemConduz />}
             {semana.cartao_fechamento && (
               <p className="mt-5 text-[14px] leading-relaxed">
