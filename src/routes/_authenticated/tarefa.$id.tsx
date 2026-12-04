@@ -4,12 +4,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
-import {
-  Etapas,
-  PassoComIcone,
-  TextoNegrito,
-  VerboInicial,
-} from "@/components/TextoNegrito";
+import { Etapas, PassoComIcone, TextoNegrito, VerboInicial } from "@/components/TextoNegrito";
 import {
   buscarTarefa,
   guardarRespostasTarefa,
@@ -132,10 +127,17 @@ function Pergunta({
       <div>
         <div className={cartao}>
           <p className="text-lg leading-snug font-semibold text-vinho">{p.texto}</p>
-          {p.ajuda && <p className="mt-0.5 text-sm text-muted-foreground">{p.ajuda}</p>}
+          {p.ajuda && (
+            <p className="mt-1 text-base leading-snug text-muted-foreground">{p.ajuda}</p>
+          )}
           <div className="mt-3 space-y-3">
             {valores.map((v, i) => (
-              <CampoTexto key={i} valor={v} mudar={(nv) => mudar(i, nv)} />
+              <CampoTexto
+                key={i}
+                linhas={p.varios ? 3 : 6}
+                valor={v}
+                mudar={(nv) => mudar(i, nv)}
+              />
             ))}
           </div>
         </div>
@@ -193,7 +195,7 @@ function Pergunta({
   return (
     <div>
       <p className="text-lg font-semibold leading-snug">{p.texto}</p>
-      {p.ajuda && <p className="mt-1 text-sm text-muted-foreground">{p.ajuda}</p>}
+      {p.ajuda && <p className="mt-1 text-base leading-snug text-muted-foreground">{p.ajuda}</p>}
       <div className="mt-4 space-y-4">
         {Array.from({ length: p.quantidade }, (_, i) => {
           const atual = pessoa(i);

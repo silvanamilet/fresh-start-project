@@ -680,13 +680,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "emocoes",
           tipo: "texto",
-          texto: "Chegaram emoções durante o exercício?",
+          texto: "Chegaram algumas emoções durante o exercício?",
           ajuda:
-            "Se durante este exercício chegaram algumas emoções, tudo bem, é natural. Anote aqui e traga para o nosso encontro amanhã.",
+            "Se durante este exercício chegaram algumas emoções, tudo bem, é natural. Anote aqui abaixo e, se quiser, traga para o nosso encontro amanhã.",
         },
       ],
       frase_final:
-        "Cada pessoa que lembrei hoje é um presente na minha vida.\n**Reconhecer o que recebo é perceber a abundância que já existe em mim e ao meu redor.**",
+        "Cada pessoa que lembrei hoje é um presente na minha vida.\n**Reconhecer o que já recebi é perceber a abundância que já existe em mim e ao meu redor.**",
       ate: "quarta",
     },
     tarefa_maestria: {
