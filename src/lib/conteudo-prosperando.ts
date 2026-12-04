@@ -915,7 +915,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
           "Quando me vejo, de fora, até o dia comum fica diferente. Quem quiser conta no grupo sua narração mais engraçada.",
-        perola: "Quem se observa com leveza, aprende com alegria.",
+        perola: "Quem se observa\ncom leveza,\naprende com alegria.",
         audio_url: null,
         video_url: null,
       },
@@ -1184,7 +1184,7 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
       "Cada vez que olhar para ela, pare um instante.",
       "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!",
       "**Perceba:** estou no **piloto automático** ou presente?",
-      "Toque em **Percebi!** no aplicativo.\nSe der vontade de rir, ria descontraidamente, ria com vontade.",
+      "Toque em **Percebi!** no aplicativo.\nSe der vontade de rir, ria com vontade.",
     ],
     notas_passos: [
       "Respire com calma antes de seguir.",
@@ -1221,7 +1221,7 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
     gratidao: "Hoje eu agradeço por:",
     mensagem_final:
       "Quando me vejo, de fora, até o dia comum fica diferente. Quem quiser conta no grupo sua narração mais engraçada.",
-    perola: "Quem se observa com leveza,\naprende com alegria.",
+    perola: "Quem se observa\ncom leveza,\naprende com alegria.",
     audio_url: null,
     video_url: null,
   },
