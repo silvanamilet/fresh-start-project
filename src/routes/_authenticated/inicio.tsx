@@ -216,15 +216,6 @@ function Inicio() {
                 </p>
               ))}
             {semana.mentes && <CarrosQuemConduz />}
-            {semana.ensinamento && (
-              <Link
-                to="/ensinamento/$numero"
-                params={{ numero: String(semana.numero) }}
-                className="mt-5 block w-full rounded-full border-2 border-verde bg-white px-5 py-3 text-base font-semibold text-verde"
-              >
-                Ler o ensinamento da semana →
-              </Link>
-            )}
             {semana.cartao_fechamento && (
               <p className="mt-5 text-[14px] leading-relaxed">
                 <TextoNegrito texto={semana.cartao_fechamento} />
@@ -317,6 +308,29 @@ function Inicio() {
               );
             })}
           </div>
+
+          {semana.ensinamento && (
+            <Link
+              to="/ensinamento/$numero"
+              params={{ numero: String(semana.numero) }}
+              className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+            >
+              <img
+                src={semana.ensinamento.secoes[0]?.imagem ?? "/imagens/semana/espiral.png"}
+                alt=""
+                className="h-16 w-16 shrink-0 rounded-full object-cover"
+              />
+              <span className="flex-1">
+                <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
+                  Ensinamento da semana {semana.numero}
+                </span>
+                <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
+                  {semana.ensinamento.titulo}
+                </span>
+                <span className="mt-0.5 block text-sm text-verde">Ler o que aprendemos →</span>
+              </span>
+            </Link>
+          )}
 
           <button
             onClick={() => void sair()}
