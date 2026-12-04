@@ -11,6 +11,9 @@ export const Route = createFileRoute("/_authenticated/ensinamento/$numero")({
   component: EnsinamentoPage,
 });
 
+/** Como o título e a imagem de cada parte aparecem. */
+const ESTILO: "imagem_esquerda" | "imagem_direita" | "centro" = "imagem_esquerda";
+
 function EnsinamentoPage() {
   const { numero } = Route.useParams();
   const semana = SEMANAS_PROSPERANDO.find((s) => s.numero === Number(numero));
@@ -35,17 +38,39 @@ function EnsinamentoPage() {
                 key={s.titulo}
                 className="rounded-3xl border border-[#C6B3A2] bg-card px-5 py-5 shadow-suave"
               >
-                <h2 className="text-lg leading-snug font-bold text-vinho">{s.titulo}</h2>
-                {s.imagem && (
-                  <img
-                    src={s.imagem}
-                    alt=""
-                    className="mx-auto mt-4 h-32 w-32 rounded-full object-cover"
-                  />
+                {ESTILO === "centro" ? (
+                  <>
+                    <h2 className="text-center text-lg leading-snug font-bold text-vinho">
+                      {s.titulo}
+                    </h2>
+                    {s.imagem && (
+                      <img
+                        src={s.imagem}
+                        alt=""
+                        className="mx-auto mt-4 h-32 w-32 rounded-full object-cover"
+                      />
+                    )}
+                  </>
+                ) : (
+                  <div
+                    className={`flex items-center gap-4 ${ESTILO === "imagem_direita" ? "flex-row-reverse" : ""}`}
+                  >
+                    {s.imagem && (
+                      <img
+                        src={s.imagem}
+                        alt=""
+                        className="h-24 w-24 shrink-0 rounded-full object-cover"
+                      />
+                    )}
+                    <h2 className="flex-1 text-xl leading-snug font-bold text-vinho">{s.titulo}</h2>
+                  </div>
                 )}
                 {s.carros && <CarrosQuemConduz />}
                 {s.texto.split("\n\n").map((par, i) => (
-                  <p key={i} className="mt-3 whitespace-pre-line text-base leading-relaxed">
+                  <p
+                    key={i}
+                    className={`mt-3 whitespace-pre-line text-base leading-relaxed ${ESTILO === "centro" ? "text-center" : ""}`}
+                  >
                     <TextoNegrito texto={par} />
                   </p>
                 ))}
