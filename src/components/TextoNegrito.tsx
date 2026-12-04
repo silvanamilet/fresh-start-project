@@ -6,7 +6,7 @@ export function TextoNegrito({ texto }: { texto: string }) {
     <>
       {texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
         parte.startsWith("**") ? (
-          <span key={i} className="font-semibold">
+          <span key={i} className="font-bold">
             {parte.slice(2, -2)}
           </span>
         ) : (
@@ -95,7 +95,7 @@ export function VerboInicial({ texto }: { texto: string }) {
   if (!m || !VERBOS_INICIAIS.includes(verbo)) return <TextoNegrito texto={texto} />;
   return (
     <>
-      <span className="font-semibold">{verbo}</span>
+      <span className="font-bold">{verbo}</span>
       <TextoNegrito texto={resto} />
     </>
   );

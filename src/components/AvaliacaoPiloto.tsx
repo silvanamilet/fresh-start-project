@@ -38,14 +38,14 @@ export function AvaliacaoPiloto({
   mudar: (chave: string, valor: string) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-dourado bg-card p-5">
+    <div className="rounded-2xl border border-dourado bg-card p-4">
       <p className="text-center text-lg font-semibold text-vinho">Sua opinião ajuda o projeto</p>
-      <p className="mb-4 text-center text-base text-muted-foreground">
+      <p className="mb-3 text-center text-sm text-muted-foreground">
         Responda com um toque. É rapidinho.
       </p>
       {PERGUNTAS.map((p) => (
-        <div key={p.id} className="mb-4">
-          <p className="mb-2 text-lg font-semibold leading-snug">{p.texto}</p>
+        <div key={p.id} className="mb-3">
+          <p className="mb-1.5 text-base font-semibold leading-snug">{p.texto}</p>
           <div className="grid grid-cols-3 gap-2">
             {p.opcoes.map((o) => {
               const marcada = valores[p.id] === o.rotulo;
@@ -54,24 +54,24 @@ export function AvaliacaoPiloto({
                   key={o.rotulo}
                   type="button"
                   onClick={() => mudar(p.id, marcada ? "" : o.rotulo)}
-                  className={`rounded-xl border-2 px-1 py-2.5 text-center text-sm transition ${
+                  className={`rounded-xl border-2 px-1 py-1.5 text-center text-sm transition ${
                     marcada ? "border-vinho bg-[#F6E9E4]" : "border-[#E2D6C6] bg-white"
                   }`}
                 >
-                  <span className="block text-3xl leading-none">{o.emoji}</span>
-                  <span className="mt-1.5 block">{o.rotulo}</span>
+                  <span className="block text-2xl leading-none">{o.emoji}</span>
+                  <span className="mt-1 block">{o.rotulo}</span>
                 </button>
               );
             })}
           </div>
         </div>
       ))}
-      <p className="mb-2 text-lg font-semibold leading-snug">
+      <p className="mb-1.5 text-base font-semibold leading-snug">
         Quer contar alguma coisa?{" "}
         <span className="font-normal text-muted-foreground">(opcional)</span>
       </p>
       <textarea
-        rows={3}
+        rows={2}
         maxLength={1000}
         value={(valores["aval_comentario"] as string) ?? ""}
         onChange={(e) => mudar("aval_comentario", e.target.value)}
