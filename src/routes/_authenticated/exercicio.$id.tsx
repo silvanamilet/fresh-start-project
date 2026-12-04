@@ -182,6 +182,8 @@ function ExercicioPage() {
             itens={ex.itens_tela2}
             icones={ex.icones_tela2}
             notas={ex.notas_passos}
+            grupos={ex.grupos_passos}
+            passoNoDesafio={ex.passo_no_desafio}
             desafio={ex.desafio}
             menteViajou={ex.mente_viajou}
             direto={diretoDesafio}

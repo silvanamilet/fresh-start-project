@@ -39,6 +39,10 @@ export type PraticaProsperando = Exercicio & {
   itens_meditacao?: string[];
   /** "passo_a_passo": um passo por tela, com ícone grande, e depois o botão "Percebi!" */
   formato?: "passo_a_passo";
+  /** Passos agrupados por tela (formato passo a passo) */
+  grupos_passos?: number[][];
+  /** Passo que aparece junto do botão "Percebi!" */
+  passo_no_desafio?: number;
   /** Nota curta embaixo de cada passo (mesma ordem de itens_tela2) */
   notas_passos?: (string | null)[];
   /** Tela do desafio com o botão "Percebi!" (formato passo a passo) */
@@ -1151,6 +1155,8 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
     tipo: "ludica",
     imagem: "/imagens/bolinha-cozinha.jpg",
     formato: "passo_a_passo",
+    grupos_passos: [[0], [1, 2, 3], [4]],
+    passo_no_desafio: 5,
     titulo: "A bolinha narra o meu dia",
     subtitulo:
       "Hoje, a **bolinha da presença** volta a ser locutora: ela narra o que eu faço. E, cada vez que eu perceber, toco na bolinha do aplicativo.",
