@@ -216,6 +216,15 @@ function Inicio() {
                 </p>
               ))}
             {semana.mentes && <CarrosQuemConduz />}
+            {semana.ensinamento && (
+              <Link
+                to="/ensinamento/$numero"
+                params={{ numero: String(semana.numero) }}
+                className="mt-5 block w-full rounded-full border-2 border-verde bg-white px-5 py-3 text-base font-semibold text-verde"
+              >
+                Ler o ensinamento da semana →
+              </Link>
+            )}
             {semana.cartao_fechamento && (
               <p className="mt-5 text-[14px] leading-relaxed">
                 <TextoNegrito texto={semana.cartao_fechamento} />
@@ -404,7 +413,7 @@ function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
 }
 
 /** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
-function CarrosQuemConduz() {
+export function CarrosQuemConduz() {
   return (
     <div className="mt-5 grid grid-cols-2 gap-3">
       {[
