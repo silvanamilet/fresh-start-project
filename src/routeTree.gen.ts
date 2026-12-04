@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedEnsinamentoNumeroRouteImport } from './routes/_authenticated/ensinamento.$numero'
 import { Route as AuthenticatedExercicioIdRouteImport } from './routes/_authenticated/exercicio.$id'
 import { Route as AuthenticatedTarefaIdRouteImport } from './routes/_authenticated/tarefa.$id'
 import { Route as AuthenticatedTerapeutaIndexRouteImport } from './routes/_authenticated/terapeuta.index'
@@ -31,6 +32,12 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedEnsinamentoNumeroRoute =
+  AuthenticatedEnsinamentoNumeroRouteImport.update({
+    id: '/ensinamento/$numero',
+    path: '/ensinamento/$numero',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedExercicioIdRoute =
   AuthenticatedExercicioIdRouteImport.update({
     id: '/exercicio/$id',
@@ -58,6 +65,7 @@ const AuthenticatedTerapeutaParticipanteIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/ensinamento/$numero': typeof AuthenticatedEnsinamentoNumeroRoute
   '/exercicio/$id': typeof AuthenticatedExercicioIdRoute
   '/tarefa/$id': typeof AuthenticatedTarefaIdRoute
   '/terapeuta/$participanteId': typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/ensinamento/$numero': typeof AuthenticatedEnsinamentoNumeroRoute
   '/exercicio/$id': typeof AuthenticatedExercicioIdRoute
   '/tarefa/$id': typeof AuthenticatedTarefaIdRoute
   '/terapeuta/$participanteId': typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -76,6 +85,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/ensinamento/$numero': typeof AuthenticatedEnsinamentoNumeroRoute
   '/_authenticated/exercicio/$id': typeof AuthenticatedExercicioIdRoute
   '/_authenticated/tarefa/$id': typeof AuthenticatedTarefaIdRoute
   '/_authenticated/terapeuta/$participanteId': typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/inicio'
+    | '/ensinamento/$numero'
     | '/exercicio/$id'
     | '/tarefa/$id'
     | '/terapeuta/$participanteId'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/inicio'
+    | '/ensinamento/$numero'
     | '/exercicio/$id'
     | '/tarefa/$id'
     | '/terapeuta/$participanteId'
@@ -103,6 +115,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/_authenticated/inicio'
+    | '/_authenticated/ensinamento/$numero'
     | '/_authenticated/exercicio/$id'
     | '/_authenticated/tarefa/$id'
     | '/_authenticated/terapeuta/$participanteId'
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/inicio'
       fullPath: '/inicio'
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ensinamento/$numero': {
+      id: '/_authenticated/ensinamento/$numero'
+      path: '/ensinamento/$numero'
+      fullPath: '/ensinamento/$numero'
+      preLoaderRoute: typeof AuthenticatedEnsinamentoNumeroRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/exercicio/$id': {
@@ -170,6 +190,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedEnsinamentoNumeroRoute: typeof AuthenticatedEnsinamentoNumeroRoute
   AuthenticatedExercicioIdRoute: typeof AuthenticatedExercicioIdRoute
   AuthenticatedTarefaIdRoute: typeof AuthenticatedTarefaIdRoute
   AuthenticatedTerapeutaParticipanteIdRoute: typeof AuthenticatedTerapeutaParticipanteIdRoute
@@ -178,6 +199,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedEnsinamentoNumeroRoute: AuthenticatedEnsinamentoNumeroRoute,
   AuthenticatedExercicioIdRoute: AuthenticatedExercicioIdRoute,
   AuthenticatedTarefaIdRoute: AuthenticatedTarefaIdRoute,
   AuthenticatedTerapeutaParticipanteIdRoute:
