@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
+import { PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
@@ -41,6 +42,7 @@ function ExercicioPage() {
   const [erro, setErro] = useState<string | null>(null);
   const [nome, setNome] = useState("");
   const [gratidao, setGratidao] = useState("");
+  const [diretoDesafio, setDiretoDesafio] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -158,10 +160,40 @@ function ExercicioPage() {
           >
             Começar
           </button>
+          {ex.formato === "passo_a_passo" && (
+            <button
+              onClick={() => {
+                setDiretoDesafio(true);
+                setTela(2);
+              }}
+              className="mt-3 w-full rounded-full border-2 border-verde bg-white px-6 py-3 text-lg font-semibold text-verde transition active:scale-[0.98]"
+            >
+              Ir direto para o Percebi!
+              {horariosPercebi(ex.id).length > 0 && ` (${horariosPercebi(ex.id).length} hoje)`}
+            </button>
+          )}
         </section>
       )}
 
-      {tela === 2 && (
+      {tela === 2 && ex.formato === "passo_a_passo" && ex.desafio && (
+        <section key="t2p" className="fade-in-up">
+          <PassoAPasso
+            id={ex.id}
+            itens={ex.itens_tela2}
+            icones={ex.icones_tela2}
+            notas={ex.notas_passos}
+            desafio={ex.desafio}
+            menteViajou={ex.mente_viajou}
+            direto={diretoDesafio}
+            onFim={(vezes) => {
+              setRespostas((r) => ({ ...r, vezes_percebi: String(vezes) }));
+              setTela(3);
+            }}
+          />
+        </section>
+      )}
+
+      {tela === 2 && ex.formato !== "passo_a_passo" && (
         <section key="t2" className="fade-in-up">
           <h1 className="font-serif text-3xl leading-snug text-vinho">{ex.titulo_tela2}</h1>
           {ex.subtitulo_tela2 && (

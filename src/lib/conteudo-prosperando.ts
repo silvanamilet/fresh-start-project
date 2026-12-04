@@ -37,6 +37,12 @@ export type PraticaProsperando = Exercicio & {
   aviso_pratica: string | null;
   aviso_meditacao?: string;
   itens_meditacao?: string[];
+  /** "passo_a_passo": um passo por tela, com ícone grande, e depois o botão "Percebi!" */
+  formato?: "passo_a_passo";
+  /** Nota curta embaixo de cada passo (mesma ordem de itens_tela2) */
+  notas_passos?: (string | null)[];
+  /** Tela do desafio com o botão "Percebi!" (formato passo a passo) */
+  desafio?: { titulo: string; texto: string };
   /** Ícone de cada passo da tela 2 (mesma ordem de itens_tela2) */
   icones_tela2?: string[];
   /** Ícone de cada passo da meditação (mesma ordem de itens_meditacao) */
@@ -873,7 +879,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Esqueceu da bolinha? Tudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
+          "Esqueceu da bolinha?\nTudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
         perguntas: [
           {
             id: "vezes",
@@ -1133,8 +1139,89 @@ export function guardarRespostasTarefa(tarefaId: string, respostas: unknown) {
   }
 }
 
+/** Práticas em teste de novo formato: só a equipe vê, num cartão separado na tela inicial. */
+export const PRATICAS_TESTE: PraticaProsperando[] = [
+  {
+    id: "a1b2c3d4-0000-4000-8000-000000000304",
+    semana: 3,
+    dia: 3,
+    ordem: 1,
+    dia_semana: "Segunda",
+    duracao: "ao longo do dia",
+    tipo: "ludica",
+    imagem: "/imagens/bolinha-cozinha.jpg",
+    formato: "passo_a_passo",
+    titulo: "A bolinha narra o meu dia",
+    subtitulo:
+      "Hoje, a **bolinha da presença** volta a ser locutora: ela narra o que eu faço. E, cada vez que eu perceber, toco na bolinha do aplicativo.",
+    descricao_tela1:
+      "Hoje, o convite é: narrar o meu dia com a bolinha e tocar nela cada vez que perceber.",
+    nota_tela1:
+      "Deixe a bolinha num lugar onde você veja várias vezes no dia: na cozinha, na mesa, perto do celular.",
+    titulo_tela2: "A brincadeira de hoje",
+    subtitulo_tela2: "A bolinha narra o meu dia",
+    aviso_pratica: null,
+    icones_tela2: [
+      "/imagens/bolinha-presenca.png",
+      "/icones/app/s2-d2-1.png",
+      "/icones/app/s2-d2-2.png",
+      "/icones/app/s2-d2-3.png",
+      "/icones/app/s2-d2-4.png",
+      "/icones/app/s2-d2-5.png",
+    ],
+    itens_tela2: [
+      "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
+      "Coloque a bolinha num lugar onde você vai ver ao longo do dia.",
+      "Cada vez que olhar para ela, pare um instante.",
+      "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!",
+      "**Perceba:** estou no **piloto automático** ou presente?",
+      "Toque em **Percebi!** no aplicativo. Se der vontade de rir, ria muito.",
+    ],
+    notas_passos: [
+      "Respire com calma antes de seguir.",
+      null,
+      null,
+      "Pode falar baixinho ou só em pensamento.",
+      null,
+      "O aplicativo conta quantas vezes você percebeu hoje.",
+    ],
+    destaque_tela2: null,
+    desafio: {
+      titulo: "A bolinha narra o meu dia",
+      texto:
+        "Cada vez que olhar para a bolinha, pare, narre o que está fazendo pelo seu nome e toque no botão.",
+    },
+    mente_viajou:
+      "Esqueceu da bolinha?\nTudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
+    perguntas: [
+      {
+        id: "percebi",
+        tipo: "checkbox",
+        texto: "O que eu percebi?",
+        opcoes: [
+          "Vontade de rir",
+          "Que eu estava no piloto automático",
+          "Que eu estava presente",
+          "Pressa",
+          "Vergonha de falar em voz alta",
+          "Pensamentos",
+        ],
+      },
+      { id: "narracao", tipo: "texto", texto: "Qual foi a narração mais engraçada do meu dia?" },
+    ],
+    gratidao: "Hoje eu agradeço por:",
+    mensagem_final:
+      "Quando me vejo, de fora, até o dia comum fica diferente. Quem quiser conta no grupo sua narração mais engraçada.",
+    perola: "Quem se observa com leveza,\naprende com alegria.",
+    audio_url: null,
+    video_url: null,
+  },
+];
+
 export function buscarPratica(id: string) {
-  return PRATICAS_PROSPERANDO.find((p) => p.id === id) ?? null;
+  return (
+    PRATICAS_PROSPERANDO.find((p) => p.id === id) ?? PRATICAS_TESTE.find((p) => p.id === id) ?? null
+  );
 }
 
 /**
