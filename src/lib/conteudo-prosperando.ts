@@ -1173,7 +1173,7 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
       "/icones/app/s3-d3-3.png",
       "/icones/app/s3-d3-4.png",
       "/icones/app/s2-d2-4.png",
-      "/icones/app/s2-d2-5.png",
+      "/icones/app/s3-d3-6.png",
     ],
     itens_tela2: [
       "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
