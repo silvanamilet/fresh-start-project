@@ -185,9 +185,33 @@ function Inicio() {
 
           <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
             <h2 className="text-lg leading-snug font-semibold text-vinho">{semana.titulo}</h2>
-            <p className="mt-3 text-[13.5px] leading-relaxed">
-              <TextoNegrito texto={semana.cartao_texto} />
-            </p>
+            {semana.imagem_cartao && (
+              <>
+                <img
+                  src={semana.imagem_cartao}
+                  alt=""
+                  className="mt-4 w-full rounded-2xl object-cover"
+                />
+                {semana.legendas_cartao && (
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {semana.legendas_cartao.map((l) => (
+                      <div
+                        key={l.titulo}
+                        className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[13px] leading-snug"
+                      >
+                        <p className="font-semibold text-vinho">{l.titulo}</p>
+                        <p className="whitespace-pre-line text-foreground">{l.legenda}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+            {semana.cartao_texto.split("\n").map((par, i) => (
+              <p key={i} className="mt-3 text-[13.5px] leading-relaxed">
+                <TextoNegrito texto={par} />
+              </p>
+            ))}
             {semana.mentes && <CarrosQuemConduz />}
             {semana.cartao_fechamento && (
               <p className="mt-5 text-[14px] leading-relaxed">

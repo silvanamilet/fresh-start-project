@@ -116,6 +116,9 @@ export type SemanaProsperando = {
   mentes?: boolean;
   /** Frase no fim do cartão da semana */
   cartao_fechamento?: string;
+  /** Imagem do cartão da semana, com duas legendas embaixo */
+  imagem_cartao?: string;
+  legendas_cartao?: { titulo: string; legenda: string }[];
   /** Convite da semana, ao lado da espiral */
   convite: string;
   /** Frase da semana (fechamento da aula) */
@@ -615,9 +618,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 2,
     titulo: "Despertando a presença",
     abertura:
-      "Na semana passada, aprendemos a perceber o piloto automático. Agora, o convite é dar um passo a mais: observar.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a bolinha da presença.",
+      "Na semana passada, aprendemos a perceber o piloto automático. Agora, o convite é dar um passo a mais: observar.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes não enxergava.\nA partir de sexta-feira, teremos um novo recurso para nos ajudar a desenvolver a observação: a bolinha da presença.",
     cartao_texto:
-      "Na semana passada, aprendemos a **perceber o piloto automático**. Agora, o convite é dar um passo a mais: **observar**.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. **Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.**\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a **bolinha da presença**.",
+      "Na semana passada, aprendemos a **perceber o piloto automático**. Agora, o convite é dar um passo a mais: **observar**.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. **Cada vez que observo, a presença desperta, e começo a ver o que antes não enxergava.**\nA partir de sexta-feira, teremos um novo recurso para nos ajudar a desenvolver a observação: a **bolinha da presença**.",
+    imagem_cartao: "/imagens/semana/observar-semana2.jpg",
+    legendas_cartao: [
+      { titulo: "Para dentro", legenda: "a mão no peito:\no que eu sinto" },
+      { titulo: "Para fora", legenda: "o olhar curioso:\no que está ao redor" },
+    ],
     convite: "Nesta semana, o convite é observar.\nCada vez que me observo,\njá estou presente.",
     frase_semana:
       "Enquanto não percebemos\nquem está segurando o volante,\ncontinuamos acreditando\nque estamos escolhendo o caminho.",
