@@ -1298,7 +1298,9 @@ const EMAILS_REVISAO = [
  * "ate" = último dia de acesso (AAAA-MM-DD, horário de Brasília). Sem "ate", não expira.
  * Para tirar alguém, basta apagar a linha.
  */
-export const ACESSOS_LIBERADOS: { email: string; ate?: string }[] = [];
+export const ACESSOS_LIBERADOS: { email: string; ate?: string }[] = [
+  { email: "thaisbgv@yahoo.es" },
+];
 
 export function acessoLiberado(email: string | null | undefined, agora = new Date()) {
   if (!email) return false;
