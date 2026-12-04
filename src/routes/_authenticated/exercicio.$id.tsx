@@ -137,7 +137,7 @@ function ExercicioPage() {
           )}
           {ex.descricao_tela1 && (
             <>
-              <p className="mt-4 text-lg leading-relaxed text-foreground">
+              <p className="mt-7 text-lg leading-relaxed text-foreground">
                 <ConviteNegrito texto={ex.descricao_tela1.split("\n")[0] ?? ""} />
               </p>
               {ex.descricao_tela1.includes("\n") && (
