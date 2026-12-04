@@ -139,7 +139,9 @@ export function PassoAPasso({
   return (
     <div className="mt-2 text-center">
       <p className="text-sm font-bold tracking-[0.3em] text-oliva uppercase">Desafio do dia</p>
-      <h2 className="mt-2 text-3xl leading-tight font-bold text-vinho">{desafio.titulo}</h2>
+      <h2 className="mt-2 whitespace-pre-line text-3xl leading-tight font-bold text-vinho">
+        {desafio.titulo}
+      </h2>
       <p className="mt-4 text-lg leading-relaxed">{desafio.texto}</p>
       {passoNoDesafio !== undefined && (
         <div className="mt-6 flex items-center gap-4 rounded-3xl border border-dourado bg-card px-4 py-4 text-left shadow-suave">
@@ -163,8 +165,12 @@ export function PassoAPasso({
           pulsou ? "scale-95" : "scale-100"
         }`}
       >
-        <span className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-[#F4ECDD] bg-[#C8A46E]">
-          <img src="/imagens/bolinha-presenca.png" alt="" className="h-24 w-24 object-contain" />
+        <span className="flex h-32 w-32 items-center justify-center rounded-full">
+          <img
+            src="/icones/app/bolinha-percebi.png"
+            alt=""
+            className="h-full w-full rounded-full object-cover"
+          />
         </span>
         <span className="mt-3 text-3xl font-bold text-white">Percebi!</span>
         <span className="mt-1 text-base text-white/90">toque cada vez</span>

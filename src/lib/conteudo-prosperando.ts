@@ -1168,10 +1168,10 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
     subtitulo_tela2: "A bolinha narra o meu dia",
     aviso_pratica: null,
     icones_tela2: [
-      "/imagens/bolinha-presenca.png",
-      "/icones/app/s2-d2-1.png",
-      "/icones/app/s2-d2-2.png",
-      "/icones/app/s2-d2-3.png",
+      "/icones/app/s3-d3-1.png",
+      "/icones/app/s3-d3-2.png",
+      "/icones/app/s3-d3-3.png",
+      "/icones/app/s3-d3-4.png",
       "/icones/app/s2-d2-4.png",
       "/icones/app/s2-d2-5.png",
     ],
@@ -1193,7 +1193,7 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
     ],
     destaque_tela2: null,
     desafio: {
-      titulo: "A bolinha narra o meu dia",
+      titulo: "A bolinha narra\no meu dia",
       texto:
         "Cada vez que olhar para a bolinha, pare, narre o que está fazendo pelo seu nome e toque no botão.",
     },
