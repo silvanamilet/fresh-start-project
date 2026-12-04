@@ -1291,6 +1291,7 @@ const EMAILS_REVISAO = [
   "maestriacorpoemente@gmail.com",
   "joseliarc2020@gmail.com",
   "terezanogueiradelegada@gmail.com",
+  "thaisbgv@yahoo.es",
 ];
 
 /**
