@@ -87,7 +87,7 @@ export function PassoAPasso({
                   <img
                     src={icones[k]}
                     alt=""
-                    className="h-24 w-24 shrink-0 rounded-full border-4 border-[#EDE3D0] object-cover"
+                    className="h-32 w-32 shrink-0 rounded-full border-4 border-[#EDE3D0] object-cover"
                   />
                 )}
                 <div>
@@ -149,7 +149,7 @@ export function PassoAPasso({
             <img
               src={icones[passoNoDesafio]}
               alt=""
-              className="h-24 w-24 shrink-0 rounded-full border-4 border-[#EDE3D0] object-cover"
+              className="h-32 w-32 shrink-0 rounded-full border-4 border-[#EDE3D0] object-cover"
             />
           )}
           <p className="whitespace-pre-line text-lg leading-snug">

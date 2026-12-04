@@ -1181,7 +1181,7 @@ export const PRATICAS_TESTE: PraticaProsperando[] = [
       "Cada vez que olhar para ela, pare um instante.",
       "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!",
       "**Perceba:** estou no **piloto automático** ou presente?",
-      "Toque em **Percebi!** no aplicativo. Se der vontade de rir, ria muito.",
+      "Toque em **Percebi!** no aplicativo.\nSe der vontade de rir, ria descontraidamente, ria com vontade.",
     ],
     notas_passos: [
       "Respire com calma antes de seguir.",
