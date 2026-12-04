@@ -322,7 +322,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           titulo: "A meta do curso",
           texto:
-            "Não é nunca mais entrar no piloto automático. A meta é **perceber o piloto automático cada vez mais cedo e voltar ao presente cada vez mais rápido.** Cada vez que percebo, dou um passo para conduzir a minha própria vida.",
+            "A meta é **perceber o piloto automático cada vez mais cedo e voltar ao presente cada vez mais rápido.** Cada vez que percebo, dou um passo para conduzir a minha própria vida.",
         },
       ],
     },
