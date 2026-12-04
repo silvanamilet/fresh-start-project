@@ -1044,9 +1044,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s2-d5", 6),
         titulo: "Como está o meu corpo agora?",
         subtitulo:
-          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No **piloto automático**, a gente só escuta quando ele grita. **Hoje é dia de escutar antes.**",
+          "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No **piloto automático**, a gente só escuta quando ele grita.",
         descricao_tela1:
-          "Hoje, o convite é: parar 3 minutos e percorrer o corpo com a ajuda da bolinha da presença.\nPercorrer o corpo é levar a atenção, devagar, de uma parte para a outra, como se a bolinha fosse olhando cada parte: primeiro os pés, depois as pernas, a barriga, o peito, as costas, os ombros e o rosto.",
+          "Hoje, o convite é: escutar o corpo antes. Parar 3 minutos e percorrer o corpo com a ajuda da bolinha da presença.\nPercorrer o corpo é levar a atenção, devagar, de uma parte para a outra, como se a bolinha fosse olhando cada parte: primeiro os pés, depois as pernas, a barriga, o peito, as costas, os ombros e o rosto.",
         nota_tela1:
           "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
         titulo_tela2: "A prática de hoje",
@@ -1062,7 +1062,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Percebeu que a mente foi para outro lugar? Tudo bem, é normal se distrair. Quando você percebe que viajou, já começou a despertar.\nImagine a bolinha olhando de novo para a parte do corpo onde você parou e continue dali.",
+          "Percebeu que a mente foi para outro lugar? Tudo bem, é normal se distrair. Quando você observa que a mente viajou, já está começando a assumir o lugar do piloto da sua vida.\nImagine a bolinha olhando de novo para a parte do corpo onde você parou e continue dali.",
         perguntas: [
           {
             id: "como_foi",
