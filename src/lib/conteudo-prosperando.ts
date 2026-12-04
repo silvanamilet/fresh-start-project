@@ -618,9 +618,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 2,
     titulo: "Despertando a presença",
     abertura:
-      "Na semana passada, aprendemos a perceber o piloto automático. Agora, o convite é dar um passo a mais: observar.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes não enxergava.\nA partir de sexta-feira, teremos um novo recurso para nos ajudar a desenvolver a observação: a bolinha da presença.",
+      "Na semana passada, aprendemos a perceber o piloto automático. Agora, o convite é dar um passo a mais: observar.\nObservar é olhar para dentro e fora, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes não enxergava.\nA partir de sexta-feira, teremos um novo recurso para nos ajudar a desenvolver a observação: a bolinha da presença.",
     cartao_texto:
-      "Na semana passada, aprendemos a **perceber o piloto automático**. Agora, o convite é dar um passo a mais: **observar**.\n\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. **Cada vez que observo, a presença**\n**desperta, e começo a ver o**\n**que antes não enxergava.**\n\nA partir de sexta-feira, teremos um novo recurso para nos ajudar a desenvolver a observação: a **bolinha da presença**.",
+      "Na semana passada, aprendemos a **perceber o piloto automático**. Agora, o convite é dar um passo a mais: **observar**.\n\nObservar é olhar para dentro e fora,\ncom curiosidade e sem julgamento.\n**Cada vez que observo, a presença**\n**desperta, e começo a ver o**\n**que antes não enxergava.**\n\nA partir de sexta-feira, teremos um novo recurso para nos ajudar a desenvolver a observação: a **bolinha da presença**.",
     imagem_cartao: "/imagens/semana/observar-semana2.jpg",
     legendas_cartao: [
       { titulo: "Para dentro", legenda: "a mão no peito:\no que eu sinto" },
