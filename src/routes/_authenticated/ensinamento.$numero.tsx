@@ -66,6 +66,7 @@ function EnsinamentoPage() {
                   </div>
                 )}
                 {s.carros && <CarrosQuemConduz />}
+                {s.ciclo && <Ciclo observador={s.ciclo === "observador"} />}
                 {s.texto.split("\n\n").map((par, i) => (
                   <p
                     key={i}
@@ -86,5 +87,32 @@ function EnsinamentoPage() {
         </>
       )}
     </main>
+  );
+}
+
+/** Situação ↓ Pensamento ↓ Emoção ↓ (Observo) ↓ Reação/Escolho, em coluna */
+function Ciclo({ observador }: { observador: boolean }) {
+  const etapas = observador
+    ? ["Situação", "Pensamento", "Emoção", "👁 Observo", "Escolho"]
+    : ["Situação", "Pensamento", "Emoção", "Reação"];
+  return (
+    <div className="mt-4 flex flex-col items-center gap-1 text-sm font-semibold">
+      {etapas.map((e, i) => (
+        <span key={e} className="flex flex-col items-center gap-1">
+          {i > 0 && <span className="leading-none text-ocre">↓</span>}
+          <span
+            className={`min-w-[150px] rounded-full px-4 py-1.5 text-center ${
+              e === "Escolho"
+                ? "bg-verde text-white"
+                : e.startsWith("👁")
+                  ? "border-2 border-verde bg-white text-verde"
+                  : "bg-[#F6E9E4] text-vinho"
+            }`}
+          >
+            {e}
+          </span>
+        </span>
+      ))}
+    </div>
   );
 }

@@ -147,7 +147,14 @@ export type SemanaProsperando = {
   /** Página "Ensinamento da semana": resumo da aula, em seções */
   ensinamento?: {
     titulo: string;
-    secoes: { titulo: string; texto: string; carros?: boolean; imagem?: string }[];
+    secoes: {
+      titulo: string;
+      texto: string;
+      carros?: boolean;
+      imagem?: string;
+      /** Mostra o ciclo situação → pensamento → emoção → reação */
+      ciclo?: "simples" | "observador";
+    }[];
   };
   praticas: PraticaProsperando[];
 };
@@ -838,6 +845,49 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     },
     caderno:
       "Uma vez nesta semana em que a bolinha me mostrou que eu estava no piloto automático. O que eu percebi? Só observo, sem julgamento.",
+    ensinamento: {
+      titulo: "Despertando a presença",
+      secoes: [
+        {
+          titulo: "Observar",
+          imagem: "/imagens/semana/observar-semana2.jpg",
+          texto:
+            "Na semana passada, aprendemos a **perceber o piloto automático**. Agora, o convite é dar um passo a mais: **observar**.\n\nObservar é olhar para dentro e para fora, com curiosidade e sem julgamento: o que sinto, o que penso e o que acontece ao meu redor. Cada vez que observo, a presença desperta.",
+        },
+        {
+          titulo: "O caminho do piloto automático",
+          imagem: "/icones/app/mente-viajou.png",
+          ciclo: "simples",
+          texto:
+            "Quase tudo o que vivemos segue o mesmo caminho: acontece uma **situação**, vem um **pensamento**, o pensamento desperta uma **emoção**, e a emoção nos leva a uma **reação**.\n\nNo piloto automático, esse caminho é tão rápido que só percebemos a reação, muitas vezes depois que ela já aconteceu.\n\n**Exemplo:** alguém fala comigo num tom mais alto (situação). Penso: “Estão me desrespeitando” (pensamento). Sinto raiva, o peito aperta (emoção). Respondo gritando (reação).",
+        },
+        {
+          titulo: "A emoção aparece no corpo",
+          imagem: "/icones/registro/aula/a13-1.png",
+          texto:
+            "Antes de virar reação, a emoção mostra sinais no corpo: **aperto no peito, calor no rosto, nó na garganta, tensão nos ombros**.\n\nO corpo avisa primeiro. Quando aprendo a perceber esses sinais, percebo o piloto automático **mais cedo**, antes da reação.",
+        },
+        {
+          titulo: "O observador",
+          imagem: "/imagens/semana/mente-consciente.png",
+          ciclo: "observador",
+          texto:
+            "Quando eu me observo, é como se um **olho atento** entrasse nesse caminho, entre a emoção e a reação. Ali nasce um espaço: posso respirar e **escolher** como responder, em vez de reagir do jeito de sempre.\n\n**Entre o que acontece e a forma como respondemos existe um espaço. É nesse espaço que nasce a liberdade de escolha.**",
+        },
+        {
+          titulo: "A respiração e a meditação",
+          imagem: "/icones/app/s1-d3-9.png",
+          texto:
+            "A respiração acontece o tempo todo, mesmo sem prestar atenção. Quando estamos com medo, com raiva ou sob pressão, ela fica **rápida e curta**. Quando respiramos de maneira **lenta e suave**, o corpo se acalma.\n\nA meditação é um **treino da atenção**. Com a prática, percebemos mais cedo os pensamentos, as emoções e os sinais do corpo. A respiração é uma ferramenta que está sempre conosco.",
+        },
+        {
+          titulo: "A bolinha da presença",
+          imagem: "/icones/app/bolinha-percebi.png",
+          texto:
+            "É o nosso novo recurso. A bolinha da presença representa a minha **consciência desperta**.\n\nCada vez que olho para ela, paro um instante e me pergunto: **estou no piloto automático ou presente?** Só de perceber, já volto ao volante da minha vida.",
+        },
+      ],
+    },
     praticas: [
       {
         id: "a1b2c3d4-0000-4000-8000-000000000201",
