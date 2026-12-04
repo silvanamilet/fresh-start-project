@@ -5,6 +5,7 @@ import { TextoNegrito } from "@/components/TextoNegrito";
 import { supabase } from "@/integrations/supabase/client";
 import {
   SEMANAS_PROSPERANDO,
+  PRATICAS_TESTE,
   emModoTeste,
   concluidasNoCelular,
   praticaLiberada,
@@ -233,6 +234,24 @@ function Inicio() {
               <p className="mt-2 text-[13px] text-[#F3D9A4]">{semana.autor_frase}</p>
             )}
           </section>
+
+          {ehTerapeuta && PRATICAS_TESTE.length > 0 && (
+            <div className="mt-6 rounded-3xl border-2 border-dashed border-ocre bg-[#FBF1DC] p-4">
+              <p className="text-sm font-bold tracking-[0.15em] text-ocre uppercase">
+                Teste de novo formato (só a equipe vê)
+              </p>
+              {PRATICAS_TESTE.map((p) => (
+                <Link
+                  key={p.id}
+                  to="/exercicio/$id"
+                  params={{ id: p.id }}
+                  className="mt-3 block rounded-2xl bg-white px-4 py-3 text-base font-semibold text-vinho shadow-suave"
+                >
+                  Semana {p.semana} · {p.dia_semana}: {p.titulo} →
+                </Link>
+              ))}
+            </div>
+          )}
 
           <h2 className="mt-8 mb-3 text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
             Os dias da semana {semana.numero}

@@ -76,6 +76,10 @@ export const ICONE_REGISTRO: Record<string, string> = {
 
 /** Ícones com a mesma mulher da explicação de cada aula (vale antes do ICONE_REGISTRO). */
 const ICONE_POR_AULA: Record<string, Record<string, string>> = {
+  "a1b2c3d4-0000-4000-8000-000000000304": {
+    "Que eu estava presente": "/icones/registro/aula/a09-1.png",
+    "Vergonha de falar em voz alta": "/icones/registro/aula/a09-2.png",
+  },
   "a1b2c3d4-0000-4000-8000-000000000103": {
     "Onde o meu corpo estava apoiado": "/icones/registro/aula/a05-1.png",
     "A respiração": "/icones/registro/aula/a05-2.png",
