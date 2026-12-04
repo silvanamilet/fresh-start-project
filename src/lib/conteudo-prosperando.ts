@@ -865,34 +865,53 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "ao longo do dia",
         tipo: "ludica",
         imagem: "/imagens/bolinha-cozinha.jpg",
-        icones_tela2: icones("s2-d2", 5),
+        formato: "passo_a_passo",
+        grupos_passos: [[0], [1, 2, 3], [4]],
+        passo_no_desafio: 5,
+        caixas_separadas: true,
         titulo: "Brincadeira: A bolinha narra o meu dia",
         subtitulo:
-          "**Sexta é dia de leveza.**\nHoje, a bolinha da presença vira locutora: ela narra o que eu faço, como num jogo de futebol. Narrar o que eu faço me ajuda a me ver de fora.",
+          "**Sexta é dia de leveza.**\nHoje, a **bolinha da presença** vira locutora: ela narra o que eu faço, como num jogo de futebol. E, cada vez que eu perceber, toco na bolinha do aplicativo.",
         descricao_tela1:
-          "Hoje, a brincadeira é: olhar para a bolinha e narrar o que estou fazendo, como um locutor.",
+          "Hoje, a brincadeira é: narrar o meu dia com a bolinha e tocar nela cada vez que perceber.",
         nota_tela1:
           "Deixe a bolinha num lugar onde você veja várias vezes no dia: na cozinha, na mesa, perto do celular.",
         titulo_tela2: "A brincadeira de hoje",
         subtitulo_tela2: "A bolinha narra o meu dia",
-        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        aviso_pratica: null,
+        icones_tela2: [
+          "/icones/app/s3-d3-1.png",
+          "/icones/app/s3-d3-2.png",
+          "/icones/app/s3-d3-3.png",
+          "/icones/app/s3-d3-4.png",
+          "/icones/app/s2-d2-4.png",
+          "/icones/app/s3-d3-6.png",
+        ],
         itens_tela2: [
+          "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
           "Coloque a bolinha num lugar onde você vai ver ao longo do dia.",
           "Cada vez que olhar para ela, pare um instante.",
-          "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!\nMaria está com sede.",
-          "Perceba: estou no piloto automático ou presente?",
-          "Se der vontade de rir, ria muito.",
+          "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!",
+          "**Perceba:** estou no **piloto automático** ou presente?",
+          "Toque em **Percebi!** no aplicativo.\nSe der vontade de rir, ria com vontade.",
+        ],
+        notas_passos: [
+          "Respire com calma antes de seguir.",
+          null,
+          null,
+          "Pode falar baixinho ou só em pensamento.",
+          null,
+          "O aplicativo conta quantas vezes você percebeu hoje.",
         ],
         destaque_tela2: null,
+        desafio: {
+          titulo: "A bolinha narra\no meu dia",
+          texto:
+            "Cada vez que olhar para a bolinha, pare, narre o que está fazendo pelo seu nome e toque no botão.",
+        },
         mente_viajou:
           "Esqueceu da bolinha?\nTudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
         perguntas: [
-          {
-            id: "vezes",
-            tipo: "radio",
-            texto: "Quantas vezes eu narrei o meu dia?",
-            opcoes: ["Muitas vezes", "Algumas vezes", "Uma vez", "Esqueci, mas lembrei depois"],
-          },
           {
             id: "percebi",
             tipo: "checkbox",
@@ -1146,86 +1165,7 @@ export function guardarRespostasTarefa(tarefaId: string, respostas: unknown) {
 }
 
 /** Práticas em teste de novo formato: só a equipe vê, num cartão separado na tela inicial. */
-export const PRATICAS_TESTE: PraticaProsperando[] = [
-  {
-    id: "a1b2c3d4-0000-4000-8000-000000000304",
-    semana: 3,
-    dia: 3,
-    ordem: 1,
-    dia_semana: "Segunda",
-    duracao: "ao longo do dia",
-    tipo: "ludica",
-    imagem: "/imagens/bolinha-cozinha.jpg",
-    formato: "passo_a_passo",
-    grupos_passos: [[0], [1, 2, 3], [4]],
-    passo_no_desafio: 5,
-    caixas_separadas: true,
-    titulo: "A bolinha narra o meu dia",
-    subtitulo:
-      "Hoje, a **bolinha da presença** volta a ser locutora: ela narra o que eu faço. E, cada vez que eu perceber, toco na bolinha do aplicativo.",
-    descricao_tela1:
-      "Hoje, o convite é: narrar o meu dia com a bolinha e tocar nela cada vez que perceber.",
-    nota_tela1:
-      "Deixe a bolinha num lugar onde você veja várias vezes no dia: na cozinha, na mesa, perto do celular.",
-    titulo_tela2: "A brincadeira de hoje",
-    subtitulo_tela2: "A bolinha narra o meu dia",
-    aviso_pratica: null,
-    icones_tela2: [
-      "/icones/app/s3-d3-1.png",
-      "/icones/app/s3-d3-2.png",
-      "/icones/app/s3-d3-3.png",
-      "/icones/app/s3-d3-4.png",
-      "/icones/app/s2-d2-4.png",
-      "/icones/app/s3-d3-6.png",
-    ],
-    itens_tela2: [
-      "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
-      "Coloque a bolinha num lugar onde você vai ver ao longo do dia.",
-      "Cada vez que olhar para ela, pare um instante.",
-      "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!",
-      "**Perceba:** estou no **piloto automático** ou presente?",
-      "Toque em **Percebi!** no aplicativo.\nSe der vontade de rir, ria com vontade.",
-    ],
-    notas_passos: [
-      "Respire com calma antes de seguir.",
-      null,
-      null,
-      "Pode falar baixinho ou só em pensamento.",
-      null,
-      "O aplicativo conta quantas vezes você percebeu hoje.",
-    ],
-    destaque_tela2: null,
-    desafio: {
-      titulo: "A bolinha narra\no meu dia",
-      texto:
-        "Cada vez que olhar para a bolinha, pare, narre o que está fazendo pelo seu nome e toque no botão.",
-    },
-    mente_viajou:
-      "Esqueceu da bolinha?\nTudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
-    perguntas: [
-      {
-        id: "percebi",
-        tipo: "checkbox",
-        texto: "O que eu percebi?",
-        opcoes: [
-          "Vontade de rir",
-          "Que eu estava no piloto automático",
-          "Que eu estava presente",
-          "Pressa",
-          "Vergonha de falar em voz alta",
-          "Pensamentos",
-        ],
-      },
-      { id: "narracao", tipo: "texto", texto: "Qual foi a narração mais engraçada do meu dia?" },
-    ],
-    gratidao: "Hoje eu agradeço por:",
-    mensagem_final:
-      "Quando me vejo, de fora, até o dia comum fica diferente. Quem quiser conta no grupo sua narração mais engraçada.",
-    perola: "Quem se observa\ncom leveza,\naprende com alegria.",
-    audio_url: null,
-    video_url: null,
-  },
-];
+export const PRATICAS_TESTE: PraticaProsperando[] = [];
 
 export function buscarPratica(id: string) {
   return (
