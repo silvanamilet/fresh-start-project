@@ -491,7 +491,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo: "Percebendo os pés ao caminhar",
         icones_tela2: icones("s1-d4", 6),
         subtitulo:
-          "Caminhamos o dia inteiro sem perceber os pés. Eles nos levam para todo lugar, quase sempre no piloto automático, enquanto a mente já está onde queremos chegar.",
+          "Caminhamos o dia inteiro sem perceber os pés. Eles nos levam para todo lugar, quase sempre no **piloto automático**, enquanto a mente já está onde queremos chegar.",
         descricao_tela1: "Hoje, o convite é: caminhar um trajeto curto sentindo os pés.",
         nota_tela1:
           "Pode ser dentro de casa, até o portão ou até a padaria. Se puder, faça uma parte com os pés descalços.",
@@ -617,7 +617,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     abertura:
       "Na semana passada, aprendemos a perceber o piloto automático. Agora, o convite é dar um passo a mais: observar.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a bolinha da presença.",
     cartao_texto:
-      "Na semana passada, aprendemos a **perceber** o piloto automático. Agora, o convite é dar um passo a mais: **observar**.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a **bolinha da presença**.",
+      "Na semana passada, aprendemos a **perceber o piloto automático**. Agora, o convite é dar um passo a mais: **observar**.\nObservar é olhar para dentro e para fora de mim, com curiosidade e sem julgamento. **Cada vez que observo, a presença desperta, e começo a ver o que antes passava sem eu notar.**\nA partir de sexta, teremos um recurso para nos ajudar nessa observação: a **bolinha da presença**.",
     convite: "Nesta semana, o convite é observar.\nCada vez que me observo,\njá estou presente.",
     frase_semana:
       "Enquanto não percebemos\nquem está segurando o volante,\ncontinuamos acreditando\nque estamos escolhendo o caminho.",
@@ -682,7 +682,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           tipo: "texto",
           texto: "Chegaram algumas emoções durante o exercício?",
           ajuda:
-            "Se durante este exercício chegaram algumas emoções, tudo bem, é natural. Anote aqui abaixo e, se quiser, traga para o nosso encontro amanhã.",
+            "Se durante este exercício chegarem algumas emoções, tudo bem, é natural. Anote aqui abaixo.",
         },
       ],
       frase_final:
@@ -986,7 +986,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icones_tela2: icones("s2-d4", 5),
         titulo: "Encontro com a bolinha: Onde está sua atenção?",
         subtitulo:
-          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer ou para o celular.\nA bolinha que você recebeu na aula vai funcionar como um lembrete para você.\nEla representa a sua consciência desperta, que percebe onde está a sua atenção.",
+          "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer ou para o celular.\nA **bolinha da presença** que você recebeu na aula vai funcionar como um lembrete para você.\nEla representa a sua **consciência desperta**, que percebe onde está a sua atenção.",
         descricao_tela1:
           "Hoje, o convite é: parar 3 vezes no dia e perceber onde está a minha atenção.",
         nota_tela1:
@@ -1003,7 +1003,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se esqueceu de parar para observar?\nTudo bem.\nLembrar depois também é a consciência despertando.\nFaça a pausa no próximo momento.",
+          "Se esqueceu de parar para observar? Tudo bem.\nLembrar depois também é a consciência despertando.\nFaça a pausa no próximo momento.",
         perguntas: [
           {
             id: "pausas",
@@ -1062,7 +1062,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Percebeu que a mente foi para outro lugar? Tudo bem, perceber já é voltar.\nImagine a bolinha olhando de novo para a parte do corpo onde você parou e continue dali.",
+          "Percebeu que a mente foi para outro lugar? Tudo bem, é normal se distrair. Quando você percebe que viajou, já começou a despertar.\nImagine a bolinha olhando de novo para a parte do corpo onde você parou e continue dali.",
         perguntas: [
           {
             id: "como_foi",
