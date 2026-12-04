@@ -36,6 +36,13 @@ function EnsinamentoPage() {
                 className="rounded-3xl border border-[#C6B3A2] bg-card px-5 py-5 shadow-suave"
               >
                 <h2 className="text-lg leading-snug font-bold text-vinho">{s.titulo}</h2>
+                {s.imagem && (
+                  <img
+                    src={s.imagem}
+                    alt=""
+                    className="mx-auto mt-4 h-32 w-32 rounded-full object-cover"
+                  />
+                )}
                 {s.carros && <CarrosQuemConduz />}
                 {s.texto.split("\n\n").map((par, i) => (
                   <p key={i} className="mt-3 whitespace-pre-line text-base leading-relaxed">

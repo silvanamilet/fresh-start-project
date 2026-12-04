@@ -147,7 +147,7 @@ export type SemanaProsperando = {
   /** Página "Ensinamento da semana": resumo da aula, em seções */
   ensinamento?: {
     titulo: string;
-    secoes: { titulo: string; texto: string; carros?: boolean }[];
+    secoes: { titulo: string; texto: string; carros?: boolean; imagem?: string }[];
   };
   praticas: PraticaProsperando[];
 };
@@ -295,16 +295,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       secoes: [
         {
           titulo: "A mente inconsciente",
+          imagem: "/imagens/semana/mente-inconsciente.png",
           texto:
             "Grande parte do que fazemos no dia acontece sem pensar: andar, escovar os dentes, dirigir, pegar o celular. Quem cuida disso é a **mente inconsciente**. Ela guarda os hábitos e as reações que fomos aprendendo desde a infância, na família e na vida.\n\nEla é muito útil, porque nos poupa de pensar em cada passo. Mas é ela também que **repete, sem a gente perceber**, as mesmas reações de sempre, até as que já não nos fazem bem.",
         },
         {
           titulo: "A mente consciente",
+          imagem: "/imagens/semana/mente-consciente.png",
           texto:
             "A **mente consciente** vive o agora. É a parte de nós que **observa** o que sentimos e pensamos, **reflete** antes de agir e **escolhe** uma nova resposta.",
         },
         {
           titulo: "O piloto automático",
+          imagem: "/imagens/semana/carro-piloto-automatico.png",
           texto:
             "Quando a mente consciente se distrai, quem assume o volante é a mente inconsciente. Esse é o **piloto automático**: reagimos do jeito de sempre, repetimos os mesmos padrões e colhemos os mesmos resultados. Muitas vezes, só percebemos depois que já passou.",
         },
@@ -316,11 +319,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         {
           titulo: "Os quatro sabotadores da aprendizagem",
+          imagem: "/icones/app/tarefa-s1t-4.png",
           texto:
             "Quando aprendemos algo novo, quatro frases podem aparecer na nossa cabeça e fechar a porta para a mudança:\n\n**“Isso eu já sabia.”**\n**“Sou assim mesmo.”**\n**“Isso é simples.”**\n**“Isso é óbvio.”**\n\nEles aparecem para todo mundo. Quando um deles surgir, não é preciso brigar com ele: basta perceber e dizer para mim: **“Eu escolho manter a mente aberta.”**",
         },
         {
           titulo: "A meta do curso",
+          imagem: "/imagens/semana/espiral.png",
           texto:
             "A meta é **perceber o piloto automático cada vez mais cedo e voltar ao presente cada vez mais rápido.** Cada vez que percebo, dou um passo para conduzir a minha própria vida.",
         },
