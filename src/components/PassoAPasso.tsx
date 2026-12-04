@@ -13,6 +13,8 @@ type Props = {
   grupos?: number[][] | undefined;
   /** Passo mostrado em cima do botão "Percebi!", na tela do desafio */
   passoNoDesafio?: number | undefined;
+  /** Cada passo do grupo numa caixinha própria, com o ícone ao lado */
+  caixas?: boolean | undefined;
   /** Começa direto na tela do "Percebi!" */
   direto?: boolean;
   onFim: (vezes: number) => void;
@@ -34,6 +36,7 @@ export function PassoAPasso({
   notas,
   grupos,
   passoNoDesafio,
+  caixas,
   desafio,
   menteViajou,
   direto,
@@ -79,7 +82,29 @@ export function PassoAPasso({
             />
           ))}
         </div>
-        {grupo.length > 1 ? (
+        {grupo.length > 1 && caixas ? (
+          <ul className="mt-6 space-y-5">
+            {grupo.map((k) => (
+              <li key={k} className="relative flex min-h-[124px] items-center">
+                {icones?.[k] && (
+                  <img
+                    src={icones[k]}
+                    alt=""
+                    className="absolute top-1/2 left-0 z-10 h-[120px] w-[120px] -translate-y-1/2 rounded-full drop-shadow-sm"
+                  />
+                )}
+                <div className="ml-[60px] flex min-h-[108px] flex-1 items-center rounded-2xl border border-[#C6B3A2] bg-card py-3 pr-4 pl-[72px] text-lg leading-snug">
+                  <div className="w-full whitespace-pre-line">
+                    <TextoNegrito texto={itens[k] ?? ""} />
+                    {notas?.[k] && (
+                      <p className="mt-1 text-sm text-muted-foreground italic">{notas[k]}</p>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : grupo.length > 1 ? (
           <div className="mt-6 space-y-4 rounded-3xl border border-dourado bg-card px-4 py-5 shadow-suave">
             {grupo.map((k) => (
               <div key={k} className="flex items-center gap-4">

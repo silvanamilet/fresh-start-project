@@ -184,6 +184,7 @@ function ExercicioPage() {
             notas={ex.notas_passos}
             grupos={ex.grupos_passos}
             passoNoDesafio={ex.passo_no_desafio}
+            caixas={ex.caixas_separadas}
             desafio={ex.desafio}
             menteViajou={ex.mente_viajou}
             direto={diretoDesafio}
