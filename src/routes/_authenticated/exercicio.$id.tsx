@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
-import { FraseComDestaque } from "@/components/TextoExercicio";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
@@ -138,12 +137,8 @@ function ExercicioPage() {
           )}
           {ex.descricao_tela1 && (
             <>
-              <p className="mt-4 text-lg leading-relaxed font-bold text-foreground">
-                <FraseComDestaque
-                  texto={ex.descricao_tela1.split("\n")[0] ?? ""}
-                  peso={700}
-                  novaLinha={true}
-                />
+              <p className="mt-4 text-lg leading-relaxed text-foreground">
+                <ConviteNegrito texto={ex.descricao_tela1.split("\n")[0] ?? ""} />
               </p>
               {ex.descricao_tela1.includes("\n") && (
                 <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-foreground">
@@ -435,5 +430,17 @@ function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | u
         ),
       )}
     </ul>
+  );
+}
+
+/** "Hoje, o convite é:" em negrito; o resto em letra normal, na linha de baixo. */
+function ConviteNegrito({ texto }: { texto: string }) {
+  const i = texto.indexOf(": ");
+  if (i === -1) return <>{texto}</>;
+  return (
+    <>
+      <span className="block font-bold">{texto.slice(0, i + 1)}</span>
+      {texto.slice(i + 2)}
+    </>
   );
 }
