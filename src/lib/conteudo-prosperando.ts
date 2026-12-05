@@ -1292,18 +1292,18 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Hoje, o convite é: lembrar algo muito valioso e aprender a **identificar no corpo** como é a **sensação de expansão** que a gratidão promove no seu corpo.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Sentir a gratidão no corpo",
-        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
           "Sente-se de forma confortável, com os **pés no chão**.",
           "**Respire devagar**,\ntrês vezes.",
           "**Lembre algo muito valioso** para você:\n• uma pessoa,\n• um gesto,\n• uma conquista.",
           "Fique alguns instantes com essa lembrança e **perceba o que acontece no corpo**.",
           "A gratidão costuma trazer **sensação de expansão**:\n• calor no peito\n• respiração mais solta\n• ombros que relaxam\n• vontade de sorrir.",
-          "Se ainda não perceber nada, tudo bem.\n**Identificar sensações se aprende** com a prática.",
+          "Se ainda não perceber nada, tudo bem.\n**Identificar sensações se aprende com a prática.**",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro lugar, tudo bem: é o piloto automático.\nAo perceber, você já está desenvolvendo presença.\n**Volte com calma para a lembrança.**",
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\nAo perceber, você já está\ndesenvolvendo presença.\nVolte a atenção para\no exercício.",
         perguntas: [
           {
             id: "percebeu",

@@ -208,12 +208,10 @@ function ExercicioPage() {
         <section key="t2" className="fade-in-up">
           <h1 className="font-serif text-3xl leading-snug text-vinho">{ex.titulo_tela2}</h1>
           {ex.subtitulo_tela2 && (
-            <p className="mt-1 text-xl font-semibold leading-snug text-ocre">
-              {ex.subtitulo_tela2}
-            </p>
+            <p className="mt-1 text-xl font-bold leading-snug text-ocre">{ex.subtitulo_tela2}</p>
           )}
           {ex.aviso_pratica && (
-            <p className="mt-4 rounded-2xl bg-marfim2 px-4 py-3 text-base font-semibold text-oliva">
+            <p className="mt-4 whitespace-pre-line rounded-2xl bg-marfim2 px-4 py-3 text-center text-base font-semibold text-oliva">
               {ex.aviso_pratica}
             </p>
           )}
@@ -271,7 +269,7 @@ function ExercicioPage() {
               <img
                 src={ex.icone_mente_viajou ?? "/icones/app/mente-viajou.png"}
                 alt=""
-                className="h-24 w-24 shrink-0 rounded-full drop-shadow-sm"
+                className={`${ex.icone_mente_viajou ? "h-32 w-32" : "h-24 w-24"} shrink-0 rounded-full drop-shadow-sm`}
               />
               <p className="shrink-0 text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
                 A mente
