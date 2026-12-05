@@ -245,3 +245,78 @@ export function PassoAPasso({
     </div>
   );
 }
+
+/**
+ * Desafio do dia dentro da própria tela da prática: a bolinha grande para tocar
+ * cada vez que perceber. A contagem fica guardada no celular até o fim do dia.
+ */
+export function DesafioBolinha({
+  id,
+  titulo,
+  texto,
+  onMudar,
+}: {
+  id: string;
+  titulo: string;
+  texto: string;
+  onMudar?: (vezes: number) => void;
+}) {
+  const [horarios, setHorarios] = useState<string[]>(() => horariosPercebi(id));
+  const [pulsou, setPulsou] = useState(false);
+
+  function tocar() {
+    const agora = new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+      .format(new Date())
+      .replace(":", "h");
+    const nova = [...horarios, agora];
+    setHorarios(nova);
+    onMudar?.(nova.length);
+    try {
+      localStorage.setItem(`percebi:${id}:${hojeNoBrasil()}`, JSON.stringify(nova));
+    } catch {
+      /* sem armazenamento: só não guarda */
+    }
+    setPulsou(true);
+    setTimeout(() => setPulsou(false), 350);
+  }
+
+  const n = horarios.length;
+  const bolinhas = Math.max(7, n);
+  return (
+    <div className="mt-6 rounded-3xl border-2 border-ocre bg-[#FBF3E3] px-5 py-6 text-center shadow-suave">
+      <p className="text-sm font-bold tracking-[0.25em] text-oliva uppercase">Desafio do dia</p>
+      <h2 className="mt-2 text-2xl leading-tight font-bold text-vinho">{titulo}</h2>
+      <button
+        type="button"
+        onClick={tocar}
+        aria-label="Percebi! Tocar na bolinha"
+        className={`mx-auto mt-5 block rounded-full ring-4 ring-dourado/40 ring-offset-4 ring-offset-[#FBF3E3] transition ${
+          pulsou ? "scale-95" : "scale-100"
+        }`}
+      >
+        <img
+          src="/icones/app/bolinha-percebi.png"
+          alt=""
+          className="h-36 w-36 rounded-full object-cover"
+        />
+      </button>
+      <p className="mt-5 text-xl font-bold text-verde">Toque na bolinha</p>
+      <p className="mt-1 whitespace-pre-line text-lg leading-snug">{texto}</p>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        {Array.from({ length: bolinhas }, (_, i) => (
+          <span
+            key={i}
+            className={`h-4 w-4 rounded-full border-2 border-ocre ${i < n ? "bg-ocre" : "bg-white"}`}
+          />
+        ))}
+      </div>
+      <p className="mt-2 text-base font-bold text-ocre">
+        Hoje: {n} {n === 1 ? "vez" : "vezes"}
+      </p>
+    </div>
+  );
+}

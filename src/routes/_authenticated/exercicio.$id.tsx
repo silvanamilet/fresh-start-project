@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
-import { PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
+import { DesafioBolinha, PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
@@ -110,7 +110,15 @@ function ExercicioPage() {
 
       {tela === 1 && (
         <section key="t1" className="fade-in-up">
-          {ex.imagem && (
+          {ex.imagem && ex.imagem_redonda && (
+            <img
+              src={ex.imagem}
+              alt=""
+              className="mx-auto mb-6 h-56 w-56 rounded-full drop-shadow-sm"
+              loading="lazy"
+            />
+          )}
+          {ex.imagem && !ex.imagem_redonda && (
             <img
               src={ex.imagem}
               alt=""
@@ -150,7 +158,7 @@ function ExercicioPage() {
             </>
           )}
           {ex.nota_tela1 && (
-            <p className="mt-5 rounded-2xl border border-vinho/40 bg-card px-4 py-3 text-center text-lg font-semibold leading-relaxed text-vinho shadow-suave">
+            <p className="mt-5 whitespace-pre-line rounded-2xl border border-vinho/40 bg-card px-4 py-3 text-center text-lg font-semibold leading-relaxed text-vinho shadow-suave">
               {ex.nota_tela1}
             </p>
           )}
@@ -251,10 +259,17 @@ function ExercicioPage() {
               {ex.midia_pendente ?? "O vídeo da meditação será colocado aqui."}
             </p>
           )}
+          {ex.desafio_bolinha && (
+            <DesafioBolinha
+              id={ex.id}
+              titulo={ex.desafio_bolinha.titulo}
+              texto={ex.desafio_bolinha.texto}
+            />
+          )}
           <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5">
             <div className="flex items-center justify-center gap-3">
               <img
-                src="/icones/app/mente-viajou.png"
+                src={ex.icone_mente_viajou ?? "/icones/app/mente-viajou.png"}
                 alt=""
                 className="h-24 w-24 shrink-0 rounded-full drop-shadow-sm"
               />
@@ -271,7 +286,14 @@ function ExercicioPage() {
             </p>
           </div>
           <button
-            onClick={() => setTela(3)}
+            onClick={() => {
+              if (ex.desafio_bolinha)
+                setRespostas((r) => ({
+                  ...r,
+                  vezes_percebi: String(horariosPercebi(ex.id).length),
+                }));
+              setTela(3);
+            }}
             className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
             Fiz a prática, agora vamos registrar
@@ -289,78 +311,129 @@ function ExercicioPage() {
               void salvar();
             }}
           >
-            {ex.perguntas.map((p) => (
-              <div key={p.id} className="rounded-2xl bg-card p-5 shadow-suave">
-                <p className="mb-4 text-lg font-semibold leading-snug">{p.texto}</p>
+            {ex.desafio_bolinha && (
+              <div className="flex items-center gap-4 rounded-2xl border-2 border-ocre bg-[#FBF3E3] p-4 shadow-suave">
+                <img
+                  src="/icones/app/bolinha-percebi.png"
+                  alt=""
+                  className="h-20 w-20 shrink-0 rounded-full object-cover"
+                />
+                <div className="text-left">
+                  <p className="text-base">Toquei na bolinha</p>
+                  <p className="text-3xl leading-tight font-bold text-ocre">
+                    {horariosPercebi(ex.id).length}{" "}
+                    {horariosPercebi(ex.id).length === 1 ? "vez" : "vezes"}
+                  </p>
+                  <p className="text-sm text-oliva">Cada toque foi um momento de presença.</p>
+                </div>
+              </div>
+            )}
+            {ex.perguntas.map((p) => {
+              const [pergunta, ...ajuda] = p.texto.split("\n(");
+              const icone = ex.icones_perguntas?.[p.id];
+              return (
+                <div
+                  key={p.id}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${icone ? "mt-10" : ""}`}
+                >
+                  {icone && (
+                    <img
+                      src={icone}
+                      alt=""
+                      className="absolute -top-8 -left-3 h-24 w-24 rounded-full drop-shadow-sm"
+                    />
+                  )}
+                  <p
+                    className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${icone ? "min-h-[48px] pl-20" : ""}`}
+                  >
+                    {pergunta}
+                    {ajuda.length > 0 && (
+                      <span className="block text-base font-normal text-foreground">
+                        ({ajuda.join("\n(")}
+                      </span>
+                    )}
+                  </p>
 
-                {p.tipo === "radio" &&
-                  p.opcoes?.map((op) => (
-                    <label key={op} className="mb-3 flex items-center gap-3 text-base">
-                      <input
-                        type="radio"
-                        name={p.id}
-                        value={op}
-                        checked={respostas[p.id] === op}
-                        onChange={() => setRespostas((r) => ({ ...r, [p.id]: op }))}
-                        className="h-4 w-4 accent-[var(--vinho)]"
-                      />
-                      {op}
-                    </label>
-                  ))}
+                  {p.tipo === "radio" && p.opcoes && temIcones(p.opcoes) && (
+                    <CartoesIcones
+                      opcoes={p.opcoes}
+                      marcadas={respostas[p.id] ? [respostas[p.id] as string] : []}
+                      alternar={(op) =>
+                        setRespostas((r) => ({ ...r, [p.id]: r[p.id] === op ? "" : op }))
+                      }
+                    />
+                  )}
 
-                {p.tipo === "checkbox" && p.opcoes && temIcones(p.opcoes) && (
-                  <CartoesIcones
-                    opcoes={p.opcoes}
-                    marcadas={(respostas[p.id] as string[]) ?? []}
-                    alternar={(op) =>
-                      setRespostas((r) => {
-                        const atual = (r[p.id] as string[]) ?? [];
-                        return {
-                          ...r,
-                          [p.id]: atual.includes(op)
-                            ? atual.filter((v) => v !== op)
-                            : [...atual, op],
-                        };
-                      })
-                    }
-                  />
-                )}
-
-                {p.tipo === "checkbox" &&
-                  !(p.opcoes && temIcones(p.opcoes)) &&
-                  p.opcoes?.map((op) => {
-                    const atual = (respostas[p.id] as string[]) ?? [];
-                    return (
+                  {p.tipo === "radio" &&
+                    !temIcones(p.opcoes ?? []) &&
+                    p.opcoes?.map((op) => (
                       <label key={op} className="mb-3 flex items-center gap-3 text-base">
                         <input
-                          type="checkbox"
-                          checked={atual.includes(op)}
-                          onChange={() =>
-                            setRespostas((r) => ({
-                              ...r,
-                              [p.id]: atual.includes(op)
-                                ? atual.filter((v) => v !== op)
-                                : [...atual, op],
-                            }))
-                          }
+                          type="radio"
+                          name={p.id}
+                          value={op}
+                          checked={respostas[p.id] === op}
+                          onChange={() => setRespostas((r) => ({ ...r, [p.id]: op }))}
                           className="h-4 w-4 accent-[var(--vinho)]"
                         />
                         {op}
                       </label>
-                    );
-                  })}
+                    ))}
 
-                {p.tipo === "texto" && (
-                  <textarea
-                    rows={3}
-                    maxLength={1000}
-                    value={(respostas[p.id] as string) ?? ""}
-                    onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
-                    className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
-                  />
-                )}
-              </div>
-            ))}
+                  {p.tipo === "checkbox" && p.opcoes && temIcones(p.opcoes) && (
+                    <CartoesIcones
+                      opcoes={p.opcoes}
+                      marcadas={(respostas[p.id] as string[]) ?? []}
+                      alternar={(op) =>
+                        setRespostas((r) => {
+                          const atual = (r[p.id] as string[]) ?? [];
+                          return {
+                            ...r,
+                            [p.id]: atual.includes(op)
+                              ? atual.filter((v) => v !== op)
+                              : [...atual, op],
+                          };
+                        })
+                      }
+                    />
+                  )}
+
+                  {p.tipo === "checkbox" &&
+                    !(p.opcoes && temIcones(p.opcoes)) &&
+                    p.opcoes?.map((op) => {
+                      const atual = (respostas[p.id] as string[]) ?? [];
+                      return (
+                        <label key={op} className="mb-3 flex items-center gap-3 text-base">
+                          <input
+                            type="checkbox"
+                            checked={atual.includes(op)}
+                            onChange={() =>
+                              setRespostas((r) => ({
+                                ...r,
+                                [p.id]: atual.includes(op)
+                                  ? atual.filter((v) => v !== op)
+                                  : [...atual, op],
+                              }))
+                            }
+                            className="h-4 w-4 accent-[var(--vinho)]"
+                          />
+                          {op}
+                        </label>
+                      );
+                    })}
+
+                  {p.tipo === "texto" && (
+                    <textarea
+                      rows={3}
+                      maxLength={1000}
+                      value={(respostas[p.id] as string) ?? ""}
+                      onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
+                      className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+                    />
+                  )}
+                </div>
+              );
+            })}
 
             <AvaliacaoPiloto
               valores={respostas}
@@ -407,6 +480,7 @@ function ExercicioPage() {
               <p className="mt-3 whitespace-pre-line text-2xl font-semibold leading-snug text-[#5E1F1F] text-center">
                 “{ex.perola}”
               </p>
+              <p className="mt-3 text-sm font-semibold text-ocre">Silvana Milet</p>
             </div>
           )}
           <div className="mt-8 rounded-2xl bg-card p-5 text-left shadow-suave">
@@ -475,7 +549,7 @@ function ConviteNegrito({ texto }: { texto: string }) {
   return (
     <>
       <span className="block font-bold">{texto.slice(0, i + 1)}</span>
-      {texto.slice(i + 2)}
+      <TextoNegrito texto={texto.slice(i + 2)} />
     </>
   );
 }

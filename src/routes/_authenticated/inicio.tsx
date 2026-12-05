@@ -200,7 +200,7 @@ function Inicio() {
                         key={l.titulo}
                         className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[13px] leading-snug"
                       >
-                        <p className="font-semibold text-vinho">{l.titulo}</p>
+                        <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
                         <p className="whitespace-pre-line text-foreground">{l.legenda}</p>
                       </div>
                     ))}

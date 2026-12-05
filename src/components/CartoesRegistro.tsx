@@ -137,6 +137,17 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     Barriga: "/icones/registro/aula/a13-6.png",
     Perna: "/icones/registro/aula/a13-7.png",
   },
+  "a1b2c3d4-0000-4000-8000-000000000305": {
+    "Foi divertido": "/icones/registro/aula/a16-a1.png",
+    "Foi difícil, mas continuei": "/icones/registro/aula/a16-a2.png",
+    "A mão voltou muitas vezes": "/icones/registro/aula/a16-a3.png",
+    "Não consegui perceber": "/icones/registro/aula/a16-a4.png",
+    "Vontade de trocar de mão": "/icones/registro/aula/a16-b1.png",
+    Pressa: "/icones/registro/aula/a16-b2.png",
+    "Vontade de rir": "/icones/registro/aula/a16-b3.png",
+    Impaciência: "/icones/registro/aula/a16-b4.png",
+    "Atenção nos movimentos": "/icones/registro/aula/a16-b5.png",
+  },
   "a1b2c3d4-0000-4000-8000-000000000291": {
     Peito: "/icones/registro/aula/a14-1.png",
     Garganta: "/icones/registro/aula/a14-2.png",
@@ -159,7 +170,7 @@ export function iconeDoRegistro(op: string) {
 
 /** Verdadeiro quando todas as opções têm ícone: aí o registro aparece em cartões. */
 export function temIcones(opcoes: string[]) {
-  return opcoes.length > 0 && opcoes.every((o) => ICONE_REGISTRO[o]);
+  return opcoes.length > 0 && opcoes.every((o) => iconeDoRegistro(o));
 }
 
 /** Opções do registro como cartões com ícone: toca para marcar, toca de novo para desmarcar. */

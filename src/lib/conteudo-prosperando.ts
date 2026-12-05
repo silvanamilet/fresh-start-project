@@ -55,6 +55,14 @@ export type PraticaProsperando = Exercicio & {
   icones_meditacao?: string[];
   /** Aviso no lugar do áudio ou vídeo que ainda vai ser enviado */
   midia_pendente?: string;
+  /** A imagem da tela 1 é um ícone redondo (aparece centralizado, sem cortar) */
+  imagem_redonda?: boolean;
+  /** Ícone próprio do "A mente viajou?" (com a mesma mulher dos ícones do dia) */
+  icone_mente_viajou?: string;
+  /** Ícone de cada pergunta do registro, pelo id da pergunta */
+  icones_perguntas?: Record<string, string>;
+  /** Desafio com a bolinha na própria tela da prática (toque na bolinha) */
+  desafio_bolinha?: { titulo: string; texto: string };
 };
 
 /** Ícones aprovados pela Silvana, recortados dos arquivos finais (public/icones/app) */
@@ -138,7 +146,7 @@ export type SemanaProsperando = {
   /** Autor da frase da semana, quando houver (aparece embaixo da frase). */
   autor_frase?: string;
   /** Tarefa de Prosperidade (Construindo Prosperidade), liberada na quinta */
-  tarefa: TarefaProsperando;
+  tarefa: TarefaProsperando | null;
   /** Tarefa de Reforço (Maestria), liberada na terça */
   tarefa_maestria: TarefaProsperando | null;
   /** Cartão fixo da semana com a bolinha da presença (a partir da semana 2) */
@@ -1234,6 +1242,177 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       },
     ],
   },
+  {
+    numero: 3,
+    titulo: "O que alimenta minha mente?",
+    abertura:
+      "Na semana passada, aprendemos a observar. Agora, o convite é perceber o que alimenta a mente e escolher novos alimentos.\nPensamentos, companhias, músicas, o que vejo e leio, o ambiente, as conversas e a gratidão alimentam a mente. Cada vez que escolho o que alimento, cuido do que cresce em mim.",
+    cartao_texto:
+      "Na semana passada, aprendemos a **observar**. Agora, o convite é perceber **o que alimenta a mente** e escolher novos alimentos.\n\nPensamentos, companhias, músicas,\no que vejo e leio, o ambiente,\nas conversas e a gratidão\nalimentam a mente.\n**Cada vez que escolho**\n**o que alimento,**\n**cuido do que cresce em mim.**",
+    imagem_cartao: "/imagens/semana/escolher-semana3.jpg",
+    legendas_cartao: [
+      { titulo: "O que\nme desgasta", legenda: "preocupação\ntensão\ndesânimo" },
+      { titulo: "O que\nme fortalece", legenda: "tranquilidade\nalegria\ngratidão" },
+    ],
+    convite: "Nesta semana, o convite é escolher.\nCada vez que escolho,\njá estou presente.",
+    frase_semana:
+      "Quando cuido daquilo\nque ocupa minha atenção,\namplio minhas\npossibilidades de escolha.",
+    tarefa: null,
+    tarefa_maestria: null,
+    caderno: "",
+    praticas: [
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000301",
+        semana: 3,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/gratidao-expansao.png",
+        imagem_redonda: true,
+        icones_tela2: [
+          "/icones/app/sem3-qui-1.png",
+          "/icones/app/sem3-qui-2.png",
+          "/icones/app/sem3-qui-3.png",
+          "/icones/app/sem3-qui-4.png",
+          "/icones/app/sem3-qui-5.png",
+          "/icones/app/sem3-qui-6.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem3-qui-m.png",
+        icones_perguntas: {
+          percebeu: "/icones/app/sem3-qui-r1.png",
+          onde: "/icones/app/sem3-qui-r2.png",
+          sensacao: "/icones/app/sem3-qui-r3.png",
+        },
+        titulo: "Sentir a gratidão no corpo",
+        subtitulo:
+          "Na aula, você viu que dizer obrigado é diferente de **sentir gratidão**. Sentir gratidão é dar atenção ao valor de algo recebido, vivido ou construído.",
+        descricao_tela1:
+          "Hoje, o convite é: lembrar algo muito valioso e aprender a **identificar no corpo** como é a **sensação de expansão** que a gratidão promove no seu corpo.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Sentir a gratidão no corpo",
+        aviso_pratica: AVISO_FORA_DO_CELULAR,
+        itens_tela2: [
+          "Sente-se de forma confortável, com os **pés no chão**.",
+          "**Respire devagar**,\ntrês vezes.",
+          "**Lembre algo muito valioso** para você:\n• uma pessoa,\n• um gesto,\n• uma conquista.",
+          "Fique alguns instantes com essa lembrança e **perceba o que acontece no corpo**.",
+          "A gratidão costuma trazer **sensação de expansão**:\n• calor no peito\n• respiração mais solta\n• ombros que relaxam\n• vontade de sorrir.",
+          "Se ainda não perceber nada, tudo bem.\n**Identificar sensações se aprende** com a prática.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro lugar, tudo bem: é o piloto automático.\nAo perceber, você já está desenvolvendo presença.\n**Volte com calma para a lembrança.**",
+        perguntas: [
+          {
+            id: "percebeu",
+            tipo: "radio",
+            texto: "Consegui perceber alguma sensação no corpo?",
+            opcoes: ["Sim, com clareza", "Percebi um pouco", "Ainda não percebi"],
+          },
+          {
+            id: "onde",
+            tipo: "checkbox",
+            texto: "Onde senti?\n(pode marcar várias)",
+            opcoes: ["Peito", "Rosto", "Barriga", "Ombros", "Mãos", "Outro lugar"],
+          },
+          {
+            id: "sensacao",
+            tipo: "checkbox",
+            texto: "Que sensação?\n(pode marcar várias)",
+            opcoes: ["Calor", "Leveza", "Abertura", "Formigamento", "Outra"],
+          },
+          { id: "palavra", tipo: "texto", texto: "Uma palavra para o que senti:" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Cada vez que você reconhece\na gratidão no corpo, fortalece\nos novos circuitos neurais\nda GRATIDÃO.",
+        perola: "O corpo percebe antes.\nO coração confirma.\nE a mente, só depois, compreende.",
+        audio_url: null,
+        video_url: null,
+        midia_pendente: "O áudio de orientação será colocado aqui.",
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000305",
+        semana: 3,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "3 a 5 minutos",
+        tipo: "ludica",
+        imagem: "/imagens/outra-mao.jpg",
+        icones_tela2: [
+          "/icones/app/sem3-sex-1.png",
+          "/icones/app/sem3-sex-2.png",
+          "/icones/app/sem3-sex-3.png",
+          "/icones/app/sem3-sex-4.png",
+          "/icones/app/sem3-sex-5.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem3-sex-m.png",
+        icones_perguntas: { mostrou: "/icones/app/sem3-sex-r.png" },
+        titulo: "Brincadeira: A outra mão",
+        subtitulo:
+          "Sexta é dia de leveza. Escovar os dentes é um gesto que a mão faz sozinha, sempre do mesmo lado. É o **piloto automático** cuidando da gente.",
+        descricao_tela1:
+          "Hoje, a brincadeira é: escovar os dentes com a **outra mão**, com a bolinha assistindo.",
+        nota_tela1:
+          "A bolinha é a plateia:\nela só assiste, sem falar nada.\nSe ficar sem jeito, pode rir!",
+        titulo_tela2: "A brincadeira de hoje",
+        subtitulo_tela2: "A outra mão",
+        aviso_pratica: "Leia, faça a brincadeira e depois volte para registrar.",
+        itens_tela2: [
+          "Coloque a **bolinha** perto da pia, num lugar de onde ela possa **assistir**",
+          "Pegue a escova com a **outra mão**, a que você não costuma usar",
+          "Coloque a pasta e escove **devagar**, percebendo cada movimento.",
+          "Cada vez que a mão quiser **voltar para o lado de sempre**, toque em **Percebi!**",
+          "Se ficar sem jeito,\ntudo bem.\n**Ria com carinho**:\na bolinha está assistindo.",
+        ],
+        destaque_tela2: null,
+        desafio_bolinha: {
+          titulo: "A bolinha está assistindo!",
+          texto: "cada vez que a mão quiser\nvoltar para o lado de sempre.",
+        },
+        mente_viajou:
+          "Se a mão voltou para\no lado de sempre, tudo bem:\né o piloto automático.\nAo perceber, você já está desenvolvendo presença.\n**Troque de mão com calma\ne continue.**",
+        perguntas: [
+          {
+            id: "como_foi",
+            tipo: "radio",
+            texto: "Como foi escovar os dentes\ncom a outra mão?\n(escolha uma)",
+            opcoes: [
+              "Foi divertido",
+              "Foi difícil, mas continuei",
+              "A mão voltou muitas vezes",
+              "Não consegui perceber",
+            ],
+          },
+          {
+            id: "percebi",
+            tipo: "checkbox",
+            texto: "O que eu percebi?\n(pode marcar várias)",
+            opcoes: [
+              "Vontade de trocar de mão",
+              "Pressa",
+              "Vontade de rir",
+              "Impaciência",
+              "Atenção nos movimentos",
+            ],
+          },
+          {
+            id: "mostrou",
+            tipo: "texto",
+            texto: "O que a brincadeira me\nmostrou sobre o\npiloto automático?",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: "Rir de mim também\né um bom alimento\npara a mente.",
+        perola: "Quando faço diferente,\na presença acorda.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
+  },
 ];
 
 export const PRATICAS_PROSPERANDO: PraticaProsperando[] = SEMANAS_PROSPERANDO.flatMap(
@@ -1242,7 +1421,7 @@ export const PRATICAS_PROSPERANDO: PraticaProsperando[] = SEMANAS_PROSPERANDO.fl
 
 export function buscarTarefa(id: string) {
   for (const s of SEMANAS_PROSPERANDO) {
-    if (s.tarefa.id === id) return s.tarefa;
+    if (s.tarefa?.id === id) return s.tarefa;
     if (s.tarefa_maestria?.id === id) return s.tarefa_maestria;
   }
   return null;
