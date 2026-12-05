@@ -1421,7 +1421,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Segunda",
         duracao: "3 a 5 minutos",
         tipo: "exercicio",
-        imagem: "/imagens/semana/escolher-semana3.jpg",
+        imagem: "/imagens/celular-presenca.jpg",
         icones_tela2: [
           "/icones/app/sem3-seg-1.png",
           "/icones/app/sem3-seg-2.png",
