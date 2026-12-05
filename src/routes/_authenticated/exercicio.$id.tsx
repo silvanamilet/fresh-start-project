@@ -221,7 +221,26 @@ function ExercicioPage() {
               {ex.aviso_pratica}
             </p>
           )}
-          <ListaPassos itens={ex.itens_tela2} icones={ex.icones_tela2} />
+          {ex.etapas_tela2 ? (
+            ex.etapas_tela2.map((et, n) => {
+              const fim = ex.etapas_tela2![n + 1]?.inicio ?? ex.itens_tela2.length;
+              const cor =
+                et.cor === "verde" ? "bg-verde" : et.cor === "ocre" ? "bg-ocre" : "bg-vinho";
+              return (
+                <div key={et.titulo} className="mt-6">
+                  <p className={`rounded-full ${cor} px-4 py-2 text-center text-lg text-white`}>
+                    <span className="font-bold">{et.titulo}</span> · {et.sub}
+                  </p>
+                  <ListaPassos
+                    itens={ex.itens_tela2.slice(et.inicio, fim)}
+                    icones={ex.icones_tela2?.slice(et.inicio, fim)}
+                  />
+                </div>
+              );
+            })
+          ) : (
+            <ListaPassos itens={ex.itens_tela2} icones={ex.icones_tela2} />
+          )}
           {ex.itens_meditacao && ex.itens_meditacao.length > 0 && (
             <div className="mt-10">
               <h2 className="font-serif text-3xl leading-snug text-vinho">A meditação de hoje</h2>

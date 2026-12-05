@@ -61,6 +61,8 @@ export type PraticaProsperando = Exercicio & {
   icone_mente_viajou?: string;
   /** Ícone de cada pergunta do registro, pelo id da pergunta */
   icones_perguntas?: Record<string, string>;
+  /** Faixas que separam os passos em etapas (ex.: Antes, Durante, Depois) */
+  etapas_tela2?: { inicio: number; titulo: string; sub: string; cor: "verde" | "ocre" | "vinho" }[];
   /** Desafio com a bolinha na própria tela da prática (toque na bolinha) */
   desafio_bolinha?: { titulo: string; texto: string };
 };
@@ -1408,6 +1410,89 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Rir de mim também\né um bom alimento\npara a mente.",
         perola: "Quando faço diferente,\na presença acorda.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000304",
+        semana: 3,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/semana/escolher-semana3.jpg",
+        icones_tela2: [
+          "/icones/app/sem3-seg-1.png",
+          "/icones/app/sem3-seg-2.png",
+          "/icones/app/sem3-seg-3.png",
+          "/icones/app/sem3-seg-4.png",
+          "/icones/app/sem3-seg-5.png",
+          "/icones/app/sem3-seg-6.png",
+        ],
+        etapas_tela2: [
+          { inicio: 0, titulo: "ANTES", sub: "com a tela apagada", cor: "verde" },
+          { inicio: 3, titulo: "DURANTE", sub: "com atenção", cor: "ocre" },
+          { inicio: 5, titulo: "DEPOIS", sub: "a pergunta", cor: "vinho" },
+        ],
+        icone_mente_viajou: "/icones/app/sem3-seg-m.png",
+        icones_perguntas: { escolha: "/icones/app/sem3-seg-r.png" },
+        titulo: "O celular com presença",
+        subtitulo:
+          "Pegamos o celular muitas vezes por dia sem perceber. É o **piloto automático** escolhendo por nós o que entra na nossa mente.",
+        descricao_tela1:
+          "Hoje, o convite é: pegar o celular com presença e **perceber se o que vejo e leio me fortalece ou me desgasta**.",
+        nota_tela1: "A prática tem três momentos:\nantes, durante e depois\nde pegar o celular.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "O celular com presença",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        itens_tela2: [
+          "Deixe o celular à sua frente, com a **tela apagada**.",
+          "**Respire três vezes** e diga: Eu estou presente. Eu percebo a vontade de pegar o celular.",
+          "Lembre algo que o celular **torna possível**:\n• falar com quem amo\n• trabalhar\n• aprender\n• atender clientes",
+          "Pegue o celular com atenção e **agradeça** por esse recurso.",
+          "Use como de costume e **observe o que você vê e lê**.",
+          "Apague a tela e pergunte: **isso me fortaleceu ou me desgastou?**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se você pegou o celular\nsem perceber, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nApague a tela e\ncomece de novo.",
+        perguntas: [
+          {
+            id: "vi_li",
+            tipo: "checkbox",
+            texto: "O que eu vi e li?\n(pode marcar várias)",
+            opcoes: [
+              "Notícias",
+              "Redes sociais",
+              "Mensagens",
+              "Vídeos",
+              "Trabalho",
+              "Conversa com alguém querido",
+            ],
+          },
+          {
+            id: "efeito",
+            tipo: "radio",
+            texto: "Isso me fortaleceu ou\nme desgastou?\n(escolha uma)",
+            opcoes: ["Me fortaleceu", "Me desgastou", "Foi neutro"],
+          },
+          {
+            id: "senti",
+            tipo: "checkbox",
+            texto: "Como me senti depois?\n(pode marcar várias)",
+            opcoes: ["Calma", "Leveza", "Alegria", "Tensão", "Preocupação", "Cansaço"],
+          },
+          {
+            id: "escolha",
+            tipo: "texto",
+            texto: "Que pequena escolha\nposso fazer diferente\namanhã?",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Quando pego o celular com\npresença, ele volta a ser\num recurso, e não\num piloto automático.",
+        perola: "Toda escolha contribui para construir quem estamos nos tornando.",
         audio_url: null,
         video_url: null,
       },
