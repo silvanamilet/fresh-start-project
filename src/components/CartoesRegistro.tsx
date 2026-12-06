@@ -221,13 +221,60 @@ export function CartoesIcones({
   marcadas,
   alternar,
   icones,
+  destaque,
 }: {
   opcoes: string[];
   marcadas: string[];
   alternar: (op: string) => void;
   /** Ícones próprios da pergunta (têm prioridade sobre os da aula) */
   icones?: Record<string, string> | undefined;
+  /**
+   * Modelo dos registros a partir da semana 3: duas colunas, ícone grande
+   * "saindo" do cartão (o cartão começa no meio do ícone) e bolinha de marcar
+   * embaixo do nome.
+   */
+  destaque?: boolean;
 }) {
+  if (destaque) {
+    return (
+      <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-16">
+        {opcoes.map((op, i) => {
+          const sel = marcadas.includes(op);
+          const sozinho = opcoes.length % 2 === 1 && i === opcoes.length - 1;
+          return (
+            <button
+              key={op}
+              type="button"
+              onClick={() => alternar(op)}
+              aria-pressed={sel}
+              className={`relative flex flex-col items-center rounded-2xl border-2 px-2 pt-14 pb-3 text-center transition active:scale-[0.97] ${
+                sozinho ? "col-span-2 mx-auto w-[calc(50%-6px)]" : ""
+              } ${sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"}`}
+            >
+              <img
+                src={icones?.[op] ?? iconeDoRegistro(op)}
+                alt=""
+                className="absolute -top-12 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full"
+                loading="lazy"
+              />
+              <span
+                className={`w-full text-[16px] leading-tight ${sel ? "font-semibold text-vinho" : ""}`}
+              >
+                {op}
+              </span>
+              <span
+                className={`mt-2 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+                  sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
+                }`}
+              >
+                {sel && <Check size={12} strokeWidth={3} />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
   // Linhas: 5 opções = 2 maiores em cima + 3 embaixo; 4 = 2 + 2; senão, de 3 em 3.
   const n = opcoes.length;
   const linhas: string[][] = [];

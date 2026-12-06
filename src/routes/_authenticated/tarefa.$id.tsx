@@ -98,6 +98,7 @@ function Pergunta({
         <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Escolha uma opção</p>
         <CartoesIcones
+          destaque
           opcoes={p.opcoes}
           marcadas={marcada ? [marcada] : []}
           icones={p.icones}
@@ -116,6 +117,7 @@ function Pergunta({
         <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <CartoesIcones
+          destaque
           opcoes={p.opcoes}
           marcadas={marcadas}
           icones={p.icones}

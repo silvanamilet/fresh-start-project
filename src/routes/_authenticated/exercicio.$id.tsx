@@ -379,6 +379,7 @@ function ExercicioPage() {
 
                   {p.tipo === "radio" && p.opcoes && temIcones(p.opcoes) && (
                     <CartoesIcones
+                      destaque={ex.semana >= 3}
                       opcoes={p.opcoes}
                       marcadas={respostas[p.id] ? [respostas[p.id] as string] : []}
                       alternar={(op) =>
@@ -405,6 +406,7 @@ function ExercicioPage() {
 
                   {p.tipo === "checkbox" && p.opcoes && temIcones(p.opcoes) && (
                     <CartoesIcones
+                      destaque={ex.semana >= 3}
                       opcoes={p.opcoes}
                       marcadas={(respostas[p.id] as string[]) ?? []}
                       alternar={(op) =>
