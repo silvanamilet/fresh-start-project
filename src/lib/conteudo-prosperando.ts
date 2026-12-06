@@ -83,8 +83,30 @@ export type PassoTarefa = {
 };
 
 export type PerguntaTarefa =
-  | { id: string; tipo: "checkbox"; texto: string; opcoes: string[] }
-  | { id: string; tipo: "texto"; texto: string; ajuda?: string; varios?: boolean }
+  | {
+      id: string;
+      tipo: "checkbox";
+      texto: string;
+      opcoes: string[];
+      /** Ícone de cada opção (vira cartões com ícone) */
+      icones?: Record<string, string>;
+    }
+  | {
+      id: string;
+      tipo: "radio";
+      texto: string;
+      opcoes: string[];
+      icones?: Record<string, string>;
+    }
+  | {
+      id: string;
+      tipo: "texto";
+      texto: string;
+      ajuda?: string;
+      varios?: boolean;
+      /** Ícone redondo acima da pergunta */
+      icone?: string;
+    }
   | { id: string; tipo: "textos"; texto: string; campos: string[] }
   | {
       id: string;
@@ -124,6 +146,8 @@ export type TarefaProsperando = {
   aviso_registro?: string;
   /** Frase de acolhimento, para tarefas que podem mexer com as emoções */
   acolhimento?: string;
+  /** Quadro de acolhimento na tela da tarefa, logo depois do convite */
+  aviso_tela1?: string;
   /** Até quando a tarefa fica disponível */
   ate: string;
 };
@@ -190,6 +214,111 @@ function perguntas(campoLivre: string | null) {
     lista.push({ id: "percebi", tipo: "texto", texto: `${campoLivre} (opcional)` });
   }
   return lista;
+}
+
+/**
+ * Semana 3 · Tarefa de Prosperidade "O que eu sinto quando penso em dinheiro?".
+ * Duas versões só para a Silvana comparar os ícones: "a" (fundo salmão) e "b" (fundo claro).
+ */
+function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem3-p${versao}-${c}.png`;
+  return {
+    id,
+    semana: 3,
+    dia: 1,
+    dia_semana:
+      versao === "a" ? "Quinta · opção A (fundo salmão)" : "Quinta · opção B (fundo claro)",
+    rotulo: "TAREFA DE PROSPERIDADE",
+    titulo: "O que eu sinto quando penso em dinheiro?",
+    imagem: "/imagens/dinheiro.jpg",
+    intro:
+      "O que pensamos e sentimos sobre o dinheiro também **alimenta a mente**. Muitas vezes, essas emoções ficam guardadas no corpo, sem a gente perceber.",
+    convite:
+      "dizer a palavra dinheiro, perceber o que chega no corpo e nas emoções e gravar um áudio de 1 minuto.",
+    aviso_tela1: "Se chegarem emoções difíceis,\ntudo bem. Elas mostram\no ponto de partida.",
+    passos: [
+      {
+        icone: ic("d1"),
+        texto: "Sente-se num lugar **tranquilo**, com os pés no chão, e respire fundo 3 vezes.",
+      },
+      { icone: ic("d2"), texto: "Diga em voz alta, devagar, 3 vezes:", destaque: "Dinheiro." },
+      {
+        icone: ic("d3"),
+        texto:
+          "Perceba o corpo: **onde algo mudou?** Aperto, calor, peso, leveza, vontade de sorrir...",
+      },
+      { icone: ic("d4"), texto: "Perceba **a emoção** que chegou e dê um nome a ela." },
+      {
+        icone: ic("d5"),
+        texto:
+          "Perceba **a primeira frase** que veio à cabeça. Exemplos: Dinheiro é difícil. Dinheiro é bom.",
+      },
+      {
+        icone: ic("d6"),
+        texto:
+          "Grave um áudio de **1 minuto** contando o que sentiu. Guarde no celular: você vai ouvir de novo no fim do curso.",
+      },
+      {
+        icone: ic("d7"),
+        texto: "Digo para mim:",
+        destaque: "Eu me abro para uma nova relação com o dinheiro.",
+      },
+    ],
+    registro: [
+      {
+        id: "corpo",
+        tipo: "checkbox",
+        texto: "Onde senti no corpo?",
+        opcoes: ["Peito", "Garganta", "Estômago", "Ombros", "Cabeça", "Não percebi"],
+        icones: {
+          Peito: ic("dc1"),
+          Garganta: ic("dc2"),
+          Estômago: ic("dc3"),
+          Ombros: ic("dc4"),
+          Cabeça: ic("dc5"),
+          "Não percebi": ic("dc6"),
+        },
+      },
+      {
+        id: "emocao",
+        tipo: "checkbox",
+        texto: "Que emoção chegou?",
+        opcoes: [
+          "Alegria",
+          "Esperança",
+          "Tranquilidade",
+          "Preocupação",
+          "Medo",
+          "Vergonha",
+          "Tristeza",
+          "Não percebi",
+        ],
+        icones: {
+          Alegria: ic("de1"),
+          Esperança: ic("de2"),
+          Tranquilidade: ic("de3"),
+          Preocupação: ic("de4"),
+          Medo: ic("de5"),
+          Vergonha: ic("de6"),
+          Tristeza: ic("de7"),
+          "Não percebi": ic("de8"),
+        },
+      },
+      { id: "frase", tipo: "texto", texto: "Que frase veio\nà minha cabeça?", icone: ic("df") },
+      {
+        id: "audio",
+        tipo: "radio",
+        texto: "Gravei o áudio?",
+        opcoes: ["Sim", "Ainda vou gravar"],
+        icones: { Sim: ic("da1"), "Ainda vou gravar": ic("da2") },
+      },
+    ],
+    aviso_registro: "Pode registrar de quinta até quarta",
+    frase_final:
+      "Perceber o que sinto\npelo dinheiro é o primeiro\npasso para construir uma\nnova relação com ele.",
+    icone_final: ic("dz"),
+    ate: "quarta",
+  };
 }
 
 export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
@@ -1259,8 +1388,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     convite: "Nesta semana, o convite é escolher.\nCada vez que escolho,\njá estou presente.",
     frase_semana:
       "Quando cuido daquilo\nque ocupa minha atenção,\namplio minhas\npossibilidades de escolha.",
-    tarefa: null,
-    tarefa_maestria: null,
+    tarefa: tarefaDinheiro("a", "a1b2c3d4-0000-4000-8000-000000000390"),
+    // Provisório: segunda versão da mesma tarefa, para a Silvana comparar os fundos dos ícones.
+    tarefa_maestria: tarefaDinheiro("b", "a1b2c3d4-0000-4000-8000-000000000392"),
     caderno: "",
     praticas: [
       {

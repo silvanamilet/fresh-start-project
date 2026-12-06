@@ -91,6 +91,45 @@ function Pergunta({
 }) {
   const cartao = "rounded-2xl border border-[#C6B3A2] bg-card p-5";
 
+  if (p.tipo === "radio") {
+    const marcada = respostas[p.id] as string | undefined;
+    return (
+      <div className={cartao}>
+        <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="mb-4 text-base text-muted-foreground">Escolha uma opção</p>
+        <CartoesIcones
+          opcoes={p.opcoes}
+          marcadas={marcada ? [marcada] : []}
+          icones={p.icones}
+          alternar={(op) =>
+            setRespostas((r) => ({ ...r, [p.id]: marcada === op ? undefined : op }))
+          }
+        />
+      </div>
+    );
+  }
+
+  if (p.tipo === "checkbox" && p.icones) {
+    const marcadas = (respostas[p.id] as string[]) ?? [];
+    return (
+      <div className={cartao}>
+        <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
+        <CartoesIcones
+          opcoes={p.opcoes}
+          marcadas={marcadas}
+          icones={p.icones}
+          alternar={(op) =>
+            setRespostas((r) => ({
+              ...r,
+              [p.id]: marcadas.includes(op) ? marcadas.filter((v) => v !== op) : [...marcadas, op],
+            }))
+          }
+        />
+      </div>
+    );
+  }
+
   if (p.tipo === "checkbox") {
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
@@ -126,7 +165,12 @@ function Pergunta({
     return (
       <div>
         <div className={cartao}>
-          <p className="text-lg leading-snug font-semibold text-vinho">{p.texto}</p>
+          {p.icone && <img src={p.icone} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full" />}
+          <p
+            className={`whitespace-pre-line text-lg leading-snug font-semibold text-vinho ${p.icone ? "text-center" : ""}`}
+          >
+            {p.texto}
+          </p>
           {p.ajuda && (
             <p className="mt-1 text-base leading-snug text-muted-foreground">{p.ajuda}</p>
           )}
@@ -345,6 +389,11 @@ function TarefaPage() {
             <span className="block font-bold">Hoje, o convite é:</span>
             {t.convite}
           </p>
+          {t.aviso_tela1 && (
+            <p className="mt-6 whitespace-pre-line rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center text-lg leading-relaxed text-vinho">
+              {t.aviso_tela1}
+            </p>
+          )}
           <ul className="mt-6 space-y-3">
             {t.passos.map((passo, i) => (
               <PassoComIcone key={i} icone={passo.icone}>

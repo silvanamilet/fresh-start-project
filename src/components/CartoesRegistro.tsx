@@ -220,10 +220,13 @@ export function CartoesIcones({
   opcoes,
   marcadas,
   alternar,
+  icones,
 }: {
   opcoes: string[];
   marcadas: string[];
   alternar: (op: string) => void;
+  /** Ícones próprios da pergunta (têm prioridade sobre os da aula) */
+  icones?: Record<string, string> | undefined;
 }) {
   // Linhas: 5 opções = 2 maiores em cima + 3 embaixo; 4 = 2 + 2; senão, de 3 em 3.
   const n = opcoes.length;
@@ -255,7 +258,7 @@ export function CartoesIcones({
                     </span>
                   )}
                   <img
-                    src={iconeDoRegistro(op)}
+                    src={icones?.[op] ?? iconeDoRegistro(op)}
                     alt=""
                     className={`rounded-full ${grande ? "h-[104px] w-[104px]" : "h-[84px] w-[84px]"}`}
                     loading="lazy"
