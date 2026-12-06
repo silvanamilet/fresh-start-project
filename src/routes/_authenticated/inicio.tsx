@@ -391,7 +391,9 @@ function CartaoTarefa({
           <Lock size={17} className="shrink-0 text-muted-foreground" />
         ) : null}
       </div>
-      <p className="mt-2 text-lg leading-snug font-semibold text-vinho">{tarefa.titulo}</p>
+      <p className="mt-2 whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+        {tarefa.titulo}
+      </p>
       <p className="mt-1.5 text-sm text-muted-foreground">
         {feita
           ? "Feita. Que bom!"

@@ -376,7 +376,9 @@ function TarefaPage() {
           <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
             Semana {t.semana} · {t.dia_semana} · {t.rotulo}
           </p>
-          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">
+          <h1
+            className={`mt-2 whitespace-pre-line font-serif leading-snug font-semibold text-vinho ${t.titulo.includes("\n") ? "text-[26px]" : "text-3xl"}`}
+          >
             {t.titulo}
           </h1>
           {t.quando && (
@@ -501,7 +503,9 @@ function TarefaPage() {
             <Check size={28} />
           </div>
           <h1 className="font-serif text-3xl leading-snug text-vinho">Tarefa feita. Que bom!</h1>
-          <p className="mt-4 text-2xl font-bold leading-snug text-vinho">{t.titulo}</p>
+          <p className="mt-4 whitespace-pre-line text-2xl font-bold leading-snug text-vinho">
+            {t.titulo}
+          </p>
           {t.quando?.includes("domingo") && (
             <div className="mt-6 rounded-2xl border border-dourado bg-card p-5">
               <p className="text-lg">

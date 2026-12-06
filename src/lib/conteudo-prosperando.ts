@@ -232,10 +232,9 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
     id,
     semana: 3,
     dia: 1,
-    dia_semana:
-      versao === "a" ? "Quinta · opção A (fundo salmão)" : "Quinta · opção B (fundo claro)",
+    dia_semana: "Quinta",
     rotulo: "TAREFA DE PROSPERIDADE",
-    titulo: "O que eu sinto quando penso em dinheiro?",
+    titulo: "O que eu sinto quando penso\nem dinheiro?",
     imagem: "/imagens/dinheiro.jpg",
     intro:
       "O que pensamos e sentimos sobre o dinheiro também **alimenta a mente**. Muitas vezes, essas emoções ficam guardadas no corpo, sem a gente perceber.",
