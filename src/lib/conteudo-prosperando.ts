@@ -162,6 +162,8 @@ export type SemanaProsperando = {
   mentes?: boolean;
   /** Frase no fim do cartão da semana */
   cartao_fechamento?: string;
+  /** Lista com pontinhos no cartão da semana, entre o texto e o fechamento */
+  cartao_lista?: string[];
   /** Imagem do cartão da semana, com duas legendas embaixo */
   imagem_cartao?: string;
   legendas_cartao?: { titulo: string; legenda: string }[];
@@ -1476,9 +1478,20 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 3,
     titulo: "O que alimenta minha mente?",
     abertura:
-      "Na semana passada, aprendemos a observar. Agora, o convite é perceber o que alimenta a mente e escolher novos alimentos.\nPensamentos, companhias, músicas, o que vejo e leio, o ambiente, as conversas e a gratidão alimentam a mente. Cada vez que escolho o que alimento, cuido do que cresce em mim.",
+      "Na semana passada, aprendemos a observar. Agora, o convite é perceber o que chega à mente pelos sentidos e escolher o que a nutre.\nPensamentos e emoções, companhias, músicas, o que vejo e leio, o ambiente, as conversas e a gratidão alimentam a mente. Quando escolho o que nutre minha mente, escolho também quem estou me tornando.",
     cartao_texto:
-      "Na semana passada, aprendemos a **observar**. Agora, o convite é perceber **o que alimenta a mente** e escolher novos alimentos.\n\nPensamentos, companhias, músicas,\no que vejo e leio, o ambiente,\nas conversas e a gratidão\nalimentam a mente.\n**Cada vez que escolho**\n**o que alimento,**\n**cuido do que cresce em mim.**",
+      "Na semana passada, aprendemos a **observar**. Agora, o convite é perceber **o que chega à mente pelos sentidos** e escolher o que a nutre.\n\n**Os sete alimentos da mente:**",
+    cartao_lista: [
+      "Pensamentos e emoções",
+      "Companhias",
+      "Músicas",
+      "O que vejo e leio",
+      "Ambiente",
+      "Conversas",
+      "Gratidão",
+    ],
+    cartao_fechamento:
+      "**Quando escolho\no que nutre minha mente,\nescolho também quem\nestou me tornando.**",
     imagem_cartao: "/imagens/semana/escolher-semana3.jpg",
     legendas_cartao: [
       { titulo: "O que\nme desgasta", legenda: "preocupação\ntensão\ndesânimo" },

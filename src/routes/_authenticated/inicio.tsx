@@ -215,9 +215,19 @@ function Inicio() {
                   <TextoNegrito texto={par} />
                 </p>
               ))}
+            {semana.cartao_lista && (
+              <ul className="mx-auto mt-2 inline-block text-left text-[13.5px] leading-relaxed">
+                {semana.cartao_lista.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-ocre">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
             {semana.mentes && <CarrosQuemConduz />}
             {semana.cartao_fechamento && (
-              <p className="mt-5 text-[14px] leading-relaxed">
+              <p className="mt-5 whitespace-pre-line text-[14px] leading-relaxed">
                 <TextoNegrito texto={semana.cartao_fechamento} />
               </p>
             )}
