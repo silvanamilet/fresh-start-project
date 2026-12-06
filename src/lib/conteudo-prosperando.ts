@@ -321,6 +321,101 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
   };
 }
 
+/** Semana 3 · Tarefa de Reforço "Que alimentos chegaram à minha mente?" (a mulher de blusa lilás). */
+function tarefaAlimentos(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem3-tr-${c}.png`;
+  const alimentos = {
+    "Pensamentos e emoções": ic("ra1"),
+    Companhias: ic("ra2"),
+    Músicas: ic("ra3"),
+    "O que vi e li": ic("ra4"),
+    "O lugar onde estive": ic("ra5"),
+    Conversas: ic("ra6"),
+    Gratidão: ic("ra7"),
+  };
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000391",
+    semana: 3,
+    dia: 4,
+    dia_semana: "Terça",
+    rotulo: "TAREFA DE REFORÇO",
+    titulo: "Que alimentos chegaram à minha mente?",
+    imagem: "/imagens/alimentos-musica.jpg",
+    intro:
+      "Na última aula, conhecemos os\n**Sete alimentos da mente**. Eles chegam todos os dias, muitas vezes sem a gente perceber, e podem **fortalecer** ou **desgastar**.",
+    convite:
+      "ouvir uma música com presença e, depois, olhar para o meu dia passando pelos 7 alimentos.",
+    passos: [
+      { icone: ic("r1"), texto: "À noite, sente-se e **respire profundamente** 3 vezes." },
+      {
+        icone: ic("r2"),
+        texto:
+          "Coloque uma música que **desperte alegria, calma ou disposição**. Ouça até o fim, só sentindo o corpo.",
+      },
+      {
+        icone: ic("r3"),
+        texto: "Agora, lembre o seu dia **passando pelos 7 alimentos:**",
+        lista: Object.keys(alimentos),
+      },
+      {
+        icone: ic("r4"),
+        texto: "Para cada um, pergunte:\n**isso me fortaleceu ou me desgastou?**",
+      },
+      {
+        icone: ic("r5"),
+        texto: "Escolha **um alimento que fortalece** para trazer mais para os seus dias.",
+      },
+      {
+        icone: ic("r6"),
+        texto: "Digo para mim:",
+        destaque: "Eu escolho o que alimenta a minha mente.",
+      },
+    ],
+    registro: [
+      { id: "musica", tipo: "texto", texto: "Que música ouvi?", icone: ic("rm") },
+      {
+        id: "corpo",
+        tipo: "checkbox",
+        texto: "O que senti no corpo\nouvindo a música?",
+        opcoes: ["Alegria", "Calma", "Disposição", "Leveza", "Emoção", "Não percebi"],
+        icones: {
+          Alegria: ic("rs1"),
+          Calma: ic("rs2"),
+          Disposição: ic("rs3"),
+          Leveza: ic("rs4"),
+          Emoção: ic("rs5"),
+          "Não percebi": ic("rs6"),
+        },
+      },
+      {
+        id: "fortaleceu",
+        tipo: "checkbox",
+        texto: "O que me fortaleceu hoje?",
+        opcoes: Object.keys(alimentos),
+        icones: alimentos,
+      },
+      {
+        id: "desgastou",
+        tipo: "checkbox",
+        texto: "O que me desgastou hoje?",
+        opcoes: Object.keys(alimentos),
+        icones: alimentos,
+      },
+      {
+        id: "escolha",
+        tipo: "texto",
+        texto: "Que alimento escolho trazer\nmais para os meus dias?",
+        icone: ic("re"),
+      },
+    ],
+    aviso_registro: "Pode registrar de terça até domingo",
+    frase_final:
+      "Quando cuido daquilo que\nocupa minha atenção, amplio\nminhas possibilidades\nde escolha.",
+    icone_final: ic("rf"),
+    ate: "domingo",
+  };
+}
+
 export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
   {
     numero: 1,
@@ -1389,7 +1484,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     frase_semana:
       "Quando cuido daquilo\nque ocupa minha atenção,\namplio minhas\npossibilidades de escolha.",
     tarefa: tarefaDinheiro("a", "a1b2c3d4-0000-4000-8000-000000000390"),
-    tarefa_maestria: null,
+    tarefa_maestria: tarefaAlimentos(),
     caderno: "",
     praticas: [
       {

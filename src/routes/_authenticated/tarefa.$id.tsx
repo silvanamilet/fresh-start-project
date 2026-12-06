@@ -95,7 +95,7 @@ function Pergunta({
     const marcada = respostas[p.id] as string | undefined;
     return (
       <div className={cartao}>
-        <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Escolha uma opção</p>
         <CartoesIcones
           opcoes={p.opcoes}
@@ -113,7 +113,7 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <CartoesIcones
           opcoes={p.opcoes}
@@ -134,7 +134,7 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <Quadradinhos
           opcoes={p.opcoes}
@@ -238,7 +238,7 @@ function Pergunta({
     });
   return (
     <div>
-      <p className="text-lg font-semibold leading-snug">{p.texto}</p>
+      <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
       {p.ajuda && <p className="mt-1 text-base leading-snug text-muted-foreground">{p.ajuda}</p>}
       <div className="mt-4 space-y-4">
         {Array.from({ length: p.quantidade }, (_, i) => {
@@ -382,7 +382,7 @@ function TarefaPage() {
               {t.quando}
             </p>
           )}
-          <p className="mt-8 text-lg leading-relaxed">
+          <p className="mt-8 whitespace-pre-line text-lg leading-relaxed">
             <TextoNegrito texto={t.intro} />
           </p>
           <p className="mt-4 text-lg leading-relaxed">
