@@ -185,6 +185,9 @@ export type SemanaProsperando = {
     titulo: string;
     /** Frase em destaque no fim da página */
     frase_final?: string;
+    /** Chamada na página da semana: imagem redonda grande e título com quebra de linha */
+    imagem_chamada?: string;
+    titulo_chamada?: string;
     secoes: {
       titulo: string;
       texto: string;
@@ -1504,6 +1507,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     caderno: "",
     ensinamento: {
       titulo: "O que alimenta minha mente?",
+      imagem_chamada: "/imagens/semana/ensinamento-semana3.jpg",
+      titulo_chamada: "O que alimenta\nminha mente?",
       frase_final:
         "Quando cuido daquilo que ocupa minha atenção, amplio minhas possibilidades de escolha.",
       secoes: [
@@ -1511,7 +1516,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "Como a mente é nutrida",
           imagem_larga: "/imagens/semana/escolher-semana3.jpg",
           texto:
-            "É pelos **cinco sentidos** que o corpo capta o que acontece ao nosso redor: o que **vejo**, **ouço**, **cheiro**, **toco** e **saboreio**. Os sentidos **conectam o corpo com a mente**.\n\nA cada momento, a mente é **estimulada** por tudo o que os sentidos captam. Esses estímulos vão **nutrindo** a mente e deixam marcas: ficam **impregnados** nas memórias, nas emoções e nos pensamentos. Também nutrem a mente o que **pensamos** e o que **falamos**.\n\nAssim, dia após dia, a mente vai sendo **formatada** por aquilo que chega até ela, e isso influencia o jeito como **pensamos, sentimos e reagimos**. Por isso dizemos que tudo isso “**alimenta**” a mente.\n\nAlguns “**alimentos**” **desgastam**, trazendo preocupação, tensão ou desânimo. Outros **fortalecem**, trazendo tranquilidade, alegria ou gratidão. O convite é perceber: **o que me fortalece e o que me desgasta?**",
+            "É pelos **cinco sentidos** que o corpo capta o que acontece ao nosso redor: o que **vejo**, **ouço**, **cheiro**, **toco** e **saboreio**. Os sentidos **conectam o corpo com a mente**.\n\nA cada momento, a mente é **estimulada** por tudo o que os sentidos captam: um cheiro de café, uma música, uma palavra dita com carinho ou com dureza. Esses estímulos vão **nutrindo** a mente e ficam **impregnados** nas lembranças, nas emoções e nos pensamentos. É por isso que um cheiro pode trazer de volta uma lembrança de muitos anos atrás. Também nutrem a mente o que **pensamos** e o que **falamos**.\n\nAssim, dia após dia, a mente vai sendo **formatada** por aquilo que chega até ela, e isso influencia o jeito como **pensamos, sentimos e reagimos**. Por isso dizemos que tudo isso “**alimenta**” a mente.\n\nAlguns “**alimentos**” trazem preocupação, tensão ou desânimo e **desgastam o corpo e a mente**. Outros trazem tranquilidade, alegria ou gratidão e **fortalecem o corpo e a mente**. O convite é perceber: **o que me fortalece e o que me desgasta?**",
         },
         {
           titulo: "Os sete alimentos da mente",
@@ -1529,19 +1534,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "Falar no automático ou com consciência",
           imagem: "/icones/app/sem3-tr-ra6.png",
           texto:
-            "Falar no automático é **reclamar, julgar e responder sem escutar**. Falar com consciência é **perceber a intenção, escutar e escolher palavras** que constroem.\n\nAs conversas, as nossas e as dos outros, também alimentam a mente.",
+            "Falar no automático é **reclamar, julgar e responder sem escutar**. Falar com consciência é **perceber a intenção, escutar e escolher palavras** que constroem.\n\nTudo o que falamos e escutamos também alimenta a mente. Uma conversa pode deixar o dia mais leve ou mais pesado.",
         },
         {
           titulo: "Com quem convivo e o que escuto",
           imagem: "/icones/app/sem3-tr-ra2.png",
           texto:
-            "Algumas relações oferecem **apoio**. Outras despertam **insegurança, tensão ou desânimo**.\n\nUma música pode trazer **lembranças, alegria, tristeza ou disposição**. As letras também merecem atenção.\n\nDepois de uma conversa ou de ouvir uma música, faça uma pausa e se pergunte: **como eu estou me sentindo agora?**\n\nPerceber o efeito das pessoas e das músicas é o primeiro passo para **escolher melhor**.",
+            "Algumas relações oferecem **apoio**. Outras despertam **insegurança, tensão ou desânimo**.\n\nUma música pode trazer **lembranças, alegria, tristeza ou disposição**. As letras também merecem atenção.\n\nDepois de uma conversa ou de ouvir uma música, faça uma pausa e se pergunte: **como eu estou me sentindo agora?**\n\nPerceber o efeito das pessoas e das músicas sobre mim é o primeiro passo para escolher **o que me fortalece e dar menos espaço ao que me desgasta**.",
         },
         {
           titulo: "O lugar onde estou e o que vejo",
           imagem: "/icones/app/sem3-qua-5.png",
           texto:
-            "Luz, barulho, organização e conforto influenciam o bem-estar. O celular, as notícias e as redes disputam a nossa atenção o dia inteiro.\n\nUma **pequena mudança** já faz diferença: abrir a janela, arrumar um cantinho, escolher com presença o que ver.",
+            "Luz, barulho, organização e conforto influenciam o bem-estar. O celular, as notícias e as redes disputam a nossa atenção o dia inteiro.\n\nUma **pequena mudança** já faz diferença: abrir a janela, arrumar um cantinho, mudar as almofadas ou uma poltrona de lugar. **Com presença, posso escolher o que me faz sentir melhor no lugar onde estou.**",
         },
         {
           titulo: "A gratidão",

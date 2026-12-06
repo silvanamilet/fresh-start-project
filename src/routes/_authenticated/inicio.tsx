@@ -319,31 +319,56 @@ function Inicio() {
             })}
           </div>
 
-          {semana.ensinamento && (
+          {semana.ensinamento?.imagem_chamada ? (
             <Link
               to="/ensinamento/$numero"
               params={{ numero: String(semana.numero) }}
               className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
             >
               <img
-                src={
-                  semana.ensinamento.secoes[0]?.imagem ??
-                  semana.ensinamento.secoes[0]?.imagem_larga ??
-                  "/imagens/semana/espiral.png"
-                }
+                src={semana.ensinamento.imagem_chamada}
                 alt=""
-                className="h-16 w-16 shrink-0 rounded-full object-cover"
+                className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
               />
               <span className="flex-1">
-                <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
+                <span className="block whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+                  {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
+                </span>
+                <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
                   Ensinamento da semana {semana.numero}
                 </span>
-                <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
-                  {semana.ensinamento.titulo}
+                <span className="mt-1 block text-sm whitespace-nowrap text-verde">
+                  Ler o que aprendemos →
                 </span>
-                <span className="mt-0.5 block text-sm text-verde">Ler o que aprendemos →</span>
               </span>
             </Link>
+          ) : (
+            semana.ensinamento && (
+              <Link
+                to="/ensinamento/$numero"
+                params={{ numero: String(semana.numero) }}
+                className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+              >
+                <img
+                  src={
+                    semana.ensinamento.secoes[0]?.imagem ??
+                    semana.ensinamento.secoes[0]?.imagem_larga ??
+                    "/imagens/semana/espiral.png"
+                  }
+                  alt=""
+                  className="h-16 w-16 shrink-0 rounded-full object-cover"
+                />
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
+                    Ensinamento da semana {semana.numero}
+                  </span>
+                  <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
+                    {semana.ensinamento.titulo}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-verde">Ler o que aprendemos →</span>
+                </span>
+              </Link>
+            )
           )}
 
           <button
