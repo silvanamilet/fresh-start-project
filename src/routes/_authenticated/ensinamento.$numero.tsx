@@ -51,6 +51,15 @@ function EnsinamentoPage() {
                       />
                     )}
                   </>
+                ) : s.imagem_larga ? (
+                  <>
+                    <img
+                      src={s.imagem_larga}
+                      alt=""
+                      className="aspect-video w-full rounded-2xl object-cover"
+                    />
+                    <h2 className="mt-4 text-xl leading-snug font-bold text-vinho">{s.titulo}</h2>
+                  </>
                 ) : (
                   <div
                     className={`flex items-center gap-4 ${ESTILO === "imagem_direita" ? "flex-row-reverse" : ""}`}
@@ -78,6 +87,11 @@ function EnsinamentoPage() {
               </section>
             ))}
           </div>
+          {ens.frase_final && (
+            <p className="mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed font-semibold text-vinho">
+              {ens.frase_final}
+            </p>
+          )}
           <Link
             to="/inicio"
             className="mt-8 block w-full rounded-full bg-verde px-6 py-4 text-center text-lg font-semibold text-primary-foreground"

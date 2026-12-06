@@ -181,9 +181,13 @@ export type SemanaProsperando = {
   /** Página "Ensinamento da semana": resumo da aula, em seções */
   ensinamento?: {
     titulo: string;
+    /** Frase em destaque no fim da página */
+    frase_final?: string;
     secoes: {
       titulo: string;
       texto: string;
+      /** Imagem horizontal, na largura do cartão, acima do título */
+      imagem_larga?: string;
       carros?: boolean;
       imagem?: string;
       /** Mostra o ciclo situação → pensamento → emoção → reação */
@@ -1486,6 +1490,61 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     tarefa: tarefaDinheiro("a", "a1b2c3d4-0000-4000-8000-000000000390"),
     tarefa_maestria: tarefaAlimentos(),
     caderno: "",
+    ensinamento: {
+      titulo: "O que alimenta minha mente?",
+      frase_final:
+        "Quando cuido daquilo que ocupa minha atenção, amplio minhas possibilidades de escolha.",
+      secoes: [
+        {
+          titulo: "Como a mente é nutrida",
+          imagem_larga: "/imagens/semana/escolher-semana3.jpg",
+          texto:
+            "É pelos **cinco sentidos** que o corpo capta o que acontece ao nosso redor: o que **vejo**, **ouço**, **cheiro**, **toco** e **saboreio**. Os sentidos **conectam o corpo com a mente**.\n\nA cada momento, a mente é **estimulada** por tudo o que os sentidos captam. Esses estímulos vão **nutrindo** a mente e deixam marcas: ficam **impregnados** nas memórias, nas emoções e nos pensamentos. Também nutrem a mente o que **pensamos** e o que **falamos**.\n\nAssim, dia após dia, a mente vai sendo **formatada** por aquilo que chega até ela, e isso influencia o jeito como **pensamos, sentimos e reagimos**. Por isso dizemos que tudo isso “**alimenta**” a mente.\n\nAlguns “**alimentos**” **desgastam**, trazendo preocupação, tensão ou desânimo. Outros **fortalecem**, trazendo tranquilidade, alegria ou gratidão. O convite é perceber: **o que me fortalece e o que me desgasta?**",
+        },
+        {
+          titulo: "Os sete alimentos da mente",
+          imagem: "/icones/app/sem3-tr-r3.png",
+          texto:
+            "**1. Pensamentos e emoções:** o modo como interpreto o que acontece.\n\n**2. Companhias:** com quem convivo.\n\n**3. Músicas:** o que escuto.\n\n**4. O que vejo e leio:** notícias, televisão, redes sociais, mensagens.\n\n**5. Ambiente:** onde passo o meu tempo.\n\n**6. Conversas:** o que falo e o que escuto dos outros.\n\n**7. Gratidão:** o valor que reconheço no que recebi, vivi ou construí.",
+        },
+        {
+          titulo: "Do pensamento automático ao olhar consciente",
+          imagem: "/icones/app/sem3-ter-4.png",
+          texto:
+            "Quando algo dá errado, o **pensamento automático** costuma dizer: “Nada dá certo para mim.”\n\nO **olhar consciente** faz duas perguntas:\n**O que aconteceu?**\n**O que posso aprender?**\n\nObservar um pensamento não significa acreditar em tudo o que ele diz.",
+        },
+        {
+          titulo: "Falar no automático ou com consciência",
+          imagem: "/icones/app/sem3-tr-ra6.png",
+          texto:
+            "Falar no automático é **reclamar, julgar e responder sem escutar**. Falar com consciência é **perceber a intenção, escutar e escolher palavras** que constroem.\n\nAs conversas, as nossas e as dos outros, também alimentam a mente.",
+        },
+        {
+          titulo: "Com quem convivo e o que escuto",
+          imagem: "/icones/app/sem3-tr-ra2.png",
+          texto:
+            "Algumas relações oferecem **apoio**. Outras despertam **insegurança, tensão ou desânimo**.\n\nUma música pode trazer **lembranças, alegria, tristeza ou disposição**. As letras também merecem atenção.\n\nDepois de uma conversa ou de ouvir uma música, faça uma pausa e se pergunte: **como eu estou me sentindo agora?**\n\nPerceber o efeito das pessoas e das músicas é o primeiro passo para **escolher melhor**.",
+        },
+        {
+          titulo: "O lugar onde estou e o que vejo",
+          imagem: "/icones/app/sem3-qua-5.png",
+          texto:
+            "Luz, barulho, organização e conforto influenciam o bem-estar. O celular, as notícias e as redes disputam a nossa atenção o dia inteiro.\n\nUma **pequena mudança** já faz diferença: abrir a janela, arrumar um cantinho, escolher com presença o que ver.",
+        },
+        {
+          titulo: "A gratidão",
+          imagem: "/icones/app/sem3-qui-5.png",
+          texto:
+            "Dizer “obrigado” é diferente de **cultivar a gratidão**. Cultivar é dar atenção ao valor do que foi recebido, vivido ou construído, inclusive às coisas simples do dia.\n\nA gratidão pode ser praticada **sem negar as dificuldades**, e o corpo sente: muitas vezes ela aparece como uma **expansão no peito**.\n\n**Agora, pare por um instante** e reconheça o valor de algo que você recebeu, viveu ou construiu hoje, mesmo que seja uma coisa simples.",
+        },
+        {
+          titulo: "Prosperidade na prática",
+          imagem: "/icones/app/sem3-pa-dz.png",
+          texto:
+            "O que alimenta a mente também aparece no trabalho:\n\n**No atendimento:** escutar melhor cada cliente.\n\n**Nas escolhas:** observar as influências antes de comprar ou gastar.\n\n**Na caminhada:** reconhecer os pequenos avanços.\n\n**Experimente hoje:** durante um atendimento ou uma conversa, escute a pessoa até ela terminar de falar. Depois, pergunte a si: **o que eu entendi melhor sobre o que essa pessoa precisava?**",
+        },
+      ],
+    },
     praticas: [
       {
         id: "a1b2c3d4-0000-4000-8000-000000000301",

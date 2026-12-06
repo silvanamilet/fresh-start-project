@@ -316,7 +316,11 @@ function Inicio() {
               className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
             >
               <img
-                src={semana.ensinamento.secoes[0]?.imagem ?? "/imagens/semana/espiral.png"}
+                src={
+                  semana.ensinamento.secoes[0]?.imagem ??
+                  semana.ensinamento.secoes[0]?.imagem_larga ??
+                  "/imagens/semana/espiral.png"
+                }
                 alt=""
                 className="h-16 w-16 shrink-0 rounded-full object-cover"
               />
