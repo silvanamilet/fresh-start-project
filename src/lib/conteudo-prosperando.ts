@@ -218,7 +218,7 @@ function perguntas(campoLivre: string | null) {
 
 /**
  * Semana 3 · Tarefa de Prosperidade "O que eu sinto quando penso em dinheiro?".
- * Duas versões só para a Silvana comparar os ícones: "a" (fundo salmão) e "b" (fundo claro).
+ * Ícones da versão "a" (fundo salmão), aprovada pela Silvana em 06/12.
  */
 function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
   const ic = (c: string) => `/icones/app/sem3-p${versao}-${c}.png`;
@@ -251,17 +251,17 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
       {
         icone: ic("d5"),
         texto:
-          "Perceba **a primeira frase** que veio à cabeça. Exemplos: Dinheiro é difícil. Dinheiro é bom.",
+          "Perceba **a primeira frase** que veio à cabeça.\nExemplos:\nDinheiro é difícil.\nDinheiro é bom.",
       },
       {
         icone: ic("d6"),
         texto:
-          "Grave um áudio de **1 minuto** contando o que sentiu. Guarde no celular: você vai ouvir de novo no fim do curso.",
+          "**Grave um áudio de 1 minuto** contando o que sentiu. Guarde no celular: você vai ouvir de novo amanhã e no fim do curso.",
       },
       {
         icone: ic("d7"),
-        texto: "Digo para mim:",
-        destaque: "Eu me abro para uma nova relação com o dinheiro.",
+        texto:
+          "**Grave um áudio** dizendo:\n**Eu me abro para uma nova relação com o dinheiro.**\nGuarde no celular: você vai ouvir sete dias seguidos.",
       },
     ],
     registro: [
@@ -315,7 +315,7 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
     ],
     aviso_registro: "Pode registrar de quinta até quarta",
     frase_final:
-      "Perceber o que sinto\npelo dinheiro é o primeiro\npasso para construir uma\nnova relação com ele.",
+      "**Perceber o que sinto\npelo dinheiro é o primeiro\npasso para construir uma\nnova relação com ele.**",
     icone_final: ic("dz"),
     ate: "quarta",
   };
@@ -1389,8 +1389,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     frase_semana:
       "Quando cuido daquilo\nque ocupa minha atenção,\namplio minhas\npossibilidades de escolha.",
     tarefa: tarefaDinheiro("a", "a1b2c3d4-0000-4000-8000-000000000390"),
-    // Provisório: segunda versão da mesma tarefa, para a Silvana comparar os fundos dos ícones.
-    tarefa_maestria: tarefaDinheiro("b", "a1b2c3d4-0000-4000-8000-000000000392"),
+    tarefa_maestria: null,
     caderno: "",
     praticas: [
       {

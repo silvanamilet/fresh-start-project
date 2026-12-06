@@ -390,7 +390,7 @@ function TarefaPage() {
             {t.convite}
           </p>
           {t.aviso_tela1 && (
-            <p className="mt-6 whitespace-pre-line rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center text-lg leading-relaxed text-vinho">
+            <p className="mt-6 whitespace-pre-line rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center text-lg leading-relaxed font-semibold text-vinho">
               {t.aviso_tela1}
             </p>
           )}
