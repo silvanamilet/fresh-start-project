@@ -1496,6 +1496,145 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         audio_url: null,
         video_url: null,
       },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000302",
+        semana: 3,
+        dia: 4,
+        ordem: 1,
+        dia_semana: "Terça",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/olhar-consciente.jpg",
+        icones_tela2: [
+          "/icones/app/sem3-ter-1.png",
+          "/icones/app/sem3-ter-2.png",
+          "/icones/app/sem3-ter-3.png",
+          "/icones/app/sem3-ter-4.png",
+          "/icones/app/sem3-ter-5.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem3-ter-m.png",
+        icones_perguntas: {
+          pensamento: "/icones/app/sem3-ter-r1.png",
+          aprender: "/icones/app/sem3-ter-r2.png",
+        },
+        titulo: "Do pensamento automático ao olhar consciente",
+        subtitulo:
+          "Quando algo dá errado, a mente costuma responder no **piloto automático**, com frases como: Nada dá certo para mim. Na aula, você viu outro caminho: o **olhar consciente**.",
+        descricao_tela1:
+          "Hoje, o convite é: perceber um pensamento automático e responder com as **perguntas do olhar consciente**.",
+        nota_tela1:
+          "As duas perguntas do\nolhar consciente:\nO que aconteceu?\nO que posso aprender?",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "O olhar consciente",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        itens_tela2: [
+          "Lembre uma situação de hoje que **incomodou**.",
+          "Perceba qual **pensamento veio primeiro**.",
+          "Perceba onde esse **pensamento aparece no corpo**.",
+          "**Respire** e pergunte:\n• O que aconteceu?\n• O que posso aprender?",
+          "Ao longo do dia, perceba **as conversas de reclamação ou julgamento**, as suas e as dos outros.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para as perguntas\ndo olhar consciente.",
+        perguntas: [
+          {
+            id: "pensamento",
+            tipo: "texto",
+            texto: "Que pensamento\nautomático apareceu?",
+          },
+          {
+            id: "corpo",
+            tipo: "checkbox",
+            texto: "Onde senti no corpo?\n(pode marcar várias)",
+            opcoes: ["Cabeça", "Garganta", "Peito", "Estômago", "Ombros", "Mãos"],
+          },
+          {
+            id: "perguntas",
+            tipo: "radio",
+            texto: "Consegui fazer as perguntas?\n(escolha uma)",
+            opcoes: ["Sim", "Em parte", "Ainda não"],
+          },
+          {
+            id: "conversas",
+            tipo: "checkbox",
+            texto: "Percebi conversas de reclamação ou julgamento?\n(pode marcar várias)",
+            opcoes: ["Minhas", "De outras pessoas", "Não percebi"],
+          },
+          {
+            id: "aprender",
+            tipo: "texto",
+            texto: "O que posso aprender\ncom isso?",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Cada vez que troco o pensamento\nautomático pelo olhar consciente,\nfortaleço um novo caminho\ndentro de mim.",
+        perola:
+          "Não podemos mudar aquilo que vivemos. Mas podemos mudar a forma como compreendemos aquilo que vivemos.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000303",
+        semana: 3,
+        dia: 5,
+        ordem: 1,
+        dia_semana: "Quarta",
+        duracao: "3 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/ambiente.jpg",
+        icones_tela2: [
+          "/icones/app/sem3-qua-1.png",
+          "/icones/app/sem3-qua-2.png",
+          "/icones/app/sem3-qua-3.png",
+          "/icones/app/sem3-qua-4.png",
+          "/icones/app/sem3-qua-5.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem3-qua-m.png",
+        icones_perguntas: { mudei: "/icones/app/sem3-qua-r.png" },
+        titulo: "O ambiente que me cerca",
+        subtitulo:
+          "O lugar onde estou também **alimenta a mente**: a luz, os sons, a organização e os cheiros mexem com o corpo e com as emoções.",
+        descricao_tela1:
+          "Hoje, o convite é: olhar para o lugar onde estou e escolher **uma pequena mudança**.",
+        nota_tela1: "Hoje é dia de encontro.\nA prática é curta:\nsó 3 minutos.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "O ambiente que me cerca",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        itens_tela2: [
+          "**Pare onde está**\ne respire.",
+          "**Observe** a luz, os sons, a organização e os cheiros.",
+          "Perceba como **o corpo reage** a esse lugar.",
+          "Escolha uma **pequena mudança**:\n• abrir a janela\n• arrumar um cantinho\n• colocar uma planta",
+          "**Faça a mudança** e perceba como se sente.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte a olhar\no lugar onde está.",
+        perguntas: [
+          {
+            id: "lugar",
+            tipo: "checkbox",
+            texto: "Como estava o lugar?\n(pode marcar várias)",
+            opcoes: ["Organizado", "Bagunçado", "Barulhento", "Tranquilo", "Iluminado", "Escuro"],
+          },
+          { id: "mudei", tipo: "texto", texto: "O que mudei?" },
+          {
+            id: "depois",
+            tipo: "radio",
+            texto: "Como me senti depois?\n(escolha uma)",
+            opcoes: ["Mais leve", "Mais energia", "Igual"],
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Quando cuido do lugar\nonde estou, também\ncuido do que alimenta\nminha mente, meu corpo\ne minha vida.",
+        perola:
+          "Quando mudamos a forma de olhar, encontramos caminhos que antes pareciam invisíveis.",
+        audio_url: null,
+        video_url: null,
+      },
     ],
   },
 ];
