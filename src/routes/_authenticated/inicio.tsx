@@ -470,29 +470,29 @@ function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
 /** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
 export function CarrosQuemConduz() {
   return (
-    <div className="mt-5 grid grid-cols-2 gap-3">
+    <div className="-mx-2 mt-5 grid grid-cols-2 gap-2">
       {[
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "Piloto automático",
-          legenda: "Sou conduzida",
+          legenda: "No banco do carona:\na mente\ninconsciente conduz",
           cor: "text-vinho",
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
           titulo: "Presença",
-          legenda: "Eu conduzo",
+          legenda: "No volante,\nsou o piloto:\neu conduzo\na minha vida",
           cor: "text-verde",
         },
       ].map((c) => (
         <div
           key={c.titulo}
-          className="flex flex-col items-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 pt-3 pb-4"
+          className="flex flex-col items-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-1.5 pt-2 pb-3"
         >
-          <img src={c.img} alt="" className="w-full max-w-[140px] rounded-full" />
-          <div className="mt-2 flex min-h-[48px] flex-col justify-center text-[14px] leading-snug font-semibold">
-            <p className={c.cor}>{c.titulo}</p>
-            <p className="text-foreground">{c.legenda}</p>
+          <img src={c.img} alt="" className="w-full rounded-full" />
+          <div className="mt-2 flex min-h-[48px] flex-col justify-center text-[14px] leading-snug">
+            <p className={`font-bold ${c.cor}`}>{c.titulo}</p>
+            <p className="mt-1 whitespace-pre-line text-[13px] text-foreground">{c.legenda}</p>
           </div>
         </div>
       ))}
