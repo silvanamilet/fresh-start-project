@@ -209,7 +209,7 @@ function Inicio() {
               </>
             )}
             {semana.cartao_texto.split("\n\n").map((par, i) => (
-              <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed">
+              <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-[1.8]">
                 <TextoNegrito texto={par} />
               </p>
             ))}
@@ -468,7 +468,7 @@ function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
 /** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
 export function CarrosQuemConduz() {
   return (
-    <div className="-mx-2 mt-5 grid grid-cols-2 gap-2">
+    <div className="-mx-2 mt-8 grid grid-cols-2 gap-2">
       {[
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
