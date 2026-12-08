@@ -208,13 +208,11 @@ function Inicio() {
                 )}
               </>
             )}
-            {semana.cartao_texto
-              .split(semana.cartao_texto.includes("\n\n") ? "\n\n" : "\n")
-              .map((par, i) => (
-                <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed">
-                  <TextoNegrito texto={par} />
-                </p>
-              ))}
+            {semana.cartao_texto.split("\n\n").map((par, i) => (
+              <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-[1.8]">
+                <TextoNegrito texto={par} />
+              </p>
+            ))}
             {semana.cartao_lista && (
               <ul className="mx-auto mt-2 inline-block text-left text-[13.5px] leading-relaxed">
                 {semana.cartao_lista.map((item) => (
@@ -244,6 +242,58 @@ function Inicio() {
               <p className="mt-2 text-[13px] text-[#F3D9A4]">{semana.autor_frase}</p>
             )}
           </section>
+
+          {semana.ensinamento?.imagem_chamada ? (
+            <Link
+              to="/ensinamento/$numero"
+              params={{ numero: String(semana.numero) }}
+              className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+            >
+              <img
+                src={semana.ensinamento.imagem_chamada}
+                alt=""
+                className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
+              />
+              <span className="flex-1">
+                <span className="block whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+                  {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
+                </span>
+                <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
+                  Relembrando a aula · Semana {semana.numero}
+                </span>
+                <span className="mt-1 block text-sm whitespace-nowrap text-verde">
+                  Ler o resumo da aula →
+                </span>
+              </span>
+            </Link>
+          ) : (
+            semana.ensinamento && (
+              <Link
+                to="/ensinamento/$numero"
+                params={{ numero: String(semana.numero) }}
+                className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+              >
+                <img
+                  src={
+                    semana.ensinamento.secoes[0]?.imagem ??
+                    semana.ensinamento.secoes[0]?.imagem_larga ??
+                    "/imagens/semana/espiral.png"
+                  }
+                  alt=""
+                  className="h-16 w-16 shrink-0 rounded-full object-cover"
+                />
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
+                    Relembrando a aula · Semana {semana.numero}
+                  </span>
+                  <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
+                    {semana.ensinamento.titulo}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-verde">Ler o resumo da aula →</span>
+                </span>
+              </Link>
+            )
+          )}
 
           {ehTerapeuta && PRATICAS_TESTE.length > 0 && (
             <div className="mt-6 rounded-3xl border-2 border-dashed border-ocre bg-[#FBF1DC] p-4">
@@ -318,58 +368,6 @@ function Inicio() {
               );
             })}
           </div>
-
-          {semana.ensinamento?.imagem_chamada ? (
-            <Link
-              to="/ensinamento/$numero"
-              params={{ numero: String(semana.numero) }}
-              className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
-            >
-              <img
-                src={semana.ensinamento.imagem_chamada}
-                alt=""
-                className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
-              />
-              <span className="flex-1">
-                <span className="block whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
-                  {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
-                </span>
-                <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
-                  Ensinamento da semana {semana.numero}
-                </span>
-                <span className="mt-1 block text-sm whitespace-nowrap text-verde">
-                  Ler o que aprendemos →
-                </span>
-              </span>
-            </Link>
-          ) : (
-            semana.ensinamento && (
-              <Link
-                to="/ensinamento/$numero"
-                params={{ numero: String(semana.numero) }}
-                className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
-              >
-                <img
-                  src={
-                    semana.ensinamento.secoes[0]?.imagem ??
-                    semana.ensinamento.secoes[0]?.imagem_larga ??
-                    "/imagens/semana/espiral.png"
-                  }
-                  alt=""
-                  className="h-16 w-16 shrink-0 rounded-full object-cover"
-                />
-                <span className="flex-1">
-                  <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
-                    Ensinamento da semana {semana.numero}
-                  </span>
-                  <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
-                    {semana.ensinamento.titulo}
-                  </span>
-                  <span className="mt-0.5 block text-sm text-verde">Ler o que aprendemos →</span>
-                </span>
-              </Link>
-            )
-          )}
 
           <button
             onClick={() => void sair()}
@@ -470,29 +468,35 @@ function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
 /** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
 export function CarrosQuemConduz() {
   return (
-    <div className="mt-5 grid grid-cols-2 gap-3">
+    <div className="-mx-2 mt-8 space-y-3">
       {[
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "Piloto automático",
-          legenda: "Sou conduzida",
+          legenda: "Banco do carona:\n**mente inconsciente**\nconduz e escolhe o\ncaminho.",
           cor: "text-vinho",
+          invertido: false,
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
-          titulo: "Presença",
-          legenda: "Eu conduzo",
+          titulo: "Com presença",
+          legenda: "Banco do piloto:\n**mente consciente**\npresente, conduz e\nescolhe o caminho.",
           cor: "text-verde",
+          invertido: true,
         },
       ].map((c) => (
         <div
           key={c.titulo}
-          className="flex flex-col items-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 pt-3 pb-4"
+          className={`flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-3 py-3 ${
+            c.invertido ? "flex-row-reverse" : ""
+          }`}
         >
-          <img src={c.img} alt="" className="w-full max-w-[140px] rounded-full" />
-          <div className="mt-2 flex min-h-[48px] flex-col justify-center text-[14px] leading-snug font-semibold">
-            <p className={c.cor}>{c.titulo}</p>
-            <p className="text-foreground">{c.legenda}</p>
+          <img src={c.img} alt="" className="w-[48%] shrink-0 rounded-full" />
+          <div className="flex-1 text-center leading-snug">
+            <p className={`text-[15px] font-bold ${c.cor}`}>{c.titulo}</p>
+            <p className="mt-2 whitespace-pre-line text-[13.5px] text-foreground">
+              <TextoNegrito texto={c.legenda} />
+            </p>
           </div>
         </div>
       ))}

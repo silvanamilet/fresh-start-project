@@ -6,7 +6,7 @@ import { CarrosQuemConduz } from "./inicio";
 
 export const Route = createFileRoute("/_authenticated/ensinamento/$numero")({
   head: () => ({
-    meta: [{ title: "Ensinamento da semana | Prosperando de Dentro para Fora" }],
+    meta: [{ title: "Relembrando a aula | Prosperando de Dentro para Fora" }],
   }),
   component: EnsinamentoPage,
 });
@@ -29,7 +29,7 @@ function EnsinamentoPage() {
       ) : (
         <>
           <p className="mt-6 text-sm font-bold tracking-[0.2em] text-oliva uppercase">
-            Ensinamento da Semana {semana.numero}
+            Relembrando a aula · Semana {semana.numero}
           </p>
           <h1 className="mt-1 text-2xl leading-snug font-bold text-vinho">{ens.titulo}</h1>
           <div className="mt-6 space-y-4">
