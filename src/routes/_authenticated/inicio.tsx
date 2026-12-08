@@ -208,13 +208,11 @@ function Inicio() {
                 )}
               </>
             )}
-            {semana.cartao_texto
-              .split(semana.cartao_texto.includes("\n\n") ? "\n\n" : "\n")
-              .map((par, i) => (
-                <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed">
-                  <TextoNegrito texto={par} />
-                </p>
-              ))}
+            {semana.cartao_texto.split("\n\n").map((par, i) => (
+              <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed">
+                <TextoNegrito texto={par} />
+              </p>
+            ))}
             {semana.cartao_lista && (
               <ul className="mx-auto mt-2 inline-block text-left text-[13.5px] leading-relaxed">
                 {semana.cartao_lista.map((item) => (
@@ -244,6 +242,58 @@ function Inicio() {
               <p className="mt-2 text-[13px] text-[#F3D9A4]">{semana.autor_frase}</p>
             )}
           </section>
+
+          {semana.ensinamento?.imagem_chamada ? (
+            <Link
+              to="/ensinamento/$numero"
+              params={{ numero: String(semana.numero) }}
+              className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+            >
+              <img
+                src={semana.ensinamento.imagem_chamada}
+                alt=""
+                className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
+              />
+              <span className="flex-1">
+                <span className="block whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+                  {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
+                </span>
+                <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
+                  Relembrando a aula · Semana {semana.numero}
+                </span>
+                <span className="mt-1 block text-sm whitespace-nowrap text-verde">
+                  Ler o resumo da aula →
+                </span>
+              </span>
+            </Link>
+          ) : (
+            semana.ensinamento && (
+              <Link
+                to="/ensinamento/$numero"
+                params={{ numero: String(semana.numero) }}
+                className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+              >
+                <img
+                  src={
+                    semana.ensinamento.secoes[0]?.imagem ??
+                    semana.ensinamento.secoes[0]?.imagem_larga ??
+                    "/imagens/semana/espiral.png"
+                  }
+                  alt=""
+                  className="h-16 w-16 shrink-0 rounded-full object-cover"
+                />
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
+                    Relembrando a aula · Semana {semana.numero}
+                  </span>
+                  <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
+                    {semana.ensinamento.titulo}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-verde">Ler o resumo da aula →</span>
+                </span>
+              </Link>
+            )
+          )}
 
           {ehTerapeuta && PRATICAS_TESTE.length > 0 && (
             <div className="mt-6 rounded-3xl border-2 border-dashed border-ocre bg-[#FBF1DC] p-4">
@@ -318,58 +368,6 @@ function Inicio() {
               );
             })}
           </div>
-
-          {semana.ensinamento?.imagem_chamada ? (
-            <Link
-              to="/ensinamento/$numero"
-              params={{ numero: String(semana.numero) }}
-              className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
-            >
-              <img
-                src={semana.ensinamento.imagem_chamada}
-                alt=""
-                className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
-              />
-              <span className="flex-1">
-                <span className="block whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
-                  {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
-                </span>
-                <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
-                  Ensinamento da semana {semana.numero}
-                </span>
-                <span className="mt-1 block text-sm whitespace-nowrap text-verde">
-                  Ler o que aprendemos →
-                </span>
-              </span>
-            </Link>
-          ) : (
-            semana.ensinamento && (
-              <Link
-                to="/ensinamento/$numero"
-                params={{ numero: String(semana.numero) }}
-                className="mt-4 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
-              >
-                <img
-                  src={
-                    semana.ensinamento.secoes[0]?.imagem ??
-                    semana.ensinamento.secoes[0]?.imagem_larga ??
-                    "/imagens/semana/espiral.png"
-                  }
-                  alt=""
-                  className="h-16 w-16 shrink-0 rounded-full object-cover"
-                />
-                <span className="flex-1">
-                  <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
-                    Ensinamento da semana {semana.numero}
-                  </span>
-                  <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
-                    {semana.ensinamento.titulo}
-                  </span>
-                  <span className="mt-0.5 block text-sm text-verde">Ler o que aprendemos →</span>
-                </span>
-              </Link>
-            )
-          )}
 
           <button
             onClick={() => void sair()}
@@ -475,13 +473,14 @@ export function CarrosQuemConduz() {
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "Piloto automático",
-          legenda: "No banco do carona:\na mente\ninconsciente conduz",
+          legenda: "No banco do carona:\n**a mente**\n**inconsciente conduz.**",
           cor: "text-vinho",
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
-          titulo: "Presença",
-          legenda: "No volante,\nsou o piloto:\neu conduzo\na minha vida",
+          titulo: "Com presença",
+          legenda:
+            "No banco do piloto:\na **mente consciente**\n**desperta**, escolhe\no caminho a seguir.",
           cor: "text-verde",
         },
       ].map((c) => (
@@ -492,7 +491,9 @@ export function CarrosQuemConduz() {
           <img src={c.img} alt="" className="w-full rounded-full" />
           <div className="mt-2 flex min-h-[48px] flex-col justify-center text-[14px] leading-snug">
             <p className={`font-bold ${c.cor}`}>{c.titulo}</p>
-            <p className="mt-1 whitespace-pre-line text-[13px] text-foreground">{c.legenda}</p>
+            <p className="mt-1 whitespace-pre-line text-[13px] text-foreground">
+              <TextoNegrito texto={c.legenda} />
+            </p>
           </div>
         </div>
       ))}
