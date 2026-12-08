@@ -280,7 +280,7 @@ function Inicio() {
                     "/imagens/semana/espiral.png"
                   }
                   alt=""
-                  className="h-16 w-16 shrink-0 rounded-full object-cover"
+                  className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
                 />
                 <span className="flex-1">
                   <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
