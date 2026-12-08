@@ -474,7 +474,11 @@ function TarefaPage() {
                   <img
                     src={t.icone_final}
                     alt=""
-                    className="mx-auto mb-3 h-28 w-28 rounded-full object-cover"
+                    className={
+                      t.icone_final.endsWith(".jpg")
+                        ? "mb-4 w-full rounded-xl object-cover"
+                        : "mx-auto mb-3 h-28 w-28 rounded-full object-cover"
+                    }
                   />
                 )}
                 <p className="whitespace-pre-line text-lg leading-relaxed text-vinho">

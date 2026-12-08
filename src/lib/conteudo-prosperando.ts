@@ -935,7 +935,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     ],
     convite: "Nesta semana, o convite é observar.\nCada vez que me observo,\njá estou presente.",
     frase_semana:
-      "Enquanto não percebemos\nquem está segurando o volante,\ncontinuamos acreditando\nque estamos escolhendo o caminho.",
+      "Entre o que acontece\ne a forma como respondemos\nexiste um espaço.\nÉ nesse espaço que nasce\na liberdade de escolha.",
+    autor_frase: "Inspirada em Viktor Frankl",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000290",
       semana: 2,
@@ -1075,8 +1076,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       ],
       aviso_registro: "Pode registrar de quinta até domingo",
       frase_final:
-        "Cada vez que percebo o piloto automático e escolho agir diferente, eu me aproximo do lugar de piloto da minha vida.",
-      icone_final: "/imagens/semana/carro-eu-conduzo.png",
+        "Enquanto não percebemos\nquem está segurando o volante,\ncontinuamos acreditando\nque estamos escolhendo\no caminho.",
+      icone_final: "/imagens/piloto-volante.jpg",
       ate: "domingo",
     },
     olhar_atento: {
