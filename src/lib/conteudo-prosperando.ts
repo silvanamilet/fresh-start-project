@@ -434,7 +434,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Grande parte do que fazemos no dia\na dia acontece no **piloto automático**.\nÉ a mente inconsciente conduzindo\nnossa vida. Ela é a mente que guarda os\nnossos hábitos, crenças e reações, e\nage sem que a gente perceba.",
     mentes: true,
     cartao_fechamento:
-      "Quando **percebo** o piloto automático, posso **assumir a direção da minha vida.**",
+      "Quando **percebo** o piloto automático,\nposso assumir\n**a direção da minha vida.**",
     convite: "Nesta semana, o convite é perceber.\nToda vez que percebo,\njá estou presente.",
     frase_semana:
       "Quem aprende a permanecer\npresente diante de si mesmo,\ncomeça a recuperar a confiança\npara conduzir a própria vida.",

@@ -468,30 +468,33 @@ function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
 /** Semana 1: o mesmo carro, a mesma mulher; só muda quem conduz. */
 export function CarrosQuemConduz() {
   return (
-    <div className="-mx-2 mt-8 grid grid-cols-2 gap-2">
+    <div className="-mx-2 mt-8 space-y-3">
       {[
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "Piloto automático",
-          legenda: "No banco do carona:\n**a mente**\n**inconsciente conduz.**",
+          legenda: "Banco do carona:\n**mente inconsciente**\nconduz e escolhe o\ncaminho.",
           cor: "text-vinho",
+          invertido: false,
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
           titulo: "Com presença",
-          legenda:
-            "No banco do piloto:\na **mente consciente**\n**desperta**, escolhe\no caminho a seguir.",
+          legenda: "Banco do piloto:\n**mente consciente**\npresente, conduz e\nescolhe o caminho.",
           cor: "text-verde",
+          invertido: true,
         },
       ].map((c) => (
         <div
           key={c.titulo}
-          className="flex flex-col items-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-1.5 pt-2 pb-3"
+          className={`flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-3 py-3 ${
+            c.invertido ? "flex-row-reverse" : ""
+          }`}
         >
-          <img src={c.img} alt="" className="w-full rounded-full" />
-          <div className="mt-2 flex min-h-[48px] flex-col justify-center text-[14px] leading-snug">
-            <p className={`font-bold ${c.cor}`}>{c.titulo}</p>
-            <p className="mt-1 whitespace-pre-line text-[13px] text-foreground">
+          <img src={c.img} alt="" className="w-[48%] shrink-0 rounded-full" />
+          <div className="flex-1 text-center leading-snug">
+            <p className={`text-[15px] font-bold ${c.cor}`}>{c.titulo}</p>
+            <p className="mt-2 whitespace-pre-line text-[13.5px] text-foreground">
               <TextoNegrito texto={c.legenda} />
             </p>
           </div>
