@@ -75,6 +75,9 @@ export const ICONE_REGISTRO: Record<string, string> = {
 };
 
 /** Ícones com a mesma mulher da explicação de cada aula (vale antes do ICONE_REGISTRO). */
+/** Marca uma opção que fica sem ícone, mesmo quando as outras da pergunta têm. */
+export const SEM_ICONE = "-";
+
 const ICONE_POR_AULA: Record<string, Record<string, string>> = {
   "a1b2c3d4-0000-4000-8000-000000000103": {
     "Onde o meu corpo estava apoiado": "/icones/registro/aula/a05-1.png",
@@ -147,12 +150,6 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     "Me fortaleceu": "/icones/registro/aula/a17-k1.png",
     "Me desgastou": "/icones/registro/aula/a17-k2.png",
     "Foi neutro": "/icones/registro/aula/a17-k3.png",
-    Calma: "/icones/registro/aula/a17-e1.png",
-    Leveza: "/icones/registro/aula/a17-e2.png",
-    Alegria: "/icones/registro/aula/a17-e3.png",
-    Tensão: "/icones/registro/aula/a17-e4.png",
-    Preocupação: "/icones/registro/aula/a17-e5.png",
-    Cansaço: "/icones/registro/aula/a17-e6.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000302": {
     Cabeça: "/icones/registro/aula/a18-p1.png",
@@ -161,12 +158,10 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     Estômago: "/icones/registro/aula/a18-p4.png",
     Ombros: "/icones/registro/aula/a18-p5.png",
     Mãos: "/icones/registro/aula/a18-p6.png",
-    Sim: "/icones/registro/aula/a18-q1.png",
-    "Em parte": "/icones/registro/aula/a18-q2.png",
-    "Ainda não": "/icones/registro/aula/a18-q3.png",
     Minhas: "/icones/registro/aula/a18-c1.png",
     "De outras pessoas": "/icones/registro/aula/a18-c2.png",
-    "Não percebi": "/icones/registro/aula/a18-c3.png",
+    // Semana 3: "Não percebi" aparece sem ícone, embaixo dos dois cartões (pedido de Silvana, 08/12)
+    "Não percebi": SEM_ICONE,
   },
   "a1b2c3d4-0000-4000-8000-000000000303": {
     Organizado: "/icones/registro/aula/a19-l1.png",
@@ -184,11 +179,6 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     "Foi difícil, mas continuei": "/icones/registro/aula/a16-a2.png",
     "A mão voltou muitas vezes": "/icones/registro/aula/a16-a3.png",
     "Não consegui perceber": "/icones/registro/aula/a16-a4.png",
-    "Vontade de trocar de mão": "/icones/registro/aula/a16-b1.png",
-    Pressa: "/icones/registro/aula/a16-b2.png",
-    "Vontade de rir": "/icones/registro/aula/a16-b3.png",
-    Impaciência: "/icones/registro/aula/a16-b4.png",
-    "Atenção nos movimentos": "/icones/registro/aula/a16-b5.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000291": {
     Peito: "/icones/registro/aula/a14-1.png",
@@ -236,43 +226,73 @@ export function CartoesIcones({
   destaque?: boolean;
 }) {
   if (destaque) {
+    const iconeDe = (op: string) => icones?.[op] ?? iconeDoRegistro(op);
+    const comIcone = opcoes.filter((op) => iconeDe(op) !== SEM_ICONE);
+    const semIcone = opcoes.filter((op) => iconeDe(op) === SEM_ICONE);
     return (
-      <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-16">
-        {opcoes.map((op, i) => {
+      <>
+        <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-16">
+          {comIcone.map((op, i) => {
+            const sel = marcadas.includes(op);
+            const sozinho = comIcone.length % 2 === 1 && i === comIcone.length - 1;
+            return (
+              <button
+                key={op}
+                type="button"
+                onClick={() => alternar(op)}
+                aria-pressed={sel}
+                className={`relative flex flex-col items-center rounded-2xl border-2 px-2 pt-14 pb-3 text-center transition active:scale-[0.97] ${
+                  sozinho ? "col-span-2 mx-auto w-[calc(50%-6px)]" : ""
+                } ${sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"}`}
+              >
+                <img
+                  src={icones?.[op] ?? iconeDoRegistro(op)}
+                  alt=""
+                  className="absolute -top-12 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full"
+                  loading="lazy"
+                />
+                <span
+                  className={`w-full text-[16px] leading-tight ${sel ? "font-semibold text-vinho" : ""}`}
+                >
+                  {op}
+                </span>
+                <span
+                  className={`mt-2 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+                    sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
+                  }`}
+                >
+                  {sel && <Check size={12} strokeWidth={3} />}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {semIcone.map((op) => {
           const sel = marcadas.includes(op);
-          const sozinho = opcoes.length % 2 === 1 && i === opcoes.length - 1;
           return (
             <button
               key={op}
               type="button"
               onClick={() => alternar(op)}
               aria-pressed={sel}
-              className={`relative flex flex-col items-center rounded-2xl border-2 px-2 pt-14 pb-3 text-center transition active:scale-[0.97] ${
-                sozinho ? "col-span-2 mx-auto w-[calc(50%-6px)]" : ""
-              } ${sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"}`}
+              className={`mx-auto mt-4 flex w-[calc(50%-6px)] items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center text-[16px] transition active:scale-[0.97] ${
+                sel
+                  ? "border-vinho bg-[#F6E9E4] font-semibold text-vinho"
+                  : "border-[#C6B3A2] bg-white"
+              }`}
             >
-              <img
-                src={icones?.[op] ?? iconeDoRegistro(op)}
-                alt=""
-                className="absolute -top-12 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full"
-                loading="lazy"
-              />
               <span
-                className={`w-full text-[16px] leading-tight ${sel ? "font-semibold text-vinho" : ""}`}
-              >
-                {op}
-              </span>
-              <span
-                className={`mt-2 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
                   sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
                 }`}
               >
                 {sel && <Check size={12} strokeWidth={3} />}
               </span>
+              {op}
             </button>
           );
         })}
-      </div>
+      </>
     );
   }
   // Linhas: 5 opções = 2 maiores em cima + 3 embaixo; 4 = 2 + 2; senão, de 3 em 3.

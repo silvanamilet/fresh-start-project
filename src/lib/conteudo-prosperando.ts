@@ -301,16 +301,6 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
           "Tristeza",
           "Não percebi",
         ],
-        icones: {
-          Alegria: ic("de1"),
-          Esperança: ic("de2"),
-          Tranquilidade: ic("de3"),
-          Preocupação: ic("de4"),
-          Medo: ic("de5"),
-          Vergonha: ic("de6"),
-          Tristeza: ic("de7"),
-          "Não percebi": ic("de8"),
-        },
       },
       { id: "frase", tipo: "texto", texto: "Que frase veio\nà minha cabeça?", icone: ic("df") },
       {
@@ -407,7 +397,6 @@ function tarefaAlimentos(): TarefaProsperando {
         tipo: "checkbox",
         texto: "O que me desgastou hoje?",
         opcoes: Object.keys(alimentos),
-        icones: alimentos,
       },
       {
         id: "escolha",
