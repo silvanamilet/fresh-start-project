@@ -30,12 +30,14 @@ function Quadradinhos({
   opcoes,
   marcadas,
   alternar,
+  semIcones = false,
 }: {
   opcoes: string[];
   marcadas: string[];
   alternar: (op: string) => void;
+  semIcones?: boolean;
 }) {
-  if (temIcones(opcoes)) {
+  if (!semIcones && temIcones(opcoes)) {
     return <CartoesIcones opcoes={opcoes} marcadas={marcadas} alternar={alternar} />;
   }
   // Duas colunas, preenchidas de cima para baixo, como no modelo aprovado.
@@ -283,8 +285,10 @@ function Pergunta({
                 className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
               />
               <p className="mt-4 mb-3 text-base font-semibold">Onde eu senti?</p>
+              {/* Lista simples, sem ícones (pedido de Silvana, 10/12); "Em outro local" por último, com a caixinha para escrever */}
               <Quadradinhos
-                opcoes={p.opcoes}
+                semIcones
+                opcoes={p.opcoes.filter((o) => o !== OUTRO_LOCAL)}
                 marcadas={atual.onde}
                 alternar={(op) =>
                   mudarPessoa(i, {
@@ -295,12 +299,40 @@ function Pergunta({
                   })
                 }
               />
-              {atual.onde.includes(OUTRO_LOCAL) && (
-                <CampoOutroLocal
-                  valor={atual.outro_local ?? ""}
-                  mudar={(v) => mudarPessoa(i, { ...atual, outro_local: v })}
+              <label className="mt-2.5 flex items-center gap-2.5 text-base leading-snug">
+                <input
+                  type="checkbox"
+                  checked={atual.onde.includes(OUTRO_LOCAL)}
+                  onChange={() =>
+                    mudarPessoa(i, {
+                      ...atual,
+                      onde: atual.onde.includes(OUTRO_LOCAL)
+                        ? atual.onde.filter((v) => v !== OUTRO_LOCAL)
+                        : [...atual.onde, OUTRO_LOCAL],
+                    })
+                  }
+                  className="h-4 w-4 shrink-0 accent-[var(--vinho)]"
                 />
-              )}
+                Em outro local:
+              </label>
+              <input
+                type="text"
+                maxLength={120}
+                placeholder="Qual local?"
+                value={atual.outro_local ?? ""}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  mudarPessoa(i, {
+                    ...atual,
+                    outro_local: v,
+                    onde:
+                      v.trim() && !atual.onde.includes(OUTRO_LOCAL)
+                        ? [...atual.onde, OUTRO_LOCAL]
+                        : atual.onde,
+                  });
+                }}
+                className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+              />
               {p.opcoes_como && (
                 <>
                   <p className="mt-5 mb-3 text-base font-semibold">Como eu senti?</p>
