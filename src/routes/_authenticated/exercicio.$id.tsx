@@ -481,7 +481,7 @@ function ExercicioPage() {
                                 };
                               });
                             }}
-                            className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+                            className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
                           />
                         </div>
                       );
@@ -489,11 +489,11 @@ function ExercicioPage() {
 
                   {p.tipo === "texto" && (
                     <textarea
-                      rows={3}
+                      rows={2}
                       maxLength={1000}
                       value={(respostas[p.id] as string) ?? ""}
                       onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
-                      className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+                      className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
                     />
                   )}
                 </div>
@@ -556,7 +556,7 @@ function ExercicioPage() {
               maxLength={1000}
               value={gratidao}
               onChange={(e) => setGratidao(e.target.value)}
-              className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+              className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </div>
           <button

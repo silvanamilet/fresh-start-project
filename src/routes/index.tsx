@@ -155,7 +155,7 @@ function Login() {
                 onChange={(e) => setNome(e.target.value)}
                 required
                 maxLength={80}
-                className="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+                className="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
               />
             </label>
           )}
@@ -169,7 +169,7 @@ function Login() {
               required
               maxLength={255}
               autoComplete="email"
-              className="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+              className="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </label>
 
@@ -182,7 +182,7 @@ function Login() {
               required
               minLength={6}
               autoComplete={modo === "criar" ? "new-password" : "current-password"}
-              className="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+              className="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </label>
 

@@ -75,7 +75,7 @@ export function AvaliacaoPiloto({
         maxLength={1000}
         value={(valores["aval_comentario"] as string) ?? ""}
         onChange={(e) => mudar("aval_comentario", e.target.value)}
-        className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+        className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
       />
     </div>
   );

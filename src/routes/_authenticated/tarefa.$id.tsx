@@ -77,7 +77,7 @@ function CampoOutroLocal({ valor, mudar }: { valor: string; mudar: (v: string) =
         placeholder="Qual local?"
         value={valor}
         onChange={(e) => mudar(e.target.value)}
-        className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+        className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
       />
     </div>
   );
@@ -98,7 +98,7 @@ function CampoTexto({
       maxLength={1000}
       value={valor}
       onChange={(e) => mudar(e.target.value)}
-      className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-3 text-base outline-none focus:border-dourado"
+      className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
     />
   );
 }
@@ -231,12 +231,7 @@ function Pergunta({
           )}
           <div className="mt-3 space-y-3">
             {valores.map((v, i) => (
-              <CampoTexto
-                key={i}
-                linhas={p.varios ? 3 : 6}
-                valor={v}
-                mudar={(nv) => mudar(i, nv)}
-              />
+              <CampoTexto key={i} linhas={3} valor={v} mudar={(nv) => mudar(i, nv)} />
             ))}
           </div>
         </div>
@@ -309,7 +304,7 @@ function Pergunta({
                 placeholder="Nome"
                 value={atual.nome}
                 onChange={(e) => mudarPessoa(i, { ...atual, nome: e.target.value })}
-                className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+                className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
               />
               <p className="mt-4 mb-3 text-base font-semibold">Onde eu senti?</p>
               {/* Lista simples, sem ícones (pedido de Silvana, 10/12); "Em outro local" por último, com a caixinha para escrever */}
@@ -358,7 +353,7 @@ function Pergunta({
                         : atual.onde,
                   });
                 }}
-                className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+                className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
               />
               {p.opcoes_como && (
                 <>
