@@ -22,8 +22,6 @@ export const ICONE_REGISTRO: Record<string, string> = {
   Costas: "/icones/registro/costas.png",
   // "Outra" aparece sempre como botão simples, sem ícone, com a caixinha embaixo (10/12)
   Outra: "-",
-  // Provisório até chegar o ícone próprio (pedido de Silvana, 10/12)
-  "Em outro local": "/icones/registro/sensacoes-no-corpo.png",
   Preocupações: "/icones/registro/preocupacoes.png",
   "O cheiro": "/icones/registro/o-cheiro.png",
   "A textura": "/icones/registro/a-textura.png",
@@ -193,6 +191,7 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     Perna: "/icones/registro/aula/a14-5.png",
     Rosto: "/icones/registro/aula/a14-6.png",
     Costas: "/icones/registro/aula/a14-7.png",
+    "Em outro local": "/icones/registro/aula/a14-8.png",
   },
 };
 

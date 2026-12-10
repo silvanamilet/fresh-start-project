@@ -298,7 +298,9 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
           // Não percebi e Percebi em outro local: botões simples, sem ícone (pedido de Silvana, 10/12)
           "Não percebi": "-",
           "Percebi em outro local": "-",
-          // Costas, Respiração e Perna: ícones provisórios até chegarem os desta mulher (10/12)
+          Costas: ic("dc7"),
+          Respiração: ic("dc8"),
+          Perna: ic("dc9"),
         },
       },
       {
