@@ -60,6 +60,24 @@ function Quadradinhos({
   );
 }
 
+const OUTRO_LOCAL = "Em outro local";
+
+/** Quando a pessoa marca "Em outro local", aparece um campo para escrever onde sentiu. */
+function CampoOutroLocal({ valor, mudar }: { valor: string; mudar: (v: string) => void }) {
+  return (
+    <div className="mt-4">
+      <p className="mb-1 text-base font-semibold text-vinho">Em que outro local eu senti?</p>
+      <input
+        type="text"
+        maxLength={120}
+        value={valor}
+        onChange={(e) => mudar(e.target.value)}
+        className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+      />
+    </div>
+  );
+}
+
 function CampoTexto({
   valor,
   mudar,
@@ -148,6 +166,12 @@ function Pergunta({
             }))
           }
         />
+        {marcadas.includes(OUTRO_LOCAL) && (
+          <CampoOutroLocal
+            valor={(respostas[`${p.id}_outro_local`] as string | undefined) ?? ""}
+            mudar={(v) => setRespostas((r) => ({ ...r, [`${p.id}_outro_local`]: v }))}
+          />
+        )}
       </div>
     );
   }
@@ -227,7 +251,7 @@ function Pergunta({
   }
 
   // Pessoas: nome + onde senti no corpo
-  type Pessoa = { nome: string; onde: string[]; como: string[] };
+  type Pessoa = { nome: string; onde: string[]; como: string[]; outro_local?: string };
   const pessoas = (respostas[p.id] as Pessoa[]) ?? [];
   const pessoa = (i: number): Pessoa => pessoas[i] ?? { nome: "", onde: [], como: [] };
   const mudarPessoa = (i: number, nova: Pessoa) =>
@@ -271,6 +295,12 @@ function Pergunta({
                   })
                 }
               />
+              {atual.onde.includes(OUTRO_LOCAL) && (
+                <CampoOutroLocal
+                  valor={atual.outro_local ?? ""}
+                  mudar={(v) => mudarPessoa(i, { ...atual, outro_local: v })}
+                />
+              )}
               {p.opcoes_como && (
                 <>
                   <p className="mt-5 mb-3 text-base font-semibold">Como eu senti?</p>
@@ -306,6 +336,7 @@ function TarefaPage() {
   const [vezes, setVezes] = useState(() => vezesFeitas(id));
   const [salvando, setSalvando] = useState(false);
   const [depois, setDepois] = useState(false);
+  const [comecou, setComecou] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -398,41 +429,62 @@ function TarefaPage() {
               {t.aviso_tela1}
             </p>
           )}
-          <ul className="mt-6 space-y-3">
-            {t.passos.map((passo, i) => (
-              <PassoComIcone key={i} icone={passo.icone}>
-                <div>
-                  <VerboInicial texto={passo.texto} />
-                  {passo.lista && (
-                    <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
-                      {passo.lista.map((l) => (
-                        <li key={l}>{l}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {passo.destaque && (
-                    <span className="block font-semibold text-vinho">{passo.destaque}</span>
-                  )}
-                </div>
-              </PassoComIcone>
-            ))}
-          </ul>
-          <button
-            onClick={() => setTela(2)}
-            className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
-          >
-            Fiz a tarefa, agora vamos registrar
-          </button>
-          <button
-            onClick={() => setDepois(true)}
-            className="mt-3 w-full rounded-full border border-[#C6B3A2] bg-white px-6 py-3.5 text-lg font-semibold text-oliva"
-          >
-            Ainda vou fazer
-          </button>
-          {depois && (
-            <p className="mt-3 text-center text-base text-muted-foreground">
-              Tudo bem. A tarefa fica aqui até {t.ate}.
-            </p>
+          {!comecou && (
+            <button
+              onClick={() => {
+                setComecou(true);
+                setTimeout(
+                  () =>
+                    document
+                      .getElementById("passos-tarefa")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                  50,
+                );
+              }}
+              className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            >
+              Começar
+            </button>
+          )}
+          {comecou && (
+            <>
+              <ul id="passos-tarefa" className="mt-6 scroll-mt-4 space-y-3">
+                {t.passos.map((passo, i) => (
+                  <PassoComIcone key={i} icone={passo.icone}>
+                    <div>
+                      <VerboInicial texto={passo.texto} />
+                      {passo.lista && (
+                        <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
+                          {passo.lista.map((l) => (
+                            <li key={l}>{l}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {passo.destaque && (
+                        <span className="block font-semibold text-vinho">{passo.destaque}</span>
+                      )}
+                    </div>
+                  </PassoComIcone>
+                ))}
+              </ul>
+              <button
+                onClick={() => setTela(2)}
+                className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+              >
+                Fiz a tarefa, agora vamos registrar
+              </button>
+              <button
+                onClick={() => setDepois(true)}
+                className="mt-3 w-full rounded-full border border-[#C6B3A2] bg-white px-6 py-3.5 text-lg font-semibold text-oliva"
+              >
+                Ainda vou fazer
+              </button>
+              {depois && (
+                <p className="mt-3 text-center text-base text-muted-foreground">
+                  Tudo bem. A tarefa fica aqui até {t.ate}.
+                </p>
+              )}
+            </>
           )}
         </section>
       )}
@@ -510,33 +562,43 @@ function TarefaPage() {
           <p className="mt-4 whitespace-pre-line text-2xl font-bold leading-snug text-vinho">
             {t.titulo}
           </p>
-          {t.quando?.includes("domingo") && (
-            <div className="mt-6 rounded-2xl border border-dourado bg-card p-5">
-              <p className="text-lg">
-                Nesta semana você já fez esta tarefa{" "}
-                <span className="font-semibold text-vinho">
-                  {vezes} {vezes === 1 ? "vez" : "vezes"}
-                </span>
-                .
-              </p>
-              <button
-                onClick={() => {
-                  setVezes(somarVez(t.id));
-                  void supabase.auth.getUser().then(({ data }) => {
-                    if (data.user)
-                      void supabase.from("registros").insert({
-                        usuario_id: data.user.id,
-                        exercicio_id: t.id,
-                        respostas: { repeticao: "Fiz de novo hoje" },
-                      });
-                  });
-                }}
-                className="mt-4 w-full rounded-full border-2 border-verde bg-white px-6 py-3 text-lg font-semibold text-verde transition active:scale-[0.98]"
-              >
-                Fiz de novo hoje
-              </button>
-            </div>
-          )}
+          <div className="mt-8 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5">
+            <img
+              src="/icones/app/fiz-de-novo.png"
+              alt=""
+              className="mx-auto h-24 w-24 rounded-full"
+              loading="lazy"
+            />
+            <p className="mt-3 text-xl leading-snug font-semibold text-vinho">
+              Quer fazer de novo em outro dia?
+            </p>
+            <p className="mt-2 text-lg leading-relaxed">
+              Você pode repetir esta tarefa. Depois de fazer, toque aqui para registrar.
+            </p>
+            <button
+              onClick={() => {
+                setVezes(somarVez(t.id));
+                void supabase.auth.getUser().then(({ data }) => {
+                  if (data.user)
+                    void supabase.from("registros").insert({
+                      usuario_id: data.user.id,
+                      exercicio_id: t.id,
+                      respostas: { repeticao: "Fiz de novo" },
+                    });
+                });
+              }}
+              className="mt-4 w-full rounded-full bg-verde px-6 py-3.5 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+            >
+              Fiz de novo
+            </button>
+            <p className="mt-3 text-base text-oliva">
+              Você já fez esta tarefa{" "}
+              <span className="font-semibold text-vinho">
+                {vezes} {vezes === 1 ? "vez" : "vezes"}
+              </span>{" "}
+              nesta semana.
+            </p>
+          </div>
           <button
             onClick={() => navigate({ to: "/inicio" })}
             className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-secondary-foreground transition active:scale-[0.98]"

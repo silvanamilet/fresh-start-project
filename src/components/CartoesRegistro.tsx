@@ -20,6 +20,8 @@ export const ICONE_REGISTRO: Record<string, string> = {
   Perna: "/icones/registro/perna.png",
   Ombros: "/icones/registro/ombros.png",
   Costas: "/icones/registro/costas.png",
+  // Provisório até chegar o ícone próprio (pedido de Silvana, 10/12)
+  "Em outro local": "/icones/registro/sensacoes-no-corpo.png",
   Preocupações: "/icones/registro/preocupacoes.png",
   "O cheiro": "/icones/registro/o-cheiro.png",
   "A textura": "/icones/registro/a-textura.png",

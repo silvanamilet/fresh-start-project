@@ -978,6 +978,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "Rosto",
             "Barriga",
             "Perna",
+            "Em outro local",
             "Não percebi",
           ],
           opcoes_como: ["Expansão", "Leveza", "Calor", "Aperto", "Peso", "Não percebi"],
@@ -1052,6 +1053,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "Perna",
             "Rosto",
             "Costas",
+            "Em outro local",
             "Não percebi",
           ],
         },
@@ -1149,7 +1151,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Percebeu a mente distraída, pensando em outras coisas? Tudo bem.\nVolte a atenção para a água tocando a sua pele.",
+          "Percebeu a mente distraída, pensando em outras coisas?\nTudo bem.\nVolte a atenção para a água tocando a sua pele.",
         perguntas: [
           {
             id: "como_foi",
@@ -1289,7 +1291,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "Escolha um lugar tranquilo, com espaço para abrir os braços.",
           "Solte o corpo: sacuda as pernas, os braços e os ombros.",
-          "Posicione os pés paralelos.",
+          "Posicione os pés paralelos, na largura dos quadris.",
           "Encaixe a pelve, sem curvar as costas.",
           "Relaxe os ombros e o rosto.",
           "Respire fundo 3 vezes.",
@@ -1423,7 +1425,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
           "Pergunte: estou no piloto automático ou estou presente?",
           "Respire 3 vezes, devagar.",
-          "Imagine a bolinha olhando para os seus pés. Depois, ela sobe devagar: pernas, barriga, peito, costas, ombros e rosto.",
+          "Imagine a bolinha olhando para os seus pés. Depois, ela sobe devagar:\n• pernas\n• barriga\n• peito\n• costas\n• ombros\n• rosto",
           "Em cada parte, perceba: tem tensão, cansaço ou conforto?",
           "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
         ],

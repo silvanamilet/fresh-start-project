@@ -185,7 +185,7 @@ function Inicio() {
           <ConviteDaSemana texto={semana.convite} numero={semana.numero} />
 
           <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
-            <h2 className="text-lg leading-snug font-semibold text-vinho">{semana.titulo}</h2>
+            <h2 className="text-xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
             {semana.imagem_cartao && (
               <>
                 <img
@@ -198,7 +198,7 @@ function Inicio() {
                     {semana.legendas_cartao.map((l) => (
                       <div
                         key={l.titulo}
-                        className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[13px] leading-snug"
+                        className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[15px] leading-snug"
                       >
                         <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
                         <p className="whitespace-pre-line text-foreground">{l.legenda}</p>
@@ -209,12 +209,12 @@ function Inicio() {
               </>
             )}
             {semana.cartao_texto.split("\n\n").map((par, i) => (
-              <p key={i} className="mt-3 whitespace-pre-line text-[13.5px] leading-[1.8]">
-                <TextoNegrito texto={par} />
+              <p key={i} className="mt-4 whitespace-pre-line text-lg leading-relaxed">
+                <TextoNegrito texto={par.replace(/\n/g, " ")} />
               </p>
             ))}
             {semana.cartao_lista && (
-              <ul className="mx-auto mt-2 inline-block text-left text-[13.5px] leading-relaxed">
+              <ul className="mx-auto mt-3 inline-block text-left text-lg leading-relaxed">
                 {semana.cartao_lista.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span className="text-ocre">•</span>
@@ -225,21 +225,21 @@ function Inicio() {
             )}
             {semana.mentes && <CarrosQuemConduz />}
             {semana.cartao_fechamento && (
-              <p className="mt-5 whitespace-pre-line text-[14px] leading-relaxed">
-                <TextoNegrito texto={semana.cartao_fechamento} />
+              <p className="mt-5 whitespace-pre-line text-lg leading-relaxed">
+                <TextoNegrito texto={semana.cartao_fechamento.replace(/\n/g, " ")} />
               </p>
             )}
           </section>
 
-          <section className="mt-5 rounded-3xl border-2 border-[#7A2E2E] bg-verde px-5 pt-5 pb-5 text-center shadow-suave">
-            <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-[11px] font-bold tracking-[0.2em] text-vinho uppercase">
+          <section className="mt-5 rounded-3xl border-2 border-[#7A2E2E] bg-[#55613A] px-5 pt-5 pb-5 text-center shadow-suave">
+            <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-[13px] font-bold tracking-[0.2em] text-vinho uppercase">
               Frase da semana
             </p>
-            <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed font-semibold text-white italic">
-              {semana.frase_semana}
+            <p className="mt-4 whitespace-pre-line text-[19px] leading-relaxed font-semibold text-white italic">
+              {semana.frase_semana.replace(/\n/g, " ")}
             </p>
             {semana.autor_frase && (
-              <p className="mt-2 text-[13px] text-[#F3D9A4]">{semana.autor_frase}</p>
+              <p className="mt-2 text-[15px] text-[#F3D9A4]">{semana.autor_frase}</p>
             )}
           </section>
 
@@ -255,14 +255,14 @@ function Inicio() {
                 className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
               />
               <span className="flex-1">
-                <span className="block whitespace-pre-line text-lg leading-snug font-semibold text-vinho">
+                <span className="block whitespace-pre-line text-xl leading-snug font-semibold text-vinho">
                   {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
                 </span>
-                <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
+                <span className="mt-2 block text-base leading-snug font-bold text-oliva">
                   <span className="block">Relembrando a aula</span>
                   <span className="block">Semana {semana.numero}</span>
                 </span>
-                <span className="mt-1 block text-sm whitespace-nowrap text-verde">
+                <span className="mt-2 block text-[15px] font-semibold whitespace-nowrap text-verde">
                   Ler o resumo da aula →
                 </span>
               </span>
@@ -284,14 +284,16 @@ function Inicio() {
                   className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
                 />
                 <span className="flex-1">
-                  <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
+                  <span className="block text-base leading-snug font-bold text-oliva">
                     <span className="block">Relembrando a aula</span>
                     <span className="block">Semana {semana.numero}</span>
                   </span>
-                  <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
+                  <span className="mt-1 block text-xl leading-snug font-semibold text-vinho">
                     {semana.ensinamento.titulo}
                   </span>
-                  <span className="mt-0.5 block text-sm text-verde">Ler o resumo da aula →</span>
+                  <span className="mt-2 block text-[15px] font-semibold whitespace-nowrap text-verde">
+                    Ler o resumo da aula →
+                  </span>
                 </span>
               </Link>
             )
@@ -454,7 +456,7 @@ function ConviteDaSemana({ texto, numero }: { texto: string; numero: number }) {
     <section className="fade-in-up mt-5 rounded-3xl border border-dourado bg-card px-5 py-5 text-center shadow-suave">
       {palavra && (
         <>
-          <p className="text-[13px] font-semibold text-oliva">Na Semana {numero}, o convite é</p>
+          <p className="text-[15px] font-semibold text-oliva">Na Semana {numero}, o convite é</p>
           <p className="text-[32px] leading-tight font-semibold text-vinho">{palavra}</p>
         </>
       )}
@@ -475,14 +477,14 @@ export function CarrosQuemConduz() {
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "Piloto automático",
-          legenda: "Banco do carona:\n**mente inconsciente**\nconduz e escolhe o\ncaminho.",
+          legenda: "Banco do carona:\n**mente inconsciente** conduz e escolhe o caminho.",
           cor: "text-vinho",
           invertido: false,
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
           titulo: "Com presença",
-          legenda: "Banco do piloto:\n**mente consciente**\npresente, conduz e\nescolhe o caminho.",
+          legenda: "Banco do piloto:\n**mente consciente** presente, conduz e escolhe o caminho.",
           cor: "text-verde",
           invertido: true,
         },
@@ -495,8 +497,8 @@ export function CarrosQuemConduz() {
         >
           <img src={c.img} alt="" className="w-[48%] shrink-0 rounded-full" />
           <div className="flex-1 text-center leading-snug">
-            <p className={`text-[15px] font-bold ${c.cor}`}>{c.titulo}</p>
-            <p className="mt-2 whitespace-pre-line text-[13.5px] text-foreground">
+            <p className={`text-[17px] font-bold ${c.cor}`}>{c.titulo}</p>
+            <p className="mt-2 whitespace-pre-line text-[15px] text-foreground">
               <TextoNegrito texto={c.legenda} />
             </p>
           </div>
