@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
+import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { Etapas, PassoComIcone, TextoNegrito, VerboInicial } from "@/components/TextoNegrito";
 import {
@@ -63,18 +64,26 @@ function Quadradinhos({
 }
 
 const OUTRO_LOCAL = "Em outro local";
-const OUTROS_LOCAIS = [OUTRO_LOCAL, "Percebi em outro local"];
-const opcaoOutroLocal = (opcoes: string[]) => opcoes.find((o) => OUTROS_LOCAIS.includes(o));
 
 /** Quando a pessoa marca "Em outro local", aparece um campo para escrever onde sentiu. */
-function CampoOutroLocal({ valor, mudar }: { valor: string; mudar: (v: string) => void }) {
+function CampoOutroLocal({
+  valor,
+  mudar,
+  pergunta = "Em que outro local eu senti?",
+  dica = "Qual local?",
+}: {
+  valor: string;
+  mudar: (v: string) => void;
+  pergunta?: string;
+  dica?: string;
+}) {
   return (
     <div className="mt-4">
-      <p className="mb-1 text-base font-semibold text-vinho">Em que outro local eu senti?</p>
+      <p className="mb-1 text-base font-semibold text-vinho">{pergunta}</p>
       <input
         type="text"
         maxLength={120}
-        placeholder="Qual local?"
+        placeholder={dica}
         value={valor}
         onChange={(e) => mudar(e.target.value)}
         className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
@@ -151,19 +160,18 @@ function Pergunta({
             }))
           }
         />
-        {opcaoOutroLocal(p.opcoes) && (
+        {opcaoComCampo(p.opcoes) && (
           <CampoOutroLocal
-            valor={(respostas[`${p.id}_outro_local`] as string | undefined) ?? ""}
-            mudar={(v) =>
+            {...campoDoOutro(opcaoComCampo(p.opcoes)!, p.texto)}
+            valor={(respostas[`${p.id}_outro`] as string | undefined) ?? ""}
+            mudar={(v) => {
+              const op = opcaoComCampo(p.opcoes)!;
               setRespostas((r) => ({
                 ...r,
-                [`${p.id}_outro_local`]: v,
-                [p.id]:
-                  v.trim() && !marcadas.includes(opcaoOutroLocal(p.opcoes)!)
-                    ? [...marcadas, opcaoOutroLocal(p.opcoes)!]
-                    : marcadas,
-              }))
-            }
+                [`${p.id}_outro`]: v,
+                [p.id]: v.trim() && !marcadas.includes(op) ? [...marcadas, op] : marcadas,
+              }));
+            }}
           />
         )}
       </div>
@@ -186,19 +194,18 @@ function Pergunta({
             }))
           }
         />
-        {opcaoOutroLocal(p.opcoes) && (
+        {opcaoComCampo(p.opcoes) && (
           <CampoOutroLocal
-            valor={(respostas[`${p.id}_outro_local`] as string | undefined) ?? ""}
-            mudar={(v) =>
+            {...campoDoOutro(opcaoComCampo(p.opcoes)!, p.texto)}
+            valor={(respostas[`${p.id}_outro`] as string | undefined) ?? ""}
+            mudar={(v) => {
+              const op = opcaoComCampo(p.opcoes)!;
               setRespostas((r) => ({
                 ...r,
-                [`${p.id}_outro_local`]: v,
-                [p.id]:
-                  v.trim() && !marcadas.includes(opcaoOutroLocal(p.opcoes)!)
-                    ? [...marcadas, opcaoOutroLocal(p.opcoes)!]
-                    : marcadas,
-              }))
-            }
+                [`${p.id}_outro`]: v,
+                [p.id]: v.trim() && !marcadas.includes(op) ? [...marcadas, op] : marcadas,
+              }));
+            }}
           />
         )}
       </div>
@@ -231,7 +238,7 @@ function Pergunta({
           )}
           <div className="mt-3 space-y-3">
             {valores.map((v, i) => (
-              <CampoTexto key={i} linhas={3} valor={v} mudar={(nv) => mudar(i, nv)} />
+              <CampoTexto key={i} linhas={p.varios ? 3 : 4} valor={v} mudar={(nv) => mudar(i, nv)} />
             ))}
           </div>
         </div>
@@ -275,7 +282,13 @@ function Pergunta({
   }
 
   // Pessoas: nome + onde senti no corpo
-  type Pessoa = { nome: string; onde: string[]; como: string[]; outro_local?: string };
+  type Pessoa = {
+    nome: string;
+    onde: string[];
+    como: string[];
+    outro_local?: string;
+    outra_como?: string;
+  };
   const pessoas = (respostas[p.id] as Pessoa[]) ?? [];
   const pessoa = (i: number): Pessoa => pessoas[i] ?? { nome: "", onde: [], como: [] };
   const mudarPessoa = (i: number, nova: Pessoa) =>
@@ -370,6 +383,23 @@ function Pergunta({
                       })
                     }
                   />
+                  {p.opcoes_como.includes("Outra") && (
+                    <CampoOutroLocal
+                      pergunta="Qual foi a outra sensação?"
+                      dica="Qual sensação?"
+                      valor={atual.outra_como ?? ""}
+                      mudar={(v) =>
+                        mudarPessoa(i, {
+                          ...atual,
+                          outra_como: v,
+                          como:
+                            v.trim() && !atual.como.includes("Outra")
+                              ? [...atual.como, "Outra"]
+                              : atual.como,
+                        })
+                      }
+                    />
+                  )}
                 </>
               )}
             </div>

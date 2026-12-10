@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
+import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
 import { DesafioBolinha, PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
@@ -13,14 +14,6 @@ import {
   marcarConcluidaNoCelular,
   nomeCurto,
 } from "@/lib/conteudo-prosperando";
-
-/** Opções que pedem a caixinha "Em que outro local eu senti?" (pedido de Silvana, 10/12). */
-const CAMPO_DO_OUTRO: Record<string, { pergunta: string; dica: string }> = {
-  "Em outro local": { pergunta: "Em que outro local eu senti?", dica: "Qual local?" },
-  "Percebi em outro local": { pergunta: "Em que outro local eu senti?", dica: "Qual local?" },
-  "Outro lugar": { pergunta: "Em que outro local eu senti?", dica: "Qual local?" },
-  Outra: { pergunta: "Qual foi a outra sensação?", dica: "Qual sensação?" },
-};
 
 export const Route = createFileRoute("/_authenticated/exercicio/$id")({
   head: () => ({
@@ -455,11 +448,11 @@ function ExercicioPage() {
                       );
                     })}
 
-                  {p.tipo === "checkbox" &&
+                  {(p.tipo === "checkbox" || p.tipo === "radio") &&
                     (() => {
-                      const op = p.opcoes?.find((o) => CAMPO_DO_OUTRO[o]);
+                      const op = opcaoComCampo(p.opcoes);
                       if (!op) return null;
-                      const campo = CAMPO_DO_OUTRO[op]!;
+                      const campo = campoDoOutro(op, p.texto);
                       return (
                         <div className="mt-3">
                           <p className="mb-1 text-base font-semibold text-vinho">
@@ -473,6 +466,12 @@ function ExercicioPage() {
                             onChange={(e) => {
                               const v = e.target.value;
                               setRespostas((r) => {
+                                if (p.tipo === "radio")
+                                  return {
+                                    ...r,
+                                    [`${p.id}_outro`]: v,
+                                    ...(v.trim() ? { [p.id]: op } : {}),
+                                  };
                                 const atual = (r[p.id] as string[]) ?? [];
                                 return {
                                   ...r,

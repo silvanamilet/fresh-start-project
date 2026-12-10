@@ -20,6 +20,8 @@ export const ICONE_REGISTRO: Record<string, string> = {
   Perna: "/icones/registro/perna.png",
   Ombros: "/icones/registro/ombros.png",
   Costas: "/icones/registro/costas.png",
+  // "Outra" aparece sempre como botão simples, sem ícone, com a caixinha embaixo (10/12)
+  Outra: "-",
   // Provisório até chegar o ícone próprio (pedido de Silvana, 10/12)
   "Em outro local": "/icones/registro/sensacoes-no-corpo.png",
   Preocupações: "/icones/registro/preocupacoes.png",
@@ -228,10 +230,10 @@ export function CartoesIcones({
    */
   destaque?: boolean;
 }) {
+  const iconeDe = (op: string) => icones?.[op] ?? iconeDoRegistro(op);
+  const comIcone = opcoes.filter((op) => iconeDe(op) !== SEM_ICONE);
+  const semIcone = opcoes.filter((op) => iconeDe(op) === SEM_ICONE);
   if (destaque) {
-    const iconeDe = (op: string) => icones?.[op] ?? iconeDoRegistro(op);
-    const comIcone = opcoes.filter((op) => iconeDe(op) !== SEM_ICONE);
-    const semIcone = opcoes.filter((op) => iconeDe(op) === SEM_ICONE);
     return (
       <>
         <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-16">
@@ -270,84 +272,104 @@ export function CartoesIcones({
             );
           })}
         </div>
-        {semIcone.length > 0 && (
-          <div className="mt-4 flex justify-center gap-3">
-            {semIcone.map((op) => {
-              const sel = marcadas.includes(op);
-              return (
-                <button
-                  key={op}
-                  type="button"
-                  onClick={() => alternar(op)}
-                  aria-pressed={sel}
-                  className={`flex w-[calc(50%-6px)] items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center text-[16px] leading-snug transition active:scale-[0.97] ${
-                    sel
-                      ? "border-vinho bg-[#F6E9E4] font-semibold text-vinho"
-                      : "border-[#C6B3A2] bg-white"
-                  }`}
-                >
-                  <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                      sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
-                    }`}
-                  >
-                    {sel && <Check size={12} strokeWidth={3} />}
-                  </span>
-                  {op}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <BotoesSemIcone opcoes={semIcone} marcadas={marcadas} alternar={alternar} />
       </>
     );
   }
   // Linhas: 5 opções = 2 maiores em cima + 3 embaixo; 4 = 2 + 2; senão, de 3 em 3.
-  const n = opcoes.length;
+  const n = comIcone.length;
   const linhas: string[][] = [];
-  if (n === 5) linhas.push(opcoes.slice(0, 2), opcoes.slice(2));
-  else if (n === 4) linhas.push(opcoes.slice(0, 2), opcoes.slice(2));
-  else for (let i = 0; i < n; i += 3) linhas.push(opcoes.slice(i, i + 3));
+  if (n === 5) linhas.push(comIcone.slice(0, 2), comIcone.slice(2));
+  else if (n === 4) linhas.push(comIcone.slice(0, 2), comIcone.slice(2));
+  else for (let i = 0; i < n; i += 3) linhas.push(comIcone.slice(i, i + 3));
   return (
-    <div className="space-y-2">
-      {linhas.map((linha, li) => {
-        const grande = linha.length <= 2;
-        return (
-          <div key={li} className={`grid gap-2 ${grande ? "grid-cols-2" : "grid-cols-3"}`}>
-            {linha.map((op) => {
-              const sel = marcadas.includes(op);
-              return (
-                <button
-                  key={op}
-                  type="button"
-                  onClick={() => alternar(op)}
-                  aria-pressed={sel}
-                  className={`relative flex flex-col items-center gap-1.5 rounded-2xl border-2 px-1 pt-3 pb-3 text-center transition active:scale-[0.97] ${
-                    sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"
+    <>
+      <div className="space-y-2">
+        {linhas.map((linha, li) => {
+          const grande = linha.length <= 2;
+          return (
+            <div key={li} className={`grid gap-2 ${grande ? "grid-cols-2" : "grid-cols-3"}`}>
+              {linha.map((op) => {
+                const sel = marcadas.includes(op);
+                return (
+                  <button
+                    key={op}
+                    type="button"
+                    onClick={() => alternar(op)}
+                    aria-pressed={sel}
+                    className={`relative flex flex-col items-center gap-1.5 rounded-2xl border-2 px-1 pt-3 pb-3 text-center transition active:scale-[0.97] ${
+                      sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"
+                    }`}
+                  >
+                    {sel && (
+                      <span className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-vinho text-white">
+                        <Check size={13} strokeWidth={3} />
+                      </span>
+                    )}
+                    <img
+                      src={icones?.[op] ?? iconeDoRegistro(op)}
+                      alt=""
+                      className={`rounded-full ${grande ? "h-[104px] w-[104px]" : "h-[84px] w-[84px]"}`}
+                      loading="lazy"
+                    />
+                    <span
+                      className={`w-full leading-tight ${grande ? "text-[17px]" : "text-[14px]"} ${sel ? "font-semibold text-vinho" : ""}`}
+                    >
+                      {op}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+      <BotoesSemIcone opcoes={semIcone} marcadas={marcadas} alternar={alternar} />
+    </>
+  );
+}
+
+/** "Não percebi", "Outra", "Percebi em outro local": botões simples, sem ícone, lado a lado. */
+function BotoesSemIcone({
+  opcoes: semIcone,
+  marcadas,
+  alternar,
+}: {
+  opcoes: string[];
+  marcadas: string[];
+  alternar: (op: string) => void;
+}) {
+  return (
+    <>
+      {semIcone.length > 0 && (
+        <div className="mt-4 flex justify-center gap-3">
+          {semIcone.map((op) => {
+            const sel = marcadas.includes(op);
+            return (
+              <button
+                key={op}
+                type="button"
+                onClick={() => alternar(op)}
+                aria-pressed={sel}
+                className={`flex w-[calc(50%-6px)] items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center text-[16px] leading-snug transition active:scale-[0.97] ${
+                  sel
+                    ? "border-vinho bg-[#F6E9E4] font-semibold text-vinho"
+                    : "border-[#C6B3A2] bg-white"
+                }`}
+              >
+                <span
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                    sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
                   }`}
                 >
-                  {sel && (
-                    <span className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-vinho text-white">
-                      <Check size={13} strokeWidth={3} />
-                    </span>
-                  )}
-                  <img
-                    src={icones?.[op] ?? iconeDoRegistro(op)}
-                    alt=""
-                    className={`rounded-full ${grande ? "h-[104px] w-[104px]" : "h-[84px] w-[84px]"}`}
-                    loading="lazy"
-                  />
-                  <span
-                    className={`w-full leading-tight ${grande ? "text-[17px]" : "text-[14px]"} ${sel ? "font-semibold text-vinho" : ""}`}
-                  >
-                    {op}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        );
-      })}
-    </div>
+                  {sel && <Check size={12} strokeWidth={3} />}
+                </span>
+                {op}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </>
   );
 }
