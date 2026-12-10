@@ -14,6 +14,14 @@ import {
   nomeCurto,
 } from "@/lib/conteudo-prosperando";
 
+/** Opções que pedem a caixinha "Em que outro local eu senti?" (pedido de Silvana, 10/12). */
+const CAMPO_DO_OUTRO: Record<string, { pergunta: string; dica: string }> = {
+  "Em outro local": { pergunta: "Em que outro local eu senti?", dica: "Qual local?" },
+  "Percebi em outro local": { pergunta: "Em que outro local eu senti?", dica: "Qual local?" },
+  "Outro lugar": { pergunta: "Em que outro local eu senti?", dica: "Qual local?" },
+  Outra: { pergunta: "Qual foi a outra sensação?", dica: "Qual sensação?" },
+};
+
 export const Route = createFileRoute("/_authenticated/exercicio/$id")({
   head: () => ({
     meta: [
@@ -446,6 +454,38 @@ function ExercicioPage() {
                         </label>
                       );
                     })}
+
+                  {p.tipo === "checkbox" &&
+                    (() => {
+                      const op = p.opcoes?.find((o) => CAMPO_DO_OUTRO[o]);
+                      if (!op) return null;
+                      const campo = CAMPO_DO_OUTRO[op]!;
+                      return (
+                        <div className="mt-3">
+                          <p className="mb-1 text-base font-semibold text-vinho">
+                            {campo.pergunta}
+                          </p>
+                          <input
+                            type="text"
+                            maxLength={120}
+                            placeholder={campo.dica}
+                            value={(respostas[`${p.id}_outro`] as string) ?? ""}
+                            onChange={(e) => {
+                              const v = e.target.value;
+                              setRespostas((r) => {
+                                const atual = (r[p.id] as string[]) ?? [];
+                                return {
+                                  ...r,
+                                  [`${p.id}_outro`]: v,
+                                  [p.id]: v.trim() && !atual.includes(op) ? [...atual, op] : atual,
+                                };
+                              });
+                            }}
+                            className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
+                          />
+                        </div>
+                      );
+                    })()}
 
                   {p.tipo === "texto" && (
                     <textarea

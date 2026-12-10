@@ -164,6 +164,7 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     "De outras pessoas": "/icones/registro/aula/a18-c2.png",
     // Semana 3: "Não percebi" aparece sem ícone, embaixo dos dois cartões (pedido de Silvana, 08/12)
     "Não percebi": SEM_ICONE,
+    "Percebi em outro local": SEM_ICONE,
   },
   "a1b2c3d4-0000-4000-8000-000000000303": {
     Organizado: "/icones/registro/aula/a19-l1.png",
@@ -269,31 +270,35 @@ export function CartoesIcones({
             );
           })}
         </div>
-        {semIcone.map((op) => {
-          const sel = marcadas.includes(op);
-          return (
-            <button
-              key={op}
-              type="button"
-              onClick={() => alternar(op)}
-              aria-pressed={sel}
-              className={`mx-auto mt-4 flex w-[calc(50%-6px)] items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center text-[16px] transition active:scale-[0.97] ${
-                sel
-                  ? "border-vinho bg-[#F6E9E4] font-semibold text-vinho"
-                  : "border-[#C6B3A2] bg-white"
-              }`}
-            >
-              <span
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                  sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
-                }`}
-              >
-                {sel && <Check size={12} strokeWidth={3} />}
-              </span>
-              {op}
-            </button>
-          );
-        })}
+        {semIcone.length > 0 && (
+          <div className="mt-4 flex justify-center gap-3">
+            {semIcone.map((op) => {
+              const sel = marcadas.includes(op);
+              return (
+                <button
+                  key={op}
+                  type="button"
+                  onClick={() => alternar(op)}
+                  aria-pressed={sel}
+                  className={`flex w-[calc(50%-6px)] items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center text-[16px] leading-snug transition active:scale-[0.97] ${
+                    sel
+                      ? "border-vinho bg-[#F6E9E4] font-semibold text-vinho"
+                      : "border-[#C6B3A2] bg-white"
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                      sel ? "border-vinho bg-vinho text-white" : "border-[#C6B3A2] bg-white"
+                    }`}
+                  >
+                    {sel && <Check size={12} strokeWidth={3} />}
+                  </span>
+                  {op}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </>
     );
   }

@@ -63,6 +63,8 @@ function Quadradinhos({
 }
 
 const OUTRO_LOCAL = "Em outro local";
+const OUTROS_LOCAIS = [OUTRO_LOCAL, "Percebi em outro local"];
+const opcaoOutroLocal = (opcoes: string[]) => opcoes.find((o) => OUTROS_LOCAIS.includes(o));
 
 /** Quando a pessoa marca "Em outro local", aparece um campo para escrever onde sentiu. */
 function CampoOutroLocal({ valor, mudar }: { valor: string; mudar: (v: string) => void }) {
@@ -72,6 +74,7 @@ function CampoOutroLocal({ valor, mudar }: { valor: string; mudar: (v: string) =
       <input
         type="text"
         maxLength={120}
+        placeholder="Qual local?"
         value={valor}
         onChange={(e) => mudar(e.target.value)}
         className="w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-base outline-none focus:border-dourado"
@@ -148,6 +151,21 @@ function Pergunta({
             }))
           }
         />
+        {opcaoOutroLocal(p.opcoes) && (
+          <CampoOutroLocal
+            valor={(respostas[`${p.id}_outro_local`] as string | undefined) ?? ""}
+            mudar={(v) =>
+              setRespostas((r) => ({
+                ...r,
+                [`${p.id}_outro_local`]: v,
+                [p.id]:
+                  v.trim() && !marcadas.includes(opcaoOutroLocal(p.opcoes)!)
+                    ? [...marcadas, opcaoOutroLocal(p.opcoes)!]
+                    : marcadas,
+              }))
+            }
+          />
+        )}
       </div>
     );
   }
@@ -168,10 +186,19 @@ function Pergunta({
             }))
           }
         />
-        {marcadas.includes(OUTRO_LOCAL) && (
+        {opcaoOutroLocal(p.opcoes) && (
           <CampoOutroLocal
             valor={(respostas[`${p.id}_outro_local`] as string | undefined) ?? ""}
-            mudar={(v) => setRespostas((r) => ({ ...r, [`${p.id}_outro_local`]: v }))}
+            mudar={(v) =>
+              setRespostas((r) => ({
+                ...r,
+                [`${p.id}_outro_local`]: v,
+                [p.id]:
+                  v.trim() && !marcadas.includes(opcaoOutroLocal(p.opcoes)!)
+                    ? [...marcadas, opcaoOutroLocal(p.opcoes)!]
+                    : marcadas,
+              }))
+            }
           />
         )}
       </div>
