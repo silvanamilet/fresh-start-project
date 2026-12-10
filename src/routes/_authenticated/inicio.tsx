@@ -259,7 +259,8 @@ function Inicio() {
                   {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
                 </span>
                 <span className="mt-2 block text-xs font-semibold tracking-widest text-oliva uppercase">
-                  Relembrando a aula · Semana {semana.numero}
+                  <span className="block">Relembrando a aula</span>
+                  <span className="block">Semana {semana.numero}</span>
                 </span>
                 <span className="mt-1 block text-sm whitespace-nowrap text-verde">
                   Ler o resumo da aula →
@@ -284,7 +285,8 @@ function Inicio() {
                 />
                 <span className="flex-1">
                   <span className="block text-xs font-semibold tracking-widest text-oliva uppercase">
-                    Relembrando a aula · Semana {semana.numero}
+                    <span className="block">Relembrando a aula</span>
+                    <span className="block">Semana {semana.numero}</span>
                   </span>
                   <span className="mt-0.5 block text-lg leading-snug font-semibold text-vinho">
                     {semana.ensinamento.titulo}
