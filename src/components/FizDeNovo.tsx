@@ -31,43 +31,42 @@ export function CartaoFizDeNovoFinal({
   registrar: () => void;
 }) {
   return (
-    <div className="mt-8 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
-      <CabecalhoPlantinha>
-        Fez este
-        <br />
-        exercício
-        <br />
-        mais uma vez?
-      </CabecalhoPlantinha>
-      <p className="mt-4 text-lg leading-relaxed">
-        Parabéns, você fez o exercício
-        <br />
-        mais uma vez.
+    <div className="mt-10">
+      <p className="font-serif text-[30px] leading-tight text-vinho">
+        Parabéns, você fez
+        <br />o exercício!
       </p>
-      <p className="mt-3 text-lg leading-relaxed">
-        Cada vez que repete,
-        <br />
-        com presença, você fortalece
-        <br />
-        os novos caminhos neurais.
-      </p>
-      <p className="mt-3 text-lg leading-relaxed">
-        Agora registre que você
-        <br />
-        fez mais uma vez.
-      </p>
-      <button
-        onClick={registrar}
-        disabled={registrado}
-        className="mt-4 w-full rounded-full bg-verde px-6 py-3.5 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
-      >
-        {registrado ? "Registrado!" : "Registrar de novo"}
-      </button>
-      <p className="mt-3 text-lg leading-relaxed">
-        Você já fez este exercício
-        <br />
-        <span className="font-semibold text-vinho">{vezesTexto(vezes)}</span>.
-      </p>
+      <div className="mt-4 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
+        <CabecalhoPlantinha>
+          Quer fazer
+          <br />
+          mais uma vez?
+        </CabecalhoPlantinha>
+        <p className="mt-4 text-lg leading-relaxed">
+          Cada vez que repete,
+          <br />
+          com presença, você fortalece
+          <br />
+          os novos caminhos neurais.
+        </p>
+        <p className="mt-3 text-lg leading-relaxed">
+          Quando fizer de novo,
+          <br />
+          registre aqui:
+        </p>
+        <button
+          onClick={registrar}
+          disabled={registrado}
+          className="mt-4 w-full rounded-full bg-verde px-6 py-3.5 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+        >
+          {registrado ? "Registrado!" : "Registrar de novo"}
+        </button>
+        <p className="mt-3 text-lg leading-relaxed">
+          Você já fez este exercício
+          <br />
+          <span className="font-semibold text-vinho">{vezesTexto(vezes)}</span>.
+        </p>
+      </div>
     </div>
   );
 }

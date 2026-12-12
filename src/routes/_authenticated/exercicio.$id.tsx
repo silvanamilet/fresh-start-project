@@ -49,6 +49,7 @@ function ExercicioPage() {
   // Quantas vezes a pessoa já fez esta prática antes de abrir agora (pedido de Silvana, 11/12)
   const [vezesAntes, setVezesAntes] = useState(0);
   const [vezes, setVezes] = useState(0);
+  const [registrouDeNovo, setRegistrouDeNovo] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -594,23 +595,23 @@ function ExercicioPage() {
               className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </div>
-          {vezesAntes > 0 && (
-            <CartaoFizDeNovoFinal
-              vezes={vezes}
-              registrado={vezes > vezesAntes}
-              registrar={() => {
-                setVezes(somarVez(ex.id));
-                void supabase.auth.getUser().then(({ data }) => {
-                  if (data.user)
-                    void supabase.from("registros").insert({
-                      usuario_id: data.user.id,
-                      exercicio_id: ex.id,
-                      respostas: { repeticao: "Registrou de novo" },
-                    });
-                });
-              }}
-            />
-          )}
+          {/* Aparece sempre (Silvana, 12/12): convida quem fez pela primeira vez e registra quem repetiu */}
+          <CartaoFizDeNovoFinal
+            vezes={Math.max(vezes, 1)}
+            registrado={registrouDeNovo}
+            registrar={() => {
+              setRegistrouDeNovo(true);
+              setVezes(somarVez(ex.id));
+              void supabase.auth.getUser().then(({ data }) => {
+                if (data.user)
+                  void supabase.from("registros").insert({
+                    usuario_id: data.user.id,
+                    exercicio_id: ex.id,
+                    respostas: { repeticao: "Registrou de novo" },
+                  });
+              });
+            }}
+          />
           <button
             onClick={() => {
               guardarGratidao(ex.id, gratidao);
