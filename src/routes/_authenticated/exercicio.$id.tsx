@@ -14,7 +14,6 @@ import {
   buscarPratica,
   guardarGratidao,
   marcarConcluidaNoCelular,
-  nomeCurto,
 } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/exercicio/$id")({
@@ -559,31 +558,28 @@ function ExercicioPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-verde text-white">
             <Check size={28} />
           </div>
-          <h1 className="text-[19px] font-semibold leading-snug text-ocre">
-            {nome ? (
-              <>
-                Obrigada,
-                <br />
-                {nomeCurto(nome)}.
-              </>
-            ) : (
-              "Prática concluída."
-            )}
+          {/* Página final reorganizada (Silvana, 12/12): Parabéns, Pérola como joia, Gratidão e Quer fazer mais uma vez? */}
+          <h1 className="font-serif text-[32px] leading-tight font-bold text-vinho">
+            Parabéns, você fez
+            <br />o exercício!
           </h1>
-          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed font-bold text-foreground">
-            <TextoNegrito texto={ex.mensagem_final ?? ""} />
-          </p>
           {ex.perola && (
-            <div className="mt-8 rounded-3xl border border-dourado bg-marfim2 p-6">
-              <p className="text-lg font-bold tracking-widest text-oliva uppercase">
+            <div className="relative mt-16 rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-14 pb-6">
+              <img
+                src="/icones/app/perola-concha.png"
+                alt=""
+                className="absolute -top-11 left-1/2 h-[88px] w-[88px] -translate-x-1/2 rounded-full ring-[6px] ring-background"
+              />
+              <p className="text-xs font-semibold tracking-[0.3em] text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 whitespace-pre-line text-2xl font-semibold leading-snug text-[#5E1F1F] text-center">
+              <p className="mt-3 whitespace-pre-line font-serif text-[25px] leading-snug text-vinho italic">
                 “{ex.perola}”
               </p>
               <p className="mt-3 text-sm font-semibold text-ocre">Silvana Milet</p>
             </div>
           )}
+          <Enfeite />
           <div className="mt-8 rounded-2xl bg-card p-5 text-left shadow-suave">
             <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
             <p className="mb-4 text-base leading-snug text-muted-foreground">{ex.gratidao}</p>
@@ -595,6 +591,7 @@ function ExercicioPage() {
               className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </div>
+          <Enfeite />
           {/* Aparece sempre (Silvana, 12/12): convida quem fez pela primeira vez e registra quem repetiu */}
           <CartaoFizDeNovoFinal
             vezes={Math.max(vezes, 1)}
@@ -669,5 +666,14 @@ function ConviteNegrito({ texto }: { texto: string }) {
       <span className="block font-bold">{texto.slice(0, i + 1)}</span>
       <TextoNegrito texto={texto.slice(i + 2)} />
     </>
+  );
+}
+
+/** Pequeno enfeite dourado entre as partes da página final. */
+function Enfeite() {
+  return (
+    <p aria-hidden="true" className="my-7 text-sm tracking-[0.6em] text-dourado">
+      ✦ ✦ ✦
+    </p>
   );
 }

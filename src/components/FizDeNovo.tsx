@@ -31,12 +31,8 @@ export function CartaoFizDeNovoFinal({
   registrar: () => void;
 }) {
   return (
-    <div className="mt-10">
-      <p className="font-serif text-[32px] leading-tight font-bold text-vinho">
-        Parabéns, você fez
-        <br />o exercício!
-      </p>
-      <div className="mt-4 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
+    <div>
+      <div className="rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
         <CabecalhoPlantinha>
           Quer fazer
           <br />
