@@ -580,7 +580,7 @@ function ExercicioPage() {
             </div>
           )}
           <Enfeite />
-          <div className="mt-8 rounded-2xl bg-card p-5 text-left shadow-suave">
+          <div className="rounded-2xl bg-card p-5 text-center shadow-suave">
             <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
             <p className="mb-4 text-base leading-snug text-muted-foreground">{ex.gratidao}</p>
             <textarea
