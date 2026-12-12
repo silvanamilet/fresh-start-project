@@ -1,32 +1,22 @@
 /**
- * "Fiz de novo" nas práticas dos dias (modelo aprovado por Silvana em 11/12/2026).
- * - CartaoJaFez: aparece na abertura quando a pessoa volta a uma prática já feita.
- * - CartaoFizDeNovoFinal: aparece no final, depois da Gratidão do dia, para registrar a repetição.
+ * "Registrar de novo" (modelo aprovado por Silvana em 12/12/2026).
+ * - Não há mais cartão na abertura: a prática abre como sempre e o convite fica só no final.
+ * - Plantinha maior à esquerda e o título ao lado, para o cartão ficar mais curto.
  */
+import type { ReactNode } from "react";
+
 const vezesTexto = (n: number) => `${n} ${n === 1 ? "vez" : "vezes"}`;
 
-export function CartaoJaFez({ vezes }: { vezes: number }) {
+export function CabecalhoPlantinha({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-5 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
+    <div className="flex items-center gap-4 text-left">
       <img
         src="/icones/app/fiz-de-novo.png"
         alt=""
-        className="mx-auto h-24 w-24 rounded-full"
+        className="h-28 w-28 shrink-0 rounded-full"
         loading="lazy"
       />
-      <p className="mt-3 text-xl leading-snug font-semibold text-vinho">
-        Você já fez este
-        <br />
-        exercício {vezesTexto(vezes)}.
-      </p>
-      <p className="mt-2 text-lg leading-relaxed font-bold">
-        Parabéns por se interessar em fazer de novo!
-      </p>
-      <p className="mt-2 text-lg leading-relaxed">
-        Faça o exercício com calma e, no final, toque no botão para registrar que você fez
-        <br />
-        <b>mais uma vez.</b>
-      </p>
+      <p className="text-xl leading-snug font-semibold text-vinho">{children}</p>
     </div>
   );
 }
@@ -42,24 +32,26 @@ export function CartaoFizDeNovoFinal({
 }) {
   return (
     <div className="mt-8 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
-      <img
-        src="/icones/app/fiz-de-novo.png"
-        alt=""
-        className="mx-auto h-24 w-24 rounded-full"
-        loading="lazy"
-      />
-      <p className="mt-3 text-xl leading-snug font-semibold text-vinho">
-        Fez este exercício
+      <CabecalhoPlantinha>
+        Fez este
+        <br />
+        exercício
         <br />
         mais uma vez?
-      </p>
-      <p className="mt-2 text-lg leading-relaxed">
-        Parabéns, você fez o exercício mais uma vez. Cada vez que repete com presença, você
-        fortalece os novos
+      </CabecalhoPlantinha>
+      <p className="mt-4 text-lg leading-relaxed">
+        Parabéns, você fez o exercício
         <br />
-        caminhos neurais.
+        mais uma vez.
       </p>
-      <p className="mt-2 text-lg leading-relaxed">
+      <p className="mt-3 text-lg leading-relaxed">
+        Cada vez que repete,
+        <br />
+        com presença, você fortalece
+        <br />
+        os novos caminhos neurais.
+      </p>
+      <p className="mt-3 text-lg leading-relaxed">
         Agora registre que você
         <br />
         fez mais uma vez.

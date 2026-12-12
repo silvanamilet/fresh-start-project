@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BookOpen, Headphones, Sparkles, Smile, Check, Lock, LogOut } from "lucide-react";
 import { TextoNegrito } from "@/components/TextoNegrito";
+import { vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { supabase } from "@/integrations/supabase/client";
 import {
   SEMANAS_PROSPERANDO,
@@ -335,14 +336,16 @@ function Inicio() {
                       {ehHoje && <SeloHoje />}
                     </div>
                     {feito ? (
-                      <Check size={18} className="text-verde" />
+                      <SeloFeito id={p.id} palavra="Feito" />
                     ) : aberta ? (
                       <span className="text-ocre">{iconeTipo(p.tipo)}</span>
                     ) : (
                       <Lock size={17} className="text-muted-foreground" />
                     )}
                   </div>
-                  <p className="mt-2 text-base leading-snug">{p.titulo}</p>
+                  <p className="mt-2 whitespace-pre-line text-base leading-snug">
+                    {p.titulo.replace(/^(Brincadeira|Meditação):\s*/, "$1:\n")}
+                  </p>
                 </>
               );
               const classe = `block rounded-2xl border bg-card p-4 text-left transition ${
@@ -413,7 +416,7 @@ function CartaoTarefa({
         {hoje && !feita && liberada ? (
           <SeloHoje />
         ) : feita ? (
-          <Check size={18} className="shrink-0 text-verde" />
+          <SeloFeito id={tarefa.id} palavra="Feita" />
         ) : !liberada ? (
           <Lock size={17} className="shrink-0 text-muted-foreground" />
         ) : null}
@@ -505,5 +508,17 @@ export function CarrosQuemConduz() {
         </div>
       ))}
     </div>
+  );
+}
+
+/** Selinho dos dias feitos na página principal: "✓ Feito" ou "✓ Feito 2 vezes" (sugestão aprovada em 12/12/2026). */
+function SeloFeito({ id, palavra }: { id: string; palavra: string }) {
+  const n = Math.max(vezesFeitas(id), 1);
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E3EFE6] px-2.5 py-1 text-sm font-semibold text-verde">
+      <Check size={15} />
+      {palavra}
+      {n > 1 ? ` ${n} vezes` : ""}
+    </span>
   );
 }

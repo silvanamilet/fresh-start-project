@@ -233,7 +233,17 @@ export function CartoesIcones({
   /** Quantos ícones por linha (2 = ícones maiores). Sem valor: regra automática. */
   porLinha?: 2 | 3;
 }) {
-  const iconeDe = (op: string) => icones?.[op] ?? iconeDoRegistro(op);
+  // Modelo 1 (Silvana, 12/12): "Não percebi" / "Nada em especial" ganham ícone quando completam
+  // uma grade de 6; se já houver 6 ícones, viram botão simples ao lado de "Outra".
+  const neutros = ["Não percebi", "Nada em especial"];
+  const base = opcoes.filter((op) => (icones?.[op] ?? iconeDoRegistro(op)) !== SEM_ICONE);
+  const completaGrade = base.length === 5;
+  const iconeDe = (op: string) =>
+    icones?.[op] && icones[op] !== SEM_ICONE
+      ? icones[op]
+      : completaGrade && neutros.includes(op)
+        ? "/icones/registro/nada-em-especial.png"
+        : (icones?.[op] ?? iconeDoRegistro(op));
   const comIcone = opcoes.filter((op) => iconeDe(op) !== SEM_ICONE);
   const semIcone = opcoes.filter((op) => iconeDe(op) === SEM_ICONE);
   if (destaque) {
@@ -254,7 +264,7 @@ export function CartoesIcones({
                 } ${sel ? "border-vinho bg-[#F6E9E4]" : "border-[#C6B3A2] bg-white"}`}
               >
                 <img
-                  src={icones?.[op] ?? iconeDoRegistro(op)}
+                  src={iconeDe(op)}
                   alt=""
                   className="absolute -top-12 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full"
                   loading="lazy"
@@ -311,7 +321,7 @@ export function CartoesIcones({
                       </span>
                     )}
                     <img
-                      src={icones?.[op] ?? iconeDoRegistro(op)}
+                      src={iconeDe(op)}
                       alt=""
                       className={`rounded-full ${grande ? "h-[104px] w-[104px]" : "h-[84px] w-[84px]"}`}
                       loading="lazy"

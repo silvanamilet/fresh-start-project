@@ -6,7 +6,8 @@ import { AudioPlayer } from "@/components/AudioPlayer";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
-import { CartaoFizDeNovoFinal, CartaoJaFez } from "@/components/FizDeNovo";
+import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
+import { PaginaAnterior } from "@/components/PaginaAnterior";
 import { DesafioBolinha, PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
@@ -172,7 +173,6 @@ function ExercicioPage() {
               {ex.titulo}
             </h1>
           )}
-          {vezesAntes > 0 && <CartaoJaFez vezes={vezesAntes} />}
           {ex.subtitulo && (
             <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
               <TextoNegrito texto={ex.subtitulo} />
@@ -213,6 +213,7 @@ function ExercicioPage() {
               {horariosPercebi(ex.id).length > 0 && ` (${horariosPercebi(ex.id).length} hoje)`}
             </button>
           )}
+          <PaginaAnterior onClick={() => void navigate({ to: "/inicio" })} />
         </section>
       )}
 
@@ -234,6 +235,7 @@ function ExercicioPage() {
               setTela(3);
             }}
           />
+          <PaginaAnterior onClick={() => setTela(1)} />
         </section>
       )}
 
@@ -354,6 +356,7 @@ function ExercicioPage() {
           >
             Fiz a prática, agora vamos registrar
           </button>
+          <PaginaAnterior onClick={() => setTela(1)} />
         </section>
       )}
 
@@ -546,6 +549,7 @@ function ExercicioPage() {
               {"Registrar e ver a pérola do dia"}
             </button>
           </form>
+          <PaginaAnterior onClick={() => setTela(2)} />
         </section>
       )}
 

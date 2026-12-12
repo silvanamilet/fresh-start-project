@@ -5,6 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
+import { CabecalhoPlantinha } from "@/components/FizDeNovo";
+import { PaginaAnterior } from "@/components/PaginaAnterior";
 import { Etapas, PassoComIcone, TextoNegrito, VerboInicial } from "@/components/TextoNegrito";
 import {
   buscarTarefa,
@@ -306,8 +308,19 @@ function Pergunta({
     });
   return (
     <div>
-      <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
-      {p.ajuda && <p className="mt-1 text-base leading-snug text-muted-foreground">{p.ajuda}</p>}
+      {p.icone && <img src={p.icone} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full" />}
+      <p
+        className={`whitespace-pre-line text-lg font-semibold leading-snug ${p.icone ? "text-center text-vinho" : ""}`}
+      >
+        {p.texto}
+      </p>
+      {p.ajuda && (
+        <p
+          className={`mt-1 text-base leading-snug text-muted-foreground ${p.icone ? "text-center" : ""}`}
+        >
+          {p.ajuda}
+        </p>
+      )}
       <div className="mt-4 space-y-4">
         {Array.from({ length: p.quantidade }, (_, i) => {
           const atual = pessoa(i);
@@ -424,7 +437,6 @@ function TarefaPage() {
   const [respostas, setRespostas] = useState<Respostas>({});
   const [vezes, setVezes] = useState(() => vezesFeitas(id));
   const [salvando, setSalvando] = useState(false);
-  const [depois, setDepois] = useState(false);
   const [comecou, setComecou] = useState(false);
 
   useEffect(() => {
@@ -535,6 +547,7 @@ function TarefaPage() {
               Começar
             </button>
           )}
+          {!comecou && <PaginaAnterior onClick={() => void navigate({ to: "/inicio" })} />}
           {comecou && (
             <>
               <ul id="passos-tarefa" className="mt-6 scroll-mt-4 space-y-3">
@@ -562,17 +575,7 @@ function TarefaPage() {
               >
                 Fiz a tarefa, agora vamos registrar
               </button>
-              <button
-                onClick={() => setDepois(true)}
-                className="mt-3 w-full rounded-full border border-[#C6B3A2] bg-white px-6 py-3.5 text-lg font-semibold text-oliva"
-              >
-                Ainda vou fazer
-              </button>
-              {depois && (
-                <p className="mt-3 text-center text-base text-muted-foreground">
-                  Tudo bem. A tarefa fica aqui até {t.ate}.
-                </p>
-              )}
+              <PaginaAnterior onClick={() => void navigate({ to: "/inicio" })} />
             </>
           )}
         </section>
@@ -638,6 +641,7 @@ function TarefaPage() {
             >
               Registrar
             </button>
+            <PaginaAnterior onClick={() => setTela(1)} />
           </div>
         </section>
       )}
@@ -652,18 +656,14 @@ function TarefaPage() {
             {t.titulo}
           </p>
           <div className="mt-8 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5">
-            <img
-              src="/icones/app/fiz-de-novo.png"
-              alt=""
-              className="mx-auto h-24 w-24 rounded-full"
-              loading="lazy"
-            />
-            <p className="mt-3 text-xl leading-snug font-semibold text-vinho">
-              Quer fazer de novo
+            <CabecalhoPlantinha>
+              Quer fazer
               <br />
-              em outro dia?
-            </p>
-            <p className="mt-2 text-lg leading-relaxed">
+              de novo em
+              <br />
+              outro dia?
+            </CabecalhoPlantinha>
+            <p className="mt-4 text-lg leading-relaxed">
               Você pode repetir esta tarefa. Depois de fazer, toque aqui
               <br />
               para registrar.

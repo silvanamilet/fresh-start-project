@@ -113,6 +113,8 @@ export type PerguntaTarefa =
       tipo: "pessoas";
       texto: string;
       ajuda?: string;
+      /** Ícone redondo acima da pergunta */
+      icone?: string;
       quantidade: number;
       opcoes: string[];
       opcoes_como?: string[];
@@ -991,6 +993,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "pessoas",
           tipo: "pessoas",
+          icone: "/icones/app/tarefa-s2q-4.png",
           texto: "Das 10 pessoas, quais são as 3 de quem você sente que mais recebeu?",
           ajuda: "Escreva só o nome e marque o que o corpo sentiu. Pode marcar mais de uma opção.",
           quantidade: 3,
@@ -1016,7 +1019,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
       ],
       frase_final:
-        "Cada pessoa que lembrei hoje é um presente na minha vida.\n**Reconhecer o que já recebi é perceber a abundância que já existe em mim e ao meu redor.**",
+        "Cada pessoa que lembrei hoje é um presente na minha vida.\n\n**Reconhecer o que já recebi é perceber a abundância que já existe em mim e ao meu redor.**",
       ate: "quarta",
     },
     tarefa_maestria: {
@@ -1025,7 +1028,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       dia: 1,
       dia_semana: "Quinta",
       rotulo: "TAREFA DE REFORÇO",
-      titulo: "Quando eu fui piloto ou carona?",
+      titulo: "Quando eu fui piloto\nou carona?",
       imagem: "/imagens/piloto-carona.jpg",
       intro:
         "Na última aula, vimos que muitas das nossas reações acontecem no **piloto automático**. Quando isso acontece, sentamos no **banco do carona da nossa vida**.",
@@ -1166,8 +1169,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Banho com presença",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
-          "Antes do banho, imagine que você é a bolinha que ganhou na aula e você está observando. Fale sobre você pelo nome: Maria está sentindo a água nos ombros?",
-          "Maria está no piloto automático ou está atenta ao momento presente?",
+          "Antes do banho, imagine que você é a bolinha que ganhou na aula e você está observando.",
+          "Fale sobre você pelo nome. Por exemplo:\n• Maria está sentindo a água nos ombros?\n• Maria está no piloto automático ou presente?\n• Maria está sentindo o cheiro do sabonete?",
           "Sinta a temperatura da água quando ela toca a pele.",
           "Perceba por onde a água escorre: cabeça, ombros, costas, pernas, pés.",
           "Sinta o cheiro do sabonete.",
@@ -1247,7 +1250,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
           "Coloque a bolinha num lugar onde você vai ver ao longo do dia.",
           "Cada vez que olhar para ela, pare um instante.",
-          "Narre o que você está fazendo, pelo seu nome, como um locutor:\nMaria pega o café!\nMaria está com pressa!",
+          "Narre o que você está fazendo, pelo seu nome, como um locutor:\n• Maria pega o café!\n• Maria está com pressa!\n• Maria está com sede!",
           "**Perceba:** estou no **piloto automático** ou presente?",
           "Toque em **Percebi!** no aplicativo.\nSe der vontade de rir, ria com vontade.",
         ],
@@ -1371,8 +1374,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quando eu observo, o piloto automático deixa de me conduzir. É a minha consciência quem observa meu corpo e minha mente.",
-        perola: "Eu não sou os meus pensamentos. Eu sou a consciência que observa.",
+          "Quando eu observo, o piloto automático deixa de me conduzir.\nÉ a minha consciência\nquem observa meu corpo\ne minha mente.",
+        perola: "Eu não sou os meus pensamentos. Eu sou a consciência que os observa.",
         audio_url: null,
         video_url: null,
         midia_pendente: "O vídeo da meditação será colocado aqui.",
@@ -1401,7 +1404,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Pare por um instante, onde estiver.",
           "Olhe para a bolinha. Se ela não estiver por perto, lembre dela.",
           "Pergunte: onde está a minha atenção? Estou no piloto automático ou estou presente?",
-          "Fale de si pelo nome. Por exemplo: Maria está no celular sem perceber.",
+          "Fale de si pelo nome. Por exemplo:\n• Maria está no celular sem perceber.\n• Maria está comendo com pressa.\n• Maria está preocupada com o trabalho.",
           "Respire uma vez e volte para o que estava fazendo. Agora você está presente, percebendo e sentindo.",
         ],
         destaque_tela2: null,
@@ -1451,7 +1454,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         descricao_tela1:
           "Hoje, o convite é: escutar o corpo antes. Parar 3 minutos e percorrer o corpo com a ajuda da bolinha da presença.\nPercorrer o corpo é levar a atenção, devagar, de uma parte para a outra, como se a bolinha fosse olhando cada parte: primeiro os pés, depois as pernas, a barriga, o peito, as costas, os ombros e o rosto.",
         nota_tela1:
-          "Pode ser em qualquer momento do dia. Uma sugestão: ao acordar, antes de levantar da cama.",
+          "Pode ser em qualquer momento do dia. Uma sugestão:\nao acordar, antes de\nlevantar da cama.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Percorrendo o corpo",
         aviso_pratica: AVISO_FORA_DO_CELULAR,
@@ -1461,7 +1464,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Respire 3 vezes, devagar.",
           "Imagine a bolinha olhando para os seus pés. Depois, ela sobe devagar:\n• pernas\n• barriga\n• peito\n• costas\n• ombros\n• rosto",
           "Em cada parte, perceba: tem tensão, cansaço ou conforto?",
-          "Fale de si pelo nome. Por exemplo: Maria está com os ombros pesados.",
+          "Fale de si pelo nome. Por exemplo:\n• Maria está com os ombros pesados.\n• Maria está com sede.\n• Maria está com as pernas cansadas.",
         ],
         destaque_tela2: null,
         mente_viajou:
