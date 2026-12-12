@@ -5,7 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
-import { AvaliacaoPiloto } from "@/components/AvaliacaoPiloto";
+import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
+import { CartaoFizDeNovoFinal, CartaoJaFez } from "@/components/FizDeNovo";
 import { DesafioBolinha, PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
@@ -44,10 +45,39 @@ function ExercicioPage() {
   const [nome, setNome] = useState("");
   const [gratidao, setGratidao] = useState("");
   const [diretoDesafio, setDiretoDesafio] = useState(false);
+  // Quantas vezes a pessoa já fez esta prática antes de abrir agora (pedido de Silvana, 11/12)
+  const [vezesAntes, setVezesAntes] = useState(0);
+  const [vezes, setVezes] = useState(0);
 
   useEffect(() => {
     void (async () => {
       const { data: auth } = await supabase.auth.getUser();
+      let v = vezesFeitas(id);
+      try {
+        const feitas = JSON.parse(
+          localStorage.getItem("prosperando:concluidas") ?? "[]",
+        ) as string[];
+        if (v === 0 && feitas.includes(id)) v = 1;
+      } catch {
+        /* ignora */
+      }
+      if (v === 0 && auth.user) {
+        const { count } = await supabase
+          .from("registros")
+          .select("id", { count: "exact", head: true })
+          .eq("usuario_id", auth.user.id)
+          .eq("exercicio_id", id);
+        if (count && count > 0) v = 1;
+      }
+      if (v > 0 && vezesFeitas(id) === 0) {
+        try {
+          localStorage.setItem(`vezes-${id}`, String(v));
+        } catch {
+          /* ignora */
+        }
+      }
+      setVezesAntes(v);
+      setVezes(v);
       if (auth.user) {
         const { data: perfil } = await supabase
           .from("usuarios")
@@ -90,6 +120,7 @@ function ExercicioPage() {
         respostas,
       });
       if (error) console.warn("Registro não enviado ao banco:", error.message);
+      if (vezesAntes === 0) setVezes(somarVez(ex.id));
       setTela(4);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível salvar.");
@@ -141,6 +172,7 @@ function ExercicioPage() {
               {ex.titulo}
             </h1>
           )}
+          {vezesAntes > 0 && <CartaoJaFez vezes={vezesAntes} />}
           {ex.subtitulo && (
             <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
               <TextoNegrito texto={ex.subtitulo} />
@@ -458,8 +490,8 @@ function ExercicioPage() {
                           <p className="mb-1 text-base font-semibold text-vinho">
                             {campo.pergunta}
                           </p>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             maxLength={120}
                             placeholder={campo.dica}
                             value={(respostas[`${p.id}_outro`] as string) ?? ""}
@@ -558,6 +590,23 @@ function ExercicioPage() {
               className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </div>
+          {vezesAntes > 0 && (
+            <CartaoFizDeNovoFinal
+              vezes={vezes}
+              registrado={vezes > vezesAntes}
+              registrar={() => {
+                setVezes(somarVez(ex.id));
+                void supabase.auth.getUser().then(({ data }) => {
+                  if (data.user)
+                    void supabase.from("registros").insert({
+                      usuario_id: data.user.id,
+                      exercicio_id: ex.id,
+                      respostas: { repeticao: "Registrou de novo" },
+                    });
+                });
+              }}
+            />
+          )}
           <button
             onClick={() => {
               guardarGratidao(ex.id, gratidao);

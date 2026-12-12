@@ -8,7 +8,8 @@ export const ICONE_REGISTRO: Record<string, string> = {
   Pressa: "/icones/registro/pressa.png",
   Leveza: "/icones/registro/leveza.png",
   "Vontade de rir": "/icones/registro/vontade-de-rir.png",
-  "Nada em especial": "/icones/registro/nada-em-especial.png",
+  // "Nada em especial", "Não percebi" e "Outra": botões simples, sem ícone (pedido de Silvana, 11/12)
+  "Nada em especial": "-",
   Peso: "/icones/registro/peso.png",
   Calor: "/icones/registro/calor.png",
   Coração: "/icones/registro/coracao.png",
@@ -67,7 +68,7 @@ export const ICONE_REGISTRO: Record<string, string> = {
   "Vontade de me espreguiçar": "/icones/registro/vontade-de-me-espreguicar.png",
   Expansão: "/icones/registro/expansao.png",
   Aperto: "/icones/registro/aperto.png",
-  "Não percebi": "/icones/registro/nada-em-especial.png",
+  "Não percebi": "-",
   "Calor ou frio": "/icones/registro/calor.png",
   "A respiração": "/icones/registro/respiracao.png",
   "Sons do meu corpo": "/icones/registro/sons-do-meu-corpo.png",
@@ -216,6 +217,7 @@ export function CartoesIcones({
   alternar,
   icones,
   destaque,
+  porLinha,
 }: {
   opcoes: string[];
   marcadas: string[];
@@ -228,6 +230,8 @@ export function CartoesIcones({
    * embaixo do nome.
    */
   destaque?: boolean;
+  /** Quantos ícones por linha (2 = ícones maiores). Sem valor: regra automática. */
+  porLinha?: 2 | 3;
 }) {
   const iconeDe = (op: string) => icones?.[op] ?? iconeDoRegistro(op);
   const comIcone = opcoes.filter((op) => iconeDe(op) !== SEM_ICONE);
@@ -278,7 +282,8 @@ export function CartoesIcones({
   // Linhas: 5 opções = 2 maiores em cima + 3 embaixo; 4 = 2 + 2; senão, de 3 em 3.
   const n = comIcone.length;
   const linhas: string[][] = [];
-  if (n === 5) linhas.push(comIcone.slice(0, 2), comIcone.slice(2));
+  if (porLinha === 2) for (let i = 0; i < n; i += 2) linhas.push(comIcone.slice(i, i + 2));
+  else if (n === 5) linhas.push(comIcone.slice(0, 2), comIcone.slice(2));
   else if (n === 4) linhas.push(comIcone.slice(0, 2), comIcone.slice(2));
   else for (let i = 0; i < n; i += 3) linhas.push(comIcone.slice(i, i + 3));
   return (
@@ -312,7 +317,7 @@ export function CartoesIcones({
                       loading="lazy"
                     />
                     <span
-                      className={`w-full leading-tight ${grande ? "text-[17px]" : "text-[14px]"} ${sel ? "font-semibold text-vinho" : ""}`}
+                      className={`w-full leading-tight ${grande ? "text-[17px]" : !op.includes(" ") && op.length >= 11 ? "text-[12.5px]" : "text-[14px]"} ${sel ? "font-semibold text-vinho" : ""}`}
                     >
                       {op}
                     </span>

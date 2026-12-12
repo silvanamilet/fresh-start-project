@@ -276,7 +276,7 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
       {
         id: "corpo",
         tipo: "checkbox",
-        texto: "Onde senti no corpo?",
+        texto: "Onde você sentiu no corpo?",
         opcoes: [
           "Peito",
           "Garganta",
@@ -319,11 +319,11 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
           "Outra",
         ],
       },
-      { id: "frase", tipo: "texto", texto: "Que frase veio\nà minha cabeça?", icone: ic("df") },
+      { id: "frase", tipo: "texto", texto: "Que frase veio\nà sua cabeça?", icone: ic("df") },
       {
         id: "audio",
         tipo: "radio",
-        texto: "Gravei o áudio?",
+        texto: "Você gravou o áudio?",
         opcoes: ["Sim", "Ainda vou gravar"],
         icones: { Sim: ic("da1"), "Ainda vou gravar": ic("da2") },
       },
@@ -387,11 +387,11 @@ function tarefaAlimentos(): TarefaProsperando {
       },
     ],
     registro: [
-      { id: "musica", tipo: "texto", texto: "Que música ouvi?", icone: ic("rm") },
+      { id: "musica", tipo: "texto", texto: "Que música você ouviu?", icone: ic("rm") },
       {
         id: "corpo",
         tipo: "checkbox",
-        texto: "O que senti no corpo\nouvindo a música?",
+        texto: "O que você sentiu no corpo\nouvindo a música?",
         opcoes: ["Alegria", "Calma", "Disposição", "Leveza", "Emoção", "Não percebi", "Outra"],
         icones: {
           Alegria: ic("rs1"),
@@ -399,20 +399,20 @@ function tarefaAlimentos(): TarefaProsperando {
           Disposição: ic("rs3"),
           Leveza: ic("rs4"),
           Emoção: ic("rs5"),
-          "Não percebi": ic("rs6"),
+          "Não percebi": "-",
         },
       },
       {
         id: "fortaleceu",
         tipo: "checkbox",
-        texto: "O que me fortaleceu hoje?",
+        texto: "O que fortaleceu você hoje?",
         opcoes: Object.keys(alimentos),
         icones: alimentos,
       },
       {
         id: "desgastou",
         tipo: "checkbox",
-        texto: "O que me desgastou hoje?",
+        texto: "O que desgastou você hoje?",
         opcoes: Object.keys(alimentos),
       },
       {
@@ -480,11 +480,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "senti",
           tipo: "checkbox",
-          texto: "O que eu senti ao agradecer?",
+          texto: "O que você sentiu ao agradecer?",
           opcoes: ["Alegria", "Emoção", "Incômodo", "Leveza", "Peso", "Nada em especial", "Outra"],
         },
         { id: "agradeci", tipo: "texto", texto: "O que agradeci hoje?" },
-        { id: "atencao", tipo: "texto", texto: "Percebi algo que chamou a minha atenção?" },
+        { id: "atencao", tipo: "texto", texto: "Você percebeu algo que chamou a sua atenção?" },
       ],
       ate: "domingo",
     },
@@ -524,7 +524,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "sabotador",
           tipo: "checkbox",
-          texto: "Qual sabotador percebi em mim?",
+          texto: "Qual sabotador você percebeu?",
           opcoes: [
             "Isso eu já sabia",
             "Isso é óbvio",
@@ -632,7 +632,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "Pensamentos",
               "Preocupações",
@@ -645,7 +645,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "novidade",
             tipo: "texto",
-            texto: "Observei algo que nunca tinha percebido antes?",
+            texto: "Você observou algo que nunca tinha percebido antes?",
           },
         ],
         gratidao: "Hoje eu agradeço por:",
@@ -700,7 +700,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "O cheiro",
               "A textura",
@@ -712,7 +712,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "surpresa", tipo: "texto", texto: "O que mais me surpreendeu?" },
+          { id: "surpresa", tipo: "texto", texto: "O que mais surpreendeu você?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -779,7 +779,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "sons",
             tipo: "checkbox",
-            texto: "Que sons eu percebi?",
+            texto: "Que sons você percebeu?",
             opcoes: [
               "Sons perto de mim",
               "Sons longe",
@@ -789,7 +789,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Sons do meu corpo",
             ],
           },
-          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Cada vez que você volta para os sons, sua presença se fortalece.",
@@ -827,7 +827,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se percebeu que está pensando em outra coisa, tudo bem, é normal.\nVolte sua atenção para os pés e perceba o contato dos pés no chão.",
+          "Se percebeu que está\npensando em outra coisa,\ntudo bem, é normal.\nVolte sua atenção para os pés e perceba o contato\ndos pés no chão.",
         perguntas: [
           {
             id: "como_foi",
@@ -843,7 +843,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "O calcanhar tocando o chão",
               "Como é o chão",
@@ -855,7 +855,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -900,7 +900,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "como_foi",
             tipo: "radio",
-            texto: "Como foi perceber o lugar onde eu estava?",
+            texto: "Como foi perceber o lugar onde você estava?",
             opcoes: [
               "Foi fácil ficar presente",
               "Consegui em alguns momentos",
@@ -911,7 +911,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "Algo que eu nunca tinha reparado",
               "Formas, cores e materiais",
@@ -923,11 +923,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "atencao", tipo: "texto", texto: "O que mais chamou a minha atenção?" },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou a sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quando olho de verdade para onde estou, saio do piloto automático e volto para o agora.",
+          "Quando olho de verdade para onde estou, saio do piloto automático\ne volto para o agora.",
         perola: "Onde eu estou agora? Essa pergunta simples me traz de volta.",
         audio_url: null,
         video_url: null,
@@ -991,7 +991,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "pessoas",
           tipo: "pessoas",
-          texto: "Das 10 pessoas, quais são as 3 de quem eu sinto que mais recebi?",
+          texto: "Das 10 pessoas, quais são as 3 de quem você sente que mais recebeu?",
           ajuda: "Escreva só o nome e marque o que o corpo sentiu. Pode marcar mais de uma opção.",
           quantidade: 3,
           opcoes: [
@@ -1060,7 +1060,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "carona",
           tipo: "texto",
-          texto: "Quando eu fui carona?",
+          texto: "Quando você foi carona?",
           ajuda: "Qual o momento em que eu percebi que reagi no automático?",
           varios: true,
         },
@@ -1068,7 +1068,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           id: "corpo",
           tipo: "checkbox",
           texto:
-            "Quando percebi que estava no automático, senti algo no meu corpo? Se sim, marque onde:",
+            "Quando percebeu que estava no automático, você sentiu algo no corpo? Se sim, marque onde:",
           opcoes: [
             "Peito",
             "Garganta",
@@ -1084,7 +1084,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "piloto",
           tipo: "texto",
-          texto: "Quando eu fui piloto?",
+          texto: "Quando você foi piloto?",
           ajuda: "O momento em que eu percebi antes de reagir",
           varios: true,
         },
@@ -1191,7 +1191,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "A temperatura da água",
               "A água escorrendo pelo corpo",
@@ -1203,7 +1203,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "corpo", tipo: "texto", texto: "O que senti no corpo durante o banho?" },
+          { id: "corpo", tipo: "texto", texto: "O que você sentiu no corpo durante o banho?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -1271,7 +1271,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "Vontade de rir",
               "Que eu estava no piloto automático",
@@ -1286,7 +1286,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "narracao",
             tipo: "texto",
-            texto: "Qual foi a narração mais engraçada do meu dia?",
+            texto: "Qual foi a narração mais engraçada do seu dia?",
           },
         ],
         gratidao: "Hoje eu agradeço por:",
@@ -1351,7 +1351,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?",
+            texto: "O que você percebeu?",
             opcoes: [
               "Os braços subindo e descendo",
               "Sensações no corpo",
@@ -1363,7 +1363,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "de_fora", tipo: "texto", texto: "O que eu percebi quando me observei de fora?" },
+          {
+            id: "de_fora",
+            tipo: "texto",
+            texto: "O que você percebeu quando se observou de fora?",
+          },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -1407,13 +1411,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "pausas",
             tipo: "radio",
-            texto: "Quantas pausas eu consegui fazer?",
+            texto: "Quantas pausas você conseguiu fazer?",
             opcoes: ["As 3", "2", "1", "Esqueci, mas lembrei depois"],
           },
           {
             id: "atencao",
             tipo: "checkbox",
-            texto: "Onde estava a minha atenção?",
+            texto: "Onde estava a sua atenção?",
             opcoes: [
               "No que já passou",
               "No que ainda vai acontecer",
@@ -1422,7 +1426,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "No que eu estava fazendo",
             ],
           },
-          { id: "percebi", tipo: "texto", texto: "O que eu percebi sobre a minha atenção?" },
+          { id: "percebi", tipo: "texto", texto: "O que você percebeu sobre a sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -1466,7 +1470,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "como_foi",
             tipo: "radio",
-            texto: "Como foi percorrer o meu corpo?",
+            texto: "Como foi percorrer o seu corpo?",
             opcoes: [
               "Foi fácil ficar presente",
               "Consegui em alguns momentos",
@@ -1477,7 +1481,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi no corpo?",
+            texto: "O que você percebeu no corpo?",
             opcoes: [
               "Tensão",
               "Cansaço",
@@ -1489,7 +1493,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "onde", tipo: "texto", texto: "Onde o meu corpo pediu mais atenção?" },
+          { id: "onde", tipo: "texto", texto: "Onde o seu corpo pediu mais atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -1634,13 +1638,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebeu",
             tipo: "radio",
-            texto: "Consegui perceber alguma sensação no corpo?",
+            texto: "Você conseguiu perceber alguma sensação no corpo?",
             opcoes: ["Sim, com clareza", "Percebi um pouco", "Ainda não percebi"],
           },
           {
             id: "onde",
             tipo: "checkbox",
-            texto: "Onde senti?\n(pode marcar várias)",
+            texto: "Onde você sentiu?\n(pode marcar várias)",
             opcoes: [
               "Peito",
               "Rosto",
@@ -1654,10 +1658,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "sensacao",
             tipo: "checkbox",
-            texto: "Qual a sensação que senti?\n(pode marcar várias)",
-            opcoes: ["Calor", "Leveza", "Abertura", "Formigamento", "Outra", "Não percebi"],
+            texto: "Qual a sensação que você sentiu?\n(pode marcar várias)",
+            opcoes: ["Calor", "Leveza", "Abertura", "Formigamento", "Não percebi", "Outra"],
           },
-          { id: "palavra", tipo: "texto", texto: "Uma palavra para o que senti:" },
+          { id: "palavra", tipo: "texto", texto: "Uma palavra para o que você sentiu:" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -1724,7 +1728,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que eu percebi?\n(pode marcar várias)",
+            texto: "O que você percebeu?\n(pode marcar várias)",
             opcoes: [
               "Vontade de trocar de mão",
               "Pressa",
@@ -1738,12 +1742,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "mostrou",
             tipo: "texto",
-            texto: "O que a brincadeira me\nmostrou sobre o\npiloto automático?",
+            texto: "O que a brincadeira\nmostrou a você sobre o\npiloto automático?",
           },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Rir de mim também\né um bom alimento\npara a mente.",
-        perola: "Quando faço diferente,\na presença acorda.",
+        perola: "Quando escolho fazer diferente, a minha atenção está no momento presente.",
         audio_url: null,
         video_url: null,
       },
@@ -1795,7 +1799,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "vi_li",
             tipo: "checkbox",
-            texto: "O que eu vi e li?\n(pode marcar várias)",
+            texto: "O que você viu e leu?\n(pode marcar várias)",
             opcoes: [
               "Notícias",
               "Redes sociais",
@@ -1808,13 +1812,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "efeito",
             tipo: "radio",
-            texto: "Isso me fortaleceu ou\nme desgastou?\n(escolha uma)",
+            texto: "Isso fortaleceu ou\ndesgastou você?\n(escolha uma)",
             opcoes: ["Me fortaleceu", "Me desgastou", "Foi neutro"],
           },
           {
             id: "senti",
             tipo: "checkbox",
-            texto: "Como me senti depois?\n(pode marcar várias)",
+            texto: "Como você se sentiu depois?\n(pode marcar várias)",
             opcoes: [
               "Calma",
               "Leveza",
@@ -1890,7 +1894,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "corpo",
             tipo: "checkbox",
             texto:
-              "Ao perceber o pensamento automático, senti alguma coisa no corpo? Onde?\n(pode marcar várias)",
+              "Ao perceber o pensamento automático, você sentiu alguma coisa no corpo? Onde?\n(pode marcar várias)",
             opcoes: [
               "Cabeça",
               "Garganta",
@@ -1905,13 +1909,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "perguntas",
             tipo: "radio",
-            texto: "Consegui fazer as perguntas?\n(escolha uma)",
+            texto: "Você conseguiu fazer as perguntas?\n(escolha uma)",
             opcoes: ["Sim", "Em parte", "Ainda não"],
           },
           {
             id: "conversas",
             tipo: "checkbox",
-            texto: "Percebi conversas de reclamação ou julgamento?\n(pode marcar várias)",
+            texto: "Você percebeu conversas de reclamação ou julgamento?\n(pode marcar várias)",
             opcoes: ["Minhas", "De outras pessoas", "Não percebi"],
           },
           {
@@ -1976,7 +1980,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "depois",
             tipo: "radio",
-            texto: "Como me senti depois?\n(escolha uma)",
+            texto: "Como você se sentiu depois?\n(escolha uma)",
             opcoes: ["Mais leve", "Mais energia", "Igual", "Outra"],
           },
         ],

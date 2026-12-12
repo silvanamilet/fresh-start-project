@@ -69,7 +69,7 @@ const OUTRO_LOCAL = "Em outro local";
 function CampoOutroLocal({
   valor,
   mudar,
-  pergunta = "Em que outro local eu senti?",
+  pergunta = "Em que outro local você sentiu?",
   dica = "Qual local?",
 }: {
   valor: string;
@@ -80,8 +80,8 @@ function CampoOutroLocal({
   return (
     <div className="mt-4">
       <p className="mb-1 text-base font-semibold text-vinho">{pergunta}</p>
-      <input
-        type="text"
+      <textarea
+        rows={2}
         maxLength={120}
         placeholder={dica}
         value={valor}
@@ -238,7 +238,12 @@ function Pergunta({
           )}
           <div className="mt-3 space-y-3">
             {valores.map((v, i) => (
-              <CampoTexto key={i} linhas={p.varios ? 3 : 4} valor={v} mudar={(nv) => mudar(i, nv)} />
+              <CampoTexto
+                key={i}
+                linhas={p.varios ? 3 : 4}
+                valor={v}
+                mudar={(nv) => mudar(i, nv)}
+              />
             ))}
           </div>
         </div>
@@ -319,7 +324,7 @@ function Pergunta({
                 onChange={(e) => mudarPessoa(i, { ...atual, nome: e.target.value })}
                 className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
               />
-              <p className="mt-4 mb-3 text-base font-semibold">Onde eu senti?</p>
+              <p className="mt-4 mb-3 text-base font-semibold">Onde você sentiu?</p>
               {/* Lista simples, sem ícones (pedido de Silvana, 10/12); "Em outro local" por último, com a caixinha para escrever */}
               <Quadradinhos
                 semIcones
@@ -350,8 +355,8 @@ function Pergunta({
                 />
                 Em outro local:
               </label>
-              <input
-                type="text"
+              <textarea
+                rows={2}
                 maxLength={120}
                 placeholder="Qual local?"
                 value={atual.outro_local ?? ""}
@@ -370,7 +375,7 @@ function Pergunta({
               />
               {p.opcoes_como && (
                 <>
-                  <p className="mt-5 mb-3 text-base font-semibold">Como eu senti?</p>
+                  <p className="mt-5 mb-3 text-base font-semibold">Como você se sentiu?</p>
                   <Quadradinhos
                     opcoes={p.opcoes_como}
                     marcadas={atual.como}
@@ -654,10 +659,14 @@ function TarefaPage() {
               loading="lazy"
             />
             <p className="mt-3 text-xl leading-snug font-semibold text-vinho">
-              Quer fazer de novo em outro dia?
+              Quer fazer de novo
+              <br />
+              em outro dia?
             </p>
             <p className="mt-2 text-lg leading-relaxed">
-              Você pode repetir esta tarefa. Depois de fazer, toque aqui para registrar.
+              Você pode repetir esta tarefa. Depois de fazer, toque aqui
+              <br />
+              para registrar.
             </p>
             <button
               onClick={() => {
@@ -667,16 +676,17 @@ function TarefaPage() {
                     void supabase.from("registros").insert({
                       usuario_id: data.user.id,
                       exercicio_id: t.id,
-                      respostas: { repeticao: "Fiz de novo" },
+                      respostas: { repeticao: "Registrou de novo" },
                     });
                 });
               }}
               className="mt-4 w-full rounded-full bg-verde px-6 py-3.5 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
             >
-              Fiz de novo
+              Registrar de novo
             </button>
-            <p className="mt-3 text-base text-oliva">
-              Você já fez esta tarefa{" "}
+            <p className="mt-3 text-lg leading-relaxed">
+              Você já fez esta tarefa
+              <br />
               <span className="font-semibold text-vinho">
                 {vezes} {vezes === 1 ? "vez" : "vezes"}
               </span>{" "}

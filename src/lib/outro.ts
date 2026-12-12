@@ -10,13 +10,14 @@ export function opcaoComCampo(opcoes: string[] | undefined): string | undefined 
 
 export function campoDoOutro(opcao: string, pergunta: string): { pergunta: string; dica: string } {
   if (LOCAIS.includes(opcao))
-    return { pergunta: "Em que outro local eu senti?", dica: "Qual local?" };
+    return { pergunta: "Em que outro local você sentiu?", dica: "Qual local?" };
   const p = pergunta.toLowerCase();
   if (p.includes("emoção"))
     return { pergunta: "Qual foi a outra emoção ou sentimento?", dica: "Escreva aqui" };
-  if (p.includes("me senti")) return { pergunta: "Como mais eu me senti?", dica: "Escreva aqui" };
-  if (p.includes("sensação") || p.includes("senti"))
+  if (p.includes("se sentiu"))
+    return { pergunta: "Como mais você se sentiu?", dica: "Escreva aqui" };
+  if (p.includes("sensação") || p.includes("sentiu"))
     return { pergunta: "Qual foi a outra sensação?", dica: "Qual sensação?" };
-  if (p.includes("percebi")) return { pergunta: "O que mais eu percebi?", dica: "Escreva aqui" };
+  if (p.includes("perceb")) return { pergunta: "O que mais você percebeu?", dica: "Escreva aqui" };
   return { pergunta: "Qual foi?", dica: "Escreva aqui" };
 }
