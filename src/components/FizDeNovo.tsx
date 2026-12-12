@@ -32,7 +32,7 @@ export function CartaoFizDeNovoFinal({
 }) {
   return (
     <div className="mt-10">
-      <p className="font-serif text-[30px] leading-tight text-vinho">
+      <p className="font-serif text-[32px] leading-tight font-bold text-vinho">
         Parabéns, você fez
         <br />o exercício!
       </p>

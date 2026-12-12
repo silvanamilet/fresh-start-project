@@ -1527,8 +1527,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "**Quando escolho\no que nutre minha mente,\nescolho também quem\nestou me tornando.**",
     imagem_cartao: "/imagens/semana/escolher-semana3.jpg",
     legendas_cartao: [
-      { titulo: "O que\nme desgasta", legenda: "preocupação\ntensão\ndesânimo" },
-      { titulo: "O que\nme fortalece", legenda: "tranquilidade\nalegria\ngratidão" },
+      { titulo: "O que\nme desgasta", legenda: "• preocupação\n• tensão\n• desânimo" },
+      { titulo: "O que\nme fortalece", legenda: "• tranquilidade\n• alegria\n• gratidão" },
     ],
     convite: "Nesta semana, o convite é escolher.\nCada vez que escolho,\njá estou presente.",
     frase_semana:

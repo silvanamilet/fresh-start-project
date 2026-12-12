@@ -202,7 +202,19 @@ function Inicio() {
                         className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[15px] leading-snug"
                       >
                         <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
-                        <p className="whitespace-pre-line text-foreground">{l.legenda}</p>
+                        {l.legenda.startsWith("• ") ? (
+                          // Lista com bolinha (pedido de Silvana, 12/12): bloco centralizado, itens alinhados à esquerda
+                          <ul className="mx-auto mt-0.5 inline-block text-left text-foreground">
+                            {l.legenda.split("\n").map((item) => (
+                              <li key={item} className="flex items-baseline gap-1.5">
+                                <span>•</span>
+                                {item.replace(/^•\s*/, "")}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="whitespace-pre-line text-foreground">{l.legenda}</p>
+                        )}
                       </div>
                     ))}
                   </div>
