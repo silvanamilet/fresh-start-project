@@ -59,7 +59,11 @@ export function CartaoFizDeNovoFinal({
         <br />
         caminhos neurais.
       </p>
-      <p className="mt-2 text-lg leading-relaxed">Agora registre que você fez mais uma vez.</p>
+      <p className="mt-2 text-lg leading-relaxed">
+        Agora registre que você
+        <br />
+        fez mais uma vez.
+      </p>
       <button
         onClick={registrar}
         disabled={registrado}

@@ -789,7 +789,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Sons do meu corpo",
             ],
           },
-          { id: "atencao", tipo: "texto", texto: "O que mais chamou a sua atenção?" },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou\na sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: "Cada vez que você volta para os sons, sua presença se fortalece.",
@@ -832,7 +832,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "como_foi",
             tipo: "radio",
-            texto: "Como foi caminhar sentindo os pés?",
+            texto: "Como foi caminhar\nsentindo os pés?",
             opcoes: [
               "Foi fácil ficar presente",
               "Consegui em alguns momentos",
@@ -855,7 +855,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "atencao", tipo: "texto", texto: "O que mais chamou a sua atenção?" },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou\na sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
@@ -923,7 +923,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Outra",
             ],
           },
-          { id: "atencao", tipo: "texto", texto: "O que mais chamou a sua atenção?" },
+          { id: "atencao", tipo: "texto", texto: "O que mais chamou\na sua atenção?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
