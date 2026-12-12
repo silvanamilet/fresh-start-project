@@ -859,7 +859,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quantos caminhos já fiz sem estar presente? Hoje senti o chão e os meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
+          "Quantos caminhos já fiz sem estar presente? Hoje senti o chão\ne os meus pés.\nToda vez que volto para o presente, retomo a direção da minha vida.",
         perola:
           "Cada passo com presença é um passo em que eu assumo o lugar de piloto da minha vida.",
         audio_url: null,
