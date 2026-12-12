@@ -426,7 +426,7 @@ function CartaoTarefa({
       </p>
       <p className="mt-1.5 text-sm text-muted-foreground">
         {feita
-          ? "Feita. Que bom!"
+          ? "Feita. Parabéns!"
           : liberada
             ? `Fazer · fica aqui até ${tarefa.ate}`
             : `Abre na ${tarefa.dia_semana.toLowerCase()}`}

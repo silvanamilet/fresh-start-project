@@ -651,7 +651,7 @@ function TarefaPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-verde text-white">
             <Check size={28} />
           </div>
-          <h1 className="font-serif text-3xl leading-snug text-vinho">Tarefa feita. Que bom!</h1>
+          <h1 className="font-serif text-3xl leading-snug text-vinho">Tarefa feita. Parabéns!</h1>
           <p className="mt-4 whitespace-pre-line text-2xl font-bold leading-snug text-vinho">
             {t.titulo}
           </p>
