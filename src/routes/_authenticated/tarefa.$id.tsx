@@ -337,7 +337,11 @@ function Pergunta({
                 onChange={(e) => mudarPessoa(i, { ...atual, nome: e.target.value })}
                 className="mt-2 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
               />
-              <p className="mt-4 mb-3 text-base font-semibold">Onde você sentiu?</p>
+              <p className="mt-4 mb-3 text-base font-semibold">
+                {/* Lembra a pessoa de quem se trata, para não se perder (Silvana, 13/12) */}
+                Ao lembrar {atual.nome.trim() ? `de ${atual.nome.trim()}` : "dessa pessoa"}, onde
+                você sentiu algo no corpo?
+              </p>
               {/* Lista simples, sem ícones (pedido de Silvana, 10/12); "Em outro local" por último, com a caixinha para escrever */}
               <Quadradinhos
                 semIcones
@@ -388,7 +392,10 @@ function Pergunta({
               />
               {p.opcoes_como && (
                 <>
-                  <p className="mt-5 mb-3 text-base font-semibold">Como você se sentiu?</p>
+                  <p className="mt-5 mb-3 text-base font-semibold">
+                    Como você se sentiu ao lembrar{" "}
+                    {atual.nome.trim() ? `de ${atual.nome.trim()}` : "dessa pessoa"}?
+                  </p>
                   <Quadradinhos
                     opcoes={p.opcoes_como}
                     marcadas={atual.como}
