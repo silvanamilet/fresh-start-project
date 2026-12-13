@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { CaixaQueCresce } from "@/components/CaixaQueCresce";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -82,8 +83,7 @@ function CampoOutroLocal({
   return (
     <div className="mt-4">
       <p className="mb-1 text-base font-semibold text-vinho">{pergunta}</p>
-      <textarea
-        rows={2}
+      <CaixaQueCresce
         maxLength={120}
         placeholder={dica}
         value={valor}
@@ -372,8 +372,7 @@ function Pergunta({
                 />
                 Em outro local:
               </label>
-              <textarea
-                rows={2}
+              <CaixaQueCresce
                 maxLength={120}
                 placeholder="Qual local?"
                 value={atual.outro_local ?? ""}

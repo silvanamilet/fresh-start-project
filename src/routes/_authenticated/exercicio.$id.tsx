@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { CaixaQueCresce } from "@/components/CaixaQueCresce";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -493,8 +494,7 @@ function ExercicioPage() {
                           <p className="mb-1 text-base font-semibold text-vinho">
                             {campo.pergunta}
                           </p>
-                          <textarea
-                            rows={2}
+                          <CaixaQueCresce
                             maxLength={120}
                             placeholder={campo.dica}
                             value={(respostas[`${p.id}_outro`] as string) ?? ""}
