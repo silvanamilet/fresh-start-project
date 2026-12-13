@@ -564,11 +564,11 @@ function ExercicioPage() {
             <br />o exercício!
           </h1>
           {ex.perola && (
-            <div className="relative mt-16 rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-14 pb-6">
+            <div className="relative mt-20 rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-20 pb-6">
               <img
                 src="/icones/app/perola-concha.png"
                 alt=""
-                className="absolute -top-11 left-1/2 h-[88px] w-[88px] -translate-x-1/2 rounded-full ring-[6px] ring-background"
+                className="absolute -top-16 left-1/2 h-32 w-32 -translate-x-1/2 rounded-full ring-[6px] ring-background"
               />
               <p className="text-xs font-semibold tracking-[0.3em] text-oliva uppercase">
                 Pérola do dia
