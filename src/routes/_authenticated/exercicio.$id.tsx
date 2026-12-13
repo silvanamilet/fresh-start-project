@@ -564,17 +564,17 @@ function ExercicioPage() {
             <br />o exercício!
           </h1>
           {ex.perola && (
-            <div className="relative mt-20 rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-[92px] pb-6">
+            <div className="relative mt-[92px] rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-[98px] pb-6">
               {/* Recorte redondo no quadro: o friso dourado acompanha o recorte e a concha fica solta no campo bege (Silvana, 13/12) */}
               <span
                 aria-hidden="true"
-                className="absolute -top-[77px] left-1/2 h-[152px] w-[152px] -translate-x-1/2 rounded-full border border-dourado bg-background"
+                className="absolute -top-[73px] left-1/2 h-[146px] w-[146px] -translate-x-1/2 rounded-full border border-dourado bg-background"
                 style={{ clipPath: "inset(calc(50% - 2px) -2px -2px -2px)" }}
               />
               <img
                 src="/icones/app/perola-concha.png"
                 alt=""
-                className="absolute -top-[72px] left-1/2 h-36 w-36 -translate-x-1/2 rounded-full"
+                className="absolute -top-[66px] left-1/2 h-[131px] w-[131px] -translate-x-1/2 rounded-full"
               />
               <p className="text-xs font-semibold tracking-[0.3em] text-oliva uppercase">
                 Pérola do dia
