@@ -994,7 +994,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           id: "pessoas",
           tipo: "pessoas",
           icone: "/icones/app/tarefa-s2q-4.png",
-          texto: "Das 10 pessoas, quais são as 3 de quem você sente que mais recebeu?",
+          texto: "Das 10 pessoas que você lembrou,\nescolha as 3 que mais\nacrescentaram à sua vida.",
           ajuda: "Escreva só o nome e marque o que o corpo sentiu. Pode marcar mais de uma opção.",
           quantidade: 3,
           opcoes: [
