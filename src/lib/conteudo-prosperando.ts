@@ -144,6 +144,8 @@ export type TarefaProsperando = {
   frase_final?: string;
   /** Ícone que aparece no quadro da frase final. */
   icone_final?: string;
+  /** Ícone à esquerda e o primeiro parágrafo da frase final à direita (o resto embaixo). */
+  icone_ao_lado?: boolean;
   /** Linha pequena abaixo de "Meu registro" */
   aviso_registro?: string;
   /** Frase de acolhimento, para tarefas que podem mexer com as emoções */
@@ -994,7 +996,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           id: "pessoas",
           tipo: "pessoas",
           icone: "/icones/app/tarefa-s2q-4.png",
-          texto: "Das 10 pessoas que você lembrou,\nescolha as 3 que mais\nacrescentaram à sua vida.",
+          texto:
+            "Das 10 pessoas que você lembrou,\nescolha as 3 que mais\nacrescentaram à sua vida.",
           ajuda: "Escreva só o nome e marque o que o corpo sentiu. Pode marcar mais de uma opção.",
           quantidade: 3,
           opcoes: [
@@ -1013,9 +1016,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         {
           id: "emocoes",
           tipo: "texto",
-          texto: "Chegaram algumas emoções durante o exercício?",
-          ajuda:
-            "Se durante este exercício chegarem algumas emoções, tudo bem, é natural. Anote aqui abaixo.",
+          texto: "Chegou alguma emoção\ndurante o exercício?",
+          ajuda: "Tudo bem, é natural. Escreva aqui:",
         },
       ],
       frase_final:

@@ -620,20 +620,41 @@ function TarefaPage() {
             )}
             {t.frase_final && (
               <div className="rounded-2xl border-2 border-dourado bg-[#FBF1DC] px-5 py-5 text-center shadow-suave">
-                {t.icone_final && (
-                  <img
-                    src={t.icone_final}
-                    alt=""
-                    className={
-                      t.icone_final.endsWith(".jpg")
-                        ? "mb-4 w-full rounded-xl object-cover"
-                        : "mx-auto mb-3 h-28 w-28 rounded-full object-cover"
-                    }
-                  />
+                {t.icone_final && t.icone_ao_lado ? (
+                  // Ícone à esquerda e a primeira frase ao lado (Silvana, 13/12: o presente)
+                  <>
+                    <div className="flex items-center gap-4 text-left">
+                      <img
+                        src={t.icone_final}
+                        alt=""
+                        className="h-24 w-24 shrink-0 rounded-full object-cover"
+                      />
+                      <p className="whitespace-pre-line text-lg leading-snug text-vinho">
+                        <TextoNegrito texto={t.frase_final.split("\n\n")[0] ?? ""} />
+                      </p>
+                    </div>
+                    <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-vinho">
+                      <TextoNegrito texto={t.frase_final.split("\n\n").slice(1).join("\n\n")} />
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    {t.icone_final && (
+                      <img
+                        src={t.icone_final}
+                        alt=""
+                        className={
+                          t.icone_final.endsWith(".jpg")
+                            ? "mb-4 w-full rounded-xl object-cover"
+                            : "mx-auto mb-3 h-28 w-28 rounded-full object-cover"
+                        }
+                      />
+                    )}
+                    <p className="whitespace-pre-line text-lg leading-relaxed text-vinho">
+                      <TextoNegrito texto={t.frase_final} />
+                    </p>
+                  </>
                 )}
-                <p className="whitespace-pre-line text-lg leading-relaxed text-vinho">
-                  <TextoNegrito texto={t.frase_final} />
-                </p>
               </div>
             )}
             <AvaliacaoPiloto
