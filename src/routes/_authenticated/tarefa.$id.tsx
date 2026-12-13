@@ -129,7 +129,7 @@ function Pergunta({
     const marcada = respostas[p.id] as string | undefined;
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Escolha uma opção</p>
         <CartoesIcones
           destaque
@@ -148,7 +148,7 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <CartoesIcones
           destaque
@@ -184,7 +184,7 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <Quadradinhos
           opcoes={p.opcoes}
