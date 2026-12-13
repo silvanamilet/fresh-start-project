@@ -564,11 +564,11 @@ function ExercicioPage() {
             <br />o exercício!
           </h1>
           {ex.perola && (
-            <div className="relative mt-20 rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-24 pb-6">
+            <div className="relative mt-20 rounded-3xl border border-dourado bg-[#FFFDF9] px-6 pt-20 pb-6">
               {/* Recorte redondo no quadro: o friso dourado acompanha o recorte e a concha fica solta no campo bege (Silvana, 13/12) */}
               <span
                 aria-hidden="true"
-                className="absolute -top-[77px] left-1/2 h-[154px] w-[154px] -translate-x-1/2 rounded-full border border-dourado bg-background"
+                className="absolute -top-[71px] left-1/2 h-[140px] w-[140px] -translate-x-1/2 rounded-full border border-dourado bg-background"
                 style={{ clipPath: "inset(calc(50% - 2px) -2px -2px -2px)" }}
               />
               <img
