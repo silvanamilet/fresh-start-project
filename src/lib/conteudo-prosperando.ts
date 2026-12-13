@@ -1215,7 +1215,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
           "Quando percebo e sinto o corpo, saio do piloto automático e volto a habitar a minha casa interior.",
-        perola: "O banho limpa o corpo. A presença acalma a mente.",
+        perola: "O banho limpa o corpo.\nA presença acalma a mente.",
         audio_url: null,
         video_url: null,
       },
