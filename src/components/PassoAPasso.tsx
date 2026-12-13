@@ -320,3 +320,80 @@ export function DesafioBolinha({
     </div>
   );
 }
+
+/** Quantas vezes a pessoa tocou no contador hoje (guardado só no celular). */
+export function vezesContador(id: string, i: number): number {
+  try {
+    return Number(localStorage.getItem(`contador:${id}:${i}:${hojeNoBrasil()}`) ?? "0") || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Contadores para tocar ao longo do dia (semana 4, terça):
+ * um quando percebe a queixa, outro quando consegue trocar pela pergunta.
+ */
+export function Contadores({
+  id,
+  titulo,
+  texto,
+  rodape,
+  itens,
+}: {
+  id: string;
+  titulo: string;
+  texto: string;
+  rodape?: string | undefined;
+  itens: { rotulo: string; icone: string; cor: string }[];
+}) {
+  const [vezes, setVezes] = useState<number[]>(() => itens.map((_, i) => vezesContador(id, i)));
+  const [pulsou, setPulsou] = useState<number | null>(null);
+
+  function tocar(i: number) {
+    const nova = vezes.map((v, j) => (j === i ? v + 1 : v));
+    setVezes(nova);
+    try {
+      localStorage.setItem(`contador:${id}:${i}:${hojeNoBrasil()}`, String(nova[i]));
+    } catch {
+      /* sem armazenamento: só não guarda */
+    }
+    setPulsou(i);
+    setTimeout(() => setPulsou(null), 300);
+  }
+
+  return (
+    <div className="mt-6 rounded-3xl border-2 border-dourado bg-[#FFFDF6] px-4 py-5 text-center shadow-suave">
+      <p className="text-xl leading-snug font-bold text-vinho">{titulo}</p>
+      <p className="mt-2 whitespace-pre-line text-base leading-snug">{texto}</p>
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        {itens.map((it, i) => (
+          <div
+            key={it.rotulo}
+            className="flex flex-col items-center rounded-2xl border border-[#E2D4C0] px-2 pt-3 pb-4"
+            style={{ backgroundColor: it.cor }}
+          >
+            <img src={it.icone} alt="" className="h-24 w-24 rounded-full" />
+            <p className="mt-2 whitespace-pre-line text-base leading-tight font-bold text-vinho">
+              {it.rotulo}
+            </p>
+            <button
+              type="button"
+              onClick={() => tocar(i)}
+              className={`mt-3 rounded-full border-2 border-dourado bg-white px-5 py-2 text-lg font-bold text-verde transition ${
+                pulsou === i ? "scale-95" : "scale-100"
+              }`}
+            >
+              Tocar · {vezes[i]}
+            </button>
+          </div>
+        ))}
+      </div>
+      {rodape && (
+        <p className="mt-4 whitespace-pre-line rounded-2xl bg-[#F3EBDD] px-3 py-3 text-base leading-snug">
+          {rodape.split("**").map((p, k) => (k % 2 ? <strong key={k}>{p}</strong> : p))}
+        </p>
+      )}
+    </div>
+  );
+}

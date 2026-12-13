@@ -131,15 +131,32 @@ function Pergunta({
       <div className={cartao}>
         <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
         <p className="mb-4 text-base text-muted-foreground">Escolha uma opção</p>
-        <CartoesIcones
-          destaque
-          opcoes={p.opcoes}
-          marcadas={marcada ? [marcada] : []}
-          icones={p.icones}
-          alternar={(op) =>
-            setRespostas((r) => ({ ...r, [p.id]: marcada === op ? undefined : op }))
-          }
-        />
+        {p.icones ? (
+          <CartoesIcones
+            destaque
+            opcoes={p.opcoes}
+            marcadas={marcada ? [marcada] : []}
+            icones={p.icones}
+            alternar={(op) =>
+              setRespostas((r) => ({ ...r, [p.id]: marcada === op ? undefined : op }))
+            }
+          />
+        ) : (
+          // Sem ícones: bolinhas simples, uma opção por linha (semana 4)
+          p.opcoes.map((op) => (
+            <label key={op} className="mb-3 flex items-center gap-3 text-lg">
+              <input
+                type="radio"
+                name={p.id}
+                value={op}
+                checked={marcada === op}
+                onChange={() => setRespostas((r) => ({ ...r, [p.id]: op }))}
+                className="h-5 w-5 shrink-0 accent-[var(--vinho)]"
+              />
+              {op}
+            </label>
+          ))
+        )}
       </div>
     );
   }

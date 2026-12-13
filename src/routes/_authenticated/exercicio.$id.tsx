@@ -9,7 +9,13 @@ import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
-import { DesafioBolinha, PassoAPasso, horariosPercebi } from "@/components/PassoAPasso";
+import {
+  Contadores,
+  DesafioBolinha,
+  PassoAPasso,
+  horariosPercebi,
+  vezesContador,
+} from "@/components/PassoAPasso";
 import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
 import {
   buscarPratica,
@@ -275,7 +281,29 @@ function ExercicioPage() {
               );
             })
           ) : (
-            <ListaPassos itens={ex.itens_tela2} icones={ex.icones_tela2} />
+            <>
+              <ListaPassos
+                itens={ex.itens_tela2.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
+                icones={ex.icones_tela2?.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
+              />
+              {ex.contadores && (
+                <>
+                  <Contadores
+                    id={ex.id}
+                    titulo={ex.contadores.titulo}
+                    texto={ex.contadores.texto}
+                    rodape={ex.contadores.rodape}
+                    itens={ex.contadores.itens}
+                  />
+                  {ex.contadores.depois_do_passo !== undefined && (
+                    <ListaPassos
+                      itens={ex.itens_tela2.slice(ex.contadores.depois_do_passo + 1)}
+                      icones={ex.icones_tela2?.slice(ex.contadores.depois_do_passo + 1)}
+                    />
+                  )}
+                </>
+              )}
+            </>
           )}
           {ex.itens_meditacao && ex.itens_meditacao.length > 0 && (
             <div className="mt-10">
@@ -332,10 +360,8 @@ function ExercicioPage() {
                 alt=""
                 className={`${ex.icone_mente_viajou ? "h-32 w-32" : "h-24 w-24"} shrink-0 rounded-full drop-shadow-sm`}
               />
-              <p className="shrink-0 text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
-                A mente
-                <br />
-                viajou?
+              <p className="shrink-0 whitespace-pre-line text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
+                {ex.titulo_mente_viajou ?? "A mente\nviajou?"}
               </p>
             </div>
             <p className="mt-4 whitespace-pre-line text-center text-lg leading-relaxed text-oliva">
@@ -385,6 +411,21 @@ function ExercicioPage() {
                     {horariosPercebi(ex.id).length === 1 ? "vez" : "vezes"}
                   </p>
                   <p className="text-sm text-oliva">Cada toque foi um momento de presença.</p>
+                </div>
+              </div>
+            )}
+            {ex.contadores && (
+              <div className="rounded-2xl border-2 border-dourado bg-[#FFFDF6] p-5 text-center shadow-suave">
+                <p className="text-lg font-semibold text-vinho">Os meus contadores de hoje</p>
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {ex.contadores.itens.map((it, i) => (
+                    <div key={it.rotulo}>
+                      <p className="whitespace-pre-line text-base leading-tight">{it.rotulo}</p>
+                      <p className={`mt-1 text-4xl font-bold ${i === 0 ? "text-vinho" : "text-verde"}`}>
+                        {vezesContador(ex.id, i)}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -600,6 +641,8 @@ function ExercicioPage() {
           <Enfeite />
           {/* Aparece sempre (Silvana, 12/12): convida quem fez pela primeira vez e registra quem repetiu */}
           <CartaoFizDeNovoFinal
+            titulo={ex.fiz_de_novo?.titulo}
+            texto={ex.fiz_de_novo?.texto}
             vezes={Math.max(vezes, 1)}
             registrado={registrouDeNovo}
             registrar={() => {

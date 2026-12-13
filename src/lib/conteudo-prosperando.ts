@@ -65,6 +65,19 @@ export type PraticaProsperando = Exercicio & {
   etapas_tela2?: { inicio: number; titulo: string; sub: string; cor: "verde" | "ocre" | "vinho" }[];
   /** Desafio com a bolinha na própria tela da prática (toque na bolinha) */
   desafio_bolinha?: { titulo: string; texto: string };
+  /** Contadores para tocar ao longo do dia (semana 4, terça: percebi a queixa / troquei pela pergunta) */
+  contadores?: {
+    titulo: string;
+    texto: string;
+    rodape?: string;
+    itens: { rotulo: string; icone: string; cor: string }[];
+    /** Os contadores aparecem depois deste passo (índice em itens_tela2) */
+    depois_do_passo?: number;
+  };
+  /** Título próprio do quadro "A mente viajou?" (ex.: "Esqueceu de perceber?") */
+  titulo_mente_viajou?: string;
+  /** Texto próprio do cartão "Quer fazer mais uma vez?" da página final */
+  fiz_de_novo?: { titulo: string; texto: string };
 };
 
 /** Ícones aprovados pela Silvana, recortados dos arquivos finais (public/icones/app) */
@@ -430,6 +443,206 @@ function tarefaAlimentos(): TarefaProsperando {
     frase_final:
       "Quando cuido daquilo que\nocupa minha atenção, amplio\nminhas possibilidades\nde escolha.",
     icone_final: ic("rf"),
+    ate: "domingo",
+  };
+}
+
+/** Semana 4 · Tarefa de Prosperidade "Pessoas prósperas que me inspiram". */
+function tarefaPessoasProsperas(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem4-p-${c}.png`;
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000490",
+    semana: 4,
+    dia: 1,
+    dia_semana: "Quinta",
+    rotulo: "TAREFA DE PROSPERIDADE",
+    titulo: "Pessoas prósperas\nque me inspiram",
+    imagem: "/imagens/sem4-tarefa-prosp.jpg",
+    quando: "De quinta a quarta · uma vez",
+    intro:
+      "Quando admiramos uma qualidade em alguém, é sinal de que ela também vive em nós, como uma semente esperando para crescer.",
+    convite:
+      "reconhecer pessoas prósperas que me inspiram e descobrir qual qualidade delas quero cultivar em mim.",
+    passos: [
+      {
+        icone: ic("lembrar"),
+        texto:
+          "**Lembrar**\n• Pense em **3 pessoas prósperas** que você admira: da família, da comunidade, do trabalho ou da vida. Pessoas que prosperam de forma honesta e fazem bem aos outros.\n• Você vai escrever o nome de cada uma, ou só a inicial, no seu registro.",
+      },
+      {
+        icone: ic("escolher"),
+        texto:
+          "**Escolher**\nDas 3, **escolha uma** para olhar com mais atenção: a que mais toca o seu coração agora.",
+      },
+      {
+        icone: ic("qualidades"),
+        texto:
+          "**Aprofundar**\n**O que eu admiro nela?**\nCoragem, persistência, organização, alegria, generosidade, confiança, criatividade, honestidade, calma, fé, capacidade de recomeçar...\n• **Como essa qualidade aparece na vida dela?** Lembre uma situação.\n• **O que essa qualidade trouxe para ela?** Clientes, respeito, paz, crescimento...\n• Escolha **a qualidade que você mais quer cultivar**.",
+      },
+      {
+        icone: ic("semente"),
+        texto:
+          "**Reconhecer em mim**\nLembre **um momento em que você também teve essa qualidade**, mesmo que pequeno. A semente já existe.",
+      },
+      {
+        icone: ic("respirar"),
+        texto:
+          "**Respirar a qualidade**\n• Feche os olhos, mão no coração, e **respire essa qualidade** três vezes, imaginando que ela se espalha pelo seu corpo.\n• Diga em voz alta:",
+        destaque: "Eu reconheço em mim a semente da ............. e escolho cultivá-la.",
+      },
+      {
+        icone: ic("atitude"),
+        texto:
+          "**Escolher uma atitude**\nPense em **uma atitude simples** para praticar essa qualidade no seu trabalho nesta semana.",
+      },
+    ],
+    registro: [
+      {
+        id: "pessoas",
+        tipo: "textos",
+        texto: "As 3 pessoas prósperas\nque você lembrou:",
+        campos: ["1", "2", "3"],
+      },
+      {
+        id: "escolhida",
+        tipo: "texto",
+        texto: "Qual pessoa você escolheu\nolhar com mais atenção?",
+      },
+      {
+        id: "qualidades",
+        tipo: "checkbox",
+        texto: "Quais qualidades você admira nela?",
+        opcoes: [
+          "Coragem",
+          "Persistência",
+          "Organização",
+          "Alegria",
+          "Generosidade",
+          "Confiança",
+          "Criatividade",
+          "Honestidade",
+          "Calma",
+          "Fé",
+          "Recomeçar",
+          "Outra",
+        ],
+      },
+      { id: "cultivar", tipo: "texto", texto: "Qual qualidade você quer\ncultivar em você?" },
+      {
+        id: "momento",
+        tipo: "texto",
+        texto: "Um momento em que você\ntambém teve essa qualidade:",
+        icone: ic("momento"),
+      },
+      {
+        id: "corpo",
+        tipo: "radio",
+        texto: "Ao respirar essa qualidade,\no seu corpo:",
+        opcoes: ["Expandiu", "Ficou igual", "Contraiu"],
+      },
+      { id: "atitude", tipo: "texto", texto: "Que atitude você vai praticar\nno seu trabalho?" },
+    ],
+    repito: "Eu reconheço em mim\na semente da ...............\ne escolho cultivá-la.",
+    aviso_registro: "Pode registrar de quinta até quarta",
+    frase_final: "Cada vez que reconhece em você\na qualidade que admira,\na semente fica mais forte.",
+    icone_final: ic("final"),
+    ate: "quarta",
+  };
+}
+
+/** Semana 4 · Tarefa de Reforço "Aceitação passiva ou aceitação ativa?" (a mulher de blusa vinho). */
+function tarefaAceitacao(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem4-r-${c}.png`;
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000491",
+    semana: 4,
+    dia: 4,
+    dia_semana: "Terça",
+    rotulo: "TAREFA DE REFORÇO",
+    titulo: "Aceitação passiva ou\naceitação ativa?",
+    imagem: "/imagens/sem4-reforco.jpg",
+    quando: "De terça a domingo · uma vez",
+    intro:
+      "Na aula, você viu que existem duas formas de aceitar o que acontece.\nNa **aceitação passiva**, a pessoa se coloca como vítima: é assim mesmo, não há nada que eu possa fazer.\nNa **aceitação ativa**, a pessoa acolhe: reconhece o que aconteceu e **escolhe fazer diferente**.",
+    convite:
+      "olhar para uma situação da semana e perceber se você aceitou a situação de forma passiva ou ativa.",
+    passos: [
+      {
+        icone: ic("presenca"),
+        texto: "**1. Presença**\nSente-se com os **pés no chão** e respire devagar três vezes.",
+      },
+      {
+        icone: ic("aconteceu"),
+        texto:
+          "**2. Aconteceu**\nLembre uma situação desta semana que **não foi boa para você**.\nConte para você só o fato, sem julgar: **o que aconteceu?**",
+      },
+      {
+        icone: ic("sinto"),
+        texto:
+          "**3. Sinto**\nPerceba **o que você sente** ao lembrar e **onde sente no corpo**.\nDê nome ao que sente, sem se julgar.",
+      },
+      {
+        icone: ic("como"),
+        texto:
+          "**4. Como eu aceitei?**\nObserve as frases que vieram na sua cabeça:\n**Aceitação passiva:** É assim mesmo. Não tem jeito. Sempre acontece comigo.\n**Aceitação ativa:** Isso aconteceu. Não foi bom para mim. O que posso fazer diferente?",
+      },
+      {
+        icone: ic("escolho"),
+        texto:
+          "**5. Escolho**\nEscolha **uma atitude**, mesmo pequena, para fazer diferente.\nDigo para mim:",
+        destaque: "Eu reconheço o que aconteceu e escolho fazer diferente.",
+      },
+    ],
+    registro: [
+      { id: "situacao", tipo: "texto", texto: "Qual situação\nvocê lembrou?", icone: ic("r1") },
+      {
+        id: "sentiu",
+        tipo: "checkbox",
+        texto: "O que você sentiu ao lembrar?",
+        opcoes: [
+          "Tristeza",
+          "Raiva",
+          "Medo",
+          "Frustração",
+          "Cansaço",
+          "Vergonha",
+          "Não percebi",
+          "Outra",
+        ],
+      },
+      {
+        id: "corpo",
+        tipo: "checkbox",
+        texto: "Onde você sentiu no corpo?",
+        opcoes: [
+          "Peito",
+          "Garganta",
+          "Barriga",
+          "Ombros",
+          "Cabeça",
+          "Costas",
+          "Não percebi",
+          "Em outro local",
+        ],
+      },
+      {
+        id: "aceitou",
+        tipo: "radio",
+        texto: "Como você aceitou\nessa situação?",
+        opcoes: ["Aceitação passiva", "Aceitação ativa", "Comecei passiva e mudei para ativa"],
+      },
+      {
+        id: "atitude",
+        tipo: "texto",
+        texto: "Que atitude você escolheu\npara fazer diferente?",
+        icone: ic("escolho"),
+      },
+    ],
+    repito: "Eu reconheço o que aconteceu\ne escolho fazer diferente.",
+    aviso_registro: "Pode registrar de terça até domingo",
+    frase_final:
+      "Cada vez que sai da aceitação\npassiva para a ativa, você\nassume o lugar de piloto\nda sua vida.",
+    icone_final: ic("escolho"),
     ate: "domingo",
   };
 }
@@ -1996,6 +2209,426 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Quando cuido do lugar\nonde estou, também\ncuido do que alimenta\nminha mente, meu corpo\ne minha vida.",
         perola:
           "Quando mudamos a forma de olhar, encontramos caminhos que antes pareciam invisíveis.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
+  },
+  {
+    numero: 4,
+    titulo: "Como eu me trato?",
+    abertura:
+      "Na semana passada, percebemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato. Acolher a minha criança interior e os meus erros, criando espaço para reconhecer o meu valor e cultivar a alegria.",
+    cartao_texto:
+      "Na semana passada, percebemos **o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**.\nAcolher a minha **criança interior** e\nos meus erros, criando espaço para reconhecer o meu valor\ne cultivar a alegria.\n\nExiste uma **aceitação passiva**, em que me coloco como vítima da situação: aconteceu comigo, é assim mesmo, não há nada que eu possa fazer.\n\nExiste uma **aceitação ativa**, que acolhe: reconheço o que aconteceu, que não foi bom para mim nem para o outro, e escolho fazer diferente. É a aceitação ativa que favorece a possibilidade da pessoa florescer e prosperar. Acolher é aceitação ativa.",
+    cartao_fechamento:
+      "**Quando acolho minha história,\nreconheço meu valor e cultivo\na alegria, abro espaço\npara novas escolhas.**",
+    imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
+    legendas_cartao: [
+      {
+        titulo: "Autocrítica\nque limita",
+        legenda: "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço.",
+      },
+      {
+        titulo: "Respeito\nque fortalece",
+        legenda:
+          "Posso aprender\ncom meus erros.\n\nEu mereço\ne me valorizo.\n\nEu mereço e ocupo\no meu lugar.",
+      },
+    ],
+    convite: "Na Semana 4, o convite é\nAcolher.\nCada vez que me acolho,\njá estou presente.",
+    frase_semana:
+      "Quando aceito os meus erros,\neles deixam de me perseguir\ne passam a me ensinar.",
+    autor_frase: "Silvana Milet",
+    tarefa: tarefaPessoasProsperas(),
+    tarefa_maestria: tarefaAceitacao(),
+    caderno: "",
+    praticas: [
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000401",
+        semana: 4,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/sem4-quinta.jpg",
+        icones_tela2: [
+          "/icones/app/sem4-q-presenca.png",
+          "/icones/app/sem4-q-percepcao.png",
+          "/icones/app/sem4-q-escolha.png",
+          "/icones/app/sem4-q-c-carinho.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem4-q-mente.png",
+        icones_perguntas: {
+          corpo: "/icones/app/sem4-q-corpo.png",
+          acolher: "/icones/app/sem4-q-percepcao.png",
+          cuidado: "/icones/app/sem4-q-cuidado.png",
+        },
+        titulo: "Acolher o que sinto",
+        subtitulo:
+          "Na aula, você aprendeu que acolher é **aceitação ativa**: reconhecer o que acontece e **escolher fazer diferente**, sem se colocar como vítima.",
+        descricao_tela1:
+          "Hoje, o convite é: estar **presente**, **perceber** como estou e **escolher** cuidar de mim.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Acolher o que sinto",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        itens_tela2: [
+          "**Presença**\n• Sente-se com os **pés no chão** e a **mão no coração**.\n• **Respire devagar**, três vezes.",
+          "**Percepção**\n• Pergunte a si: **Como estou agora?**\n• **Dê um nome ao que sente**, sem julgar: cansaço, preocupação, tristeza, calma, alegria...\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
+          "**Escolha**\nDiga em silêncio:\n**Eu vejo o que sinto e me acolho.**",
+          "**Escolha um pequeno cuidado** para hoje:\n• Beber água com calma\n• Fazer uma pausa\n• Falar com carinho comigo\n• Pedir ajuda",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para onde parou.",
+        perguntas: [
+          {
+            id: "percebeu",
+            tipo: "checkbox",
+            texto: "O que você percebeu?\n(pode marcar várias)",
+            opcoes: [
+              "Cansaço",
+              "Preocupação",
+              "Tristeza",
+              "Irritação",
+              "Calma",
+              "Alegria",
+              "Não percebi",
+              "Outra",
+            ],
+          },
+          {
+            id: "corpo",
+            tipo: "checkbox",
+            texto: "Onde você sentiu no corpo?\n(pode marcar várias)",
+            opcoes: ["Peito", "Barriga", "Ombros", "Garganta", "Cabeça", "Não percebi", "Em outro local"],
+          },
+          {
+            id: "acolher",
+            tipo: "radio",
+            texto: "Ao se acolher, o seu corpo:\n(escolha uma)",
+            opcoes: ["Expandiu", "Ficou igual", "Contraiu"],
+          },
+          { id: "cuidado", tipo: "texto", texto: "Que cuidado você\nescolheu fazer hoje?" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "Quando percebo o que sinto e me acolho, posso escolher cuidar de mim.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000405",
+        semana: 4,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "5 minutos",
+        tipo: "ludica",
+        imagem: "/imagens/sem4-sexta.jpg",
+        icones_tela2: [
+          "/icones/app/sem4-x-presenca.png",
+          "/icones/app/sem4-x-acompanhar.png",
+          "/icones/app/sem4-x-percepcao.png",
+          "/icones/app/sem4-x-escolha.png",
+          "/icones/app/sem4-x-ultima.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem4-x-mente.png",
+        icones_perguntas: {
+          sentiu: "/icones/app/sem4-x-comosenti.png",
+          estourou: "/icones/app/sem4-x-estourou.png",
+          lembranca: "/icones/app/sem4-x-lembranca.png",
+        },
+        titulo: "Brincadeira: Bolhas de sabão",
+        subtitulo:
+          "Dentro de cada pessoa vive a **criança interior**, que sabe brincar, se encantar e recomeçar.",
+        descricao_tela1:
+          "Hoje, o convite é: brincar com bolhas de sabão e **acolher a alegria** da minha criança interior.",
+        nota_tela1: "Você vai precisar de:\num copo com água e um pouco\nde detergente, e um canudo",
+        titulo_tela2: "A brincadeira de hoje",
+        subtitulo_tela2: "Bolhas de sabão",
+        aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
+        itens_tela2: [
+          "**Presença**\nPrepare a mistura e **respire fundo** antes de soprar.",
+          "**Sopre devagar** e acompanhe a bolha com os olhos até ela estourar.",
+          "**Percepção**\n**Perceba o corpo:**\n• Veio vontade de rir?\n• Vergonha?\n• Alguma lembrança de criança?",
+          "**Escolha**\nQuando uma bolha estourar antes da hora, diga:\n**Tudo bem.**\n**Eu sopro outra.**",
+          "Na última bolha, diga em silêncio:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para as bolhas.",
+        perguntas: [
+          {
+            id: "sentiu",
+            tipo: "checkbox",
+            texto: "Como você se sentiu brincando?\n(pode marcar várias)",
+            opcoes: [
+              "Alegria",
+              "Leveza",
+              "Vontade de rir",
+              "Vergonha",
+              "Saudade",
+              "Paz",
+              "Não percebi",
+              "Outra",
+            ],
+          },
+          {
+            id: "estourou",
+            tipo: "radio",
+            texto: "Quando a bolha estourou, você...\n(escolha uma)",
+            opcoes: ["Ri e soprei outra", "Tive vontade de parar", "Nem percebi"],
+          },
+          {
+            id: "lembranca",
+            tipo: "texto",
+            texto: "Que lembrança de criança\nvoltou para você?",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "Quando a bolha estoura, eu sopro outra. Assim também acolho os meus erros e recomeço.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000404",
+        semana: 4,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/sem4-segunda.jpg",
+        icones_tela2: [
+          "/icones/app/sem4-s-presenca.png",
+          "/icones/app/sem4-s-ver.png",
+          "/icones/app/sem4-s-saborear.png",
+          "/icones/app/sem4-s-cheirar.png",
+          "/icones/app/sem4-s-ouvir.png",
+          "/icones/app/sem4-s-abraco.png",
+          "/icones/app/sem4-s-gratidao.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem4-s-mente.png",
+        icones_perguntas: {
+          sentido: "/icones/app/sem4-s-qual.png",
+          agradecer: "/icones/app/sem4-s-agradecer.png",
+        },
+        titulo: "Meditação: Gratidão pelos meus cinco sentidos",
+        subtitulo:
+          "Na aula, você fez a **meditação dos cinco sentidos**, de autoria de Silvana Milet. O corpo é a porta por onde a vida chega até nós: pelo que vemos, saboreamos, cheiramos, ouvimos e tocamos.",
+        descricao_tela1:
+          "Hoje, o convite é: estar **presente** no corpo, **perceber** o que os sentidos me trazem e **escolher agradecer**, terminando com **o meu próprio abraço**.",
+        titulo_tela2: "A meditação de hoje",
+        subtitulo_tela2: "Os meus cinco sentidos",
+        aviso_pratica: "Leia, faça a meditação e\nvolte para registrar.",
+        itens_tela2: [
+          "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris. Feche os olhos e **respire devagar**, três vezes.",
+          "**Percepção**\nLembre **5 coisas que gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
+          "Lembre **4 coisas que gosta de SABOREAR**.",
+          "Lembre **3 coisas que gosta de CHEIRAR**.",
+          "Lembre **2 coisas que gosta de OUVIR**.",
+          "E **1 TOQUE: o seu próprio abraço**. Abrace-se com carinho.",
+          "**Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão, meu corpo, por tudo o que você me permite sentir.**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o sentido em que parou.",
+        perguntas: [
+          {
+            id: "sentido",
+            tipo: "radio",
+            texto: "Qual sentido trouxe mais lembranças boas para você?\n(escolha uma)",
+            opcoes: ["Ver", "Saborear", "Cheirar", "Ouvir", "Tocar"],
+          },
+          {
+            id: "abraco",
+            tipo: "checkbox",
+            texto: "Como você se sentiu ao se abraçar?\n(pode marcar várias)",
+            opcoes: [
+              "Acolhimento",
+              "Paz",
+              "Vontade de sorrir",
+              "Emoção",
+              "Estranheza",
+              "Vergonha",
+              "Não percebi",
+              "Outra",
+            ],
+          },
+          {
+            id: "agradecer",
+            tipo: "texto",
+            texto: "Algo que lembrei e quero\nagradecer hoje:",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "Quando agradeço ao meu corpo, eu me acolho por inteiro.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000402",
+        semana: 4,
+        dia: 4,
+        ordem: 1,
+        dia_semana: "Terça",
+        duracao: "ao longo do dia",
+        tipo: "exercicio",
+        imagem: "/imagens/sem4-terca.jpg",
+        icones_tela2: [
+          "/icones/app/sem4-t-presenca.png",
+          "/icones/app/sem4-t-queixa.png",
+          "/icones/app/sem4-t-pergunta.png",
+          "/icones/app/sem4-t-aceitacao.png",
+          "/icones/app/sem4-t-exemplos.png",
+        ],
+        contadores: {
+          titulo: "Os dois contadores do dia",
+          texto:
+            "Toque no primeiro quando perceber uma queixa.\nToque no segundo quando conseguir trocar a queixa pela pergunta.",
+          rodape:
+            "**Perceber a queixa já é um passo.**\nTrocar pela pergunta é a escolha\nque faz a mudança acontecer.",
+          itens: [
+            { rotulo: "Percebi\na queixa", icone: "/icones/app/sem4-t-c-queixa.png", cor: "#EDE5D8" },
+            { rotulo: "Troquei pela\npergunta", icone: "/icones/app/sem4-t-c-troquei.png", cor: "#E3EFE6" },
+          ],
+          depois_do_passo: 1,
+        },
+        icone_mente_viajou: "/icones/app/sem4-t-esqueceu.png",
+        titulo_mente_viajou: "Esqueceu\nde perceber?",
+        icones_perguntas: {
+          reclamou: "/icones/app/sem4-t-reclamei.png",
+          trocar: "/icones/app/sem4-t-acao.png",
+          pergunta: "/icones/app/sem4-t-caderno.png",
+        },
+        titulo: "Da queixa à pergunta",
+        subtitulo:
+          "Na aula, você viu que o **hábito de reclamar** prejudica a cocriação da prosperidade. Reclamar parece dar razão, mas deixa a gente parada no problema.",
+        descricao_tela1:
+          "Hoje, o convite é: **perceber** cada queixa no momento em que surge e **escolher** trocar por uma pergunta: **O que posso fazer?**",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Da queixa à pergunta",
+        aviso_pratica: "Leia, faça a prática ao longo\ndo dia e volte para registrar.",
+        itens_tela2: [
+          "**Presença**\nPela manhã, respire fundo e combine consigo: **hoje vou perceber as minhas queixas.**",
+          "**Percepção**\nAo longo do dia, perceba quando uma reclamação aparecer, em voz alta ou só no pensamento.",
+          "**Escolha**\nRespire e troque a queixa pela pergunta: **O que posso fazer?**",
+          "Se der, faça uma pequena ação. Se não depender de você, diga: **Isso eu aceito. Escolho cuidar do que está ao meu alcance.**",
+          "**Exemplos**\n• O ônibus atrasou de novo. → **O que posso fazer?** Sair mais cedo amanhã.\n• Ninguém me ajuda em casa. → **O que posso fazer?** Pedir ajuda com carinho.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Tudo bem.\n**No momento em que lembra,**\n**você já está presente.**",
+        perguntas: [
+          {
+            id: "reclamou",
+            tipo: "checkbox",
+            texto: "Sobre o que você mais reclamou?\n(pode marcar várias)",
+            opcoes: ["Trabalho", "Dinheiro", "Família", "Transporte", "Saúde", "De mim", "Outra"],
+          },
+          {
+            id: "trocar",
+            tipo: "radio",
+            texto: "Ao trocar pela pergunta, você...\n(escolha uma)",
+            opcoes: ["Encontrei uma ação", "Aceitei o que não depende de mim", "Ainda não consegui"],
+          },
+          { id: "pergunta", tipo: "texto", texto: "Uma pergunta que fez\ndiferença hoje:" },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "A queixa me prende ao problema. A pergunta abre possibilidade para novos caminhos.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000403",
+        semana: 4,
+        dia: 5,
+        ordem: 1,
+        dia_semana: "Quarta",
+        duracao: "reforço da aula",
+        tipo: "exercicio",
+        imagem: "/imagens/sem4-quarta.jpg",
+        icones_tela2: [
+          "/icones/app/sem4-w-presenca.png",
+          "/icones/app/sem4-w-lembrar.png",
+          "/icones/app/sem4-w-acolher.png",
+          "/icones/app/sem4-w-atitude.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem4-w-viajou.png",
+        icones_perguntas: {
+          erro: "/icones/app/sem4-w-erro.png",
+          sentiu: "/icones/app/sem4-w-senti.png",
+          voz: "/icones/app/sem4-w-autocritica.png",
+          sem_julgar: "/icones/app/digo-bolinha.png",
+          ensina: "/icones/app/sem4-w-aprender.png",
+          atitude: "/icones/app/sem4-w-escolho.png",
+        },
+        fiz_de_novo: {
+          titulo: "Quer olhar\npara outro\nerro?",
+          texto: "Você pode fazer o exercício\nde novo com outro erro\nou equívoco.",
+        },
+        titulo: "Acolher e transformar",
+        subtitulo: "Na aula, você vivenciou o **Acolher e transformar**.",
+        descricao_tela1:
+          "Hoje, o convite é: lembrar de **um erro que você cometeu nesta semana** e, em vez de se cobrar com dureza, **acolher e escolher o que pode fazer diferente.**",
+        nota_tela1:
+          "Escolha um erro simples,\nou algum que você gostaria\nde olhar e ressignificar,\nque aconteceu desde a última aula.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Acolher e transformar",
+        aviso_pratica: "Leia cada passo, faça com calma\ne depois registre.",
+        itens_tela2: [
+          "**Presença**\n• Sente com os pés apoiados no chão, na largura dos quadris, e a mão no coração.\n• Respire três vezes, sem pressa.\n• Imagine a sua **bolinha observadora** ao seu lado, olhando para você com calma e carinho.",
+          "**Reconhecer · O que aconteceu?**\nA bolinha pergunta: **O que aconteceu, só o fato?**\n• Lembre o erro que você escolheu.\n• Conte o que aconteceu **como a bolinha veria: só o fato, sem julgar.**\n• Perceba o que sente ao lembrar e **onde sente no corpo.**",
+          "**Acolher · Como me trato agora?**\nA bolinha pergunta: **Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: \"Eu estrago tudo.\" \"Eu não tenho capacidade.\" \"Eu sempre erro.\"\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que errei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.",
+          "**Transformar · O que escolho fazer?**\nA bolinha pergunta: **E agora, o que você escolhe fazer diferente?**\n• **O que esse erro me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
+        ],
+        destaque_tela2: null,
+        mente_viajou: "Tudo bem.\n**No momento em que percebe,**\n**você já está presente.**",
+        perguntas: [
+          { id: "erro", tipo: "texto", texto: "Qual erro você lembrou?" },
+          {
+            id: "sentiu",
+            tipo: "checkbox",
+            texto: "O que você sentiu ao lembrar?\n(pode marcar várias)",
+            opcoes: ["Vergonha", "Irritação", "Tristeza", "Medo", "Culpa", "Não percebi", "Outra"],
+          },
+          {
+            id: "voz",
+            tipo: "checkbox",
+            texto: "O que a voz da autocrítica disse?\n(pode marcar várias)",
+            opcoes: [
+              "\"Eu estrago tudo\"",
+              "\"Eu não tenho capacidade\"",
+              "\"Eu sempre erro\"",
+              "Outra frase",
+              "Não apareceu",
+            ],
+          },
+          {
+            id: "sem_julgar",
+            tipo: "radio",
+            texto: "Quando olhou o erro sem julgar, como a bolinha, você sentiu:",
+            opcoes: ["Mais leveza", "Nada mudou", "Ainda pesa"],
+          },
+          {
+            id: "acolher",
+            tipo: "radio",
+            texto: "Ao se acolher, o seu corpo:\n(escolha uma)",
+            opcoes: ["Expandiu", "Ficou igual", "Contraiu"],
+          },
+          { id: "ensina", tipo: "texto", texto: "O que esse erro\nensina a você?" },
+          {
+            id: "atitude",
+            tipo: "texto",
+            texto: "Que atitude você escolhe para\nfazer diferente da próxima vez?",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "Quando observo o meu erro sem me julgar, ele deixa de me definir e passa a me ensinar.",
         audio_url: null,
         video_url: null,
       },

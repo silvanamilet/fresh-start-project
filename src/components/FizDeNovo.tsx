@@ -25,26 +25,42 @@ export function CartaoFizDeNovoFinal({
   vezes,
   registrado,
   registrar,
+  titulo,
+  texto,
 }: {
   vezes: number;
   registrado: boolean;
   registrar: () => void;
+  /** Título próprio (ex.: "Quer olhar para outro erro?"); \n quebra a linha */
+  titulo?: string | undefined;
+  /** Texto próprio no lugar de "Cada vez que repete..." */
+  texto?: string | undefined;
 }) {
   return (
     <div>
       <div className="rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
         <CabecalhoPlantinha>
-          Quer fazer
-          <br />
-          mais uma vez?
+          {titulo ? (
+            <span className="whitespace-pre-line">{titulo}</span>
+          ) : (
+            <>
+              Quer fazer
+              <br />
+              mais uma vez?
+            </>
+          )}
         </CabecalhoPlantinha>
-        <p className="mt-4 text-lg leading-relaxed">
-          Cada vez que repete,
-          <br />
-          com presença, você fortalece
-          <br />
-          os novos caminhos neurais.
-        </p>
+        {texto ? (
+          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed">{texto}</p>
+        ) : (
+          <p className="mt-4 text-lg leading-relaxed">
+            Cada vez que repete,
+            <br />
+            com presença, você fortalece
+            <br />
+            os novos caminhos neurais.
+          </p>
+        )}
         <p className="mt-3 text-lg leading-relaxed">
           Quando fizer de novo,
           <br />
