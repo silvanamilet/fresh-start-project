@@ -1021,7 +1021,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
       ],
       frase_final:
-        "Cada pessoa que\nlembrei é um\npresente na\nminha vida.\n\n**Reconhecer o que já recebi é perceber a abundância que já existe em mim e ao meu redor.**",
+        "Cada pessoa que\nlembrei foi e é\num presente na\nminha vida.\n\n**Reconhecer o que já recebi é perceber a abundância que já existe em mim e ao meu redor.**",
       icone_final: "/icones/app/presente.png",
       icone_ao_lado: true,
       ate: "quarta",
