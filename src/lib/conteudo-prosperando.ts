@@ -76,6 +76,14 @@ export type PraticaProsperando = Exercicio & {
   };
   /** Título próprio do quadro "A mente viajou?" (ex.: "Esqueceu de perceber?") */
   titulo_mente_viajou?: string;
+  /** Quadro "Você vai precisar de:" com ícone, lista de materiais e modo de fazer (semana 4, sexta) */
+  materiais?: {
+    icone: string;
+    titulo: string;
+    itens: string[];
+    como_fazer?: string;
+    aviso?: string;
+  };
   /** Comparação temporária: repete a lista da prática com os destaques em semi-negrito */
   comparar_negrito?: boolean;
   /** Texto próprio do cartão "Quer fazer mais uma vez?" da página final */
@@ -2348,7 +2356,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Dentro de cada pessoa vive a **criança interior**, que sabe brincar, se encantar e recomeçar.",
         descricao_tela1:
           "Hoje, o convite é: brincar com bolhas de sabão e **acolher a alegria** da minha criança interior.",
-        nota_tela1: "Você vai precisar de:\num copo com água, um pouco\nde detergente e de açúcar,\ne um canudo",
+        materiais: {
+          icone: "/icones/app/sem4-x-material.png",
+          titulo: "Você vai\nprecisar de:",
+          itens: [
+            "1 copo de água (200 ml)",
+            "2 colheres de sopa de detergente",
+            "1 colher de chá de açúcar",
+            "1 canudo",
+          ],
+          como_fazer:
+            "Misture devagar, sem fazer espuma, e deixe descansar uns minutinhos antes de soprar.",
+          aviso: "Sopre pelo canudo,\nsem puxar o ar.",
+        },
         titulo_tela2: "A brincadeira de hoje",
         subtitulo_tela2: "Bolhas de sabão",
         comparar_negrito: true,

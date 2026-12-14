@@ -197,6 +197,32 @@ function ExercicioPage() {
               )}
             </>
           )}
+          {ex.materiais && (
+            // Quadro dos materiais com a receita (bolhas de sabão, 14/12)
+            <div className="mt-6 rounded-3xl border border-[#E2D4C0] bg-[#EDE5D8] px-5 pt-5 pb-6 shadow-suave">
+              <div className="flex items-center gap-4">
+                <img src={ex.materiais.icone} alt="" className="h-28 w-28 shrink-0 rounded-full" />
+                <p className="whitespace-pre-line text-xl leading-snug font-bold text-vinho">{ex.materiais.titulo}</p>
+              </div>
+              <ul className="mt-4 space-y-1.5 text-lg leading-snug">
+                {ex.materiais.itens.map((it) => (
+                  <li key={it} className="flex items-baseline gap-2">
+                    <span className="text-vinho">•</span>
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+              {ex.materiais.como_fazer && (
+                <>
+                  <p className="mt-4 text-lg font-bold text-vinho">Como fazer:</p>
+                  <p className="mt-1 text-lg leading-snug">{ex.materiais.como_fazer}</p>
+                </>
+              )}
+              {ex.materiais.aviso && (
+                <p className="mt-3 whitespace-pre-line text-lg leading-snug font-bold">{ex.materiais.aviso}</p>
+              )}
+            </div>
+          )}
           {ex.nota_tela1 && (
             <p className="mt-5 whitespace-pre-line rounded-2xl border border-vinho/40 bg-card px-4 py-3 text-center text-lg font-semibold leading-relaxed text-vinho shadow-suave">
               {ex.nota_tela1}
