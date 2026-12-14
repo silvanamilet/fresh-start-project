@@ -834,7 +834,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo_tela2: "Durante a prática, observe:",
         aviso_pratica: null,
         itens_tela2: [
-          "Antes de começar, respire devagar, de 2 a 3 vezes.",
+          "Antes de começar, respire devagar, 2 vezes.",
           "Como você pega a escova e coloca a pasta?",
           "Perceba o cheiro e o sabor da pasta.",
           "Perceba o contato da escova com os dentes e a gengiva.",
@@ -1632,7 +1632,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Olhe para a bolinha. Se ela não estiver por perto, lembre dela.",
           "Pergunte: onde está a minha atenção? Estou no piloto automático ou estou presente?",
           "Fale de si pelo nome. Por exemplo:\n• Maria está no celular sem perceber.\n• Maria está comendo com pressa.\n• Maria está preocupada com o trabalho.",
-          "Respire devagar, de 2 a 3 vezes, e volte para o que estava fazendo. Agora você está presente, percebendo e sentindo.",
+          "Respire devagar, 2 vezes, e volte para o que estava fazendo. Agora você está presente, percebendo e sentindo.",
         ],
         destaque_tela2: null,
         mente_viajou:
