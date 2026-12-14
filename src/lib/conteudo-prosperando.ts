@@ -2246,7 +2246,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "• Eu posso aprender com meus enganos.\n\n• Eu mereço\ne me valorizo.\n\n• Mereço e ocupo\no meu lugar.",
       },
     ],
-    convite: "Na Semana 4, o convite é\nAcolher.\nCada vez que me acolho,\njá estou presente.",
+    convite: "Nesta semana, o convite é acolher.\nCada vez que me acolho,\njá estou presente.",
     frase_semana:
       "Quando aceito os meus enganos,\neles deixam de me perseguir\ne passam a me ensinar.",
     autor_frase: "Silvana Milet",
