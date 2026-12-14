@@ -2261,6 +2261,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         icone_mente_viajou: "/icones/app/sem4-q-mente.png",
         icones_perguntas: {
+          percebeu: "/icones/app/sem4-q-escolha.png",
           corpo: "/icones/app/sem4-q-corpo.png",
           acolher: "/icones/app/sem4-q-percepcao.png",
           cuidado: "/icones/app/sem4-q-cuidado.png",
@@ -2277,7 +2278,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Presença**\n• Sente-se com os **pés no chão** e a **mão no coração**.\n• **Respire devagar**, três vezes.",
           "**Percepção**\n• Pergunte a si: **Como estou agora?**\n• **Dê um nome ao que sente**, sem julgar: cansaço, preocupação, tristeza, calma, alegria...\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
           "**Escolha**\nDiga em silêncio:\n**Eu vejo o que sinto e me acolho.**",
-          "**Escolha um pequeno cuidado** para hoje:\n• Beber água com calma\n• Fazer uma pausa\n• Falar com carinho comigo\n• Pedir ajuda",
+          "**Escolha um pequeno cuidado** para hoje:\n• Beber água com calma\n• Fazer uma pausa\n• Falar comigo com carinho\n• Pedir ajuda",
         ],
         destaque_tela2: null,
         mente_viajou:

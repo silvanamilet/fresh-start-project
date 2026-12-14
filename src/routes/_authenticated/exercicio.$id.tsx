@@ -615,7 +615,7 @@ function ExercicioPage() {
               <img
                 src="/icones/app/perola-concha.png"
                 alt=""
-                className="absolute -top-[66px] left-1/2 h-[131px] w-[131px] -translate-x-1/2 rounded-full"
+                className="absolute -top-[68px] left-1/2 h-[137px] w-[137px] -translate-x-1/2 rounded-full"
               />
               <p className="text-xs font-semibold tracking-[0.3em] text-oliva uppercase">
                 Pérola do dia
