@@ -148,9 +148,22 @@ export function TextoPasso({ texto }: { texto: string }) {
             </span>
           );
         }
-        const anteriorTitulo = i === 1 && /^\*\*[^*]+\*\*$/.test(linhas[0] ?? "");
+        const ehNegrito = (l: string | undefined) => /^\*\*[^*]+\*\*$/.test(l ?? "");
+        const temTitulo = linhas.length > 1 && ehNegrito(linhas[0]);
+        // subtítulo: segunda linha inteira em negrito logo depois da chamada (ex.: RECONHECER / O que aconteceu?)
+        if (temTitulo && i === 1 && ehNegrito(linha) && linhas.length > 2) {
+          return (
+            <span key={i} className="block font-bold text-vinho">
+              {linha.slice(2, -2)}
+            </span>
+          );
+        }
+        const temSubtitulo = temTitulo && linhas.length > 2 && ehNegrito(linhas[1]);
+        const depoisDoTitulo = temSubtitulo ? i === 2 : temTitulo && i === 1;
         const bolinha = linha.startsWith("• ");
-        const espaco = anteriorTitulo || (bolinha && i > 0) ? "mt-[7px]" : "";
+        // frase que continua uma bolinha (ex.: a fala depois de "diga:") fica alinhada ao texto da bolinha
+        const continuaBolinha = !bolinha && i > 0 && (linhas[i - 1] ?? "").startsWith("• ");
+        const espaco = depoisDoTitulo || (bolinha && i > 0) ? "mt-[7px]" : "";
         return bolinha ? (
           <span key={i} className={`flex gap-2 ${espaco}`}>
             <span aria-hidden="true">•</span>
@@ -159,7 +172,7 @@ export function TextoPasso({ texto }: { texto: string }) {
             </span>
           </span>
         ) : (
-          <span key={i} className={`block ${espaco}`}>
+          <span key={i} className={`block ${espaco} ${continuaBolinha ? "pl-[14px]" : ""}`}>
             <TextoNegrito texto={linha} />
           </span>
         );
