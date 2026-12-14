@@ -202,7 +202,9 @@ function ExercicioPage() {
             <div className="mt-6 rounded-3xl border border-[#E2D4C0] bg-[#EDE5D8] px-5 pt-5 pb-6 shadow-suave">
               <div className="flex items-center gap-4">
                 <img src={ex.materiais.icone} alt="" className="h-28 w-28 shrink-0 rounded-full" />
-                <p className="whitespace-pre-line text-xl leading-snug font-bold text-vinho">{ex.materiais.titulo}</p>
+                <p className="whitespace-pre-line text-xl leading-snug font-bold text-vinho">
+                  {ex.materiais.titulo}
+                </p>
               </div>
               <ul className="mt-4 space-y-1.5 text-lg leading-snug">
                 {ex.materiais.itens.map((it) => (
@@ -219,7 +221,9 @@ function ExercicioPage() {
                 </>
               )}
               {ex.materiais.aviso && (
-                <p className="mt-3 whitespace-pre-line text-lg leading-snug font-bold">{ex.materiais.aviso}</p>
+                <p className="mt-3 whitespace-pre-line text-lg leading-snug font-bold">
+                  {ex.materiais.aviso}
+                </p>
               )}
             </div>
           )}
@@ -456,7 +460,9 @@ function ExercicioPage() {
                   {ex.contadores.itens.map((it, i) => (
                     <div key={it.rotulo}>
                       <p className="whitespace-pre-line text-base leading-tight">{it.rotulo}</p>
-                      <p className={`mt-1 text-4xl font-bold ${i === 0 ? "text-vinho" : "text-verde"}`}>
+                      <p
+                        className={`mt-1 text-4xl font-bold ${i === 0 ? "text-vinho" : "text-verde"}`}
+                      >
                         {vezesContador(ex.id, i)}
                       </p>
                     </div>
@@ -536,29 +542,42 @@ function ExercicioPage() {
                     />
                   )}
 
-                  {p.tipo === "checkbox" &&
-                    !(p.opcoes && temIcones(p.opcoes)) &&
-                    p.opcoes?.map((op) => {
-                      const atual = (respostas[p.id] as string[]) ?? [];
-                      return (
-                        <label key={op} className="mb-3 flex items-center gap-3 text-base">
-                          <input
-                            type="checkbox"
-                            checked={atual.includes(op)}
-                            onChange={() =>
-                              setRespostas((r) => ({
-                                ...r,
-                                [p.id]: atual.includes(op)
-                                  ? atual.filter((v) => v !== op)
-                                  : [...atual, op],
-                              }))
-                            }
-                            className="h-4 w-4 accent-[var(--vinho)]"
-                          />
-                          {op}
-                        </label>
-                      );
-                    })}
+                  {p.tipo === "checkbox" && !(p.opcoes && temIcones(p.opcoes)) && p.opcoes && (
+                    // Opções curtas em duas colunas, lidas de cima para baixo (como nos arquivos
+                    // de Silvana); opções longas continuam uma embaixo da outra.
+                    <div
+                      className={
+                        p.opcoes.every((o) => o.length <= 18) ? "grid grid-flow-col grid-cols-2 gap-x-3" : ""
+                      }
+                      style={
+                        p.opcoes.every((o) => o.length <= 18)
+                          ? { gridTemplateRows: `repeat(${Math.ceil(p.opcoes.length / 2)}, auto)` }
+                          : undefined
+                      }
+                    >
+                      {p.opcoes.map((op) => {
+                        const atual = (respostas[p.id] as string[]) ?? [];
+                        return (
+                          <label key={op} className="mb-3 flex items-center gap-3 text-base">
+                            <input
+                              type="checkbox"
+                              checked={atual.includes(op)}
+                              onChange={() =>
+                                setRespostas((r) => ({
+                                  ...r,
+                                  [p.id]: atual.includes(op)
+                                    ? atual.filter((v) => v !== op)
+                                    : [...atual, op],
+                                }))
+                              }
+                              className="h-4 w-4 accent-[var(--vinho)]"
+                            />
+                            {op}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {(p.tipo === "checkbox" || p.tipo === "radio") &&
                     (() => {
