@@ -2218,9 +2218,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 4,
     titulo: "Como eu me trato?",
     abertura:
-      "Na semana passada, percebemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato. Acolher a minha criança interior e os meus erros, criando espaço para reconhecer o meu valor e cultivar a alegria.",
+      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato. Acolher a minha criança interior, compreender as minhas falhas e criar espaço para reconhecer o meu valor e cultivar a alegria.",
     cartao_texto:
-      "Na semana passada, percebemos **o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**.\nAcolher a minha **criança interior** e\nos meus erros, criando espaço para reconhecer o meu valor\ne cultivar a alegria.\n\nExiste uma **aceitação passiva**, em que me coloco como vítima da situação: aconteceu comigo, é assim mesmo, não há nada que eu possa fazer.\n\nExiste uma **aceitação ativa**, que acolhe: reconheço o que aconteceu, que não foi bom para mim nem para o outro, e escolho fazer diferente. É a aceitação ativa que favorece a possibilidade da pessoa florescer e prosperar. Acolher é aceitação ativa.",
+      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**.\nAcolher a minha **criança interior**,\ncompreender as minhas falhas e criar\nespaço para reconhecer o meu valor\ne cultivar a alegria.\n\nExiste uma **aceitação passiva**, em que me coloco como vítima da situação: aconteceu comigo, é assim mesmo, não há nada que eu possa fazer.\n\nExiste uma **aceitação ativa**, que acolhe: reconheço o que aconteceu, que não foi bom para mim nem para o outro, e escolho fazer diferente. É a aceitação ativa que favorece a possibilidade da pessoa florescer e prosperar. Acolher é aceitação ativa.",
     cartao_fechamento:
       "**Quando acolho minha história,\nreconheço meu valor e cultivo\na alegria, abro espaço\npara novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
