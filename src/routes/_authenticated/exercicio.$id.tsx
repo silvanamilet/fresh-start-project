@@ -401,7 +401,7 @@ function ExercicioPage() {
                 alt=""
                 className={`${ex.icone_mente_viajou ? "h-32 w-32" : "h-24 w-24"} shrink-0 rounded-full drop-shadow-sm`}
               />
-              <p className="shrink-0 whitespace-pre-line text-2xl font-bold leading-tight tracking-wide text-vinho uppercase">
+              <p className="shrink-0 whitespace-pre-line text-xl font-bold leading-tight text-vinho">
                 {ex.titulo_mente_viajou ?? "A mente\nviajou?"}
               </p>
             </div>
