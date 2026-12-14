@@ -12,6 +12,8 @@ export function campoDoOutro(opcao: string, pergunta: string): { pergunta: strin
   if (LOCAIS.includes(opcao))
     return { pergunta: "Em que outro local você sentiu?", dica: "Qual local?" };
   const p = pergunta.toLowerCase();
+  if (p.startsWith("onde") && p.includes("no corpo"))
+    return { pergunta: "Em que outro local você sentiu?", dica: "Qual local?" };
   if (p.includes("emoção") || p.includes("sentiu ao lembrar"))
     return { pergunta: "Qual foi a outra emoção ou sentimento?", dica: "Escreva aqui" };
   if (p.includes("se sentiu"))

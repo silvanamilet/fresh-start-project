@@ -4,14 +4,17 @@ import type React from "react";
 export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | undefined }) {
   return (
     <>
-      {texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
+      {texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i, partes) =>
         parte.startsWith("**") ? (
           // semi: os destaques do texto ficam em semi-negrito; as chamadas em maiúsculas
           // (PRESENÇA, PERCEPÇÃO...) continuam em negrito (comparação pedida por Silvana, 14/12)
           <span
             key={i}
             className={
-              semi && parte.slice(2, -2) !== parte.slice(2, -2).toUpperCase()
+              semi &&
+              parte.slice(2, -2) !== parte.slice(2, -2).toUpperCase() &&
+              // o título do cartão (primeira linha inteira em negrito) continua em negrito
+              !(i === 1 && partes[0] === "" && (partes[2] ?? "").startsWith("\n"))
                 ? "font-semibold"
                 : "font-bold"
             }
