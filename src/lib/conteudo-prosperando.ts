@@ -554,7 +554,8 @@ function tarefaPessoasProsperas(): TarefaProsperando {
     ],
     repito: "Eu reconheço em mim\na semente da ...............\ne escolho cultivá-la.",
     aviso_registro: "Pode registrar de quinta até quarta",
-    frase_final: "Cada vez que reconhece em você\na qualidade que admira,\na semente fica mais forte.",
+    frase_final:
+      "Cada vez que reconhece em você\na qualidade que admira,\na semente fica mais forte.",
     icone_final: ic("final"),
     ate: "quarta",
   };
@@ -2228,17 +2229,17 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 4,
     titulo: "Como eu me trato?",
     abertura:
-      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato. Acolher minha criança interior, compreender meus enganos e criar espaço para reconhecer meu valor e cultivar a alegria.",
+      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato: acolher minha criança interior, compreender meus enganos, reconhecer meu valor e cultivar a alegria.",
     cartao_texto:
-      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**.\nAcolher minha **criança interior**,\ncompreender meus enganos e\ncriar espaço para reconhecer\nmeu valor e cultivar a alegria.\n\n**A forma como me trato aparece,\ntambém, na forma como olho\no que acontece na minha vida.\nExistem duas formas de aceitar:**\n\n**Aceitação passiva**, em que\nme coloco como vítima da situação:\naconteceu comigo, é assim mesmo,\nnão há nada que eu possa fazer.\n\n**Aceitação ativa**, que acolhe:\nreconheço o que aconteceu, que\nnão foi bom para mim nem para o\noutro, e escolho fazer diferente.\nEssa aceitação é a que favorece\na possibilidade da pessoa\nflorescer e prosperar.\nAcolher é aceitação ativa.",
-    cartao_fechamento:
-      "**Quando acolho minha história,\nreconheço meu valor e cultivo\na alegria, abro espaço\npara novas escolhas.**",
+      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**:\nacolher minha **criança interior**,\ncompreender meus enganos,\nreconhecer meu valor\ne cultivar a alegria.",
+    cartao_fechamento: "**Quando acolho minha história,\nabro espaço para novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
     // Listas com bolinha e um pequeno espaço entre os itens (linha em branco = espaço; arquivo de Silvana, 14/12)
     legendas_cartao: [
       {
         titulo: "Autocrítica\nque me limita",
-        legenda: "• Eu estrago tudo.\n\n• Eu não tenho\ncapacidade.\n\n• Eu não mereço.\n\n• Eu só atrapalho.",
+        legenda:
+          "• Eu estrago tudo.\n\n• Eu não tenho\ncapacidade.\n\n• Eu não mereço.\n\n• Eu só atrapalho.",
       },
       {
         titulo: "Respeito\nque me fortalece",
@@ -2421,7 +2422,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola: "Quando a bolha estoura, eu sopro outra. Assim também acolho, reconheço os meus enganos e recomeço.",
+        perola:
+          "Quando a bolha estoura, eu sopro outra. Assim também acolho, reconheço os meus enganos e recomeço.",
         audio_url: null,
         video_url: null,
       },
@@ -2525,8 +2527,16 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           rodape:
             "**Perceber a queixa já é um passo.**\nTrocar pela pergunta é a escolha\nque faz a mudança acontecer.",
           itens: [
-            { rotulo: "Percebi\na queixa", icone: "/icones/app/sem4-t-c-queixa.png", cor: "#EDE5D8" },
-            { rotulo: "Troquei pela\npergunta", icone: "/icones/app/sem4-t-c-troquei.png", cor: "#E3EFE6" },
+            {
+              rotulo: "Percebi\na queixa",
+              icone: "/icones/app/sem4-t-c-queixa.png",
+              cor: "#EDE5D8",
+            },
+            {
+              rotulo: "Troquei pela\npergunta",
+              icone: "/icones/app/sem4-t-c-troquei.png",
+              cor: "#E3EFE6",
+            },
           ],
           depois_do_passo: 1,
         },
@@ -2565,13 +2575,18 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "trocar",
             tipo: "radio",
             texto: "Ao trocar pela pergunta, você...\n(escolha uma)",
-            opcoes: ["Encontrei uma ação", "Aceitei o que não depende de mim", "Ainda não consegui"],
+            opcoes: [
+              "Encontrei uma ação",
+              "Aceitei o que não depende de mim",
+              "Ainda não consegui",
+            ],
           },
           { id: "pergunta", tipo: "texto", texto: "Uma pergunta que fez\ndiferença hoje:" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola: "A queixa me prende ao problema. A pergunta abre possibilidade para novos caminhos.",
+        perola:
+          "A queixa me prende ao problema. A pergunta abre possibilidade para novos caminhos.",
         audio_url: null,
         video_url: null,
       },
@@ -2615,7 +2630,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "**Presença**\n• Sente com os pés apoiados no chão, na largura dos quadris, e a mão no coração.\n• Respire três vezes, sem pressa.\n• Imagine a sua **bolinha observadora** ao seu lado, olhando para você com calma e carinho.",
           "**Reconhecer**\n**O que aconteceu?**\nA bolinha pergunta: **O que aconteceu, só o fato?**\n• Lembre o erro que você escolheu.\n• Conte o que aconteceu **como a bolinha veria: só o fato, sem julgar.**\n• Perceba o que sente ao lembrar e **onde sente no corpo.**",
-          "**Acolher**\n**Como me trato agora?**\nA bolinha pergunta: **Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: \"Eu estrago tudo.\" \"Eu não tenho capacidade.\" \"Eu sempre erro.\"\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que errei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.",
+          '**Acolher**\n**Como me trato agora?**\nA bolinha pergunta: **Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: "Eu estrago tudo." "Eu não tenho capacidade." "Eu sempre erro."\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que errei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.',
           "**Transformar**\n**O que escolho fazer?**\nA bolinha pergunta: **E agora, o que você escolhe fazer diferente?**\n• **O que esse erro me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
         ],
         destaque_tela2: null,
@@ -2633,9 +2648,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             tipo: "checkbox",
             texto: "O que a voz da autocrítica disse?\n(pode marcar várias)",
             opcoes: [
-              "\"Eu estrago tudo\"",
-              "\"Eu não tenho capacidade\"",
-              "\"Eu sempre erro\"",
+              '"Eu estrago tudo"',
+              '"Eu não tenho capacidade"',
+              '"Eu sempre erro"',
               "Outra frase",
               "Não apareceu",
             ],
@@ -2661,7 +2676,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola: "Quando observo o meu erro sem me julgar, ele deixa de me definir e passa a me ensinar.",
+        perola:
+          "Quando observo o meu erro sem me julgar, ele deixa de me definir e passa a me ensinar.",
         audio_url: null,
         video_url: null,
       },
