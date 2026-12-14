@@ -484,7 +484,7 @@ function ExercicioPage() {
                     <img
                       src={icone}
                       alt=""
-                      className="absolute -top-8 -left-3 h-24 w-24 rounded-full drop-shadow-sm"
+                      className={`absolute -top-8 -left-3 rounded-full drop-shadow-sm ${ex.semana >= 4 ? "h-[106px] w-[106px]" : "h-24 w-24"}`}
                     />
                   )}
                   <p
@@ -756,7 +756,7 @@ function ListaPassos({
     <ul className="mt-6 space-y-3">
       {itens.map((item, i) =>
         icones?.[i] ? (
-          <PassoComIcone key={i} icone={icones[i]}>
+          <PassoComIcone key={i} icone={icones[i]} grande={respiro}>
             {respiro ? <TextoPasso texto={item} /> : <TextoNegrito texto={item} semi={semi} />}
           </PassoComIcone>
         ) : (

@@ -48,16 +48,27 @@ export function IconePasso({ src }: { src: string }) {
  * Passo com ícone grande "na frente da caixa" (formato aprovado pela Silvana no protótipo):
  * o círculo colorido fica à esquerda e a caixa do texto começa por trás dele.
  */
-export function PassoComIcone({ icone, children }: { icone: string; children: React.ReactNode }) {
+export function PassoComIcone({
+  icone,
+  children,
+  grande,
+}: {
+  icone: string;
+  children: React.ReactNode;
+  /** Ícone maior (semana 4 em diante, como nos arquivos de Silvana de 14/12: 1,07 pol.) */
+  grande?: boolean | undefined;
+}) {
   return (
-    <li className="relative flex min-h-[96px] items-center">
+    <li className={`relative flex items-center ${grande ? "min-h-[112px]" : "min-h-[96px]"}`}>
       <img
         src={icone}
         alt=""
         loading="lazy"
-        className="absolute left-0 top-1/2 z-10 h-[90px] w-[90px] -translate-y-1/2 rounded-full drop-shadow-sm"
+        className={`absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full drop-shadow-sm ${grande ? "h-[107px] w-[107px]" : "h-[90px] w-[90px]"}`}
       />
-      <div className="ml-[45px] flex min-h-[84px] flex-1 items-center rounded-2xl border border-[#C6B3A2] bg-card py-3 pl-[56px] pr-4 text-lg leading-snug">
+      <div
+        className={`flex flex-1 items-center rounded-2xl border border-[#C6B3A2] bg-card py-3 pr-4 text-lg leading-snug ${grande ? "ml-[53px] min-h-[100px] pl-[64px]" : "ml-[45px] min-h-[84px] pl-[56px]"}`}
+      >
         <div className="w-full whitespace-pre-line">{children}</div>
       </div>
     </li>
