@@ -142,7 +142,12 @@ export function TextoPasso({ texto }: { texto: string }) {
           return (
             <span
               key={i}
-              className={`block font-bold text-vinho ${/\s/.test(t) ? "" : "uppercase tracking-wide"}`}
+              className={`block font-bold text-vinho ${
+                // chamada curta (até 4 palavras) vai em MAIÚSCULAS
+                t.trim().split(/\s+/).length <= 4 && !t.trim().endsWith(":")
+                  ? "uppercase tracking-wide"
+                  : ""
+              }`}
             >
               {t}
             </span>

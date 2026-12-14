@@ -8,7 +8,13 @@ import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { CabecalhoPlantinha } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
-import { Etapas, PassoComIcone, TextoNegrito, VerboInicial } from "@/components/TextoNegrito";
+import {
+  Etapas,
+  PassoComIcone,
+  TextoNegrito,
+  TextoPasso,
+  VerboInicial,
+} from "@/components/TextoNegrito";
 import {
   buscarTarefa,
   guardarRespostasTarefa,
@@ -129,7 +135,9 @@ function Pergunta({
     const marcada = respostas[p.id] as string | undefined;
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">
+          {p.texto}
+        </p>
         <p className="mb-4 text-base text-muted-foreground">Escolha uma opção</p>
         {p.icones ? (
           <CartoesIcones
@@ -165,7 +173,9 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">
+          {p.texto}
+        </p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <CartoesIcones
           destaque
@@ -201,7 +211,9 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">{p.texto}</p>
+        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">
+          {p.texto}
+        </p>
         <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
         <Quadradinhos
           opcoes={p.opcoes}
@@ -575,9 +587,13 @@ function TarefaPage() {
             <>
               <ul id="passos-tarefa" className="mt-6 scroll-mt-4 space-y-3">
                 {t.passos.map((passo, i) => (
-                  <PassoComIcone key={i} icone={passo.icone}>
+                  <PassoComIcone key={i} icone={passo.icone} grande={t.semana >= 4}>
                     <div>
-                      <VerboInicial texto={passo.texto} />
+                      {t.semana >= 4 ? (
+                        <TextoPasso texto={passo.texto} />
+                      ) : (
+                        <VerboInicial texto={passo.texto} />
+                      )}
                       {passo.lista && (
                         <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
                           {passo.lista.map((l) => (
@@ -586,7 +602,11 @@ function TarefaPage() {
                         </ul>
                       )}
                       {passo.destaque && (
-                        <span className="block font-semibold text-vinho">{passo.destaque}</span>
+                        <span
+                          className={`block font-semibold text-vinho ${t.semana >= 4 ? "mt-[7px]" : ""}`}
+                        >
+                          {passo.destaque}
+                        </span>
                       )}
                     </div>
                   </PassoComIcone>
