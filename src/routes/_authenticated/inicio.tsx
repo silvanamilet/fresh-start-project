@@ -204,11 +204,21 @@ function Inicio() {
                         <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
                         {l.legenda.startsWith("• ") ? (
                           // Lista com bolinha (pedido de Silvana, 12/12): bloco centralizado, itens alinhados à esquerda
+                          // Com linha em branco entre os itens (semana 4): cada item pode ter mais de uma
+                          // linha e ganha um pequeno espaço antes do próximo (arquivo de Silvana, 14/12)
                           <ul className="mx-auto mt-0.5 inline-block text-left text-foreground">
-                            {l.legenda.split("\n").map((item) => (
-                              <li key={item} className="flex items-baseline gap-1.5">
+                            {(l.legenda.includes("\n\n")
+                              ? l.legenda.split("\n\n")
+                              : l.legenda.split("\n")
+                            ).map((item, k) => (
+                              <li
+                                key={item}
+                                className={`flex items-baseline gap-1.5 ${k > 0 && l.legenda.includes("\n\n") ? "mt-1.5" : ""}`}
+                              >
                                 <span>•</span>
-                                {item.replace(/^•\s*/, "")}
+                                <span className="whitespace-pre-line">
+                                  {item.replace(/^•\s*/, "")}
+                                </span>
                               </li>
                             ))}
                           </ul>

@@ -2218,26 +2218,27 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 4,
     titulo: "Como eu me trato?",
     abertura:
-      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato. Acolher a minha criança interior, compreender as minhas falhas e criar espaço para reconhecer o meu valor e cultivar a alegria.",
+      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato. Acolher minha criança interior, compreender meus enganos e criar espaço para reconhecer meu valor e cultivar a alegria.",
     cartao_texto:
-      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**.\nAcolher a minha **criança interior**,\ncompreender as minhas falhas e criar\nespaço para reconhecer o meu valor\ne cultivar a alegria.\n\nExiste uma **aceitação passiva**, em que me coloco como vítima da situação: aconteceu comigo, é assim mesmo, não há nada que eu possa fazer.\n\nExiste uma **aceitação ativa**, que acolhe: reconheço o que aconteceu, que não foi bom para mim nem para o outro, e escolho fazer diferente. É a aceitação ativa que favorece a possibilidade da pessoa florescer e prosperar. Acolher é aceitação ativa.",
+      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**.\nAcolher minha **criança interior**,\ncompreender meus enganos e\ncriar espaço para reconhecer\nmeu valor e cultivar a alegria.\n\n**A forma como me trato aparece,\ntambém, na forma como olho\no que acontece na minha vida.\nExistem duas formas de aceitar:**\n\n**Aceitação passiva**, em que\nme coloco como vítima da situação:\naconteceu comigo, é assim mesmo,\nnão há nada que eu possa fazer.\n\n**Aceitação ativa**, que acolhe:\nreconheço o que aconteceu, que\nnão foi bom para mim nem para o\noutro, e escolho fazer diferente.\nEssa aceitação é a que favorece\na possibilidade da pessoa\nflorescer e prosperar.\nAcolher é aceitação ativa.",
     cartao_fechamento:
       "**Quando acolho minha história,\nreconheço meu valor e cultivo\na alegria, abro espaço\npara novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
+    // Listas com bolinha e um pequeno espaço entre os itens (linha em branco = espaço; arquivo de Silvana, 14/12)
     legendas_cartao: [
       {
-        titulo: "Autocrítica\nque limita",
-        legenda: "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço.",
+        titulo: "Autocrítica\nque me limita",
+        legenda: "• Eu estrago tudo.\n\n• Eu não tenho\ncapacidade.\n\n• Eu não mereço.\n\n• Eu só atrapalho.",
       },
       {
-        titulo: "Respeito\nque fortalece",
+        titulo: "Respeito\nque me fortalece",
         legenda:
-          "Posso aprender\ncom meus erros.\n\nEu mereço\ne me valorizo.\n\nEu mereço e ocupo\no meu lugar.",
+          "• Eu posso aprender com meus enganos.\n\n• Eu mereço\ne me valorizo.\n\n• Mereço e ocupo\no meu lugar.",
       },
     ],
     convite: "Na Semana 4, o convite é\nAcolher.\nCada vez que me acolho,\njá estou presente.",
     frase_semana:
-      "Quando aceito os meus erros,\neles deixam de me perseguir\ne passam a me ensinar.",
+      "Quando aceito os meus enganos,\neles deixam de me perseguir\ne passam a me ensinar.",
     autor_frase: "Silvana Milet",
     tarefa: tarefaPessoasProsperas(),
     tarefa_maestria: tarefaAceitacao(),
