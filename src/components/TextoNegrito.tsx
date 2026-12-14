@@ -112,3 +112,47 @@ export function VerboInicial({ texto }: { texto: string }) {
     </>
   );
 }
+
+/**
+ * Texto de um passo da prática no padrão da semana 4 (Silvana, 14/12):
+ * - a chamada (primeira linha inteira em negrito, uma palavra só) em maiúsculas e vinho;
+ * - um pequeno espaço (como a linha de tamanho 5 nos arquivos dela) depois da chamada
+ *   e antes de cada bolinha;
+ * - as bolinhas com a frase alinhada depois da bolinha.
+ */
+export function TextoPasso({ texto }: { texto: string }) {
+  const linhas = texto.split("\n");
+  return (
+    <>
+      {linhas.map((linha, i) => {
+        const titulo = i === 0 && linhas.length > 1 && /^\*\*[^*]+\*\*$/.test(linha);
+        if (titulo) {
+          const t = linha.slice(2, -2);
+          return (
+            <span
+              key={i}
+              className={`block font-bold text-vinho ${/\s/.test(t) ? "" : "uppercase tracking-wide"}`}
+            >
+              {t}
+            </span>
+          );
+        }
+        const anteriorTitulo = i === 1 && /^\*\*[^*]+\*\*$/.test(linhas[0] ?? "");
+        const bolinha = linha.startsWith("• ");
+        const espaco = anteriorTitulo || (bolinha && i > 0) ? "mt-[7px]" : "";
+        return bolinha ? (
+          <span key={i} className={`flex gap-2 ${espaco}`}>
+            <span aria-hidden="true">•</span>
+            <span>
+              <TextoNegrito texto={linha.slice(2)} />
+            </span>
+          </span>
+        ) : (
+          <span key={i} className={`block ${espaco}`}>
+            <TextoNegrito texto={linha} />
+          </span>
+        );
+      })}
+    </>
+  );
+}

@@ -2283,7 +2283,6 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Hoje, o convite é: estar **presente**, **perceber** como estou e **escolher** cuidar de mim.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Acolher o que sinto",
-        comparar_negrito: true,
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
           "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**, três vezes.",
@@ -2381,7 +2380,6 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo_tela2: "A brincadeira de hoje",
         subtitulo_tela2: "Bolhas de sabão",
-        comparar_negrito: true,
         aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
         itens_tela2: [
           "**PRESENÇA**\nPrepare a mistura, **respire fundo** e sopre.",

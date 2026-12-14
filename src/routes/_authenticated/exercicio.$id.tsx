@@ -16,7 +16,7 @@ import {
   horariosPercebi,
   vezesContador,
 } from "@/components/PassoAPasso";
-import { Etapas, PassoComIcone, TextoNegrito } from "@/components/TextoNegrito";
+import { Etapas, PassoComIcone, TextoNegrito, TextoPasso } from "@/components/TextoNegrito";
 import {
   buscarPratica,
   guardarGratidao,
@@ -313,6 +313,7 @@ function ExercicioPage() {
           ) : (
             <>
               <ListaPassos
+                respiro={ex.semana >= 4}
                 itens={ex.itens_tela2.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
                 icones={ex.icones_tela2?.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
               />
@@ -327,6 +328,7 @@ function ExercicioPage() {
                   />
                   {ex.contadores.depois_do_passo !== undefined && (
                     <ListaPassos
+                      respiro={ex.semana >= 4}
                       itens={ex.itens_tela2.slice(ex.contadores.depois_do_passo + 1)}
                       icones={ex.icones_tela2?.slice(ex.contadores.depois_do_passo + 1)}
                     />
@@ -547,7 +549,9 @@ function ExercicioPage() {
                     // de Silvana); opções longas continuam uma embaixo da outra.
                     <div
                       className={
-                        p.opcoes.every((o) => o.length <= 18) ? "grid grid-flow-col grid-cols-2 gap-x-3" : ""
+                        p.opcoes.every((o) => o.length <= 18)
+                          ? "grid grid-flow-col grid-cols-2 gap-x-3"
+                          : ""
                       }
                       style={
                         p.opcoes.every((o) => o.length <= 18)
@@ -740,17 +744,20 @@ function ListaPassos({
   itens,
   icones,
   semi,
+  respiro,
 }: {
   itens: string[];
   icones?: string[] | undefined;
   semi?: boolean;
+  /** Padrão da semana 4: chamada em maiúsculas e vinho, espaço entre as bolinhas */
+  respiro?: boolean;
 }) {
   return (
     <ul className="mt-6 space-y-3">
       {itens.map((item, i) =>
         icones?.[i] ? (
           <PassoComIcone key={i} icone={icones[i]}>
-            <TextoNegrito texto={item} semi={semi} />
+            {respiro ? <TextoPasso texto={item} /> : <TextoNegrito texto={item} semi={semi} />}
           </PassoComIcone>
         ) : (
           <li
