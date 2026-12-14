@@ -1,12 +1,21 @@
 import type React from "react";
 
 /** Mostra o texto com os trechos entre **asteriscos** em negrito. */
-export function TextoNegrito({ texto }: { texto: string }) {
+export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | undefined }) {
   return (
     <>
       {texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
         parte.startsWith("**") ? (
-          <span key={i} className="font-bold">
+          // semi: os destaques do texto ficam em semi-negrito; as chamadas em maiúsculas
+          // (PRESENÇA, PERCEPÇÃO...) continuam em negrito (comparação pedida por Silvana, 14/12)
+          <span
+            key={i}
+            className={
+              semi && parte.slice(2, -2) !== parte.slice(2, -2).toUpperCase()
+                ? "font-semibold"
+                : "font-bold"
+            }
+          >
             {parte.slice(2, -2)}
           </span>
         ) : (

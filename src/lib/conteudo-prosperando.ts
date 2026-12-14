@@ -76,6 +76,8 @@ export type PraticaProsperando = Exercicio & {
   };
   /** Título próprio do quadro "A mente viajou?" (ex.: "Esqueceu de perceber?") */
   titulo_mente_viajou?: string;
+  /** Comparação temporária: repete a lista da prática com os destaques em semi-negrito */
+  comparar_negrito?: boolean;
   /** Texto próprio do cartão "Quer fazer mais uma vez?" da página final */
   fiz_de_novo?: { titulo: string; texto: string };
 };
@@ -2346,9 +2348,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Dentro de cada pessoa vive a **criança interior**, que sabe brincar, se encantar e recomeçar.",
         descricao_tela1:
           "Hoje, o convite é: brincar com bolhas de sabão e **acolher a alegria** da minha criança interior.",
-        nota_tela1: "Você vai precisar de:\num copo com água e um pouco\nde detergente, e um canudo",
+        nota_tela1: "Você vai precisar de:\num copo com água, um pouco\nde detergente e de açúcar,\ne um canudo",
         titulo_tela2: "A brincadeira de hoje",
         subtitulo_tela2: "Bolhas de sabão",
+        comparar_negrito: true,
         aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
         itens_tela2: [
           "**PRESENÇA**\nPrepare a mistura, **respire fundo** e sopre.",

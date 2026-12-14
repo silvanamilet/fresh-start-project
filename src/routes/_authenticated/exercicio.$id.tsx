@@ -305,6 +305,15 @@ function ExercicioPage() {
               )}
             </>
           )}
+          {ex.comparar_negrito && ex.itens_tela2 && (
+            // Comparação temporária (14/12): a mesma lista com os destaques em semi-negrito
+            <>
+              <p className="mt-10 rounded-2xl bg-ocre/20 px-4 py-3 text-center text-lg font-bold text-vinho">
+                Versão 2 · destaques em semi-negrito
+              </p>
+              <ListaPassos itens={ex.itens_tela2} icones={ex.icones_tela2} semi />
+            </>
+          )}
           {ex.itens_meditacao && ex.itens_meditacao.length > 0 && (
             <div className="mt-10">
               <h2 className="font-serif text-3xl leading-snug text-vinho">A meditação de hoje</h2>
@@ -682,13 +691,21 @@ function ExercicioPage() {
   );
 }
 
-function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | undefined }) {
+function ListaPassos({
+  itens,
+  icones,
+  semi,
+}: {
+  itens: string[];
+  icones?: string[] | undefined;
+  semi?: boolean;
+}) {
   return (
     <ul className="mt-6 space-y-3">
       {itens.map((item, i) =>
         icones?.[i] ? (
           <PassoComIcone key={i} icone={icones[i]}>
-            <TextoNegrito texto={item} />
+            <TextoNegrito texto={item} semi={semi} />
           </PassoComIcone>
         ) : (
           <li
@@ -697,7 +714,7 @@ function ListaPassos({ itens, icones }: { itens: string[]; icones?: string[] | u
           >
             <Circle size={18} className="shrink-0 text-dourado" />
             <span className="text-lg leading-snug whitespace-pre-line">
-              <TextoNegrito texto={item} />
+              <TextoNegrito texto={item} semi={semi} />
             </span>
           </li>
         ),
