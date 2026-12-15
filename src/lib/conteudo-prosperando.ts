@@ -233,6 +233,10 @@ export type SemanaProsperando = {
       imagem?: string;
       /** Mostra o ciclo situação → pensamento → emoção → reação */
       ciclo?: "simples" | "observador";
+      /** Etapas em coluna, ligadas por setas (antes do texto) */
+      etapas?: string[];
+      /** Dois quadrinhos lado a lado (como na página da semana), antes do texto */
+      quadrinhos?: { titulo: string; legenda: string; tom: "vinho" | "verde" }[];
     }[];
   };
   praticas: PraticaProsperando[];
@@ -2273,6 +2277,95 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Quando aceito os meus\nenganos, eles deixam\nde me perseguir e\npassam a me ensinar.",
     frase_quebras: true,
     autor_frase: "Silvana Milet",
+    // Resumo da Aula 4 (Relembrando a aula), a partir da aula final de Silvana (v5, 08/12/2026)
+    ensinamento: {
+      titulo: "Aceitação, amor-próprio, gratidão e alegria",
+      imagem_chamada: "/imagens/sem4-quinta.jpg",
+      titulo_chamada: "Aceitação,\namor-próprio,\ngratidão e alegria",
+      frase_final:
+        "Quando acolho minha história, reconheço meu valor e cultivo a alegria, abro espaço para novas escolhas.",
+      secoes: [
+        {
+          titulo: "Quando não aceito os meus enganos",
+          imagem: "/icones/app/sem4-w-autocritica.png",
+          texto:
+            "Algumas crenças fazem o engano deixar de ser um acontecimento e virar **prova de incapacidade**:\n\n• Se me engano, sou um fracasso.\n• Confundo o engano com quem eu sou.\n• Só terei amor e aceitação se não me enganar.\n• Admitir um engano me enfraquece.\n\nQuando não me aceito, **a mente inconsciente trabalha contra mim**, como se eu não merecesse.",
+        },
+        {
+          titulo: "O ciclo da reclamação",
+          imagem: "/icones/app/sem4-t-queixa.png",
+          etapas: [
+            "Não posso me enganar",
+            "Sinto pressão interna",
+            "Cobro dos outros",
+            "Reclamo quando se enganam",
+            "Me junto a pessoas pessimistas",
+          ],
+          texto:
+            "O hábito de reclamar prejudica a cocriação da prosperidade.\n\n**A saída do ciclo:** ao aceitar os meus enganos, abro espaço para aceitar os enganos dos outros.",
+        },
+        {
+          titulo: "A criança interior",
+          imagem_larga: "/imagens/sem4-sexta.jpg",
+          texto:
+            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando me cobro com dureza, muitas vezes é ela que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**",
+        },
+        {
+          titulo: "Aceitar não é desistir",
+          imagem: "/icones/app/sem4-r-como.png",
+          quadrinhos: [
+            {
+              titulo: "Conformismo",
+              legenda: "Desisto de agir,\nmesmo quando\nposso mudar.",
+              tom: "vinho",
+            },
+            {
+              titulo: "Aceitação",
+              legenda: "Reconheço\no que aconteceu\ne decido\ncomo seguir.",
+              tom: "verde",
+            },
+          ],
+          texto:
+            "Aceitar não é aprovar nem desistir: é o ponto de partida para escolher.\n\n**Aconteceu:** alguém criticou o meu produto.\n**Sinto:** tristeza, vergonha ou irritação.\n**Escolho:** escutar e decidir o que melhorar.",
+        },
+        {
+          titulo: "Acolher e transformar",
+          imagem: "/icones/app/sem4-w-acolher.png",
+          texto:
+            "**Reconhecer:** o que aconteceu?\n**Acolher:** o que posso aceitar, mesmo sem aprovar?\n**Transformar:** que atitude posso começar a praticar?\n\nPosso aprender com a minha história sem precisar justificar o sofrimento.",
+        },
+        {
+          titulo: "Amor-próprio e merecimento",
+          imagem: "/icones/app/sem4-p-semente.png",
+          quadrinhos: [
+            {
+              titulo: "Autocrítica\nque me limita",
+              legenda: "Eu estrago tudo.\n\nEu não mereço.\n\nEu só atrapalho.",
+              tom: "vinho",
+            },
+            {
+              titulo: "Respeito que\nme fortalece",
+              legenda: "Eu posso\naprender\ncom meus\nenganos.",
+              tom: "verde",
+            },
+          ],
+          texto:
+            "O modo como falo comigo influencia como enfrento os desafios.\n\nOs caminhos neurais que repetimos **se fortalecem**. Os que deixamos de usar **perdem força**.",
+        },
+        {
+          titulo: "Despertando a alegria",
+          imagem: "/icones/app/sem4-x-final.png",
+          texto:
+            "A alegria pode existir junto com as dificuldades, e pode ser cultivada de muitas formas:\n\n**No corpo:** dançar, brincar, caminhar, nadar.\n**Nas relações:** conversar, sorrir e rir junto, abraçar, cozinhar com alguém.\n**No cotidiano:** ouvir música, cantar, contemplar a natureza, cuidar das plantas, agradecer.",
+        },
+        {
+          titulo: "Gratidão pelos meus cinco sentidos",
+          imagem: "/icones/app/sem4-s-abraco.png",
+          texto:
+            "Na meditação da aula, de autoria de Silvana Milet, agradecemos ao corpo pelos sentidos:\n\n**5** coisas que gosto de **ver**\n**4** coisas que gosto de **saborear**\n**3** coisas que gosto de **cheirar**\n**2** coisas que gosto de **ouvir**\n**1** toque: o meu próprio **abraço**\n\n**A prosperidade começa pela forma como me trato.**",
+        },
+      ],
+    },
     tarefa: tarefaPessoasProsperas(),
     tarefa_maestria: tarefaAceitacao(),
     caderno: "",

@@ -77,6 +77,8 @@ function EnsinamentoPage() {
                 )}
                 {s.carros && <CarrosQuemConduz />}
                 {s.ciclo && <Ciclo observador={s.ciclo === "observador"} />}
+                {s.etapas && <Etapas etapas={s.etapas} />}
+                {s.quadrinhos && <Quadrinhos itens={s.quadrinhos} />}
                 {s.texto.split("\n\n").map((par, i) => (
                   <p
                     key={i}
@@ -127,6 +129,61 @@ function Ciclo({ observador }: { observador: boolean }) {
             {e}
           </span>
         </span>
+      ))}
+    </div>
+  );
+}
+
+/** Etapas em coluna, ligadas por setas (ex.: o ciclo da reclamação, semana 4) */
+function Etapas({ etapas }: { etapas: string[] }) {
+  return (
+    <div className="mt-4 flex flex-col items-center gap-1 text-[15px] font-semibold">
+      {etapas.map((e, i) => (
+        <span key={e} className="flex flex-col items-center gap-1">
+          {i > 0 && <span className="leading-none text-ocre">↓</span>}
+          <span className="min-w-[220px] rounded-full bg-[#F6E9E4] px-4 py-1.5 text-center text-vinho">
+            {e}
+          </span>
+        </span>
+      ))}
+      <span className="leading-none text-ocre">↻</span>
+    </div>
+  );
+}
+
+/** Dois quadrinhos lado a lado: o que limita (creme e vinho) e o que fortalece (verde) */
+function Quadrinhos({
+  itens,
+}: {
+  itens: { titulo: string; legenda: string; tom: "vinho" | "verde" }[];
+}) {
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-3 text-center">
+      {itens.map((l) => (
+        <div
+          key={l.titulo}
+          className={`rounded-2xl border px-2 pt-3 pb-3.5 text-[15px] leading-snug ${
+            l.tom === "verde" ? "border-[#8A9A5B] bg-[#F3F5EA]" : "border-dourado bg-[#FBF7F0]"
+          }`}
+        >
+          <p
+            className={`flex min-h-[44px] items-center justify-center whitespace-pre-line font-bold ${
+              l.tom === "verde" ? "text-[#556339]" : "text-vinho"
+            }`}
+          >
+            {l.titulo}
+          </p>
+          <div
+            className={`mx-auto mt-2 mb-2.5 h-0.5 w-10 rounded ${
+              l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
+            }`}
+          />
+          {l.legenda.split("\n\n").map((item, k) => (
+            <p key={item} className={`whitespace-pre-line text-foreground ${k > 0 ? "mt-2" : ""}`}>
+              {item}
+            </p>
+          ))}
+        </div>
       ))}
     </div>
   );
