@@ -2051,10 +2051,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo_tela2: "A meditação de hoje",
         subtitulo_tela2: "Os meus cinco sentidos",
         preparo_tela2:
-          "**Antes de começar,** anote embaixo de cada sentido o que você **gosta** de ver, saborear, cheirar e ouvir.\n\nNa meditação, você vai\n**agradecer aos seus sentidos**\npor tudo isso.\n\nDepois, feche os olhos\ne faça a meditação.",
+          "**Para ajudar na meditação,**\nse quiser, anote embaixo de cada\nsentido algumas coisas que você\n**gosta** de ver, saborear,\ncheirar e ouvir.\n\nAssim, na hora de meditar,\nvocê já sabe o que lembrar\ne não se atrapalha.\n\nVocê pode **ler os passos**\nou **assistir ao vídeo**\nda meditação (3 minutos).",
         // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
         anotar_passos: { 1: 5, 2: 4, 3: 3, 4: 2 },
-        aviso_pratica: "Leia, faça a meditação e\nvolte para registrar.",
+        aviso_pratica: "Leia ou assista ao vídeo,\nmedite e volte para registrar.",
         itens_tela2: [
           "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar** 2 vezes.",
           "**Percepção**\nLembre **5 coisas que gosta de VER**: o céu, o rosto de alguém querido, uma flor...",

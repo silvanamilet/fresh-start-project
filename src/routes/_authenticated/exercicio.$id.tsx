@@ -319,6 +319,7 @@ function ExercicioPage() {
               )}
               <ListaPassos
                 respiro={ex.semana >= 4}
+                iconeGrande={!!ex.anotar_passos}
                 anotar={ex.anotar_passos}
                 itens={ex.itens_tela2.slice(
                   0,
@@ -776,8 +777,11 @@ function ListaPassos({
   semi,
   respiro,
   anotar,
+  iconeGrande,
 }: {
   itens: string[];
+  /** Ícones 20% maiores (como na semana 4) */
+  iconeGrande?: boolean;
   icones?: string[] | undefined;
   semi?: boolean;
   /** Campos para anotar embaixo de alguns passos (índice → linhas); não são salvos */
@@ -789,7 +793,7 @@ function ListaPassos({
     <ul className="mt-6 space-y-3">
       {itens.map((item, i) =>
         icones?.[i] ? (
-          <PassoComIcone key={i} icone={icones[i]} grande={respiro}>
+          <PassoComIcone key={i} icone={icones[i]} grande={respiro || iconeGrande}>
             {respiro ? <TextoPasso texto={item} /> : <TextoNegrito texto={item} semi={semi} />}
             {anotar?.[i] && (
               <textarea
