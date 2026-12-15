@@ -626,7 +626,9 @@ function TarefaPage() {
                 onClick={() => setTela(2)}
                 className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
               >
-                Fiz a tarefa, agora vamos registrar
+                Fiz a tarefa, agora
+                <br />
+                vamos registrar
               </button>
               <PaginaAnterior onClick={() => void navigate({ to: "/inicio" })} />
             </>

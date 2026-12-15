@@ -234,7 +234,9 @@ export function PassoAPasso({
         onClick={() => onFim(horarios.length)}
         className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
       >
-        Terminei o dia, agora vamos registrar
+        Terminei o dia, agora
+        <br />
+        vamos registrar
       </button>
       <button
         onClick={() => setPasso(telas.length - 1)}

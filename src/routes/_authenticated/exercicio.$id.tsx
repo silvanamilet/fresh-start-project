@@ -428,7 +428,9 @@ function ExercicioPage() {
             }}
             className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
-            Fiz a prática, agora vamos registrar
+            Fiz a prática, agora
+            <br />
+            vamos registrar
           </button>
           <PaginaAnterior onClick={() => setTela(1)} />
         </section>
