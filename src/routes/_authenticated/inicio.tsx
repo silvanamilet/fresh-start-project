@@ -298,7 +298,7 @@ function Inicio() {
           </section>
 
           {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
-          <section className="mt-7 px-2 text-center">
+          <section className="mt-7 mb-9 px-2 text-center">
             <div className="flex items-center gap-3">
               <span className="h-px flex-1 bg-dourado" />
               <span className="text-sm font-bold tracking-[0.2em] text-ocre uppercase">
