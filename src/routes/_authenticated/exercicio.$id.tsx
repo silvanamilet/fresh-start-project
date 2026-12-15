@@ -678,7 +678,7 @@ function ExercicioPage() {
               <p className="text-xs font-semibold tracking-[0.3em] text-oliva uppercase">
                 Pérola do dia
               </p>
-              <p className="mt-3 whitespace-pre-line font-serif text-[25px] leading-snug text-vinho italic">
+              <p className="mt-3 whitespace-pre-line font-serif text-[25px] leading-snug font-semibold text-[#5E2224] italic">
                 “{ex.perola}”
               </p>
               <p className="mt-3 text-sm font-semibold text-ocre">Silvana Milet</p>

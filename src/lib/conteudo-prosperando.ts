@@ -2619,28 +2619,28 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           atitude: "/icones/app/sem4-w-escolho.png",
         },
         fiz_de_novo: {
-          titulo: "Quer olhar\npara outro\nerro?",
-          texto: "Você pode fazer o exercício\nde novo com outro erro\nou equívoco.",
+          titulo: "Quer olhar\npara outro\nengano?",
+          texto: "Você pode fazer o exercício\nde novo com outro engano.",
         },
         titulo: "Acolher e transformar",
         subtitulo: "Na aula, você vivenciou o **Acolher e transformar**.",
         descricao_tela1:
-          "Hoje, o convite é: lembrar de **um erro que você cometeu nesta semana** e, em vez de se cobrar com dureza, **acolher e escolher o que pode fazer diferente.**",
+          "Hoje, o convite é: lembrar de **um engano que você cometeu nesta semana** e, em vez de se cobrar com dureza, **acolher e escolher o que pode fazer diferente.**",
         nota_tela1:
-          "Escolha um erro simples,\nou algum que você gostaria\nde olhar e ressignificar,\nque aconteceu desde a última aula.",
+          "Escolha um engano simples,\nou algum que você gostaria\nde olhar e ressignificar,\nque aconteceu desde a última aula.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Acolher e transformar",
         aviso_pratica: "Leia cada passo, faça com calma\ne depois registre.",
         itens_tela2: [
           "**Presença**\n• Sente com os pés apoiados no chão, na largura dos quadris, e a mão no coração.\n• Respire três vezes, sem pressa.\n• Imagine a sua **bolinha observadora** ao seu lado, olhando para você com calma e carinho.",
-          "**Reconhecer**\n**O que aconteceu?**\nA bolinha pergunta: **O que aconteceu, só o fato?**\n• Lembre o erro que você escolheu.\n• Conte o que aconteceu **como a bolinha veria: só o fato, sem julgar.**\n• Perceba o que sente ao lembrar e **onde sente no corpo.**",
-          '**Acolher**\n**Como me trato agora?**\nA bolinha pergunta: **Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: "Eu estrago tudo." "Eu não tenho capacidade." "Eu sempre erro."\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que errei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.',
-          "**Transformar**\n**O que escolho fazer?**\nA bolinha pergunta: **E agora, o que você escolhe fazer diferente?**\n• **O que esse erro me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
+          "**Reconhecer**\n**O que aconteceu?**\nA bolinha pergunta:\n**O que aconteceu, só o fato?**\n• Lembre o engano que você escolheu.\n• Conte o que aconteceu **como a bolinha veria: só o fato, sem julgar.**\n• Perceba o que sente ao lembrar e **onde sente no corpo.**",
+          '**Acolher**\n**Como me trato agora?**\nA bolinha pergunta:\n**Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: "Eu estrago tudo." "Eu não tenho capacidade." "Eu nunca acerto."\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que me enganei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.',
+          "**Transformar**\n**O que escolho fazer?**\nA bolinha pergunta:\n**E agora, o que você escolhe fazer diferente?**\n• **O que esse engano me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
         ],
         destaque_tela2: null,
         mente_viajou: "Tudo bem.\n**No momento em que percebe,**\n**você já está presente.**",
         perguntas: [
-          { id: "erro", tipo: "texto", texto: "Qual erro você lembrou?" },
+          { id: "erro", tipo: "texto", texto: "Qual engano você lembrou?" },
           {
             id: "sentiu",
             tipo: "checkbox",
@@ -2654,7 +2654,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             opcoes: [
               '"Eu estrago tudo"',
               '"Eu não tenho capacidade"',
-              '"Eu sempre erro"',
+              '"Eu nunca acerto"',
               "Outra frase",
               "Não apareceu",
             ],
@@ -2662,7 +2662,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "sem_julgar",
             tipo: "radio",
-            texto: "Quando olhou o erro sem julgar, como a bolinha, você sentiu:",
+            texto: "Quando olhou o engano sem julgar, como a bolinha, você sentiu:",
             opcoes: ["Mais leveza", "Nada mudou", "Ainda pesa"],
           },
           {
@@ -2671,7 +2671,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             texto: "Ao se acolher, o seu corpo:\n(escolha uma)",
             opcoes: ["Expandiu", "Ficou igual", "Contraiu"],
           },
-          { id: "ensina", tipo: "texto", texto: "O que esse erro\nensina a você?" },
+          { id: "ensina", tipo: "texto", texto: "O que esse engano\nensina a você?" },
           {
             id: "atitude",
             tipo: "texto",
@@ -2680,8 +2680,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola:
-          "Quando observo o meu erro sem me julgar, ele deixa de me definir e passa a me ensinar.",
+        perola: "Quando acolho o meu engano, ele deixa de pesar e se transforma em aprendizado.",
         audio_url: null,
         video_url: null,
       },
