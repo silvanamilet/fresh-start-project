@@ -197,7 +197,8 @@ export type SemanaProsperando = {
   cartao_quebras?: boolean;
   /** Imagem do cartão da semana, com duas legendas embaixo */
   imagem_cartao?: string;
-  legendas_cartao?: { titulo: string; legenda: string }[];
+  /** tom: quadrinho com tracinho sob o título; "vinho" (creme e dourado) ou "verde" (verde-claro). */
+  legendas_cartao?: { titulo: string; legenda: string; tom?: "vinho" | "verde" }[];
   /** Convite da semana, ao lado da espiral */
   convite: string;
   /** Frase da semana (fechamento da aula) */
@@ -2248,11 +2249,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     legendas_cartao: [
       {
         titulo: "Autocrítica\nque me limita",
-        legenda: "Eu estrago tudo.\n\nEu não mereço.\n\nEu só atrapalho.",
+        legenda: "Eu estrago tudo.\n\nEu não mereço.",
+        tom: "vinho",
       },
       {
-        titulo: "Respeito\nque me fortalece",
-        legenda: "Eu posso aprender com meus enganos.",
+        titulo: "Respeito que\nme fortalece",
+        legenda: "Eu posso aprender\ncom meus enganos.",
+        tom: "verde",
       },
     ],
     convite: "Nesta semana, o convite é acolher.\nCada vez que me acolho,\njá estou presente.",

@@ -196,47 +196,80 @@ function Inicio() {
                 />
                 {semana.legendas_cartao && (
                   <div className="mt-3 grid grid-cols-2 gap-3">
-                    {semana.legendas_cartao.map((l) => (
-                      <div
-                        key={l.titulo}
-                        className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[15px] leading-snug"
-                      >
-                        <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
-                        {l.legenda.startsWith("• ") ? (
-                          // Lista com bolinha (pedido de Silvana, 12/12): bloco centralizado, itens alinhados à esquerda
-                          // Com linha em branco entre os itens (semana 4): cada item pode ter mais de uma
-                          // linha e ganha um pequeno espaço antes do próximo (arquivo de Silvana, 14/12)
-                          <ul className="mx-auto mt-0.5 inline-block text-left text-foreground">
-                            {(l.legenda.includes("\n\n")
-                              ? l.legenda.split("\n\n")
-                              : l.legenda.split("\n")
-                            ).map((item, k) => (
-                              <li
-                                key={item}
-                                className={`flex items-baseline gap-1.5 ${k > 0 && l.legenda.includes("\n\n") ? "mt-1.5" : ""}`}
-                              >
-                                <span>•</span>
-                                <span className="whitespace-pre-line">
-                                  {item.replace(/^•\s*/, "")}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          // Sem bolinha: itens centralizados, com um pequeno espaço entre eles
-                          <div className="mt-0.5 text-foreground">
-                            {l.legenda.split("\n\n").map((item, k) => (
-                              <p
-                                key={item}
-                                className={`whitespace-pre-line ${k > 0 ? "mt-1.5" : ""}`}
-                              >
-                                {item}
-                              </p>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
+                    {semana.legendas_cartao.map((l) =>
+                      l.tom ? (
+                        // Quadrinho com tracinho sob o título (Silvana, 15/12): os dois títulos na mesma altura
+                        <div
+                          key={l.titulo}
+                          className={`rounded-2xl border px-2 pt-3 pb-3.5 text-[15px] leading-snug ${
+                            l.tom === "verde"
+                              ? "border-[#8A9A5B] bg-[#F3F5EA]"
+                              : "border-dourado bg-[#FBF7F0]"
+                          }`}
+                        >
+                          <p
+                            className={`flex min-h-[44px] items-center justify-center whitespace-pre-line font-bold ${
+                              l.tom === "verde" ? "text-[#556339]" : "text-vinho"
+                            }`}
+                          >
+                            {l.titulo}
+                          </p>
+                          <div
+                            className={`mx-auto mt-2 mb-2.5 h-0.5 w-10 rounded ${
+                              l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
+                            }`}
+                          />
+                          {l.legenda.split("\n\n").map((item, k) => (
+                            <p
+                              key={item}
+                              className={`whitespace-pre-line text-foreground ${k > 0 ? "mt-2" : ""}`}
+                            >
+                              {item}
+                            </p>
+                          ))}
+                        </div>
+                      ) : (
+                        <div
+                          key={l.titulo}
+                          className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[15px] leading-snug"
+                        >
+                          <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
+                          {l.legenda.startsWith("• ") ? (
+                            // Lista com bolinha (pedido de Silvana, 12/12): bloco centralizado, itens alinhados à esquerda
+                            // Com linha em branco entre os itens (semana 4): cada item pode ter mais de uma
+                            // linha e ganha um pequeno espaço antes do próximo (arquivo de Silvana, 14/12)
+                            <ul className="mx-auto mt-0.5 inline-block text-left text-foreground">
+                              {(l.legenda.includes("\n\n")
+                                ? l.legenda.split("\n\n")
+                                : l.legenda.split("\n")
+                              ).map((item, k) => (
+                                <li
+                                  key={item}
+                                  className={`flex items-baseline gap-1.5 ${k > 0 && l.legenda.includes("\n\n") ? "mt-1.5" : ""}`}
+                                >
+                                  <span>•</span>
+                                  <span className="whitespace-pre-line">
+                                    {item.replace(/^•\s*/, "")}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            // Sem bolinha: itens centralizados, com um pequeno espaço entre eles
+                            <div className="mt-0.5 text-foreground">
+                              {l.legenda.split("\n\n").map((item, k) => (
+                                <p
+                                  key={item}
+                                  className={`whitespace-pre-line ${k > 0 ? "mt-1.5" : ""}`}
+                                >
+                                  {item}
+                                </p>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ),
+                    )}
                   </div>
                 )}
               </>
