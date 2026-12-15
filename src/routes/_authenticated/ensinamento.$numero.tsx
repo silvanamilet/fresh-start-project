@@ -28,11 +28,15 @@ function EnsinamentoPage() {
         <p className="mt-8 text-lg">O ensinamento desta semana ainda não está disponível.</p>
       ) : (
         <>
-          <p className="mt-6 text-sm font-bold tracking-[0.2em] text-oliva uppercase">
+          <p
+            className={`mt-6 text-sm font-bold tracking-[0.2em] text-oliva uppercase ${semana.numero >= 4 ? "text-center" : ""}`}
+          >
             <span className="block">Relembrando a aula</span>
             <span className="block">Semana {semana.numero}</span>
           </p>
-          <h1 className="mt-1 text-2xl leading-snug font-bold whitespace-pre-line text-vinho">
+          <h1
+            className={`mt-1 text-2xl leading-snug font-bold whitespace-pre-line text-vinho ${semana.numero >= 4 ? "text-center" : ""}`}
+          >
             {semana.numero >= 4 && ens.titulo_chamada ? ens.titulo_chamada : ens.titulo}
           </h1>
           <div className="mt-6 space-y-4">
@@ -100,40 +104,63 @@ function EnsinamentoPage() {
                 {s.ciclo && <Ciclo observador={s.ciclo === "observador"} />}
                 {s.etapas && <Etapas etapas={s.etapas} />}
                 {s.quadrinhos && <Quadrinhos itens={s.quadrinhos} />}
-                {s.texto.split("\n\n").map((par, i) =>
-                  par.includes("\n• ") || par.startsWith("• ") ? (
-                    <div key={i} className="mt-3 text-base leading-relaxed">
-                      {par.split("\n").map((linha, k) =>
-                        linha.startsWith("• ") ? (
-                          <p key={k} className="mt-1.5 flex gap-2">
-                            <span aria-hidden>•</span>
-                            <span>
-                              <TextoNegrito texto={linha.slice(2)} />
-                            </span>
-                          </p>
-                        ) : (
-                          <p key={k}>
-                            <TextoNegrito texto={linha} />
-                          </p>
-                        ),
-                      )}
-                    </div>
-                  ) : (
-                    <p
-                      key={i}
-                      className={`mt-3 whitespace-pre-line text-base leading-relaxed ${ESTILO === "centro" ? "text-center" : ""}`}
-                    >
-                      <TextoNegrito texto={par} />
-                    </p>
-                  ),
-                )}
+                {s.texto &&
+                  s.texto.split("\n\n").map((par, i) => {
+                    const centro = ESTILO === "centro" || semana.numero >= 4;
+                    if (par === "↓")
+                      return (
+                        <p
+                          key={i}
+                          className="mt-2 text-center text-2xl leading-none font-bold text-ocre"
+                        >
+                          ↓
+                        </p>
+                      );
+                    if (par.includes("\n• ") || par.startsWith("• "))
+                      return (
+                        <div
+                          key={i}
+                          className={`mt-3 text-base leading-relaxed ${centro ? "text-center" : ""}`}
+                        >
+                          {par.split("\n").map((linha, k) =>
+                            linha.startsWith("• ") ? (
+                              centro ? (
+                                <p key={k} className="mt-1.5">
+                                  <span aria-hidden>• </span>
+                                  <TextoCor texto={linha.slice(2)} />
+                                </p>
+                              ) : (
+                                <p key={k} className="mt-1.5 flex gap-2">
+                                  <span aria-hidden>•</span>
+                                  <span>
+                                    <TextoCor texto={linha.slice(2)} />
+                                  </span>
+                                </p>
+                              )
+                            ) : (
+                              <p key={k}>
+                                <TextoCor texto={linha} />
+                              </p>
+                            ),
+                          )}
+                        </div>
+                      );
+                    return (
+                      <p
+                        key={i}
+                        className={`mt-3 whitespace-pre-line text-base leading-relaxed ${centro ? "text-center" : ""}`}
+                      >
+                        <TextoCor texto={par} />
+                      </p>
+                    );
+                  })}
                 {s.ciclo_redondo && <CicloRedondo {...s.ciclo_redondo} />}
               </section>
             ))}
           </div>
           {ens.frase_final && (
             <p
-              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-normal" : "font-semibold"}`}
+              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-normal italic" : "font-semibold"}`}
             >
               {ens.frase_final}
             </p>
@@ -183,13 +210,13 @@ function Etapas({ etapas }: { etapas: string[] }) {
     <div className="mt-4 flex flex-col items-center gap-1 text-[15px] font-semibold">
       {etapas.map((e, i) => (
         <span key={e} className="flex flex-col items-center gap-1">
-          {i > 0 && <span className="leading-none text-ocre">↓</span>}
-          <span className="min-w-[220px] rounded-full bg-[#F6E9E4] px-4 py-1.5 text-center text-vinho">
+          {i > 0 && <span className="text-xl leading-none font-bold text-ocre">↓</span>}
+          <span className="min-w-[220px] rounded-full bg-[#F6E9E4] px-4 py-1.5 text-center whitespace-pre-line text-vinho">
             {e}
           </span>
         </span>
       ))}
-      <span className="leading-none text-ocre">↻</span>
+      <span className="mt-1 text-3xl leading-none font-bold text-ocre">↻</span>
     </div>
   );
 }
@@ -249,7 +276,6 @@ const NUMEROS_CICLO = [
   [18.3, 15.1],
 ];
 function CicloRedondo({
-  titulo,
   centro,
   itens,
   saida,
@@ -260,11 +286,8 @@ function CicloRedondo({
   saida: string;
 }) {
   return (
-    <div className="mt-6 border-t border-[#E2D4C0] pt-6">
-      <h3 className="text-center text-lg leading-snug font-bold whitespace-pre-line text-vinho">
-        {titulo}
-      </h3>
-      <div className="relative mx-auto mt-4 aspect-square w-60">
+    <div className="mt-4">
+      <div className="relative mx-auto aspect-square w-60">
         <img src="/imagens/anel-ciclo-erros.png" alt="" className="h-full w-full" />
         <div className="absolute top-[23.6%] left-[23.6%] flex h-[53%] w-[53%] items-center justify-center rounded-full bg-[#EDE2D2] text-center text-[15px] leading-tight font-bold whitespace-pre-line text-vinho">
           {centro}
@@ -294,10 +317,27 @@ function CicloRedondo({
           </li>
         ))}
       </ol>
-      <div className="mt-5 rounded-2xl bg-verde px-5 py-4">
+      <div className="mt-5 rounded-2xl bg-verde px-5 py-4 text-center">
         <p className="font-bold text-[#E8C46A]">A saída do ciclo</p>
         <p className="mt-1 text-base leading-relaxed whitespace-pre-line text-white">{saida}</p>
       </div>
     </div>
+  );
+}
+
+/** Texto com {{trechos em vinho}} (e **negrito** dentro ou fora deles) */
+function TextoCor({ texto }: { texto: string }) {
+  return (
+    <>
+      {texto.split(/(\{\{[^}]+\}\})/g).map((parte, i) =>
+        parte.startsWith("{{") ? (
+          <span key={i} className="text-vinho">
+            <TextoNegrito texto={parte.slice(2, -2)} />
+          </span>
+        ) : (
+          <TextoNegrito key={i} texto={parte} />
+        ),
+      )}
+    </>
   );
 }

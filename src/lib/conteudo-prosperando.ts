@@ -2320,7 +2320,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "Quando não aceito\nos meus erros",
           imagem: "/icones/app/sem4-w-autocritica.png",
           texto:
-            "Algumas crenças fazem o erro\ndeixar de ser um acontecimento\ne virar **prova de incapacidade**:\n\n• Se eu errar, sou um fracasso.\n• Confundo o erro com quem sou.\n• Só terei amor se não errar.\n• Admitir o erro me enfraquece.\n\nQuando não me aceito,\n**a mente inconsciente\ntrabalha contra mim**,\ncomo se eu não merecesse.",
+            "Algumas crenças fazem o erro\ndeixar de ser um acontecimento\ne virar **prova de incapacidade**:\n\n• {{Se eu errar, sou um fracasso.}}\n• {{Confundo o erro com quem sou.}}\n• {{Só terei amor se não errar.}}\n• {{Admitir o erro me enfraquece.}}\n\nQuando não me aceito,\n**a mente inconsciente\ntrabalha contra mim**,\ncomo se eu não merecesse.",
         },
         {
           titulo: "Os erros dos outros\ne o hábito de reclamar",
@@ -2336,10 +2336,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "Sinto pressão interna",
             "Cobro dos outros",
             "Reclamo quando erram",
-            "Me junto a pessoas pessimistas",
+            "Me junto a pessoas\npessimistas",
           ],
           texto:
-            "O hábito de reclamar prejudica a cocriação da prosperidade.\n\n**A saída do ciclo:** ao aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
+            "{{O hábito de reclamar prejudica a cocriação da prosperidade.}}\n\n**A saída do ciclo:** ao aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
+        },
+        {
+          titulo: "O ciclo que se\nretroalimenta sozinho",
+          texto: "",
           ciclo_redondo: {
             titulo: "O ciclo que se\nretroalimenta sozinho",
             centro: "Crenças\nsobre os\nerros",
@@ -2375,13 +2379,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             },
           ],
           texto:
-            "Aceitar não é aprovar nem desistir: é o ponto de partida para escolher.\n\n**Aconteceu:**\nAlguém criticou o produto.\n\n**Sinto:**\nTristeza, vergonha ou irritação.\n\n**Escolho:**\nEscutar e decidir o que\nposso melhorar.",
+            "Aceitar não é aprovar nem desistir: é o ponto de partida para escolher.\n\n**Aconteceu:**\nAlguém criticou o produto.\n\n↓\n\n**Sinto:**\nTristeza, vergonha ou irritação.\n\n↓\n\n**Escolho:**\nEscutar e decidir o que\nposso melhorar.",
         },
         {
           titulo: "Acolher e transformar",
           imagem: "/icones/app/sem4-w-acolher.png",
           texto:
-            "**Reconhecer:**\nO que aconteceu?\n\n**Acolher:**\nO que posso aceitar,\nmesmo sem aprovar?\n\n**Transformar:**\nQue atitude posso\ncomeçar a praticar?\n\nPosso aprender com a minha história sem precisar justificar o sofrimento.",
+            "**Reconhecer:**\nO que aconteceu?\n\n**Acolher:**\nO que posso aceitar,\nmesmo sem aprovar?\n\n**Transformar:**\nQue atitude posso\ncomeçar a praticar?\n\n{{Posso aprender com a minha história sem precisar justificar o sofrimento.}}",
         },
         {
           titulo: "Amor-próprio e merecimento",
@@ -2407,7 +2411,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "Reconheço você como\num ser de valor",
           imagem: "/icones/app/sem4-p-qualidades.png",
           texto:
-            "Na Biodança, com música, caminhamos com atenção ao momento presente. Escolhemos uma pessoa, dizemos a frase em silêncio e a abraçamos:\n**Reconheço você como\num ser de valor.**\n\nPara refletir:\n**Que qualidade alguém já reconheceu em mim? Como posso usá-la no meu trabalho?**",
+            "Na Biodança, com música, caminhamos com atenção ao momento presente. Escolhemos uma pessoa, dizemos a frase em silêncio e a abraçamos:\n**Reconheço você como\num ser de valor.**\n\nPara refletir:\n{{**Que qualidade alguém já reconheceu em mim? Como posso usá-la no meu trabalho?**}}",
         },
         {
           titulo: "Despertando a alegria",
@@ -2425,7 +2429,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "Prática para a semana:\nacolher os erros no dia a dia",
           imagem: "/icones/app/sem4-t-pergunta.png",
           texto:
-            "**Quando eu errar,** vou respirar e dizer:\n**Posso aprender com isso.\nNa próxima vez,\neu responderei diferente.**\n\n**Quando eu reclamar,** vou perceber e trocar a queixa por uma pergunta:\n**O que posso fazer?**",
+            "**Quando eu errar,** vou respirar e dizer:\n**Posso aprender com isso.\nNa próxima vez,\neu responderei diferente.**\n\n**Quando eu reclamar,** vou perceber e trocar a queixa por uma pergunta:\n{{**O que posso fazer?**}}",
         },
       ],
     },
