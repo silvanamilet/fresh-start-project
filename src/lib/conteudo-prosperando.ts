@@ -2047,7 +2047,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "Na aula, você viu que é pelos **cinco sentidos** que a vida chega até nós e que a **gratidão** é um alimento da mente. A **meditação dos cinco sentidos** é de autoria de Silvana Milet.",
         descricao_tela1:
-          "Hoje, o convite é: estar **presente** no corpo, **perceber** o que os sentidos me trazem e **escolher agradecer**, terminando com **o meu próprio abraço**.",
+          "Hoje, o convite é: estar **presente** no corpo e **agradecer** aos seus sentidos, que permitem que você **veja, ouça, toque, cheire e saboreie** a vida, terminando com **o seu próprio abraço**.",
         titulo_tela2: "A meditação de hoje",
         subtitulo_tela2: "Os meus cinco sentidos",
         preparo_tela2:
