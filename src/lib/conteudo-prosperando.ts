@@ -2249,7 +2249,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     legendas_cartao: [
       {
         titulo: "Autocrítica\nque me limita",
-        legenda: "Eu estrago tudo.\n\nEu não mereço.",
+        legenda: "Eu estrago tudo.\n\nEu não mereço.\n\nEu só atrapalho.",
         tom: "vinho",
       },
       {
