@@ -223,7 +223,17 @@ function Inicio() {
                             ))}
                           </ul>
                         ) : (
-                          <p className="whitespace-pre-line text-foreground">{l.legenda}</p>
+                          // Sem bolinha: itens centralizados, com um pequeno espaço entre eles
+                          <div className="mt-0.5 text-foreground">
+                            {l.legenda.split("\n\n").map((item, k) => (
+                              <p
+                                key={item}
+                                className={`whitespace-pre-line ${k > 0 ? "mt-1.5" : ""}`}
+                              >
+                                {item}
+                              </p>
+                            ))}
+                          </div>
                         )}
                       </div>
                     ))}
@@ -233,7 +243,7 @@ function Inicio() {
             )}
             {semana.cartao_texto.split("\n\n").map((par, i) => (
               <p key={i} className="mt-4 whitespace-pre-line text-lg leading-relaxed">
-                <TextoNegrito texto={par.replace(/\n/g, " ")} />
+                <TextoNegrito texto={semana.cartao_quebras ? par : par.replace(/\n/g, " ")} />
               </p>
             ))}
             {semana.cartao_lista && (

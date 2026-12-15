@@ -193,6 +193,8 @@ export type SemanaProsperando = {
   cartao_fechamento?: string;
   /** Lista com pontinhos no cartão da semana, entre o texto e o fechamento */
   cartao_lista?: string[];
+  /** Mantém as quebras de linha do cartao_texto exatamente como escritas. */
+  cartao_quebras?: boolean;
   /** Imagem do cartão da semana, com duas legendas embaixo */
   imagem_cartao?: string;
   legendas_cartao?: { titulo: string; legenda: string }[];
@@ -2236,26 +2238,21 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     titulo: "Como eu me trato?",
     abertura:
       "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato e: acolher minha criança interior, compreender meus enganos, reconhecer meu valor e cultivar a alegria.",
+    // Arquivo de Silvana (AJUSTE_14_dez, 15/12): tudo centralizado, linhas exatamente como ela escreveu
+    cartao_quebras: true,
     cartao_texto:
-      "Na semana passada, aprendemos **o que alimenta a mente**. Agora, o convite é olhar para **a forma como me trato** e:",
-    cartao_lista: [
-      "acolher minha criança interior",
-      "compreender meus enganos",
-      "reconhecer meu valor e cultivar a alegria",
-    ],
+      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato e:**\n\n- Acolher minha **criança interior**,\n- Compreender meus enganos\n- Reconhecer meu valor e\n- Cultivar a alegria.",
     cartao_fechamento: "**Quando acolho minha história,\nabro espaço para novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
-    // Listas com bolinha e um pequeno espaço entre os itens (linha em branco = espaço; arquivo de Silvana, 14/12)
+    // Sem bolinha e com um pequeno espaço entre os itens (arquivo de Silvana, 15/12)
     legendas_cartao: [
       {
         titulo: "Autocrítica\nque me limita",
-        legenda:
-          "• Eu estrago tudo.\n\n• Eu não tenho\ncapacidade.\n\n• Eu não mereço.\n\n• Eu só atrapalho.",
+        legenda: "Eu estrago tudo.\n\nEu não mereço.\n\nEu só atrapalho.",
       },
       {
         titulo: "Respeito\nque me fortalece",
-        legenda:
-          "• Eu posso aprender com meus enganos.\n\n• Eu mereço\ne me valorizo.\n\n• Mereço e ocupo\no meu lugar.",
+        legenda: "Eu posso aprender com meus enganos.",
       },
     ],
     convite: "Nesta semana, o convite é acolher.\nCada vez que me acolho,\njá estou presente.",
