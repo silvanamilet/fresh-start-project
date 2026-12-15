@@ -2680,7 +2680,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola: "Quando acolho o meu engano, ele deixa de pesar e se transforma em aprendizado.",
+        perola: "A responsabilidade transforma aquilo que a culpa apenas mantém paralisado.",
         audio_url: null,
         video_url: null,
       },
