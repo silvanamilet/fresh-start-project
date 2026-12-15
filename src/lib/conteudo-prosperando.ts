@@ -2297,6 +2297,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "Algumas crenças fazem o erro deixar de ser um acontecimento e virar **prova de incapacidade**:\n\n• Se eu errar, sou um fracasso.\n• Confundo o erro com quem eu sou.\n• Só terei amor e aceitação se não errar.\n• Admitir um erro me enfraquece.\n\nQuando não me aceito, **a mente inconsciente trabalha contra mim**, como se eu não merecesse.",
         },
         {
+          titulo: "Os erros dos outros e o hábito de reclamar",
+          imagem: "/icones/app/sem4-t-reclamei.png",
+          texto:
+            "A intolerância com os próprios erros costuma se estender aos outros.\n\n**Os erros dos outros:**\n• As pessoas erram de propósito.\n• Se eu não controlar tudo, tudo vai dar errado.\n• Os outros deveriam adivinhar o que eu espero deles.\n\n**O hábito de reclamar:**\n• O mundo deve ser do meu jeito.\n• Reclamar me dá razão.\n• Não há nada que eu possa fazer: a culpa é deles.",
+        },
+        {
           titulo: "O ciclo da reclamação",
           imagem: "/icones/app/sem4-t-queixa.png",
           etapas: [
@@ -2313,7 +2319,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "A criança interior",
           imagem_larga: "/imagens/sem4-sexta.jpg",
           texto:
-            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando erro e me cobro com dureza, muitas vezes é ela que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**",
+            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando erro e me cobro com dureza, muitas vezes é ela que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**\n\nQuando é acolhida, a pessoa adulta volta a conduzir.",
         },
         {
           titulo: "Aceitar não é desistir",
@@ -2345,12 +2351,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           quadrinhos: [
             {
               titulo: "Autocrítica\nque me limita",
-              legenda: "Eu estrago tudo.\n\nEu não mereço.\n\nEu só atrapalho.",
+              legenda: "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço.",
               tom: "vinho",
             },
             {
               titulo: "Respeito que\nme fortalece",
-              legenda: "Eu posso\naprender\ncom meus\nenganos.",
+              legenda:
+                "Posso aprender\ncom meus erros.\n\nEu mereço e\nme valorizo.\n\nEu mereço e\nocupo o\nmeu lugar.",
               tom: "verde",
             },
           ],
@@ -2358,10 +2365,28 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "O modo como falo comigo influencia como enfrento os desafios.\n\nOs caminhos neurais que repetimos **se fortalecem**. Os que deixamos de usar **perdem força**.",
         },
         {
+          titulo: "Reconheço você como um ser de valor",
+          imagem: "/icones/app/sem4-p-qualidades.png",
+          texto:
+            "Na Biodança, com música, caminhamos com atenção ao momento presente. Escolhemos uma pessoa, dizemos a frase em silêncio e a abraçamos:\n**Reconheço você como um ser de valor.**\n\nPara refletir: **Que qualidade alguém já reconheceu em mim? Como posso usá-la no meu trabalho?**",
+        },
+        {
           titulo: "Despertando a alegria",
           imagem: "/icones/app/sem4-x-final.png",
           texto:
-            "A alegria pode existir junto com as dificuldades, e pode ser cultivada de muitas formas:\n\n**No corpo:** dançar, brincar, caminhar, nadar.\n**Nas relações:** conversar, sorrir e rir junto, abraçar, cozinhar com alguém.\n**No cotidiano:** ouvir música, cantar, contemplar a natureza, cuidar das plantas, agradecer.\n\n**A prosperidade começa pela forma como me trato.**",
+            "A alegria pode existir junto com as dificuldades, e pode ser cultivada de muitas formas:\n\n**No corpo:** dançar, brincar, caminhar, nadar.\n**Nas relações:** conversar, sorrir e rir junto, abraçar, cozinhar com alguém.\n**No cotidiano:** ouvir música, cantar, contemplar a natureza, cuidar das plantas, agradecer.",
+        },
+        {
+          titulo: "A prosperidade começa pela forma como me trato",
+          imagem: "/icones/app/sem4-p-atitude.png",
+          texto:
+            "**Aceitação:** aprendo com uma crítica, sem me desvalorizar.\n**Amor-próprio:** reconheço o valor do meu trabalho e busco um preço justo.\n**Alegria:** cultivo leveza nas relações e no atendimento.\n\n**O que hoje faz parte da minha vida e merece ser reconhecido?**",
+        },
+        {
+          titulo: "Prática para a semana: acolher os erros no dia a dia",
+          imagem: "/icones/app/sem4-t-pergunta.png",
+          texto:
+            "**Quando eu errar,** respirar e dizer:\n**Posso aprender com isso. Na próxima vez, eu responderei diferente.**\n\n**Quando eu reclamar,** perceber e trocar a queixa por uma pergunta:\n**O que posso fazer?**",
         },
       ],
     },
