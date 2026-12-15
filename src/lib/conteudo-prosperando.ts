@@ -2288,11 +2288,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 4,
     titulo: "Como eu me trato?",
     abertura:
-      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato e: acolher minha criança interior, compreender meus enganos, reconhecer meu valor e cultivar a alegria.",
+      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato e: acolher minha criança interior, compreender meus erros, reconhecer meu valor e cultivar a alegria.",
     // Arquivo de Silvana (AJUSTE_14_dez, 15/12): tudo centralizado, linhas exatamente como ela escreveu
     cartao_quebras: true,
     cartao_texto:
-      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato e:**\n\n- Acolher minha **criança interior**,\n- Compreender meus enganos\n- Reconhecer meu valor e\n- Cultivar a alegria.",
+      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato e:**\n\n- Acolher minha **criança interior**,\n- Compreender meus erros\n- Reconhecer meu valor e\n- Cultivar a alegria.",
     cartao_fechamento: "**Quando acolho minha história,\nabro espaço para novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
     // Sem bolinha e com um pequeno espaço entre os itens (arquivo de Silvana, 15/12)
@@ -2304,13 +2304,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       },
       {
         titulo: "Respeito que\nme fortalece",
-        legenda: "Eu posso\naprender\ncom meus\nenganos.",
+        legenda: "Eu posso\naprender\ncom meus\nerros.",
         tom: "verde",
       },
     ],
     convite: "Nesta semana, o convite é acolher.\nCada vez que me acolho,\njá estou presente.",
     frase_semana:
-      "Quando aceito os meus\nenganos, eles deixam\nde me perseguir e\npassam a me ensinar.",
+      "Quando aceito os meus\nerros, eles deixam\nde me perseguir e\npassam a me ensinar.",
     frase_quebras: true,
     autor_frase: "Silvana Milet",
     // Resumo da Aula 4 (Relembrando a aula), a partir da aula final de Silvana (v5, 08/12/2026)
@@ -2599,7 +2599,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
         perola:
-          "Quando a bolha estoura, eu sopro outra. Assim também acolho, reconheço os meus enganos e recomeço.",
+          "Quando a bolha estoura, eu sopro outra. Assim também acolho, reconheço os meus erros e recomeço.",
         audio_url: null,
         video_url: null,
       },

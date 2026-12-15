@@ -160,7 +160,7 @@ function EnsinamentoPage() {
           </div>
           {ens.frase_final && (
             <p
-              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-normal italic" : "font-semibold"}`}
+              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-semibold italic" : "font-semibold"}`}
             >
               {ens.frase_final}
             </p>
