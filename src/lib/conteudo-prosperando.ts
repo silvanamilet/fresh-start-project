@@ -2284,9 +2284,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     autor_frase: "Silvana Milet",
     // Resumo da Aula 4 (Relembrando a aula), a partir da aula final de Silvana (v5, 08/12/2026)
     ensinamento: {
-      titulo: "Aceitação, amor-próprio, gratidão e alegria",
+      titulo: "Aceitação, amor-próprio e alegria",
       imagem_chamada: "/imagens/sem4-quinta.jpg",
-      titulo_chamada: "Aceitação,\namor-próprio,\ngratidão e alegria",
+      titulo_chamada: "Aceitação,\namor-próprio\ne alegria",
       frase_final:
         "Quando acolho minha história, reconheço meu valor e cultivo a alegria, abro espaço para novas escolhas.",
       secoes: [
