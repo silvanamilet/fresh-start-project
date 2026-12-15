@@ -195,7 +195,7 @@ function Inicio() {
                   className="mt-4 w-full rounded-2xl object-cover"
                 />
                 {semana.legendas_cartao && (
-                  <div className="mt-3 grid grid-cols-2 gap-3">
+                  <div className="mt-6 grid grid-cols-2 gap-3">
                     {semana.legendas_cartao.map((l) =>
                       l.tom ? (
                         // Quadrinho com tracinho sob o título (Silvana, 15/12): os dois títulos na mesma altura
