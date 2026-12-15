@@ -2235,14 +2235,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     numero: 4,
     titulo: "Como eu me trato?",
     abertura:
-      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato: acolher minha criança interior, compreender meus enganos, reconhecer meu valor e cultivar a alegria.",
+      "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato e: acolher minha criança interior, compreender meus enganos, reconhecer meu valor e cultivar a alegria.",
     cartao_texto:
-      "Na semana passada, aprendemos **o que alimenta a mente**. Agora, o convite é olhar para **a forma como me trato**:",
+      "Na semana passada, aprendemos **o que alimenta a mente**. Agora, o convite é olhar para **a forma como me trato** e:",
     cartao_lista: [
       "acolher minha criança interior",
       "compreender meus enganos",
-      "reconhecer meu valor",
-      "cultivar a alegria",
+      "reconhecer meu valor e cultivar a alegria",
     ],
     cartao_fechamento: "**Quando acolho minha história,\nabro espaço para novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
