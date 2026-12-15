@@ -2598,8 +2598,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Segunda",
         duracao: "3 a 5 minutos",
         tipo: "exercicio",
-        // Provisório até a imagem nova do GPT
-        imagem: "/imagens/sem4-reforco.jpg",
+        imagem: "/imagens/sem4-seg-ciclo.jpg",
         titulo: "O ciclo dos erros: onde eu entro?",
         subtitulo:
           "Na aula, você viu que, quando acredito que **não posso errar**, entro num **ciclo que se alimenta sozinho**: a pressão aumenta, passo a cobrar dos outros, a reclamar e a me juntar a quem só vê o lado ruim.",
