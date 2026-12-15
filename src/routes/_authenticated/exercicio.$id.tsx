@@ -806,8 +806,8 @@ function ListaPassos({
             className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3"
           >
             <Circle size={18} className="shrink-0 text-dourado" />
-            <span className="text-lg leading-snug whitespace-pre-line">
-              <TextoNegrito texto={item} semi={semi} />
+            <span className="w-full text-lg leading-snug whitespace-pre-line">
+              {respiro ? <TextoPasso texto={item} /> : <TextoNegrito texto={item} semi={semi} />}
             </span>
           </li>
         ),
