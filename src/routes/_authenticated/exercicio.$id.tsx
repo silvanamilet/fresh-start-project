@@ -312,8 +312,14 @@ function ExercicioPage() {
             })
           ) : (
             <>
+              {ex.preparo_tela2 && (
+                <p className="mt-6 rounded-2xl border border-dourado bg-[#FBF1DC] px-4 py-3 text-lg leading-snug">
+                  <TextoNegrito texto={ex.preparo_tela2} />
+                </p>
+              )}
               <ListaPassos
                 respiro={ex.semana >= 4}
+                anotar={ex.anotar_passos}
                 itens={ex.itens_tela2.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
                 icones={ex.icones_tela2?.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
               />
@@ -745,10 +751,13 @@ function ListaPassos({
   icones,
   semi,
   respiro,
+  anotar,
 }: {
   itens: string[];
   icones?: string[] | undefined;
   semi?: boolean;
+  /** Campos para anotar embaixo de alguns passos (índice → linhas); não são salvos */
+  anotar?: Record<number, number> | undefined;
   /** Padrão da semana 4: chamada em maiúsculas e vinho, espaço entre as bolinhas */
   respiro?: boolean;
 }) {
@@ -758,6 +767,14 @@ function ListaPassos({
         icones?.[i] ? (
           <PassoComIcone key={i} icone={icones[i]} grande={respiro}>
             {respiro ? <TextoPasso texto={item} /> : <TextoNegrito texto={item} semi={semi} />}
+            {anotar?.[i] && (
+              <textarea
+                rows={anotar[i]}
+                aria-label="Anote aqui"
+                placeholder="Anote aqui, uma em cada linha"
+                className="mt-2 w-full resize-none rounded-xl border border-[#C6B3A2] bg-white px-3 py-2 text-base leading-snug placeholder:text-muted-foreground"
+              />
+            )}
           </PassoComIcone>
         ) : (
           <li

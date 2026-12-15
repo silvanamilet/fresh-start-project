@@ -76,6 +76,10 @@ export type PraticaProsperando = Exercicio & {
   };
   /** Título próprio do quadro "A mente viajou?" (ex.: "Esqueceu de perceber?") */
   titulo_mente_viajou?: string;
+  /** Cartão de orientação acima dos passos da tela 2 */
+  preparo_tela2?: string;
+  /** Campos para anotar embaixo de passos da tela 2: índice do passo → número de linhas (não são salvos) */
+  anotar_passos?: Record<number, number>;
   /** Quadro "Você vai precisar de:" com ícone, lista de materiais e modo de fazer (semana 4, sexta) */
   materiais?: {
     icone: string;
@@ -2287,29 +2291,29 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         "Quando acolho minha história, reconheço meu valor e cultivo a alegria, abro espaço para novas escolhas.",
       secoes: [
         {
-          titulo: "Quando não aceito os meus enganos",
+          titulo: "Quando não aceito os meus erros",
           imagem: "/icones/app/sem4-w-autocritica.png",
           texto:
-            "Algumas crenças fazem o engano deixar de ser um acontecimento e virar **prova de incapacidade**:\n\n• Se me engano, sou um fracasso.\n• Confundo o engano com quem eu sou.\n• Só terei amor e aceitação se não me enganar.\n• Admitir um engano me enfraquece.\n\nQuando não me aceito, **a mente inconsciente trabalha contra mim**, como se eu não merecesse.",
+            "Algumas crenças fazem o erro deixar de ser um acontecimento e virar **prova de incapacidade**:\n\n• Se eu errar, sou um fracasso.\n• Confundo o erro com quem eu sou.\n• Só terei amor e aceitação se não errar.\n• Admitir um erro me enfraquece.\n\nQuando não me aceito, **a mente inconsciente trabalha contra mim**, como se eu não merecesse.",
         },
         {
           titulo: "O ciclo da reclamação",
           imagem: "/icones/app/sem4-t-queixa.png",
           etapas: [
-            "Não posso me enganar",
+            "Não posso errar",
             "Sinto pressão interna",
             "Cobro dos outros",
-            "Reclamo quando se enganam",
+            "Reclamo quando erram",
             "Me junto a pessoas pessimistas",
           ],
           texto:
-            "O hábito de reclamar prejudica a cocriação da prosperidade.\n\n**A saída do ciclo:** ao aceitar os meus enganos, abro espaço para aceitar os enganos dos outros.",
+            "O hábito de reclamar prejudica a cocriação da prosperidade.\n\n**A saída do ciclo:** ao aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
         },
         {
           titulo: "A criança interior",
           imagem_larga: "/imagens/sem4-sexta.jpg",
           texto:
-            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando me cobro com dureza, muitas vezes é ela que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**",
+            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando erro e me cobro com dureza, muitas vezes é ela que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**",
         },
         {
           titulo: "Aceitar não é desistir",
@@ -2357,13 +2361,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "Despertando a alegria",
           imagem: "/icones/app/sem4-x-final.png",
           texto:
-            "A alegria pode existir junto com as dificuldades, e pode ser cultivada de muitas formas:\n\n**No corpo:** dançar, brincar, caminhar, nadar.\n**Nas relações:** conversar, sorrir e rir junto, abraçar, cozinhar com alguém.\n**No cotidiano:** ouvir música, cantar, contemplar a natureza, cuidar das plantas, agradecer.",
-        },
-        {
-          titulo: "Gratidão pelos meus cinco sentidos",
-          imagem: "/icones/app/sem4-s-abraco.png",
-          texto:
-            "Na meditação da aula, de autoria de Silvana Milet, agradecemos ao corpo pelos sentidos:\n\n**5** coisas que gosto de **ver**\n**4** coisas que gosto de **saborear**\n**3** coisas que gosto de **cheirar**\n**2** coisas que gosto de **ouvir**\n**1** toque: o meu próprio **abraço**\n\n**A prosperidade começa pela forma como me trato.**",
+            "A alegria pode existir junto com as dificuldades, e pode ser cultivada de muitas formas:\n\n**No corpo:** dançar, brincar, caminhar, nadar.\n**Nas relações:** conversar, sorrir e rir junto, abraçar, cozinhar com alguém.\n**No cotidiano:** ouvir música, cantar, contemplar a natureza, cuidar das plantas, agradecer.\n\n**A prosperidade começa pela forma como me trato.**",
         },
       ],
     },
@@ -2568,14 +2566,18 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Meditação: Gratidão pelos meus cinco sentidos",
         subtitulo:
-          "Na aula, você fez a **meditação dos cinco sentidos**, de autoria de Silvana Milet. O corpo é a porta por onde a vida chega até nós: pelo que vemos, saboreamos, cheiramos, ouvimos e tocamos.",
+          "A **meditação dos cinco sentidos** é de autoria de Silvana Milet. O corpo é a porta por onde a vida chega até nós: pelo que vemos, saboreamos, cheiramos, ouvimos e tocamos.",
         descricao_tela1:
           "Hoje, o convite é: estar **presente** no corpo, **perceber** o que os sentidos me trazem e **escolher agradecer**, terminando com **o meu próprio abraço**.",
         titulo_tela2: "A meditação de hoje",
         subtitulo_tela2: "Os meus cinco sentidos",
+        preparo_tela2:
+          "**Antes de começar,** anote embaixo de cada sentido as coisas de que você lembrar. Assim, na hora da meditação, você já sabe o que agradecer, e a meditação flui melhor.\nDepois, feche os olhos e faça a meditação.",
+        // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
+        anotar_passos: { 1: 5, 2: 4, 3: 3, 4: 2 },
         aviso_pratica: "Leia, faça a meditação e\nvolte para registrar.",
         itens_tela2: [
-          "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris. Feche os olhos e **respire devagar**, três vezes.",
+          "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar**, três vezes.",
           "**Percepção**\nLembre **5 coisas que gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
           "Lembre **4 coisas que gosta de SABOREAR**.",
           "Lembre **3 coisas que gosta de CHEIRAR**.",
@@ -2732,28 +2734,28 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           atitude: "/icones/app/sem4-w-escolho.png",
         },
         fiz_de_novo: {
-          titulo: "Quer olhar\npara outro\nengano?",
-          texto: "Você pode fazer o exercício\nde novo com outro engano.",
+          titulo: "Quer olhar\npara outro\nerro?",
+          texto: "Você pode fazer o exercício\nde novo com outro erro.",
         },
         titulo: "Acolher e transformar",
         subtitulo: "Na aula, você vivenciou o **Acolher e transformar**.",
         descricao_tela1:
-          "Hoje, o convite é: lembrar de **um engano que você cometeu nesta semana** e, em vez de se cobrar com dureza, **acolher e escolher o que pode fazer diferente.**",
+          "Hoje, o convite é: lembrar de **um erro que você cometeu nesta semana** e, em vez de se cobrar com dureza, **acolher e escolher o que pode fazer diferente.**",
         nota_tela1:
-          "Escolha um engano simples,\nou algum que você gostaria\nde olhar e ressignificar,\nque aconteceu desde a última aula.",
+          "Escolha um erro simples,\nou algum que você gostaria\nde olhar e ressignificar,\nque aconteceu desde a última aula.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Acolher e transformar",
         aviso_pratica: "Leia cada passo, faça com calma\ne depois registre.",
         itens_tela2: [
           "**Presença**\n• Sente com os pés apoiados no chão, na largura dos quadris, e a mão no coração.\n• Respire três vezes, sem pressa.\n• Imagine a sua **bolinha observadora** ao seu lado, olhando para você com calma e carinho.",
-          "**Reconhecer**\n**O que aconteceu?**\nA bolinha pergunta:\n**O que aconteceu, só o fato?**\n• Lembre o engano que você escolheu.\n• Conte o que aconteceu **como a bolinha veria: só o fato, sem julgar.**\n• Perceba o que sente ao lembrar e **onde sente no corpo.**",
-          '**Acolher**\n**Como me trato agora?**\nA bolinha pergunta:\n**Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: "Eu estrago tudo." "Eu não tenho capacidade." "Eu nunca acerto."\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que me enganei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.',
-          "**Transformar**\n**O que escolho fazer?**\nA bolinha pergunta:\n**E agora, o que você escolhe fazer diferente?**\n• **O que esse engano me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
+          "**Reconhecer**\n**O que aconteceu?**\nA bolinha pergunta:\n**O que aconteceu, só o fato?**\n• Lembre o erro que você escolheu.\n• Conte o que aconteceu **como a bolinha veria: só o fato, sem julgar.**\n• Perceba o que sente ao lembrar e **onde sente no corpo.**",
+          '**Acolher**\n**Como me trato agora?**\nA bolinha pergunta:\n**Como você gostaria que alguém que ama você falasse com você agora?**\n• Perceba se a voz da autocrítica apareceu: "Eu estrago tudo." "Eu não tenho capacidade." "Eu sempre erro."\n• Escolha falar com você com respeito e diga:\n**Eu reconheço que errei. Posso aprender com isso e escolho me acolher para fazer diferente.**\n• Respire e perceba o corpo.',
+          "**Transformar**\n**O que escolho fazer?**\nA bolinha pergunta:\n**E agora, o que você escolhe fazer diferente?**\n• **O que esse erro me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
         ],
         destaque_tela2: null,
         mente_viajou: "Tudo bem.\n**No momento em que percebe,**\n**você já está presente.**",
         perguntas: [
-          { id: "erro", tipo: "texto", texto: "Qual engano você lembrou?" },
+          { id: "erro", tipo: "texto", texto: "Qual erro você lembrou?" },
           {
             id: "sentiu",
             tipo: "checkbox",
@@ -2767,7 +2769,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             opcoes: [
               '"Eu estrago tudo"',
               '"Eu não tenho capacidade"',
-              '"Eu nunca acerto"',
+              '"Eu sempre erro"',
               "Outra frase",
               "Não apareceu",
             ],
@@ -2775,7 +2777,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "sem_julgar",
             tipo: "radio",
-            texto: "Quando olhou o engano sem julgar, como a bolinha, você sentiu:",
+            texto: "Quando olhou o erro sem julgar, como a bolinha, você sentiu:",
             opcoes: ["Mais leveza", "Nada mudou", "Ainda pesa"],
           },
           {
@@ -2784,7 +2786,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             texto: "Ao se acolher, o seu corpo:\n(escolha uma)",
             opcoes: ["Expandiu", "Ficou igual", "Contraiu"],
           },
-          { id: "ensina", tipo: "texto", texto: "O que esse engano\nensina a você?" },
+          { id: "ensina", tipo: "texto", texto: "O que esse erro\nensina a você?" },
           {
             id: "atitude",
             tipo: "texto",
