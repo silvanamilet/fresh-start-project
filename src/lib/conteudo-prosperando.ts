@@ -2235,7 +2235,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     abertura:
       "Na semana passada, aprendemos o que alimenta a mente. Agora, o convite é olhar para a forma como me trato: acolher minha criança interior, compreender meus enganos, reconhecer meu valor e cultivar a alegria.",
     cartao_texto:
-      "Na semana passada, aprendemos\n**o que alimenta a mente**.\nAgora, o convite é olhar para\n**a forma como me trato**:\nacolher minha **criança interior**,\ncompreender meus enganos,\nreconhecer meu valor\ne cultivar a alegria.",
+      "Na semana passada, aprendemos **o que alimenta a mente**. Agora, o convite é olhar para **a forma como me trato**:",
+    cartao_lista: [
+      "acolher minha criança interior",
+      "compreender meus enganos",
+      "reconhecer meu valor",
+      "cultivar a alegria",
+    ],
     cartao_fechamento: "**Quando acolho minha história,\nabro espaço para novas escolhas.**",
     imagem_cartao: "/imagens/semana/acolher-semana4.jpg",
     // Listas com bolinha e um pequeno espaço entre os itens (linha em branco = espaço; arquivo de Silvana, 14/12)
