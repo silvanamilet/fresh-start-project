@@ -658,7 +658,7 @@ function tarefaAceitacao(): TarefaProsperando {
       },
     ],
     repito: "Eu reconheço o que aconteceu\ne escolho fazer diferente.",
-    icone_repito: ic("escolho"),
+    icone_repito: ic("r2"),
     aviso_registro: "Pode registrar de terça até domingo",
     frase_final:
       "Cada vez que sai da aceitação\npassiva para a ativa, você\nassume o lugar de piloto\nda sua vida.",
