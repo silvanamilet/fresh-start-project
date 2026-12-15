@@ -200,6 +200,8 @@ export type SemanaProsperando = {
   convite: string;
   /** Frase da semana (fechamento da aula) */
   frase_semana: string;
+  /** Mantém as quebras de linha da frase da semana exatamente como escritas. */
+  frase_quebras?: boolean;
   /** Autor da frase da semana, quando houver (aparece embaixo da frase). */
   autor_frase?: string;
   /** Tarefa de Prosperidade (Construindo Prosperidade), liberada na quinta */
@@ -2259,7 +2261,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     ],
     convite: "Nesta semana, o convite é acolher.\nCada vez que me acolho,\njá estou presente.",
     frase_semana:
-      "Quando aceito os meus enganos,\neles deixam de me perseguir\ne passam a me ensinar.",
+      "Quando aceito os meus\nenganos, eles deixam\nde me perseguir e\npassam a me ensinar.",
+    frase_quebras: true,
     autor_frase: "Silvana Milet",
     tarefa: tarefaPessoasProsperas(),
     tarefa_maestria: tarefaAceitacao(),

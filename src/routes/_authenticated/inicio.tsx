@@ -264,7 +264,7 @@ function Inicio() {
               <span className="h-px flex-1 bg-dourado" />
             </div>
             <p className="mt-4 whitespace-pre-line text-[21px] leading-relaxed font-medium text-vinho italic">
-              {semana.frase_semana.replace(/\n/g, " ")}
+              {semana.frase_quebras ? semana.frase_semana : semana.frase_semana.replace(/\n/g, " ")}
             </p>
             <svg
               width="44"
