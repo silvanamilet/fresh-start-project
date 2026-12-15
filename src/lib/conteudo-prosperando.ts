@@ -2051,17 +2051,18 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo_tela2: "A meditação de hoje",
         subtitulo_tela2: "Os meus cinco sentidos",
         preparo_tela2:
-          "**Para ajudar na meditação,**\nse quiser, anote embaixo de cada\nsentido algumas coisas que você\n**gosta** de ver, saborear,\ncheirar e ouvir.\n\nAssim, na hora de meditar,\nvocê já sabe o que lembrar\ne não se atrapalha.\n\nVocê pode **ler os passos**\nou **assistir ao vídeo**\nda meditação (3 minutos).",
+          "**Para ajudar na meditação,**\nse quiser, anote embaixo de cada\nsentido algumas coisas que você\n**gosta** de ver, saborear,\ncheirar e ouvir.\n\nAssim, na hora de meditar,\nvocê já sabe o que lembrar\ne não se atrapalha.\n\n**Para facilitar,** leia os passos\nabaixo e, na hora de meditar,\nouça o **áudio** da meditação.",
         // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
         anotar_passos: { 1: 5, 2: 4, 3: 3, 4: 2 },
-        aviso_pratica: "Leia ou assista ao vídeo,\nmedite e volte para registrar.",
+        aviso_pratica:
+          "Leia tudo com calma.\nDepois, faça a meditação\ne siga para a próxima página\npara registrar como foi.",
         itens_tela2: [
-          "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar** 2 vezes.",
-          "**Percepção**\nLembre **5 coisas que gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
-          "Lembre **4 coisas que gosta de SABOREAR**.",
-          "Lembre **3 coisas que gosta de CHEIRAR**.",
-          "Lembre **2 coisas que gosta de OUVIR**.",
-          "E **1 TOQUE: o seu próprio abraço**. Abrace-se com carinho.",
+          "**Esteja presente**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar** 2 vezes.",
+          "**Visão**\nLembre **5 coisas que você gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
+          "**Paladar**\nLembre **4 coisas que você gosta de SABOREAR**.",
+          "**Olfato**\nLembre **3 coisas que você gosta de CHEIRAR**.",
+          "**Audição**\nLembre **2 coisas que você gosta de OUVIR**.",
+          "**Tato**\nE **1 toque: o seu próprio abraço**. Abrace-se com carinho.",
           "**Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão, meu corpo, por tudo o que você me permite sentir.**",
         ],
         destaque_tela2: null,
