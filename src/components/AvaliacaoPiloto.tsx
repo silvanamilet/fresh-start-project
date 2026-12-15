@@ -39,7 +39,7 @@ export function AvaliacaoPiloto({
 }) {
   return (
     <div className="rounded-2xl border border-dourado bg-card p-4">
-      <p className="text-center text-lg font-bold uppercase tracking-wide text-vinho">
+      <p className="text-center text-base font-bold text-vinho">
         Sua opinião é muito importante
       </p>
       <p className="mb-3 text-center text-sm text-muted-foreground">
