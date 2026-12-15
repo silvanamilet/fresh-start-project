@@ -244,7 +244,13 @@ export type SemanaProsperando = {
       /** Dois quadrinhos lado a lado (como na página da semana), antes do texto */
       quadrinhos?: { titulo: string; legenda: string; tom: "vinho" | "verde" }[];
       /** Ciclo redondo da aula (anel com 5 etapas numeradas), depois do texto */
-      ciclo_redondo?: { titulo: string; centro: string; itens: string[]; saida: string };
+      ciclo_redondo?: {
+        titulo: string;
+        centro: string;
+        itens: string[];
+        destaque?: string;
+        saida: string;
+      };
     }[];
   };
   praticas: PraticaProsperando[];
@@ -2329,19 +2335,6 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "A intolerância com os próprios erros costuma se estender aos outros.\n\n**Os erros dos outros:**\n• As pessoas erram de propósito.\n• Se eu não controlar tudo, tudo vai dar errado.\n• Os outros deveriam adivinhar o que eu espero deles.\n\n**O hábito de reclamar:**\n• O mundo deve ser do meu jeito.\n• Reclamar me dá razão.\n• Não há nada que eu possa fazer: a culpa é deles.",
         },
         {
-          titulo: "O ciclo da reclamação",
-          imagem: "/icones/app/sem4-t-queixa.png",
-          etapas: [
-            "Não posso errar",
-            "Sinto pressão interna",
-            "Cobro dos outros",
-            "Reclamo quando erram",
-            "Me junto a pessoas\npessimistas",
-          ],
-          texto:
-            "{{O hábito de reclamar prejudica a cocriação da prosperidade.}}\n\n**A saída do ciclo:** ao aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
-        },
-        {
           titulo: "O ciclo que se\nretroalimenta sozinho",
           texto: "",
           ciclo_redondo: {
@@ -2354,6 +2347,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               "Reclamo quando erram",
               "Me junto a pessoas\npessimistas e a energia\ndo campo baixa",
             ],
+            destaque: "O hábito de reclamar\nprejudica a cocriação\nda prosperidade.",
             saida: "Ao aceitar os meus erros,\nabro espaço para\naceitar os dos outros.",
           },
         },
@@ -2394,7 +2388,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             {
               titulo: "Autocrítica\nque me limita",
               legenda:
-                "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço\nser feliz.\n\nEu sou incapaz.",
+                "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço\nser feliz.\n\nNada dá certo.",
               tom: "vinho",
             },
             {

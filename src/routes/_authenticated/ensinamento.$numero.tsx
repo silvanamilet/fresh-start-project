@@ -278,11 +278,13 @@ const NUMEROS_CICLO = [
 function CicloRedondo({
   centro,
   itens,
+  destaque,
   saida,
 }: {
   titulo: string;
   centro: string;
   itens: string[];
+  destaque?: string | undefined;
   saida: string;
 }) {
   return (
@@ -302,9 +304,9 @@ function CicloRedondo({
           </span>
         ))}
       </div>
-      <ol className="mt-5 space-y-2.5">
+      <ol className="mt-5 space-y-3">
         {itens.map((t, i) => (
-          <li key={i} className="flex items-start gap-3">
+          <li key={i} className="flex items-start justify-center gap-2.5 text-center">
             <span
               className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
               style={{ backgroundColor: CORES_CICLO[i]?.[0], color: CORES_CICLO[i]?.[1] }}
@@ -317,7 +319,12 @@ function CicloRedondo({
           </li>
         ))}
       </ol>
-      <div className="mt-5 rounded-2xl bg-verde px-5 py-4 text-center">
+      {destaque && (
+        <p className="mt-6 rounded-2xl border border-dourado bg-[#FBF3E3] px-5 py-4 text-center text-base leading-relaxed font-bold whitespace-pre-line text-vinho">
+          {destaque}
+        </p>
+      )}
+      <div className="mt-4 rounded-2xl bg-verde px-5 py-4 text-center">
         <p className="font-bold text-[#E8C46A]">A saída do ciclo</p>
         <p className="mt-1 text-base leading-relaxed whitespace-pre-line text-white">{saida}</p>
       </div>
