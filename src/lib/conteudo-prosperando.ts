@@ -113,6 +113,8 @@ export type PerguntaTarefa =
       opcoes: string[];
       /** Ícone de cada opção (vira cartões com ícone) */
       icones?: Record<string, string>;
+      /** Ícone redondo acima da pergunta */
+      icone?: string;
     }
   | {
       id: string;
@@ -522,11 +524,13 @@ function tarefaPessoasProsperas(): TarefaProsperando {
       },
       {
         id: "escolhida",
+        icone: ic("escolher"),
         tipo: "texto",
         texto: "Qual pessoa você escolheu\nolhar com mais atenção?",
       },
       {
         id: "qualidades",
+        icone: ic("qualidades"),
         tipo: "checkbox",
         texto: "Quais qualidades você admira nela?",
         opcoes: [
@@ -544,7 +548,12 @@ function tarefaPessoasProsperas(): TarefaProsperando {
           "Outra",
         ],
       },
-      { id: "cultivar", tipo: "texto", texto: "Qual qualidade você quer\ncultivar em você?" },
+      {
+        id: "cultivar",
+        icone: ic("respirar"),
+        tipo: "texto",
+        texto: "Qual qualidade você quer\ncultivar em você?",
+      },
       {
         id: "momento",
         tipo: "texto",

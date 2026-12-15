@@ -211,10 +211,15 @@ function Pergunta({
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
       <div className={cartao}>
-        <p className="whitespace-pre-line text-lg font-semibold leading-snug text-vinho">
+        {p.icone && <img src={p.icone} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full" />}
+        <p
+          className={`whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${p.icone ? "text-center" : ""}`}
+        >
           {p.texto}
         </p>
-        <p className="mb-4 text-base text-muted-foreground">Pode marcar mais de uma opção</p>
+        <p className={`mb-4 text-base text-muted-foreground ${p.icone ? "text-center" : ""}`}>
+          Pode marcar mais de uma opção
+        </p>
         <Quadradinhos
           opcoes={p.opcoes}
           marcadas={marcadas}
