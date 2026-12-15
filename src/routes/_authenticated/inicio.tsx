@@ -254,16 +254,63 @@ function Inicio() {
             )}
           </section>
 
-          <section className="mt-5 rounded-3xl border-2 border-[#7A2E2E] bg-[#55613A] px-5 pt-5 pb-5 text-center shadow-suave">
-            <p className="inline-block rounded-full bg-[#F3D9A4] px-4 py-1 text-[13px] font-bold tracking-[0.2em] text-vinho uppercase">
-              Frase da semana
-            </p>
-            <p className="mt-4 whitespace-pre-line text-[19px] leading-relaxed font-semibold text-white italic">
+          {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
+          <section className="mt-7 px-2 text-center">
+            <div className="flex items-center gap-3">
+              <span className="h-px flex-1 bg-dourado" />
+              <span className="text-sm font-bold tracking-[0.2em] text-ocre uppercase">
+                Frase da semana
+              </span>
+              <span className="h-px flex-1 bg-dourado" />
+            </div>
+            <p className="mt-4 whitespace-pre-line text-[21px] leading-relaxed font-medium text-vinho italic">
               {semana.frase_semana.replace(/\n/g, " ")}
             </p>
+            <svg
+              width="44"
+              height="28"
+              viewBox="0 0 44 28"
+              className="mx-auto mt-3"
+              aria-hidden="true"
+            >
+              <path d="M2 20 Q22 4 42 14" stroke="#8a9a5b" strokeWidth="1.6" fill="none" />
+              <ellipse
+                cx="14"
+                cy="11"
+                rx="6"
+                ry="2.6"
+                transform="rotate(-35 14 11)"
+                fill="#a9b77a"
+              />
+              <ellipse
+                cx="24"
+                cy="7.5"
+                rx="6"
+                ry="2.6"
+                transform="rotate(-10 24 7.5)"
+                fill="#8a9a5b"
+              />
+              <ellipse
+                cx="33"
+                cy="9"
+                rx="5.5"
+                ry="2.4"
+                transform="rotate(20 33 9)"
+                fill="#a9b77a"
+              />
+              <ellipse
+                cx="20"
+                cy="16"
+                rx="5"
+                ry="2.2"
+                transform="rotate(25 20 16)"
+                fill="#c5a46d"
+              />
+            </svg>
             {semana.autor_frase && (
-              <p className="mt-2 text-[15px] text-[#F3D9A4]">{semana.autor_frase}</p>
+              <p className="mt-1 text-[15px] font-semibold text-ocre">{semana.autor_frase}</p>
             )}
+            <div className="mt-5 h-px bg-dourado" />
           </section>
 
           {semana.ensinamento?.imagem_chamada ? (
