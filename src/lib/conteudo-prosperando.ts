@@ -163,6 +163,8 @@ export type TarefaProsperando = {
   registro: PerguntaTarefa[];
   /** Frase do "Repito para mim", no fim do registro */
   repito?: string;
+  /** Ícone do quadro "Repito para mim" (se faltar, usa o do passo "Digo para mim"). */
+  icone_repito?: string;
   /** Frase de encerramento, no fim do registro */
   frase_final?: string;
   /** Ícone que aparece no quadro da frase final. */
@@ -553,6 +555,7 @@ function tarefaPessoasProsperas(): TarefaProsperando {
       { id: "atitude", tipo: "texto", texto: "Que atitude você vai praticar\nno seu trabalho?" },
     ],
     repito: "Eu reconheço em mim\na semente da ...............\ne escolho cultivá-la.",
+    icone_repito: ic("semente"),
     aviso_registro: "Pode registrar de quinta até quarta",
     frase_final:
       "Cada vez que reconhece em você\na qualidade que admira,\na semente fica mais forte.",
@@ -650,6 +653,7 @@ function tarefaAceitacao(): TarefaProsperando {
       },
     ],
     repito: "Eu reconheço o que aconteceu\ne escolho fazer diferente.",
+    icone_repito: ic("escolho"),
     aviso_registro: "Pode registrar de terça até domingo",
     frase_final:
       "Cada vez que sai da aceitação\npassiva para a ativa, você\nassume o lugar de piloto\nda sua vida.",

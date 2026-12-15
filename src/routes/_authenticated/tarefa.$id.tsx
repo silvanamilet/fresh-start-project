@@ -638,11 +638,12 @@ function TarefaPage() {
               <div className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3">
                 <img
                   src={
+                    t.icone_repito ??
                     t.passos.find((p) => p.texto.startsWith("Digo para mim"))?.icone ??
                     "/icones/app/digo-bolinha.png"
                   }
                   alt=""
-                  className="h-[90px] w-[90px] shrink-0 rounded-full"
+                  className={`${t.semana >= 4 ? "h-[106px] w-[106px]" : "h-[90px] w-[90px]"} shrink-0 rounded-full`}
                 />
                 <p className="text-lg leading-snug">
                   Repito para mim:
