@@ -2362,12 +2362,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           imagem: "/icones/app/sem4-r-como.png",
           quadrinhos: [
             {
-              titulo: "Conformismo",
+              titulo: "Conformismo\n(aceitação passiva)",
               legenda: "Desisto de agir,\nmesmo quando\npenso que\nposso mudar.",
               tom: "vinho",
             },
             {
-              titulo: "Aceitação",
+              titulo: "Aceitação\nativa",
               legenda: "Reconheço\no que aconteceu\ne decido\ncomo seguir.",
               tom: "verde",
             },
@@ -2455,14 +2455,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Acolher o que sinto",
         subtitulo:
-          "Na aula, você aprendeu que acolher é **aceitação ativa**: reconhecer o que acontece e **escolher fazer diferente**, sem se colocar como vítima.",
+          "A forma como me trato aparece, também, na forma como olho o que acontece na minha vida. Existem duas formas de aceitar:\n\n**Aceitação passiva**, o **conformismo**, em que me coloco como vítima da situação: aconteceu comigo, é assim mesmo, não há nada que eu possa fazer.\n\n**Aceitação ativa**, que acolhe: reconheço o que aconteceu, que não foi bom para mim nem para o outro, e escolho fazer diferente. Essa aceitação é a que favorece a possibilidade de florescer e prosperar.\n\n**Acolher é aceitação ativa.**",
         descricao_tela1:
           "Hoje, o convite é: estar **presente**, **perceber** como estou e **escolher** cuidar de mim.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "Acolher o que sinto",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**, três vezes.",
+          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**\n2 vezes.",
           "**Percepção**\n• Pergunte a si: **Como estou agora?**\n• Dê um **nome** ao que sente, sem julgar: calma, cansaço, preocupação, tristeza, alegria...\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
           "**Escolha**\nDiga em silêncio:\n**Eu percebo o que sinto e me acolho.**",
           "**Escolha um pequeno cuidado** para hoje:\n• Beber água com calma\n• Fazer uma pausa\n• Falar comigo com carinho\n• Pedir ajuda",
