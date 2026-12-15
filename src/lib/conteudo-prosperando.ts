@@ -2254,7 +2254,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       },
       {
         titulo: "Respeito que\nme fortalece",
-        legenda: "Eu posso aprender\ncom meus enganos.",
+        legenda: "Eu posso\naprender\ncom meus\nenganos.",
         tom: "verde",
       },
     ],
