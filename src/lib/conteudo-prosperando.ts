@@ -80,6 +80,8 @@ export type PraticaProsperando = Exercicio & {
   preparo_tela2?: string;
   /** Campos para anotar embaixo de passos da tela 2: índice do passo → número de linhas (não são salvos) */
   anotar_passos?: Record<number, number>;
+  /** Ciclo em balões com setas, mostrado depois de um passo da tela 2 */
+  ciclo_tela2?: { titulo: string; etapas: string[]; saida?: string; depois_do_passo: number };
   /** Quadro "Você vai precisar de:" com ícone, lista de materiais e modo de fazer (semana 4, sexta) */
   materiais?: {
     icone: string;
@@ -2567,83 +2569,100 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         video_url: null,
       },
       {
+        // Segunda nova (15/12): o ciclo dos erros, no lugar da meditação dos cinco sentidos (guardada abaixo para a semana 5)
         id: "a1b2c3d4-0000-4000-8000-000000000404",
         semana: 4,
         dia: 3,
         ordem: 1,
         dia_semana: "Segunda",
-        duracao: "5 minutos",
+        duracao: "3 a 5 minutos",
         tipo: "exercicio",
-        imagem: "/imagens/sem4-segunda.jpg",
-        icones_tela2: [
-          "/icones/app/sem4-s-presenca.png",
-          "/icones/app/sem4-s-ver.png",
-          "/icones/app/sem4-s-saborear.png",
-          "/icones/app/sem4-s-cheirar.png",
-          "/icones/app/sem4-s-ouvir.png",
-          "/icones/app/sem4-s-abraco.png",
-          "/icones/app/sem4-s-gratidao.png",
-        ],
-        icone_mente_viajou: "/icones/app/sem4-s-mente.png",
-        icones_perguntas: {
-          sentido: "/icones/app/sem4-s-qual.png",
-          agradecer: "/icones/app/sem4-s-agradecer.png",
-        },
-        titulo: "Meditação: Gratidão pelos meus cinco sentidos",
+        // Provisório até a imagem nova do GPT
+        imagem: "/imagens/sem4-reforco.jpg",
+        titulo: "O ciclo dos erros: onde eu entro?",
         subtitulo:
-          "A **meditação dos cinco sentidos** é de autoria de Silvana Milet. O corpo é a porta por onde a vida chega até nós: pelo que vemos, saboreamos, cheiramos, ouvimos e tocamos.",
+          "Na aula, você viu que, quando acredito que **não posso errar**, entro num **ciclo que se alimenta sozinho**: a pressão aumenta, passo a cobrar dos outros, a reclamar e a me juntar a quem só vê o lado ruim.",
         descricao_tela1:
-          "Hoje, o convite é: estar **presente** no corpo, **perceber** o que os sentidos me trazem e **escolher agradecer**, terminando com **o meu próprio abraço**.",
-        titulo_tela2: "A meditação de hoje",
-        subtitulo_tela2: "Os meus cinco sentidos",
-        preparo_tela2:
-          "**Antes de começar,** anote embaixo de cada sentido as coisas de que você lembrar. Assim, na hora da meditação, você já sabe o que agradecer, e a meditação flui melhor.\nDepois, feche os olhos e faça a meditação.",
-        // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
-        anotar_passos: { 1: 5, 2: 4, 3: 3, 4: 2 },
-        aviso_pratica: "Leia, faça a meditação e\nvolte para registrar.",
+          "Hoje, o convite é: perceber em que **momento** do ciclo o piloto automático sequestra você e **como** você escolhe sair desse ciclo de repetição.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "O ciclo dos erros",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar**, três vezes.",
-          "**Percepção**\nLembre **5 coisas que gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
-          "Lembre **4 coisas que gosta de SABOREAR**.",
-          "Lembre **3 coisas que gosta de CHEIRAR**.",
-          "Lembre **2 coisas que gosta de OUVIR**.",
-          "E **1 TOQUE: o seu próprio abraço**. Abrace-se com carinho.",
-          "**Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão, meu corpo, por tudo o que você me permite sentir.**",
+          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**, 2 vezes.",
+          "**Percepção**\n• Lembre a última vez que **algo deu errado**, com você ou com outra pessoa.\n• Olhe o ciclo abaixo: **em que momento você se reconhece?**\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
+          "**Escolha**\nDiga em silêncio:\n**Posso errar e aprender.**",
+          "**Escolha uma saída** para hoje:\n• Respirar antes de cobrar\n• Trocar a queixa por uma pergunta: **O que posso fazer?**\n• Falar comigo com carinho quando errar",
         ],
+        ciclo_tela2: {
+          titulo: "O ciclo que se alimenta sozinho",
+          etapas: [
+            "Não posso errar",
+            "Sinto pressão",
+            "Cobro dos outros",
+            "Reclamo quando erram",
+            "Me junto a pessoas pessimistas",
+          ],
+          saida:
+            "**A saída do ciclo:**\nAo aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
+          depois_do_passo: 1,
+        },
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o sentido em que parou.",
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para onde parou.",
         perguntas: [
           {
-            id: "sentido",
-            tipo: "radio",
-            texto: "Qual sentido trouxe mais lembranças boas para você?\n(escolha uma)",
-            opcoes: ["Ver", "Saborear", "Cheirar", "Ouvir", "Tocar"],
+            id: "momento",
+            tipo: "checkbox",
+            texto: "Em que momento do ciclo\nvocê se percebeu?\n(pode marcar várias)",
+            opcoes: [
+              "Não posso errar",
+              "Senti pressão",
+              "Cobrei dos outros",
+              "Reclamei",
+              "Me juntei a pessoas pessimistas",
+              "Não percebi",
+            ],
           },
           {
-            id: "abraco",
+            id: "crenca",
             tipo: "checkbox",
-            texto: "Como você se sentiu ao se abraçar?\n(pode marcar várias)",
+            texto: "Que crença apareceu?\n(pode marcar várias)",
             opcoes: [
-              "Acolhimento",
-              "Paz",
-              "Vontade de sorrir",
-              "Emoção",
-              "Estranheza",
-              "Vergonha",
+              "Se eu errar, sou um fracasso",
+              "Admitir um erro me enfraquece",
+              "Só terei amor se não errar",
+              "Os outros deveriam adivinhar o que eu espero",
               "Não percebi",
               "Outra",
             ],
           },
           {
-            id: "agradecer",
-            tipo: "texto",
-            texto: "Algo que lembrei e quero\nagradecer hoje:",
+            id: "corpo",
+            tipo: "checkbox",
+            texto: "Onde você sentiu no corpo?\n(pode marcar várias)",
+            opcoes: [
+              "Peito",
+              "Barriga",
+              "Ombros",
+              "Garganta",
+              "Cabeça",
+              "Pé",
+              "Não percebi",
+              "Outra",
+            ],
           },
+          {
+            id: "saida",
+            tipo: "radio",
+            texto: "Ao ler a saída do ciclo,\no seu corpo:\n(escolha uma)",
+            opcoes: ["Expandiu", "Ficou igual", "Contraiu"],
+          },
+          { id: "escolhida", tipo: "texto", texto: "Que saída você escolheu\npara hoje?" },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola: "Quando agradeço ao meu corpo, eu me acolho por inteiro.",
+        // Provisória: Silvana escolhe (Biblioteca Viva primeiro)
+        perola: "Ao aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
         audio_url: null,
         video_url: null,
       },
@@ -2986,3 +3005,86 @@ export function concluidasNoCelular(): string[] {
     return [];
   }
 }
+
+/** Meditação dos cinco sentidos (saiu da segunda da semana 4 em 15/12; vai para a semana 5). Ajustar semana, dia e id ao usar. */
+export const MEDITACAO_CINCO_SENTIDOS_GUARDADA = {
+  id: "a1b2c3d4-0000-4000-8000-000000000404",
+  semana: 4,
+  dia: 3,
+  ordem: 1,
+  dia_semana: "Segunda",
+  duracao: "5 minutos",
+  tipo: "exercicio",
+  imagem: "/imagens/sem4-segunda.jpg",
+  icones_tela2: [
+    "/icones/app/sem4-s-presenca.png",
+    "/icones/app/sem4-s-ver.png",
+    "/icones/app/sem4-s-saborear.png",
+    "/icones/app/sem4-s-cheirar.png",
+    "/icones/app/sem4-s-ouvir.png",
+    "/icones/app/sem4-s-abraco.png",
+    "/icones/app/sem4-s-gratidao.png",
+  ],
+  icone_mente_viajou: "/icones/app/sem4-s-mente.png",
+  icones_perguntas: {
+    sentido: "/icones/app/sem4-s-qual.png",
+    agradecer: "/icones/app/sem4-s-agradecer.png",
+  },
+  titulo: "Meditação: Gratidão pelos meus cinco sentidos",
+  subtitulo:
+    "A **meditação dos cinco sentidos** é de autoria de Silvana Milet. O corpo é a porta por onde a vida chega até nós: pelo que vemos, saboreamos, cheiramos, ouvimos e tocamos.",
+  descricao_tela1:
+    "Hoje, o convite é: estar **presente** no corpo, **perceber** o que os sentidos me trazem e **escolher agradecer**, terminando com **o meu próprio abraço**.",
+  titulo_tela2: "A meditação de hoje",
+  subtitulo_tela2: "Os meus cinco sentidos",
+  preparo_tela2:
+    "**Antes de começar,** anote embaixo de cada sentido as coisas de que você lembrar. Assim, na hora da meditação, você já sabe o que agradecer, e a meditação flui melhor.\nDepois, feche os olhos e faça a meditação.",
+  // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
+  anotar_passos: { 1: 5, 2: 4, 3: 3, 4: 2 },
+  aviso_pratica: "Leia, faça a meditação e\nvolte para registrar.",
+  itens_tela2: [
+    "**Presença**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar**, três vezes.",
+    "**Percepção**\nLembre **5 coisas que gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
+    "Lembre **4 coisas que gosta de SABOREAR**.",
+    "Lembre **3 coisas que gosta de CHEIRAR**.",
+    "Lembre **2 coisas que gosta de OUVIR**.",
+    "E **1 TOQUE: o seu próprio abraço**. Abrace-se com carinho.",
+    "**Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão, meu corpo, por tudo o que você me permite sentir.**",
+  ],
+  destaque_tela2: null,
+  mente_viajou:
+    "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o sentido em que parou.",
+  perguntas: [
+    {
+      id: "sentido",
+      tipo: "radio",
+      texto: "Qual sentido trouxe mais lembranças boas para você?\n(escolha uma)",
+      opcoes: ["Ver", "Saborear", "Cheirar", "Ouvir", "Tocar"],
+    },
+    {
+      id: "abraco",
+      tipo: "checkbox",
+      texto: "Como você se sentiu ao se abraçar?\n(pode marcar várias)",
+      opcoes: [
+        "Acolhimento",
+        "Paz",
+        "Vontade de sorrir",
+        "Emoção",
+        "Estranheza",
+        "Vergonha",
+        "Não percebi",
+        "Outra",
+      ],
+    },
+    {
+      id: "agradecer",
+      tipo: "texto",
+      texto: "Algo que lembrei e quero\nagradecer hoje:",
+    },
+  ],
+  gratidao: "Hoje eu agradeço por:",
+  mensagem_final: null,
+  perola: "Quando agradeço ao meu corpo, eu me acolho por inteiro.",
+  audio_url: null,
+  video_url: null,
+};

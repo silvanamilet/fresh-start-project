@@ -320,9 +320,31 @@ function ExercicioPage() {
               <ListaPassos
                 respiro={ex.semana >= 4}
                 anotar={ex.anotar_passos}
-                itens={ex.itens_tela2.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
-                icones={ex.icones_tela2?.slice(0, (ex.contadores?.depois_do_passo ?? Infinity) + 1)}
+                itens={ex.itens_tela2.slice(
+                  0,
+                  (ex.contadores?.depois_do_passo ?? ex.ciclo_tela2?.depois_do_passo ?? Infinity) +
+                    1,
+                )}
+                icones={ex.icones_tela2?.slice(
+                  0,
+                  (ex.contadores?.depois_do_passo ?? ex.ciclo_tela2?.depois_do_passo ?? Infinity) +
+                    1,
+                )}
               />
+              {ex.ciclo_tela2 && (
+                <>
+                  <CicloTela2
+                    titulo={ex.ciclo_tela2.titulo}
+                    etapas={ex.ciclo_tela2.etapas}
+                    saida={ex.ciclo_tela2.saida}
+                  />
+                  <ListaPassos
+                    respiro={ex.semana >= 4}
+                    itens={ex.itens_tela2.slice(ex.ciclo_tela2.depois_do_passo + 1)}
+                    icones={ex.icones_tela2?.slice(ex.ciclo_tela2.depois_do_passo + 1)}
+                  />
+                </>
+              )}
               {ex.contadores && (
                 <>
                   <Contadores
@@ -812,5 +834,38 @@ function Enfeite() {
     <p aria-hidden="true" className="my-7 text-sm tracking-[0.6em] text-dourado">
       ✦ ✦ ✦
     </p>
+  );
+}
+
+/** Ciclo em balões ligados por setas (ex.: o ciclo dos erros, semana 4) */
+function CicloTela2({
+  titulo,
+  etapas,
+  saida,
+}: {
+  titulo: string;
+  etapas: string[];
+  saida?: string | undefined;
+}) {
+  return (
+    <section className="mt-4 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-5 text-center">
+      <p className="text-lg leading-snug font-bold text-vinho">{titulo}</p>
+      <div className="mt-4 flex flex-col items-center gap-1 text-base font-semibold">
+        {etapas.map((e, i) => (
+          <span key={e} className="flex flex-col items-center gap-1">
+            {i > 0 && <span className="leading-none text-ocre">↓</span>}
+            <span className="min-w-[230px] rounded-full bg-[#F6E9E4] px-4 py-2 text-vinho">
+              {e}
+            </span>
+          </span>
+        ))}
+        <span className="text-xl leading-none text-ocre">↻</span>
+      </div>
+      {saida && (
+        <p className="mt-4 whitespace-pre-line rounded-2xl bg-[#F3F5EA] px-4 py-3 text-lg leading-snug text-[#556339]">
+          <TextoNegrito texto={saida} />
+        </p>
+      )}
+    </section>
   );
 }
