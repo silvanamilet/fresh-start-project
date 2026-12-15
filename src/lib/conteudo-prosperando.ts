@@ -243,6 +243,8 @@ export type SemanaProsperando = {
       etapas?: string[];
       /** Dois quadrinhos lado a lado (como na página da semana), antes do texto */
       quadrinhos?: { titulo: string; legenda: string; tom: "vinho" | "verde" }[];
+      /** Ciclo redondo da aula (anel com 5 etapas numeradas), depois do texto */
+      ciclo_redondo?: { titulo: string; centro: string; itens: string[]; saida: string };
     }[];
   };
   praticas: PraticaProsperando[];
@@ -2311,16 +2313,17 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       imagem_chamada: "/imagens/sem4-quinta.jpg",
       titulo_chamada: "Aceitação,\namor-próprio\ne alegria",
       frase_final:
-        "Quando acolho minha história, reconheço meu valor e cultivo a alegria, abro espaço para novas escolhas.",
+        "Quando acolho minha história,\nreconheço meu valor,\ncultivo a alegria e abro espaço\npara novas escolhas.",
+      // Textos e quebras de linha conforme o PowerPoint revisado por Silvana (15/12/2026)
       secoes: [
         {
-          titulo: "Quando não aceito os meus erros",
+          titulo: "Quando não aceito\nos meus erros",
           imagem: "/icones/app/sem4-w-autocritica.png",
           texto:
-            "Algumas crenças fazem o erro deixar de ser um acontecimento e virar **prova de incapacidade**:\n\n• Se eu errar, sou um fracasso.\n• Confundo o erro com quem eu sou.\n• Só terei amor e aceitação se não errar.\n• Admitir um erro me enfraquece.\n\nQuando não me aceito, **a mente inconsciente trabalha contra mim**, como se eu não merecesse.",
+            "Algumas crenças fazem o erro\ndeixar de ser um acontecimento\ne virar **prova de incapacidade**:\n\n• Se eu errar, sou um fracasso.\n• Confundo o erro com quem sou.\n• Só terei amor se não errar.\n• Admitir o erro me enfraquece.\n\nQuando não me aceito,\n**a mente inconsciente\ntrabalha contra mim**,\ncomo se eu não merecesse.",
         },
         {
-          titulo: "Os erros dos outros e o hábito de reclamar",
+          titulo: "Os erros dos outros\ne o hábito de reclamar",
           imagem: "/icones/app/sem4-t-reclamei.png",
           texto:
             "A intolerância com os próprios erros costuma se estender aos outros.\n\n**Os erros dos outros:**\n• As pessoas erram de propósito.\n• Se eu não controlar tudo, tudo vai dar errado.\n• Os outros deveriam adivinhar o que eu espero deles.\n\n**O hábito de reclamar:**\n• O mundo deve ser do meu jeito.\n• Reclamar me dá razão.\n• Não há nada que eu possa fazer: a culpa é deles.",
@@ -2337,12 +2340,24 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           ],
           texto:
             "O hábito de reclamar prejudica a cocriação da prosperidade.\n\n**A saída do ciclo:** ao aceitar os meus erros, abro espaço para aceitar os erros dos outros.",
+          ciclo_redondo: {
+            titulo: "O ciclo que se\nretroalimenta sozinho",
+            centro: "Crenças\nsobre os\nerros",
+            itens: [
+              "Não posso errar",
+              "Sinto desconforto\ne pressão interna",
+              "Cobro dos outros\npara não errarem",
+              "Reclamo quando erram",
+              "Me junto a pessoas\npessimistas e a energia\ndo campo baixa",
+            ],
+            saida: "Ao aceitar os meus erros,\nabro espaço para\naceitar os dos outros.",
+          },
         },
         {
           titulo: "A criança interior",
           imagem_larga: "/imagens/sem4-sexta.jpg",
           texto:
-            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando erro e me cobro com dureza, muitas vezes é ela que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**\n\nQuando é acolhida, a pessoa adulta volta a conduzir.",
+            "Na infância, aprendemos como verdade o que ouvimos, vimos e vivemos. **A criança que fomos ainda está aqui, dentro de nós:** é a nossa **criança interior**.\n\nQuando erro e me cobro com dureza, muitas vezes é minha criança interior que reage, e não a pessoa adulta que pode escolher.\n\nAcolher a criança interior é olhar para ela com o carinho que daríamos a alguém que amamos:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**\n\nQuando é acolhida, a pessoa\nadulta volta a conduzir.",
         },
         {
           titulo: "Aceitar não é desistir",
@@ -2350,7 +2365,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           quadrinhos: [
             {
               titulo: "Conformismo",
-              legenda: "Desisto de agir,\nmesmo quando\nposso mudar.",
+              legenda: "Desisto de agir,\nmesmo quando\npenso que\nposso mudar.",
               tom: "vinho",
             },
             {
@@ -2360,13 +2375,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             },
           ],
           texto:
-            "Aceitar não é aprovar nem desistir: é o ponto de partida para escolher.\n\n**Aconteceu:** alguém criticou o meu produto.\n**Sinto:** tristeza, vergonha ou irritação.\n**Escolho:** escutar e decidir o que melhorar.",
+            "Aceitar não é aprovar nem desistir: é o ponto de partida para escolher.\n\n**Aconteceu:**\nAlguém criticou o produto.\n\n**Sinto:**\nTristeza, vergonha ou irritação.\n\n**Escolho:**\nEscutar e decidir o que\nposso melhorar.",
         },
         {
           titulo: "Acolher e transformar",
           imagem: "/icones/app/sem4-w-acolher.png",
           texto:
-            "**Reconhecer:** o que aconteceu?\n**Acolher:** o que posso aceitar, mesmo sem aprovar?\n**Transformar:** que atitude posso começar a praticar?\n\nPosso aprender com a minha história sem precisar justificar o sofrimento.",
+            "**Reconhecer:**\nO que aconteceu?\n\n**Acolher:**\nO que posso aceitar,\nmesmo sem aprovar?\n\n**Transformar:**\nQue atitude posso\ncomeçar a praticar?\n\nPosso aprender com a minha história sem precisar justificar o sofrimento.",
         },
         {
           titulo: "Amor-próprio e merecimento",
@@ -2374,7 +2389,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           quadrinhos: [
             {
               titulo: "Autocrítica\nque me limita",
-              legenda: "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço.",
+              legenda:
+                "Eu estrago tudo.\n\nEu não tenho\ncapacidade.\n\nEu não mereço\nser feliz.\n\nEu sou incapaz.",
               tom: "vinho",
             },
             {
@@ -2385,31 +2401,31 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             },
           ],
           texto:
-            "O modo como falo comigo influencia como enfrento os desafios.\n\nOs caminhos neurais que repetimos **se fortalecem**. Os que deixamos de usar **perdem força**.",
+            "O modo como falo comigo influencia como enfrento meus desafios.\n\nOs caminhos neurais que sempre repetimos **se fortalecem**. Os que deixamos de usar **perdem força**.",
         },
         {
-          titulo: "Reconheço você como um ser de valor",
+          titulo: "Reconheço você como\num ser de valor",
           imagem: "/icones/app/sem4-p-qualidades.png",
           texto:
-            "Na Biodança, com música, caminhamos com atenção ao momento presente. Escolhemos uma pessoa, dizemos a frase em silêncio e a abraçamos:\n**Reconheço você como um ser de valor.**\n\nPara refletir: **Que qualidade alguém já reconheceu em mim? Como posso usá-la no meu trabalho?**",
+            "Na Biodança, com música, caminhamos com atenção ao momento presente. Escolhemos uma pessoa, dizemos a frase em silêncio e a abraçamos:\n**Reconheço você como\num ser de valor.**\n\nPara refletir:\n**Que qualidade alguém já reconheceu em mim? Como posso usá-la no meu trabalho?**",
         },
         {
           titulo: "Despertando a alegria",
           imagem: "/icones/app/sem4-x-final.png",
           texto:
-            "A alegria pode existir junto com as dificuldades, e pode ser cultivada de muitas formas:\n\n**No corpo:** dançar, brincar, caminhar, nadar.\n**Nas relações:** conversar, sorrir e rir junto, abraçar, cozinhar com alguém.\n**No cotidiano:** ouvir música, cantar, contemplar a natureza, cuidar das plantas, agradecer.",
+            "A alegria pode existir junto com\nas dificuldades, e pode ser\ncultivada de muitas formas:\n\n**No corpo:**\nDançar, brincar, nadar, caminhar.\n\n**Nas relações:**\nConversar, sorrir e rir junto,\nabraçar, cozinhar com alguém.\n\n**No cotidiano:**\nOuvir música, cantar, agradecer,\ncontemplar a natureza\ne cuidar das plantas.",
         },
         {
-          titulo: "A prosperidade começa pela forma como me trato",
+          titulo: "A prosperidade começa\npela forma como me trato",
           imagem: "/icones/app/sem4-p-atitude.png",
           texto:
-            "**Aceitação:** aprendo com uma crítica, sem me desvalorizar.\n**Amor-próprio:** reconheço o valor do meu trabalho e busco um preço justo.\n**Alegria:** cultivo leveza nas relações e no atendimento.\n\n**O que hoje faz parte da minha vida e merece ser reconhecido?**",
+            "**Aceitação:**\nAprendo mesmo com crítica,\nmas sem me desvalorizar.\n\n**Amor-próprio:**\nReconheço o valor do meu\ntrabalho e busco um preço justo.\n\n**Alegria:**\nCultivo leveza nas relações\ne no atendimento.\n\n**O que hoje faz parte da minha vida e merece ser reconhecido?**",
         },
         {
-          titulo: "Prática para a semana: acolher os erros no dia a dia",
+          titulo: "Prática para a semana:\nacolher os erros no dia a dia",
           imagem: "/icones/app/sem4-t-pergunta.png",
           texto:
-            "**Quando eu errar,** respirar e dizer:\n**Posso aprender com isso. Na próxima vez, eu responderei diferente.**\n\n**Quando eu reclamar,** perceber e trocar a queixa por uma pergunta:\n**O que posso fazer?**",
+            "**Quando eu errar,** vou respirar e dizer:\n**Posso aprender com isso.\nNa próxima vez,\neu responderei diferente.**\n\n**Quando eu reclamar,** vou perceber e trocar a queixa por uma pergunta:\n**O que posso fazer?**",
         },
       ],
     },
@@ -2599,6 +2615,20 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 a 5 minutos",
         tipo: "exercicio",
         imagem: "/imagens/sem4-seg-ciclo.jpg",
+        icones_tela2: [
+          "/icones/app/sem4-c-presenca.png",
+          "/icones/app/sem4-c-lembrar.png",
+          "/icones/app/sem4-c-maos.png",
+          "/icones/app/sem4-c-caderno.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem4-c-viajou.png",
+        icones_perguntas: {
+          momento: "/icones/app/sem4-c-caderno.png",
+          crenca: "/icones/app/sem4-c-lembrar.png",
+          corpo: "/icones/app/sem4-c-corpo.png",
+          saida: "/icones/app/sem4-c-maos.png",
+          escolhida: "/icones/app/sem4-c-presenca.png",
+        },
         titulo: "O ciclo dos erros: onde eu entro?",
         subtitulo:
           "Na aula, você viu que, quando acredito que **não posso errar**, entro num **ciclo que se alimenta sozinho**: a pressão aumenta, passo a cobrar dos outros, a reclamar e a me juntar a quem só vê o lado ruim.",
@@ -2608,7 +2638,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "O ciclo dos erros",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**, 2 vezes.",
+          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**\n2 vezes.",
           "**Percepção**\n• Lembre a última vez que **algo deu errado**, com você ou com outra pessoa.\n• Olhe o ciclo abaixo: **em que momento você se reconhece?**\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
           "**Escolha**\nDiga em silêncio:\n**Posso errar e aprender.**",
           "**Escolha uma saída** para hoje:\n• Respirar antes de cobrar\n• Trocar a queixa por uma pergunta: **O que posso fazer?**\n• Falar comigo com carinho quando errar",
@@ -2633,7 +2663,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "momento",
             tipo: "checkbox",
-            texto: "Em que momento do ciclo\nvocê se percebeu?\n(pode marcar várias)",
+            texto: "Em que momento\ndo ciclo você\nse percebeu?\n(pode marcar várias)",
             opcoes: [
               "Não posso errar",
               "Senti pressão",
@@ -2659,7 +2689,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "corpo",
             tipo: "checkbox",
-            texto: "Onde você sentiu no corpo?\n(pode marcar várias)",
+            texto: "Onde você sentiu\nno corpo?\n(pode marcar várias)",
             opcoes: [
               "Peito",
               "Barriga",

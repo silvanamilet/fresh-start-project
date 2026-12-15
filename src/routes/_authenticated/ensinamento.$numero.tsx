@@ -32,7 +32,9 @@ function EnsinamentoPage() {
             <span className="block">Relembrando a aula</span>
             <span className="block">Semana {semana.numero}</span>
           </p>
-          <h1 className="mt-1 text-2xl leading-snug font-bold text-vinho">{ens.titulo}</h1>
+          <h1 className="mt-1 text-2xl leading-snug font-bold whitespace-pre-line text-vinho">
+            {semana.numero >= 4 && ens.titulo_chamada ? ens.titulo_chamada : ens.titulo}
+          </h1>
           <div className="mt-6 space-y-4">
             {ens.secoes.map((s) => (
               <section
@@ -41,7 +43,7 @@ function EnsinamentoPage() {
               >
                 {ESTILO === "centro" ? (
                   <>
-                    <h2 className="text-center text-lg leading-snug font-bold text-vinho">
+                    <h2 className="text-center text-lg leading-snug font-bold whitespace-pre-line text-vinho">
                       {s.titulo}
                     </h2>
                     {s.imagem && (
@@ -59,7 +61,24 @@ function EnsinamentoPage() {
                       alt=""
                       className="aspect-video w-full rounded-2xl object-cover"
                     />
-                    <h2 className="mt-4 text-xl leading-snug font-bold text-vinho">{s.titulo}</h2>
+                    <h2
+                      className={`mt-4 text-xl leading-snug font-bold whitespace-pre-line text-vinho ${semana.numero >= 4 ? "text-center" : ""}`}
+                    >
+                      {s.titulo}
+                    </h2>
+                  </>
+                ) : semana.numero >= 4 ? (
+                  <>
+                    {s.imagem && (
+                      <img
+                        src={s.imagem}
+                        alt=""
+                        className="mx-auto h-24 w-24 rounded-full object-cover"
+                      />
+                    )}
+                    <h2 className="mt-3 text-center text-xl leading-snug font-bold whitespace-pre-line text-vinho">
+                      {s.titulo}
+                    </h2>
                   </>
                 ) : (
                   <div
@@ -72,26 +91,50 @@ function EnsinamentoPage() {
                         className="h-24 w-24 shrink-0 rounded-full object-cover"
                       />
                     )}
-                    <h2 className="flex-1 text-xl leading-snug font-bold text-vinho">{s.titulo}</h2>
+                    <h2 className="flex-1 text-xl leading-snug font-bold whitespace-pre-line text-vinho">
+                      {s.titulo}
+                    </h2>
                   </div>
                 )}
                 {s.carros && <CarrosQuemConduz />}
                 {s.ciclo && <Ciclo observador={s.ciclo === "observador"} />}
                 {s.etapas && <Etapas etapas={s.etapas} />}
                 {s.quadrinhos && <Quadrinhos itens={s.quadrinhos} />}
-                {s.texto.split("\n\n").map((par, i) => (
-                  <p
-                    key={i}
-                    className={`mt-3 whitespace-pre-line text-base leading-relaxed ${ESTILO === "centro" ? "text-center" : ""}`}
-                  >
-                    <TextoNegrito texto={par} />
-                  </p>
-                ))}
+                {s.texto.split("\n\n").map((par, i) =>
+                  par.includes("\n• ") || par.startsWith("• ") ? (
+                    <div key={i} className="mt-3 text-base leading-relaxed">
+                      {par.split("\n").map((linha, k) =>
+                        linha.startsWith("• ") ? (
+                          <p key={k} className="mt-1.5 flex gap-2">
+                            <span aria-hidden>•</span>
+                            <span>
+                              <TextoNegrito texto={linha.slice(2)} />
+                            </span>
+                          </p>
+                        ) : (
+                          <p key={k}>
+                            <TextoNegrito texto={linha} />
+                          </p>
+                        ),
+                      )}
+                    </div>
+                  ) : (
+                    <p
+                      key={i}
+                      className={`mt-3 whitespace-pre-line text-base leading-relaxed ${ESTILO === "centro" ? "text-center" : ""}`}
+                    >
+                      <TextoNegrito texto={par} />
+                    </p>
+                  ),
+                )}
+                {s.ciclo_redondo && <CicloRedondo {...s.ciclo_redondo} />}
               </section>
             ))}
           </div>
           {ens.frase_final && (
-            <p className="mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed font-semibold text-vinho">
+            <p
+              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-normal" : "font-semibold"}`}
+            >
               {ens.frase_final}
             </p>
           )}
@@ -185,6 +228,76 @@ function Quadrinhos({
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** O ciclo redondo da aula 4: anel com 5 etapas, centro, lista numerada e a saída do ciclo */
+const CORES_CICLO = [
+  ["#772F30", "#FFFFFF"],
+  ["#9C5A1A", "#FFFFFF"],
+  ["#C5A46D", "#1F3A2E"],
+  ["#2F5D4A", "#FFFFFF"],
+  ["#1F3A2E", "#FFFFFF"],
+];
+// posição dos números no anel (em % da imagem), tirada do slide da aula
+const NUMEROS_CICLO = [
+  [65.3, 11.8],
+  [82.8, 55.5],
+  [46.7, 85.6],
+  [6.8, 60.7],
+  [18.3, 15.1],
+];
+function CicloRedondo({
+  titulo,
+  centro,
+  itens,
+  saida,
+}: {
+  titulo: string;
+  centro: string;
+  itens: string[];
+  saida: string;
+}) {
+  return (
+    <div className="mt-6 border-t border-[#E2D4C0] pt-6">
+      <h3 className="text-center text-lg leading-snug font-bold whitespace-pre-line text-vinho">
+        {titulo}
+      </h3>
+      <div className="relative mx-auto mt-4 aspect-square w-60">
+        <img src="/imagens/anel-ciclo-erros.png" alt="" className="h-full w-full" />
+        <div className="absolute top-[23.6%] left-[23.6%] flex h-[53%] w-[53%] items-center justify-center rounded-full bg-[#EDE2D2] text-center text-[15px] leading-tight font-bold whitespace-pre-line text-vinho">
+          {centro}
+        </div>
+        {NUMEROS_CICLO.map(([x, y], i) => (
+          <span
+            key={i}
+            className="absolute flex h-[8.7%] w-[12.2%] items-center justify-center text-lg font-bold"
+            style={{ left: `${x}%`, top: `${y}%`, color: i === 2 ? "#1F3A2E" : "#F5F0E7" }}
+          >
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      <ol className="mt-5 space-y-2.5">
+        {itens.map((t, i) => (
+          <li key={i} className="flex items-start gap-3">
+            <span
+              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+              style={{ backgroundColor: CORES_CICLO[i]?.[0], color: CORES_CICLO[i]?.[1] }}
+            >
+              {i + 1}
+            </span>
+            <span className="text-base leading-snug font-semibold whitespace-pre-line text-foreground">
+              {t}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-5 rounded-2xl bg-verde px-5 py-4">
+        <p className="font-bold text-[#E8C46A]">A saída do ciclo</p>
+        <p className="mt-1 text-base leading-relaxed whitespace-pre-line text-white">{saida}</p>
+      </div>
     </div>
   );
 }
