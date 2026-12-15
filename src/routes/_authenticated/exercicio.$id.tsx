@@ -313,7 +313,7 @@ function ExercicioPage() {
           ) : (
             <>
               {ex.preparo_tela2 && (
-                <p className="mt-6 rounded-2xl border border-dourado bg-[#FBF1DC] px-4 py-3 text-lg leading-snug">
+                <p className="mt-6 rounded-2xl border border-dourado bg-[#FBF1DC] px-4 py-3 text-lg leading-snug whitespace-pre-line">
                   <TextoNegrito texto={ex.preparo_tela2} />
                 </p>
               )}
