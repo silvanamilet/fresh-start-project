@@ -305,7 +305,12 @@ function Pergunta({
     const valores = (respostas[p.id] as Record<string, string>) ?? {};
     return (
       <div className={cartao}>
-        <p className="mb-3 text-lg font-semibold leading-snug">{p.texto}</p>
+        {p.icone && <img src={p.icone} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full" />}
+        <p
+          className={`mb-3 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${p.icone ? "text-center" : ""}`}
+        >
+          {p.texto}
+        </p>
         <div className="space-y-3">
           {p.campos.map((c) => (
             <div key={c}>

@@ -132,7 +132,7 @@ export type PerguntaTarefa =
       /** Ícone redondo acima da pergunta */
       icone?: string;
     }
-  | { id: string; tipo: "textos"; texto: string; campos: string[] }
+  | { id: string; tipo: "textos"; texto: string; campos: string[]; icone?: string }
   | {
       id: string;
       tipo: "pessoas";
@@ -519,6 +519,7 @@ function tarefaPessoasProsperas(): TarefaProsperando {
       {
         id: "pessoas",
         tipo: "textos",
+        icone: ic("lembrar"),
         texto: "As 3 pessoas prósperas\nque você lembrou:",
         campos: ["1", "2", "3"],
       },
@@ -572,7 +573,7 @@ function tarefaPessoasProsperas(): TarefaProsperando {
     icone_repito: ic("semente"),
     aviso_registro: "Pode registrar de quinta até quarta",
     frase_final:
-      "Cada vez que reconhece em você\na qualidade que admira,\na semente fica mais forte.",
+      "Cada vez que reconhece\nem você a\nqualidade que admira,\na semente fica mais forte.",
     icone_final: ic("final"),
     ate: "quarta",
   };

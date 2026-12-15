@@ -39,8 +39,9 @@ export function AvaliacaoPiloto({
 }) {
   return (
     <div className="rounded-2xl border border-dourado bg-card p-4">
-      <p className="text-center text-base font-bold text-vinho">
-        Sua opinião é muito importante
+      <p className="text-center text-xl leading-snug font-bold text-vinho">
+        Sua opinião
+        <br />é muito importante
       </p>
       <p className="mb-3 text-center text-sm text-muted-foreground">
         Responda com um toque. É rapidinho.
