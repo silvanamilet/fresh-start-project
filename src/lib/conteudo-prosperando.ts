@@ -1199,7 +1199,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     ],
     convite: "Nesta semana, o convite é observar.\nCada vez que me observo,\njá estou presente.",
     frase_semana:
-      "Entre o que acontece\ne a forma como respondemos\nexiste um espaço.\nÉ nesse espaço que nasce\na liberdade de escolha.",
+      "Entre o que acontece e a\nforma como respondemos,\nexiste um espaço.\nÉ nesse espaço que nasce\na liberdade de escolha.",
+    frase_quebras: true,
     autor_frase: "Inspirada em Viktor Frankl",
     tarefa: {
       id: "a1b2c3d4-0000-4000-8000-000000000290",
@@ -1384,7 +1385,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           imagem: "/imagens/semana/mente-consciente.png",
           ciclo: "observador",
           texto:
-            "Quando eu me observo, é como se um **olho atento** entrasse nesse caminho, entre a emoção e a reação. Ali nasce um espaço: posso respirar e **escolher** como responder, em vez de reagir do jeito de sempre.\n\n**Entre o que acontece e a forma como respondemos existe um espaço. É nesse espaço que nasce a liberdade de escolha.**",
+            "Quando eu me observo, é como se um **olho atento** entrasse nesse caminho, entre a emoção e a reação. Ali nasce um espaço: posso respirar e **escolher** como responder, em vez de reagir do jeito de sempre.\n\n**Entre o que acontece e a forma como respondemos, existe um espaço. É nesse espaço que nasce a liberdade de escolha.**",
         },
         {
           titulo: "A respiração e a meditação",
