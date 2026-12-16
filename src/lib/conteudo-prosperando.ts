@@ -2069,7 +2069,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Olfato**\nLembre **3 coisas que você gosta de CHEIRAR**.",
           "**Audição**\nLembre **2 coisas que você gosta de OUVIR**.",
           "**Tato**\n**O seu próprio abraço.**\nAbrace-se com carinho.",
-          "**Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão, meu corpo, por tudo o que você me permite sentir.**",
+          "**^Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão,**\n**meu querido corpo,**\n**por tudo que você**\n**me permite sentir.**",
         ],
         destaque_tela2: null,
         mente_viajou:

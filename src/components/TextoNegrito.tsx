@@ -138,13 +138,15 @@ export function TextoPasso({ texto }: { texto: string }) {
       {linhas.map((linha, i) => {
         const titulo = i === 0 && linhas.length > 1 && /^\*\*[^*]+\*\*$/.test(linha);
         if (titulo) {
-          const t = linha.slice(2, -2);
+          // "^" no início: manter como está escrito (sem MAIÚSCULAS)
+          const manter = linha.slice(2, -2).startsWith("^");
+          const t = manter ? linha.slice(3, -2) : linha.slice(2, -2);
           return (
             <span
               key={i}
               className={`block font-bold text-vinho ${
                 // chamada curta (até 4 palavras) vai em MAIÚSCULAS
-                t.trim().split(/\s+/).length <= 4 && !t.trim().endsWith(":")
+                !manter && t.trim().split(/\s+/).length <= 4 && !t.trim().endsWith(":")
                   ? "uppercase tracking-wide"
                   : ""
               }`}
