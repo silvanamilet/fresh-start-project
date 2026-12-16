@@ -173,7 +173,9 @@ function ExercicioPage() {
             // Brincadeira, Meditação...: o tipo na primeira linha e o nome embaixo, em ocre
             <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
               {ex.titulo.split(": ")[0]}
-              <span className="block text-ocre">{ex.titulo.split(": ").slice(1).join(": ")}</span>
+              <span className="block whitespace-pre-line text-ocre">
+                {ex.titulo.split(": ").slice(1).join(": ")}
+              </span>
             </h1>
           ) : (
             <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
@@ -278,10 +280,14 @@ function ExercicioPage() {
 
       {tela === 2 && ex.formato !== "passo_a_passo" && (
         <section key="t2" className="fade-in-up">
-          <h1 className="font-serif text-3xl leading-snug text-vinho">{ex.titulo_tela2}</h1>
+          <h1
+            className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_tela2 ? "text-center" : ""}`}
+          >
+            {ex.titulo_tela2}
+          </h1>
           {ex.subtitulo_tela2 && (
             <p
-              className={`mt-1 text-xl leading-snug text-ocre ${ex.semana >= 3 ? "font-bold" : "font-semibold"}`}
+              className={`mt-1 text-xl leading-snug whitespace-pre-line text-ocre ${ex.semana >= 3 ? "font-bold" : "font-semibold"} ${ex.centro_tela2 ? "text-center" : ""}`}
             >
               {ex.subtitulo_tela2}
             </p>
@@ -313,12 +319,14 @@ function ExercicioPage() {
           ) : (
             <>
               {ex.preparo_tela2 && (
-                <p className="mt-6 rounded-2xl border border-dourado bg-[#FBF1DC] px-4 py-3 text-lg leading-snug whitespace-pre-line">
+                <p
+                  className={`mt-6 rounded-2xl border border-dourado bg-[#FBF1DC] px-4 py-3 text-lg leading-snug whitespace-pre-line ${ex.centro_tela2 ? "text-center" : ""}`}
+                >
                   <TextoNegrito texto={ex.preparo_tela2} />
                 </p>
               )}
               <ListaPassos
-                respiro={ex.semana >= 4}
+                respiro={ex.semana >= 4 || !!ex.centro_tela2}
                 iconeGrande={!!ex.anotar_passos}
                 anotar={ex.anotar_passos}
                 itens={ex.itens_tela2.slice(

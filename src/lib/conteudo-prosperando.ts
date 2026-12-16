@@ -78,6 +78,8 @@ export type PraticaProsperando = Exercicio & {
   titulo_mente_viajou?: string;
   /** Cartão de orientação acima dos passos da tela 2 */
   preparo_tela2?: string;
+  /** Cabeçalho e quadro de preparo da tela 2 centralizados; chamadas dos passos em maiúsculas e vinho */
+  centro_tela2?: boolean;
   /** Campos para anotar embaixo de passos da tela 2: índice do passo → número de linhas (não são salvos) */
   anotar_passos?: Record<number, number>;
   /** Ciclo em balões com setas, mostrado depois de um passo da tela 2 */
@@ -2043,31 +2045,32 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           sentido: "/icones/app/sem4-s-qual.png",
           agradecer: "/icones/app/sem4-s-agradecer.png",
         },
-        titulo: "Meditação: Gratidão pelos meus cinco sentidos",
+        titulo: "Meditação: Gratidão pelos meus\ncinco sentidos",
         subtitulo:
-          "Na aula, você viu que é pelos **cinco sentidos** que a vida chega até nós e que a **gratidão** é um alimento da mente. A **meditação dos cinco sentidos** é de autoria de Silvana Milet.",
+          "Na aula, você viu que é pelos **cinco sentidos** que a vida chega até nós e que a **gratidão** é um alimento da mente.",
         descricao_tela1:
-          "Hoje, o convite é: estar **presente** no seu corpo e **agradecer** aos seus sentidos, que lhe permitem **ver, ouvir, tocar, cheirar e saborear** a vida e finalizar com **seu próprio abraço**.",
+          "Hoje, o convite é: estar **presente** no seu corpo e agradecer aos seus sentidos, que lhe permitem ver, ouvir, tocar, cheirar e saborear a vida e finalizar com **seu próprio abraço**.",
         titulo_tela2: "A meditação de hoje",
-        subtitulo_tela2: "Os meus cinco sentidos",
+        subtitulo_tela2: "Gratidão pelos meus\ncinco sentidos",
+        centro_tela2: true,
         preparo_tela2:
-          "**Para ajudar na meditação,**\nse quiser, anote embaixo de cada\nsentido algumas coisas que você\n**gosta** de ver, saborear,\ncheirar e ouvir.\n\nAssim, na hora de meditar,\nvocê já sabe o que lembrar\ne não se atrapalha.\n\n**Para facilitar,** leia os passos\nabaixo e, na hora de meditar,\nouça o **áudio** da meditação.",
+          "**Para ajudar na meditação,**\nse quiser, anote embaixo de cada\n**sentido** coisas que você **gosta**\nde ver, saborear, cheirar e ouvir.\n\nAssim, na hora de meditar,\nvocê já sabe o que lembrar\ne não se atrapalha.\n\n**Para facilitar,** leia os passos\nabaixo e, na hora de meditar,\nouça o **áudio** da meditação.",
         // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
         anotar_passos: { 1: 5, 2: 4, 3: 3, 4: 2 },
         aviso_pratica:
           "Leia tudo com calma.\nDepois, faça a meditação\ne siga para a próxima página\npara registrar como foi.",
         itens_tela2: [
-          "**Esteja presente**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e **respire devagar** 2 vezes.",
+          "**Esteja presente**\nSente-se de forma confortável, com os pés no chão, na largura dos quadris, e respire, lentamente, 2 vezes.",
           "**Visão**\nLembre **5 coisas que você gosta de VER**: o céu, o rosto de alguém querido, uma flor...",
           "**Paladar**\nLembre **4 coisas que você gosta de SABOREAR**.",
           "**Olfato**\nLembre **3 coisas que você gosta de CHEIRAR**.",
           "**Audição**\nLembre **2 coisas que você gosta de OUVIR**.",
-          "**Tato**\nE **1 toque: o seu próprio abraço**. Abrace-se com carinho.",
+          "**Tato**\n**O seu próprio abraço.**\nAbrace-se com carinho.",
           "**Escolha**\nAinda no seu abraço, diga em silêncio:\n**Gratidão, meu corpo, por tudo o que você me permite sentir.**",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o sentido\nem que parou.",
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nContinue de onde se perdeu.",
         perguntas: [
           {
             id: "sentido",
@@ -2078,13 +2081,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "abraco",
             tipo: "checkbox",
-            texto: "Como você se sentiu ao se abraçar?\n(pode marcar várias)",
+            texto: "Como você se sentiu\nao se abraçar?\n(pode marcar várias)",
             opcoes: [
               "Acolhimento",
-              "Paz",
-              "Vontade de sorrir",
               "Emoção",
               "Estranheza",
+              "Vontade de sorrir",
+              "Paz",
               "Vergonha",
               "Não percebi",
               "Outra",
@@ -2093,12 +2096,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "agradecer",
             tipo: "texto",
-            texto: "Algo que lembrei e quero\nagradecer hoje:",
+            texto: "Algo que\nlembrei e quero\nagradecer hoje:",
           },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
-        perola: "Quando agradeço ao meu corpo, eu me acolho por inteiro.",
+        perola: "Quando agradeço ao meu corpo, eu me acolho por inteiro",
         audio_url: null,
         video_url: null,
       },
