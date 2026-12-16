@@ -2206,14 +2206,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "5 a 7 minutos",
         tipo: "exercicio",
         imagem: "/imagens/ambiente.jpg",
-        // Ícones do celular provisórios até chegarem os novos do GPT (mulher da quarta)
         icones_tela2: [
           "/icones/app/sem3-qua-1.png",
           "/icones/app/sem3-qua-2.png",
-          "/icones/app/sem3-seg-4.png",
+          "/icones/app/sem3-qua-c1.png",
           "/icones/app/sem3-qua-3.png",
-          "/icones/app/sem3-seg-5.png",
-          "/icones/app/sem3-seg-6.png",
+          "/icones/app/sem3-qua-c2.png",
+          "/icones/app/sem3-qua-c3.png",
           "/icones/app/sem3-qua-4.png",
           "/icones/app/sem3-qua-5.png",
         ],
