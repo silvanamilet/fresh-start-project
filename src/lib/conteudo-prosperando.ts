@@ -80,6 +80,8 @@ export type PraticaProsperando = Exercicio & {
   preparo_tela2?: string;
   /** Cabeçalho e quadro de preparo da tela 2 centralizados; chamadas dos passos em maiúsculas e vinho */
   centro_tela2?: boolean;
+  /** Botão do áudio logo depois do quadro de preparo (mostra "Em breve" enquanto não houver áudio) */
+  audio_no_topo?: boolean;
   /** Campos para anotar embaixo de passos da tela 2: índice do passo → número de linhas (não são salvos) */
   anotar_passos?: Record<number, number>;
   /** Ciclo em balões com setas, mostrado depois de um passo da tela 2 */
@@ -2053,6 +2055,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo_tela2: "A meditação de hoje",
         subtitulo_tela2: "Gratidão pelos meus\ncinco sentidos",
         centro_tela2: true,
+        audio_no_topo: true,
         preparo_tela2:
           "**Para ajudar na meditação,**\nse quiser, anote embaixo de cada\n**sentido** coisas que você **gosta**\nde ver, saborear, cheirar e ouvir.\n\nAssim, na hora de meditar,\nvocê já sabe o que lembrar\ne não se atrapalha.\n\n**Para facilitar,** leia os passos\nabaixo e, na hora de meditar,\nouça o **áudio** da meditação.",
         // Campos para anotar embaixo dos passos (índice do passo → número de linhas). Não ficam salvos: na próxima vez, estão limpos.
