@@ -281,7 +281,7 @@ function ExercicioPage() {
       {tela === 2 && ex.formato !== "passo_a_passo" && (
         <section key="t2" className="fade-in-up">
           <h1
-            className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_tela2 ? "text-center" : ""}`}
+            className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_tela2 ? "text-center font-semibold" : ""}`}
           >
             {ex.titulo_tela2}
           </h1>
@@ -324,24 +324,6 @@ function ExercicioPage() {
                 >
                   <TextoNegrito texto={ex.preparo_tela2} />
                 </p>
-              )}
-              {ex.audio_no_topo && (
-                <div className="mt-5 rounded-2xl bg-[#C99E5F] px-4 py-4 text-center text-white">
-                  <p className="text-lg font-bold">Ouça o áudio da meditação</p>
-                  {ex.audio_url ? (
-                    <div className="mt-3">
-                      <AudioPlayer src={ex.audio_url} />
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled
-                      className="mx-auto mt-3 flex items-center gap-2 rounded-full bg-white/90 px-6 py-2.5 text-base font-bold text-[#8A6326]"
-                    >
-                      <span aria-hidden>▶</span> Em breve
-                    </button>
-                  )}
-                </div>
               )}
               <ListaPassos
                 respiro={ex.semana >= 4 || !!ex.centro_tela2}
@@ -432,10 +414,15 @@ function ExercicioPage() {
               )}
             </div>
           )}
-          {ex.audio_url && !ex.audio_no_topo && (
+          {ex.audio_url && (
             <div className="mt-6">
               <AudioPlayer src={ex.audio_url} />
             </div>
+          )}
+          {ex.audio_no_topo && !ex.audio_url && (
+            <p className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full bg-ocre px-5 py-2 text-base font-bold text-white">
+              <span aria-hidden>▶</span> Em breve, áudio da meditação
+            </p>
           )}
           {!ex.audio_no_topo &&
             !ex.video_url &&

@@ -80,7 +80,7 @@ export type PraticaProsperando = Exercicio & {
   preparo_tela2?: string;
   /** Cabeçalho e quadro de preparo da tela 2 centralizados; chamadas dos passos em maiúsculas e vinho */
   centro_tela2?: boolean;
-  /** Botão do áudio logo depois do quadro de preparo (mostra "Em breve" enquanto não houver áudio) */
+  /** Lugar do áudio, compacto, antes de "A mente viajou" (mostra "Em breve" enquanto não houver áudio) */
   audio_no_topo?: boolean;
   /** Campos para anotar embaixo de passos da tela 2: índice do passo → número de linhas (não são salvos) */
   anotar_passos?: Record<number, number>;
