@@ -2636,9 +2636,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "O ciclo dos erros: onde eu entro?",
         subtitulo:
-          "Na aula, você viu que, quando acredito que **não posso errar**, entro num **ciclo que se alimenta sozinho**: a pressão aumenta, passo a cobrar dos outros, a reclamar e a me juntar a quem só vê o lado ruim.",
+          "Na aula, você viu que, quando acredita que **não pode errar**, você entra num **ciclo que se retroalimenta**: sente pressão por dentro, cobra dos outros que não errem, reclama quando erram e se junta a pessoas pessimistas. A energia baixa, e **o ciclo recomeça**.",
         descricao_tela1:
-          "Hoje, o convite é: perceber em que **momento** do ciclo o piloto automático sequestra você e **como** você escolhe sair desse ciclo de repetição.",
+          "Hoje, o convite é: perceber em que **momento** do ciclo o piloto automático sequestra você, e **como** você escolhe sair dele.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "O ciclo dos erros",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
@@ -2649,7 +2649,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Escolha uma saída** para hoje:\n• Respirar antes de cobrar\n• Trocar a queixa por uma pergunta: **O que posso fazer?**\n• Falar comigo com carinho quando errar",
         ],
         ciclo_tela2: {
-          titulo: "O ciclo que se alimenta sozinho",
+          titulo: "O ciclo que se retroalimenta",
           etapas: [
             "Não posso errar",
             "Sinto pressão",
