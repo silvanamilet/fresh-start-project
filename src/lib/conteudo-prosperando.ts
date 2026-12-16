@@ -2045,6 +2045,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         icone_mente_viajou: "/icones/app/sem4-s-mente.png",
         icones_perguntas: {
           sentido: "/icones/app/sem4-s-qual.png",
+          abraco: "/icones/app/sem4-s-abraco.png",
           agradecer: "/icones/app/sem4-s-agradecer.png",
         },
         titulo: "Meditação: Gratidão pelos meus\ncinco sentidos",
@@ -2099,7 +2100,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "agradecer",
             tipo: "texto",
-            texto: "Algo que\nlembrei e quero\nagradecer hoje:",
+            texto: "Algo que lembrei e quero\nagradecer hoje:",
           },
         ],
         gratidao: "Hoje eu agradeço por:",

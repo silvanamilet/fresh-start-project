@@ -522,12 +522,21 @@ function ExercicioPage() {
             {ex.perguntas.map((p) => {
               const [pergunta, ...ajuda] = p.texto.split("\n(");
               const icone = ex.icones_perguntas?.[p.id];
+              // Ícone no meio, metade para fora do cartão, e pergunta centralizada (meditação dos cinco sentidos)
+              const iconeTopo = !!icone && !!ex.centro_tela2;
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${icone ? "mt-10" : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-20 pt-16" : icone ? "mt-10" : ""}`}
                 >
-                  {icone && (
+                  {iconeTopo && (
+                    <img
+                      src={icone}
+                      alt=""
+                      className="absolute -top-14 left-1/2 h-[107px] w-[107px] -translate-x-1/2 rounded-full drop-shadow-sm"
+                    />
+                  )}
+                  {icone && !iconeTopo && (
                     <img
                       src={icone}
                       alt=""
@@ -535,7 +544,7 @@ function ExercicioPage() {
                     />
                   )}
                   <p
-                    className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${icone ? "min-h-[48px] pl-20" : ""}`}
+                    className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${iconeTopo ? "text-center" : icone ? "min-h-[48px] pl-20" : ""}`}
                   >
                     {pergunta}
                     {ajuda.length > 0 && (
@@ -556,21 +565,23 @@ function ExercicioPage() {
                     />
                   )}
 
-                  {p.tipo === "radio" &&
-                    !temIcones(p.opcoes ?? []) &&
-                    p.opcoes?.map((op) => (
-                      <label key={op} className="mb-3 flex items-center gap-3 text-base">
-                        <input
-                          type="radio"
-                          name={p.id}
-                          value={op}
-                          checked={respostas[p.id] === op}
-                          onChange={() => setRespostas((r) => ({ ...r, [p.id]: op }))}
-                          className="h-4 w-4 accent-[var(--vinho)]"
-                        />
-                        {op}
-                      </label>
-                    ))}
+                  {p.tipo === "radio" && !temIcones(p.opcoes ?? []) && (
+                    <div className={iconeTopo ? "grid grid-cols-2 gap-x-3" : ""}>
+                      {p.opcoes?.map((op) => (
+                        <label key={op} className="mb-3 flex items-center gap-3 text-base">
+                          <input
+                            type="radio"
+                            name={p.id}
+                            value={op}
+                            checked={respostas[p.id] === op}
+                            onChange={() => setRespostas((r) => ({ ...r, [p.id]: op }))}
+                            className="h-4 w-4 accent-[var(--vinho)]"
+                          />
+                          {op}
+                        </label>
+                      ))}
+                    </div>
+                  )}
 
                   {p.tipo === "checkbox" && p.opcoes && temIcones(p.opcoes) && (
                     <CartoesIcones
