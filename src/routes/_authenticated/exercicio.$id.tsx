@@ -527,13 +527,13 @@ function ExercicioPage() {
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-20 pt-16" : icone ? "mt-10" : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-24 pt-[72px]" : icone ? "mt-10" : ""}`}
                 >
                   {iconeTopo && (
                     <img
                       src={icone}
                       alt=""
-                      className="absolute -top-14 left-1/2 h-[107px] w-[107px] -translate-x-1/2 rounded-full drop-shadow-sm"
+                      className="absolute -top-16 left-1/2 h-[123px] w-[123px] -translate-x-1/2 rounded-full drop-shadow-sm"
                     />
                   )}
                   {icone && !iconeTopo && (
