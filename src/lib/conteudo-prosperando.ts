@@ -3009,8 +3009,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "exercicio",
         imagem: "/imagens/sem5-quinta.jpg",
         imagem_inteira: true,
-        // Telas como no PowerPoint revisado por Silvana (17/12): abertura e títulos no centro
-        centro_titulos: true,
+        // Títulos à esquerda, como na semana 4 (17/12)
+        duas_colunas: true,
         icones_tela2: [
           "/icones/app/sem5-q-presenca.png",
           "/icones/app/sem5-q-percepcao.png",
