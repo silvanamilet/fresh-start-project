@@ -57,6 +57,8 @@ export type PraticaProsperando = Exercicio & {
   midia_pendente?: string;
   /** A imagem da tela 1 é um ícone redondo (aparece centralizado, sem cortar) */
   imagem_redonda?: boolean;
+  /** Mostra a imagem da tela 1 inteira, na proporção dela (sem recortar em 16:9) */
+  imagem_inteira?: boolean;
   /** Ícone próprio do "A mente viajou?" (com a mesma mulher dos ícones do dia) */
   icone_mente_viajou?: string;
   /** Ícone de cada pergunta do registro, pelo id da pergunta */
@@ -2895,6 +2897,187 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
         perola: "A responsabilidade transforma aquilo que a culpa apenas mantém paralisado.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
+  },
+  {
+    // Semana 5 em montagem: por enquanto, só a quinta (a equipe vê; participantes seguem o calendário)
+    numero: 5,
+    titulo: "O seu corpo já sabia",
+    abertura:
+      "Na semana passada, aprendemos a acolher. Agora, o convite é parar e sentir o que o corpo mostra, antes mesmo de a mente entender.",
+    // Texto aprovado por Silvana (16/12)
+    cartao_quebras: true,
+    cartao_texto:
+      "Sabe aquele **aperto no peito**\nantes de uma conversa difícil?\n\nO **nó na garganta**\nquando você cala\no que queria dizer?\n\nO **alívio nos ombros**\nquando recebe um abraço?\n\n**É o seu corpo falando.**\n\nEle se expressa através\nde **sensações**, muitas vezes\nantes da mente entender.\n\nMas, no **piloto automático**,\nvocê engole o choro,\ntoma um café e segue.\n\nNesta semana, o convite é\nparar e **sentir**.\n\nQuando o corpo **contrai**,\nalgo pede atenção.\nQuando ele **expande**,\nvocê está perto do que\nfavorece a sua vida.",
+    cartao_fechamento: "**O que o seu corpo quer lhe mostrar hoje?**",
+    imagem_cartao: "/imagens/semana/sentir-semana5.jpg",
+    convite:
+      "Nesta semana, o convite é sentir.\nCada vez que sinto\no meu corpo, com atenção,\njá estou presente.",
+    frase_semana: "O corpo percebe antes.\nO coração confirma. E a\nmente compreende depois.",
+    frase_quebras: true,
+    autor_frase: "Silvana Milet",
+    // Resumo da Aula 5 (PDF revisado por Silvana, 16/12)
+    ensinamento: {
+      titulo: "O corpo fala: a linguagem do corpo e as emoções",
+      imagem_chamada: "/imagens/sem5-quinta.jpg",
+      titulo_chamada: "O corpo fala:\na linguagem\ndo corpo e\nas emoções",
+      frase_final:
+        'Quando percebo e "escuto"\no meu corpo, descubro\no que sinto e posso cuidar\nde mim com mais carinho.',
+      secoes: [
+        {
+          titulo: "A sua primeira casa",
+          imagem_larga: "/imagens/semana/sentir-semana5.jpg",
+          texto:
+            "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\nQuantas vezes você só\nse lembrou dele quando doeu?\n\nNa semana passada, você\naprendeu a se acolher. Agora,\no convite é voltar para essa casa\ne **sentir**: onde ela está apertada?\nOnde ela está leve?\n\nCada sensação é um recado.\nVocê não precisa entender\ntudo agora. Basta parar\ne perceber.\n\n{{**Como está a sua casa hoje?**}}",
+        },
+        {
+          titulo: "O corpo fala\nantes da mente",
+          imagem: "/icones/app/sem5-q-presenca.png",
+          texto:
+            "O corpo manda sinais por meio\nde sensações, muitas vezes antes\nde você entender o que sente.\n\n**O corpo**\npercebe antes.\n\n↓\n\n**O coração**\nconfirma.\n\n↓\n\n**A mente**\ncompreende depois.",
+        },
+        {
+          titulo: "Contração e expansão",
+          imagem: "/icones/app/sem5-q-expande.png",
+          quadrinhos: [
+            {
+              titulo: "Contração",
+              legenda: "aperto\npeso\nnó\ntensão\npalpitação\nqueimação",
+              tom: "vinho",
+            },
+            {
+              titulo: "Expansão",
+              legenda: "leveza\nalívio\nrelaxamento\ncalor no peito\nbem-estar",
+              tom: "verde",
+            },
+          ],
+          texto:
+            "{{**Quando o corpo contrai,**}}\nalgo pede atenção.\nPare, reflita,\nnão prossiga agora.\n\n**Quando o corpo expande,**\nsão sinais de que você está\nno caminho do que favorece\numa vida abundante.",
+        },
+        {
+          titulo: "Onde eu sinto?",
+          imagem: "/icones/app/sem5-q-onde.png",
+          texto:
+            "Quem não sabe dizer o que sente,\nmuitas vezes sabe dizer\n**onde** sente.\n\n**Acontece a situação:**\nA mãe cobra alguma coisa.\n\n↓\n\n**O corpo sente:**\nO estômago aperta.\n\n↓\n\n**Chega a emoção\nou o sentimento:**\nPeso da cobrança,\npreocupação.\n\n{{**Perceber o corpo ajuda\na dar nome ao que você sente.**}}",
+        },
+        {
+          titulo: "Emoções e órgãos:\na que contrai\ne a que nutre",
+          texto:
+            "Cada órgão se liga a uma\nemoção difícil, que contrai,\ne também a uma que\nnutre e expande.\n\n{{**Coração**}}\nAnsiedade → **Amor e alegria**\n\n{{**Estômago**}}\nPreocupação → **Equilíbrio**\n\n{{**Pulmões**}}\nTristeza → **Coragem**\n\n{{**Rins e bexiga**}}\nMedo → **Serenidade**\n\n{{**Fígado**}}\nRaiva → **Bondade**\n\nEste é um saber tradicional\nchinês. Ele caminha junto com\nos cuidados médicos\ne não os substitui.",
+        },
+        {
+          titulo: "Como acolher\na emoção difícil?",
+          imagem: "/icones/app/sem5-q-percepcao.png",
+          texto:
+            "Acolher não é gostar da emoção\nnem se entregar a ela.\nÉ **reconhecer que ela chegou**,\nsem brigar e sem se julgar.\n\n**1. Perceba**\nOnde ela aparece\nno seu corpo?\n\n**2. Dê um nome**\nÉ medo? É raiva? É tristeza?\n\n**3. Respire e diga em silêncio**\n{{**Meu querido corpo,\neu percebo o que você sente\ne acolho esta emoção.**}}\n\n**4. Pergunte ao seu corpo**\nO que você quer me mostrar?\nO que você está\nprecisando agora?\n\nQuando você para de lutar\ncontra a emoção, abre espaço\npara cultivar a que nutre.\n\n{{**Posso acolher a emoção difícil\ne cultivar a que nutre.**}}",
+        },
+        {
+          titulo: "O sintoma\né um mensageiro",
+          texto:
+            "O sintoma não é o inimigo.\nEle mostra o que precisa\nde cuidado.\n\n**Perceber o corpo:**\nO que este sinal quer me mostrar?\nO que estou sentindo?\n\n**Cuidar da saúde:**\nPerceber o corpo caminha junto\ncom os cuidados médicos\ne não substitui o médico.\n\nSe a dor for forte, não passar\nou preocupar você,\n**procure atendimento médico.**",
+        },
+        {
+          titulo: "Prática para a semana:\nsentir o corpo todos os dias",
+          imagem: "/icones/app/sem5-q-sensacao.png",
+          texto:
+            "**Uma vez por dia,**\npergunte ao seu corpo:\n\n{{**Meu querido corpo,\nvocê está contraído\nou expandido?\nOnde percebo e sinto?**}}\n\n**Para observar:**\nQue situações deixam\no seu corpo contraído?",
+        },
+      ],
+    },
+    tarefa: null,
+    tarefa_maestria: null,
+    caderno: "",
+    praticas: [
+      {
+        id: "a1b2c3d4-0000-4000-8000-000000000501",
+        semana: 5,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "3 a 5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/sem5-quinta.jpg",
+        imagem_inteira: true,
+        icones_tela2: [
+          "/icones/app/sem5-q-presenca.png",
+          "/icones/app/sem5-q-percepcao.png",
+          "/icones/app/sem5-q-escolha.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem5-q-viajou.png",
+        icones_perguntas: {
+          estava: "/icones/app/sem5-q-expande.png",
+          onde: "/icones/app/sem5-q-onde.png",
+          sensacao: "/icones/app/sem5-q-sensacao.png",
+          depois: "/icones/app/sem5-q-depois.png",
+        },
+        titulo: "Meu corpo contrai ou expande?",
+        subtitulo:
+          "Na aula, você viu que o corpo se expressa através de sensações.\n\nQuando ele **contrai**, algo pede atenção. Quando ele **expande**, você está perto do que favorece a sua vida.",
+        descricao_tela1:
+          "Hoje, o convite é: parar, sentir o seu corpo e perceber se ele está contraído ou expandido.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Meu corpo contrai ou expande?",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        itens_tela2: [
+          "**^Esteja presente**\n• Sente-se com os pés no chão e a mão no\u00a0coração.\n• **Respire devagar**\n2 vezes.",
+          "**Percepção**\n• Pergunte em silêncio: **Meu querido corpo, você está contraído ou expandido?**\n• Leve a atenção aos ombros, à mandíbula, à garganta, ao peito e ao estômago.\n• Perceba se o seu corpo está comunicando alguma coisa e **onde você sente**.",
+          "**^Escolha**\n• Se estiver **contraído**, solte o ar devagar e deixe esse lugar\u00a0relaxar.\n• Se estiver **expandido**, agradeça ao seu corpo por esse\u00a0bem\u2011estar.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o seu corpo.",
+        perguntas: [
+          {
+            id: "estava",
+            tipo: "radio",
+            texto: "Como estava\no seu corpo?\n(escolha uma)",
+            opcoes: ["Contraído", "Expandido", "Um pouco dos dois", "Não percebi"],
+          },
+          {
+            id: "onde",
+            tipo: "checkbox",
+            texto: "Onde você sentiu\nno corpo?\n(pode marcar várias)",
+            opcoes: [
+              "Ombros",
+              "Mandíbula",
+              "Garganta",
+              "Peito",
+              "Estômago",
+              "Costas",
+              "Não percebi",
+              "Em outro local",
+            ],
+          },
+          {
+            id: "sensacao",
+            tipo: "checkbox",
+            texto: "Que sensação\nchegou?\n(pode marcar várias)",
+            opcoes: [
+              "Aperto",
+              "Peso",
+              "Nó",
+              "Tensão",
+              "Não percebi",
+              "Leveza",
+              "Alívio",
+              "Relaxamento",
+              "Calor no peito",
+              "Outra",
+            ],
+          },
+          {
+            id: "depois",
+            tipo: "radio",
+            texto: "Depois de respirar,\no seu corpo:\n(escolha uma)",
+            opcoes: ["Relaxou", "Ficou igual", "Contraiu mais", "Não percebi"],
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "O corpo revela aquilo\nque a mente ainda não\nconseguiu perceber.",
         audio_url: null,
         video_url: null,
       },

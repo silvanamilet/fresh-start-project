@@ -162,7 +162,7 @@ function ExercicioPage() {
             <img
               src={ex.imagem}
               alt=""
-              className="mb-6 aspect-video w-full rounded-3xl object-cover shadow-suave"
+              className={`mb-6 w-full rounded-3xl shadow-suave ${ex.imagem_inteira ? "h-auto" : "aspect-video object-cover"}`}
               loading="lazy"
             />
           )}
@@ -178,7 +178,7 @@ function ExercicioPage() {
               </span>
             </h1>
           ) : (
-            <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
+            <h1 className="mt-2 text-balance font-serif text-3xl leading-snug text-vinho font-semibold">
               {ex.titulo}
             </h1>
           )}
