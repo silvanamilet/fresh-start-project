@@ -3,6 +3,8 @@ export type Pergunta = {
   tipo: "radio" | "checkbox" | "texto";
   texto: string;
   opcoes?: string[];
+  /** Pergunta de escrever dentro do mesmo cartão, embaixo das opções */
+  campo_extra?: string;
 };
 
 export type Exercicio = {

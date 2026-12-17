@@ -322,7 +322,7 @@ function ExercicioPage() {
             <>
               {ex.preparo_tela2 && (
                 <p
-                  className={`mt-6 rounded-2xl border border-dourado bg-[#FBF1DC] px-4 py-3 text-lg leading-snug whitespace-pre-line ${ex.centro_tela2 ? "text-center" : ""}`}
+                  className={`mt-6 rounded-2xl border border-dourado ${ex.semana >= 5 ? "bg-[#EDE5D8]" : "bg-[#FBF1DC]"} px-4 py-3 text-lg leading-snug whitespace-pre-line ${ex.centro_tela2 || ex.semana >= 5 ? "text-center" : ""}`}
                 >
                   <TextoNegrito texto={ex.preparo_tela2} />
                 </p>
@@ -573,10 +573,17 @@ function ExercicioPage() {
 
                   {p.tipo === "radio" && !temIcones(p.opcoes ?? []) && (
                     <div
-                      className={iconeTopo || ex.centro_titulos ? "grid grid-cols-2 gap-x-3" : ""}
+                      className={
+                        iconeTopo || ex.centro_titulos || ex.duas_colunas
+                          ? "grid grid-cols-2 gap-x-3"
+                          : ""
+                      }
                     >
                       {p.opcoes?.map((op) => (
-                        <label key={op} className="mb-3 flex items-center gap-3 text-base text-balance">
+                        <label
+                          key={op}
+                          className="mb-3 flex items-center gap-3 text-base text-balance"
+                        >
                           <input
                             type="radio"
                             name={p.id}
@@ -685,6 +692,24 @@ function ExercicioPage() {
                         </div>
                       );
                     })()}
+
+                  {p.campo_extra && (
+                    <div className="mt-3">
+                      <p className="mb-1 text-base leading-snug font-semibold text-vinho">
+                        {p.campo_extra}
+                      </p>
+                      <CaixaQueCresce
+                        maxLength={300}
+                        placeholder="Escreva aqui"
+                        value={(respostas[`${p.id}_extra`] as string) ?? ""}
+                        onChange={(e) => {
+                          const v = e.target.value;
+                          setRespostas((r) => ({ ...r, [`${p.id}_extra`]: v }));
+                        }}
+                        className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
+                      />
+                    </div>
+                  )}
 
                   {p.tipo === "texto" && (
                     <textarea

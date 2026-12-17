@@ -20,6 +20,7 @@ export function campoDoOutro(opcao: string, pergunta: string): { pergunta: strin
     return { pergunta: "Como mais você se sentiu?", dica: "Escreva aqui" };
   if (p.includes("sensação") || p.includes("sentiu"))
     return { pergunta: "Qual foi a outra sensação?", dica: "Qual sensação?" };
+  if (p.includes("chegou")) return { pergunta: "O que mais chegou?", dica: "Escreva aqui" };
   if (p.includes("perceb")) return { pergunta: "O que mais você percebeu?", dica: "Escreva aqui" };
   return { pergunta: "Qual foi?", dica: "Escreva aqui" };
 }

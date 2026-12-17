@@ -61,6 +61,8 @@ export type PraticaProsperando = Exercicio & {
   imagem_inteira?: boolean;
   /** Abertura e títulos das telas centralizados; respostas únicas em duas colunas */
   centro_titulos?: boolean;
+  /** Títulos à esquerda, como na semana 4, só com as respostas únicas em duas colunas */
+  duas_colunas?: boolean;
   /** Ícone próprio do "A mente viajou?" (com a mesma mulher dos ícones do dia) */
   icone_mente_viajou?: string;
   /** Ícone de cada pergunta do registro, pelo id da pergunta */
@@ -3086,6 +3088,91 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
         perola: "O corpo revela aquilo\nque a mente ainda não\nconseguiu perceber.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        // Sexta: texto, ordem e ícones do PowerPoint ajustado por Silvana (17/12)
+        id: "a1b2c3d4-0000-4000-8000-000000000505",
+        semana: 5,
+        dia: 2,
+        ordem: 1,
+        dia_semana: "Sexta",
+        duracao: "3 a 5 minutos",
+        tipo: "ludica",
+        imagem: "/imagens/sem5-sexta.jpg",
+        imagem_inteira: true,
+        duas_colunas: true,
+        icones_tela2: [
+          "/icones/app/sem5-x-presenca.png",
+          "/icones/app/sem5-x-sacudir.png",
+          "/icones/app/sem5-x-quadris.png",
+          "/icones/app/sem5-x-rapido.png",
+          "/icones/app/sem5-x-soltar.png",
+          "/icones/app/sem5-x-percepcao.png",
+          "/icones/app/sem5-x-escolha.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem5-x-viajou.png",
+        icones_perguntas: {
+          antes: "/icones/app/sem5-x-antes.png",
+          depois: "/icones/app/sem5-x-depois.png",
+          chegou: "/icones/app/sem5-x-chegou.png",
+        },
+        titulo: "Brincadeira: Sacudir e soltar",
+        subtitulo:
+          "Na aula, você viu que os animais sacodem o corpo depois de um susto e seguem a vida tranquilamente.\n\nNós aprendemos a **segurar**: a raiva, o medo, a ansiedade e o cansaço do dia. Seguramos tantas emoções e muitas ficam presas nos ombros, na barriga, na garganta ou no peito.",
+        descricao_tela1:
+          "Hoje, o convite é: sacudir o corpo diante do espelho, soltar o que ele não precisa carregar e perceber o que muda.",
+        titulo_tela2: "A brincadeira de hoje",
+        subtitulo_tela2: "Sacudir e soltar",
+        aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
+        preparo_tela2:
+          "**v:Cuide de você**\nFaça do seu jeito, sem forçar. Para sacudir os pés, apoie a mão na parede.\nSe tiver dor, tontura ou pouco equilíbrio, use uma cadeira e sacuda só as mãos.\nSe sentir algum desconforto, pare.",
+        itens_tela2: [
+          "**PRESENÇA**\n• Fique em pé, diante do espelho, e **respire devagar** 2 vezes.\n• Pergunte em silêncio: **Meu querido corpo, você está contraído ou expandido?**",
+          "**SACUDIR**\nSacuda e conte em voz alta: **5, 4, 3, 2, 1.**\n• a mão direita\n• a mão esquerda\n• o pé direito\n• o pé esquerdo",
+          "**SOLTAR OS QUADRIS**\nImagine brincando com bambolê. Solte seu quadril.",
+          "**MAIS RÁPIDO!**\n• Repita tudo, contando a partir do **4**. Depois, do **3**, do **2** e do **1**.\n• Olhe para o espelho e veja o seu corpo sacudir.\n**Se der vontade de rir, ria!**",
+          "**SOLTAR SUA GARGANTA**\nEspreguice, boceje e solte um **aaah** bem alto.",
+          "**PERCEPÇÃO**\n• Pare, feche os olhos e sinta os pés no chão.\n• Observe: pés, pernas, abdômen, costas, tórax, garganta, cabeça.\n• Pergunte de novo: **Meu querido corpo, como você está agora?**",
+          "**ESCOLHA**\n• Abra os olhos, sorria para você no espelho e diga:\n• **Eu solto o que não preciso carregar.**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Se a mente foi para outro lugar,\nou disse que isto é bobagem,\ntudo bem: é o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o seu corpo.",
+        perguntas: [
+          {
+            id: "antes",
+            tipo: "radio",
+            texto: "Antes de sacudir, como estava o seu corpo?\n(escolha uma)",
+            opcoes: ["Contraído", "Expandido", "Um pouco dos dois", "Não percebi"],
+          },
+          {
+            id: "depois",
+            tipo: "radio",
+            texto: "Depois de sacudir,\ncomo ele ficou?\n(escolha uma)",
+            opcoes: ["Contraído", "Expandido", "Relaxado", "Não percebi"],
+            campo_extra: "Onde você sentiu a sensação de relaxamento ou expansão?",
+          },
+          {
+            id: "chegou",
+            tipo: "checkbox",
+            texto: "O que chegou enquanto você sacudia?\n(pode marcar várias)",
+            opcoes: [
+              "Vontade de rir",
+              "Leveza",
+              "Calor",
+              "Formigamento",
+              "Cansaço",
+              "Vergonha",
+              "Não percebi",
+              "Outra",
+            ],
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola: "Sacudir é permitir\nque o corpo solte o que\nnão precisa carregar.",
         audio_url: null,
         video_url: null,
       },
