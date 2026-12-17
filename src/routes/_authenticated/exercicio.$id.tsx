@@ -149,7 +149,7 @@ function ExercicioPage() {
       <Etapas atual={tela} nomes={["Abertura", "A prática", "Meu registro", "Pérola do dia"]} />
 
       {tela === 1 && (
-        <section key="t1" className="fade-in-up">
+        <section key="t1" className={`fade-in-up ${ex.centro_titulos ? "text-center" : ""}`}>
           {ex.imagem && ex.imagem_redonda && (
             <img
               src={ex.imagem}
@@ -189,7 +189,9 @@ function ExercicioPage() {
           )}
           {ex.descricao_tela1 && (
             <>
-              <p className="mt-7 text-lg leading-relaxed text-foreground">
+              <p
+                className={`mt-7 text-lg leading-relaxed text-foreground ${ex.centro_titulos ? "text-balance" : ""}`}
+              >
                 <ConviteNegrito texto={ex.descricao_tela1.split("\n")[0] ?? ""} />
               </p>
               {ex.descricao_tela1.includes("\n") && (
@@ -281,13 +283,13 @@ function ExercicioPage() {
       {tela === 2 && ex.formato !== "passo_a_passo" && (
         <section key="t2" className="fade-in-up">
           <h1
-            className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_tela2 ? "text-center font-semibold" : ""}`}
+            className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_tela2 || ex.centro_titulos ? "text-center font-semibold" : ""}`}
           >
             {ex.titulo_tela2}
           </h1>
           {ex.subtitulo_tela2 && (
             <p
-              className={`mt-1 text-xl leading-snug whitespace-pre-line text-ocre ${ex.semana >= 3 ? "font-bold" : "font-semibold"} ${ex.centro_tela2 ? "text-center" : ""}`}
+              className={`mt-1 text-xl leading-snug whitespace-pre-line text-ocre ${ex.semana >= 3 ? "font-bold" : "font-semibold"} ${ex.centro_tela2 || ex.centro_titulos ? "text-center" : ""}`}
             >
               {ex.subtitulo_tela2}
             </p>
@@ -477,7 +479,11 @@ function ExercicioPage() {
 
       {tela === 3 && (
         <section key="t3" className="fade-in-up">
-          <h1 className="font-serif text-3xl leading-snug text-vinho">Meu registro</h1>
+          <h1
+            className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_titulos ? "text-center font-semibold" : ""}`}
+          >
+            Meu registro
+          </h1>
           <form
             className="mt-6 space-y-5"
             onSubmit={(e) => {
@@ -566,16 +572,18 @@ function ExercicioPage() {
                   )}
 
                   {p.tipo === "radio" && !temIcones(p.opcoes ?? []) && (
-                    <div className={iconeTopo ? "grid grid-cols-2 gap-x-3" : ""}>
+                    <div
+                      className={iconeTopo || ex.centro_titulos ? "grid grid-cols-2 gap-x-3" : ""}
+                    >
                       {p.opcoes?.map((op) => (
-                        <label key={op} className="mb-3 flex items-center gap-3 text-base">
+                        <label key={op} className="mb-3 flex items-center gap-3 text-base text-balance">
                           <input
                             type="radio"
                             name={p.id}
                             value={op}
                             checked={respostas[p.id] === op}
                             onChange={() => setRespostas((r) => ({ ...r, [p.id]: op }))}
-                            className="h-4 w-4 accent-[var(--vinho)]"
+                            className="h-4 w-4 shrink-0 accent-[var(--vinho)]"
                           />
                           {op}
                         </label>

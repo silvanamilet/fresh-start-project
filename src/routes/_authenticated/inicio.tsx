@@ -292,7 +292,13 @@ function Inicio() {
             {semana.mentes && <CarrosQuemConduz />}
             {semana.cartao_fechamento && (
               <p className="mt-5 whitespace-pre-line text-lg leading-relaxed">
-                <TextoNegrito texto={semana.cartao_fechamento.replace(/\n/g, " ")} />
+                <TextoNegrito
+                  texto={
+                    semana.cartao_quebras && semana.numero >= 5
+                      ? semana.cartao_fechamento
+                      : semana.cartao_fechamento.replace(/\n/g, " ")
+                  }
+                />
               </p>
             )}
           </section>
@@ -356,7 +362,7 @@ function Inicio() {
             <div className="mt-5 h-px bg-dourado" />
           </section>
 
-          {semana.ensinamento?.imagem_chamada ? (
+          {semana.ensinamento?.em_montagem ? null : semana.ensinamento?.imagem_chamada ? (
             <Link
               to="/ensinamento/$numero"
               params={{ numero: String(semana.numero) }}

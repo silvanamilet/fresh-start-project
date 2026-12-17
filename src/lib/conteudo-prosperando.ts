@@ -59,6 +59,8 @@ export type PraticaProsperando = Exercicio & {
   imagem_redonda?: boolean;
   /** Mostra a imagem da tela 1 inteira, na proporção dela (sem recortar em 16:9) */
   imagem_inteira?: boolean;
+  /** Abertura e títulos das telas centralizados; respostas únicas em duas colunas */
+  centro_titulos?: boolean;
   /** Ícone próprio do "A mente viajou?" (com a mesma mulher dos ícones do dia) */
   icone_mente_viajou?: string;
   /** Ícone de cada pergunta do registro, pelo id da pergunta */
@@ -231,6 +233,8 @@ export type SemanaProsperando = {
   /** Página "Ensinamento da semana": resumo da aula, em seções */
   ensinamento?: {
     titulo: string;
+    /** Ainda em montagem: não aparece na página da semana */
+    em_montagem?: boolean;
     /** Frase em destaque no fim da página */
     frase_final?: string;
     /** Chamada na página da semana: imagem redonda grande e título com quebra de linha */
@@ -2911,17 +2915,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     // Texto aprovado por Silvana (16/12)
     cartao_quebras: true,
     cartao_texto:
-      "Sabe aquele **aperto no peito**\nantes de uma conversa difícil?\n\nO **nó na garganta**\nquando você cala\no que queria dizer?\n\nO **alívio nos ombros**\nquando recebe um abraço?\n\n**É o seu corpo falando.**\n\nEle se expressa através\nde **sensações**, muitas vezes\nantes da mente entender.\n\nMas, no **piloto automático**,\nvocê engole o choro,\ntoma um café e segue.\n\nNesta semana, o convite é\nparar e **sentir**.\n\nQuando o corpo **contrai**,\nalgo pede atenção.\nQuando ele **expande**,\nvocê está perto do que\nfavorece a sua vida.",
-    cartao_fechamento: "**O que o seu corpo quer lhe mostrar hoje?**",
+      "Sabe aquele **aperto no peito**\nantes de uma conversa difícil?\n\nO **nó na garganta**\nquando você cala\no que queria dizer?\n\nO **alívio nos ombros**\nquando recebe um abraço?\n\n**v:É o seu corpo falando.**\n\nEle se expressa através\nde **sensações**, muitas vezes\nantes da mente entender.\n\nMas, no **piloto automático**,\nvocê engole o choro,\ntoma um café e segue.\n\nNesta semana, o convite é\nparar e **sentir**.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\nQuando ele **g:expande**,\nvocê está perto do que\nfavorece a sua vida.",
+    cartao_fechamento: "**v:O que o seu corpo\nquer lhe mostrar hoje?**",
     imagem_cartao: "/imagens/semana/sentir-semana5.jpg",
     convite:
-      "Nesta semana, o convite é sentir.\nCada vez que sinto\no meu corpo, com atenção,\njá estou presente.",
+      "Nesta semana, o convite é sentir.\nCada vez que sinto o meu corpo,\ncom atenção, já estou presente.",
     frase_semana: "O corpo percebe antes.\nO coração confirma. E a\nmente compreende depois.",
     frase_quebras: true,
     autor_frase: "Silvana Milet",
     // Resumo da Aula 5 (PDF revisado por Silvana, 16/12)
     ensinamento: {
       titulo: "O corpo fala: a linguagem do corpo e as emoções",
+      // Fica para o fim da montagem da semana (Silvana, 17/12): falta ícone em alguns cartões
+      em_montagem: true,
       imagem_chamada: "/imagens/sem5-quinta.jpg",
       titulo_chamada: "O corpo fala:\na linguagem\ndo corpo e\nas emoções",
       frase_final:
@@ -3001,6 +3007,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "exercicio",
         imagem: "/imagens/sem5-quinta.jpg",
         imagem_inteira: true,
+        // Telas como no PowerPoint revisado por Silvana (17/12): abertura e títulos no centro
+        centro_titulos: true,
         icones_tela2: [
           "/icones/app/sem5-q-presenca.png",
           "/icones/app/sem5-q-percepcao.png",
@@ -3015,7 +3023,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Meu corpo contrai ou expande?",
         subtitulo:
-          "Na aula, você viu que o corpo se expressa através de sensações.\n\nQuando ele **contrai**, algo pede atenção. Quando ele **expande**, você está perto do que favorece a sua vida.",
+          "Na aula, você viu que o corpo\nse expressa através de sensações.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\nQuando o corpo **g:expande**,\nvocê está se aproximando do que\nfavorece a sua vida.",
         descricao_tela1:
           "Hoje, o convite é: parar, sentir o seu corpo e perceber se ele está contraído ou expandido.",
         titulo_tela2: "A prática de hoje",
@@ -3024,7 +3032,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "**^Esteja presente**\n• Sente-se com os pés no chão e a mão no\u00a0coração.\n• **Respire devagar**\n2 vezes.",
           "**Percepção**\n• Pergunte em silêncio: **Meu querido corpo, você está contraído ou expandido?**\n• Leve a atenção aos ombros, à mandíbula, à garganta, ao peito e ao estômago.\n• Perceba se o seu corpo está comunicando alguma coisa e **onde você sente**.",
-          "**^Escolha**\n• Se estiver **contraído**, solte o ar devagar e deixe esse lugar\u00a0relaxar.\n• Se estiver **expandido**, agradeça ao seu corpo por esse\u00a0bem\u2011estar.",
+          "**^Escolha**\n• Se estiver **v:contraído**, solte o ar devagar e deixe esse lugar\u00a0relaxar.\n• Se estiver **g:expandido**, agradeça ao seu corpo por esse\u00a0bem\u2011estar.",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -3042,12 +3050,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             texto: "Onde você sentiu\nno corpo?\n(pode marcar várias)",
             opcoes: [
               "Ombros",
-              "Mandíbula",
               "Garganta",
-              "Peito",
               "Estômago",
-              "Costas",
               "Não percebi",
+              "Mandíbula",
+              "Peito",
+              "Costas",
               "Em outro local",
             ],
           },

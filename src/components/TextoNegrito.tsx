@@ -16,10 +16,15 @@ export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | 
               // o título do cartão (primeira linha inteira em negrito) continua em negrito
               !(i === 1 && partes[0] === "" && (partes[2] ?? "").startsWith("\n"))
                 ? "font-semibold"
-                : "font-bold"
+                : // **v:palavra** em vinho e **g:palavra** em verde (cores dos arquivos de Silvana)
+                  parte.startsWith("**v:")
+                  ? "font-bold text-vinho"
+                  : parte.startsWith("**g:")
+                    ? "font-bold text-[#2F5D4A]"
+                    : "font-bold"
             }
           >
-            {parte.slice(2, -2)}
+            {parte.slice(2, -2).replace(/^[vg]:/, "")}
           </span>
         ) : (
           parte
