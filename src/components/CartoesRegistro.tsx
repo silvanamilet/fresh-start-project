@@ -74,7 +74,7 @@ export const ICONE_REGISTRO: Record<string, string> = {
   "Sons do meu corpo": "/icones/registro/sons-do-meu-corpo.png",
   "A temperatura da água": "/icones/app/s2-d1-3.png",
   "A água escorrendo pelo corpo": "/icones/app/s2-d1-4.png",
-  "O cheiro do sabonete": "/icones/app/s2-d1-5.png",
+  "O cheiro do sabonete": "/icones/app/s2-d1v2-5.png",
 };
 
 /** Ícones com a mesma mulher da explicação de cada aula (vale antes do ICONE_REGISTRO). */
@@ -87,7 +87,7 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     "A respiração": "/icones/registro/aula/a05-2.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000202": {
-    "No que eu estava fazendo": "/icones/registro/aula/a11-1.png",
+    "No que eu estava fazendo": "/icones/registro/aula/a11-1v2.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000101": {
     Preocupações: "/icones/registro/aula/a01-1.png",
@@ -118,7 +118,7 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     "Não percebi nenhum": "/icones/registro/aula/a07-7.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000201": {
-    "Partes do corpo tensas": "/icones/registro/aula/a08-1.png",
+    "Partes do corpo tensas": "/icones/registro/aula/a08-1v2.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000205": {
     "Que eu estava presente": "/icones/registro/aula/a09-1.png",

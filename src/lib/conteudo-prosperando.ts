@@ -1235,7 +1235,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       dia_semana: "Terça",
       rotulo: "TAREFA DE PROSPERIDADE",
       titulo: "Quem acrescenta algo de bom\u00a0à\u00a0minha\u00a0vida?",
-      imagem: "/imagens/tarefa-quem-acrescenta.jpg",
+      imagem: "/imagens/sem2-tarefa-quem-acrescenta.jpg",
       intro:
         "Muitas pessoas acrescentam algo de bom à sua vida: um cuidado, um ensinamento, um exemplo. Quando você lembra delas com gratidão, o **corpo também reconhece**. Você pode sentir no peito, na respiração, numa alegria.",
       convite:
@@ -1437,7 +1437,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "o tempo do banho",
         tipo: "exercicio",
         imagem: "/imagens/maos-banho.jpg",
-        icones_tela2: icones("s2-d1", 6),
+        icones_tela2: icones("s2-d1v2", 6),
         titulo: "Banho com presença",
         subtitulo:
           "Tomamos banho todos os dias quase sempre no **piloto automático**. Pensamos no trabalho, nas contas, no que precisamos fazer depois. A água passa pelo corpo e a gente nem sente.",
@@ -1501,7 +1501,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Sexta",
         duracao: "ao longo do dia",
         tipo: "ludica",
-        imagem: "/imagens/bolinha-cozinha.jpg",
+        imagem: "/imagens/sem2-sexta.jpg",
         formato: "passo_a_passo",
         grupos_passos: [[0], [1, 2, 3], [4]],
         passo_no_desafio: 5,
@@ -1585,7 +1585,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Segunda",
         duracao: "3 a 4 ciclos",
         tipo: "meditacao",
-        imagem: "/imagens/bracos-abertos-passaro.jpg",
+        imagem: "/imagens/sem2-segunda.jpg",
         icones_tela2: icones("s2-d3", 6),
         icones_meditacao: icones("s2-d3-m", 6),
         titulo: "Meditação: O Pássaro Observador",
@@ -1667,7 +1667,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 pausas no dia",
         tipo: "exercicio",
         imagem: "/imagens/encontro-bolinha.jpg",
-        icones_tela2: icones("s2-d4", 5),
+        icones_tela2: icones("s2-d4v2", 5),
         titulo: "Encontro com a bolinha: Onde está sua atenção?",
         subtitulo:
           "A atenção vai embora sem a gente perceber: vai para o que passou, para o que vai acontecer ou para o celular.\nA **bolinha da presença** que você recebeu na aula vai funcionar como um lembrete para você.\nEla representa a sua **consciência desperta**, que percebe onde está a sua atenção.",
