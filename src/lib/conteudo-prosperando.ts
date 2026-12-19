@@ -729,7 +729,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       dia_semana: "Quinta",
       rotulo: "TAREFA DE PROSPERIDADE",
       titulo: "Toco, reconheço e agradeço",
-      imagem: "/imagens/tarefa-toco-agradeco.jpg",
+      imagem: "/imagens/sem1-tarefa-toco-agradeco.jpg",
       quando: "De quinta a domingo · uma vez",
       intro: "No piloto automático, muitas vezes o que já temos fica invisível.",
       convite: "Perceber e agradecer o que já faz parte da minha vida.",
@@ -772,7 +772,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       dia_semana: "Terça",
       rotulo: "TAREFA DE REFORÇO",
       titulo: "Tenho sabotadores inconscientes?",
-      imagem: "/imagens/tarefa-sabotadores.jpg",
+      imagem: "/imagens/sem1-tarefa-sabotadores.jpg",
       intro:
         "Na última aula, conhecemos os quatro sabotadores da aprendizagem. Eles podem aparecer para todo mundo.",
       convite: "Perceber se algum deles apareceu em mim.",
@@ -942,7 +942,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         tipo: "ludica",
         imagem: "/imagens/fruta.jpg",
         titulo: "Brincadeira: Comer de olhos fechados",
-        icones_tela2: icones("s1-d2", 5),
+        icones_tela2: icones("s1-d2v2", 5),
         subtitulo:
           "**Sexta é dia de leveza.** Comer é algo que fazemos várias vezes por dia, quase sempre no piloto automático: mastigando rápido, olhando o celular ou pensando em outra coisa.",
         descricao_tela1:
@@ -1006,7 +1006,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Segunda",
         duracao: "o tempo da meditação",
         tipo: "meditacao",
-        imagem: "/imagens/meditacao-sons.jpg",
+        imagem: "/imagens/sem1-segunda.jpg",
         titulo: "Meditação: Presença através dos sons",
         icones_tela2: icones("s1-d3", 9),
         icones_meditacao: icones("s1-d3-m", 6),
@@ -1150,7 +1150,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Quarta",
         duracao: "3 minutos",
         tipo: "exercicio",
-        imagem: "/imagens/poltrona-1.jpg",
+        imagem: "/imagens/sem1-quarta.jpg",
         titulo: "Percebendo o lugar onde estou",
         icones_tela2: icones("s1-d5", 7),
         subtitulo:
