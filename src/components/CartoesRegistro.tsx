@@ -125,9 +125,11 @@ const ICONE_POR_AULA: Record<string, Record<string, string>> = {
     "Vergonha de falar em voz alta": "/icones/registro/aula/a09-2.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000204": {
-    "Os braços subindo e descendo": "/icones/registro/aula/a10-1.png",
-    "Sensações no corpo": "/icones/registro/aula/a10-2.png",
-    "Vontade de acelerar o movimento": "/icones/registro/aula/a10-3.png",
+    "Os braços subindo e descendo": "/icones/registro/aula/a10-1v2.png",
+    "Sensações no corpo": "/icones/registro/aula/a10-2v2.png",
+    "Vontade de acelerar o movimento": "/icones/registro/aula/a10-3v2.png",
+    Leveza: "/icones/registro/aula/a10-leveza.png",
+    Emoções: "/icones/registro/aula/a10-emocoes.png",
   },
   "a1b2c3d4-0000-4000-8000-000000000203": {
     Cansaço: "/icones/registro/aula/a12-1.png",

@@ -1586,8 +1586,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         duracao: "3 a 4 ciclos",
         tipo: "meditacao",
         imagem: "/imagens/sem2-segunda.jpg",
-        icones_tela2: icones("s2-d3", 6),
-        icones_meditacao: icones("s2-d3-m", 6),
+        icones_tela2: icones("s2-d3v2", 6),
+        icones_meditacao: icones("s2-d3v2-m", 6),
         titulo: "Meditação: O Pássaro Observador",
         subtitulo:
           "Na semana passada, a âncora foram os sons. Hoje, a meditação é em movimento: os braços sobem e descem devagar, como asas, e eu me observo de fora, como um pássaro.",
