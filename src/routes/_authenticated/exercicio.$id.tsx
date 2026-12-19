@@ -16,6 +16,7 @@ import {
   horariosPercebi,
   vezesContador,
 } from "@/components/PassoAPasso";
+import { TextoViagem } from "@/components/TextoViagem";
 import { Etapas, PassoComIcone, TextoNegrito, TextoPasso } from "@/components/TextoNegrito";
 import {
   buscarPratica,
@@ -446,17 +447,13 @@ function ExercicioPage() {
               <img
                 src={ex.icone_mente_viajou ?? "/icones/app/mente-viajou.png"}
                 alt=""
-                className={`${ex.icone_mente_viajou ? "h-32 w-32" : "h-24 w-24"} shrink-0 rounded-full drop-shadow-sm`}
+                className={`${ex.icone_mente_viajou ? "h-36 w-36" : "h-32 w-32"} shrink-0 rounded-full drop-shadow-sm`}
               />
               <p className="shrink-0 whitespace-pre-line text-xl font-bold leading-tight text-vinho">
                 {ex.titulo_mente_viajou ?? "A mente\nviajou?"}
               </p>
             </div>
-            <p className="mt-4 whitespace-pre-line text-center text-lg leading-relaxed text-oliva">
-              <TextoNegrito
-                texto={ex.mente_viajou.replace(/piloto automático/g, "**piloto automático**")}
-              />
-            </p>
+            <TextoViagem texto={ex.mente_viajou} />
           </div>
           <button
             onClick={() => {

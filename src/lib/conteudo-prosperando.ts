@@ -893,7 +893,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro lugar, tudo bem: é o piloto automático.\nAo perceber, você já está desenvolvendo presença.\nVolte com calma para a escovação.",
+          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou, e esse é o primeiro passo.\nQuem percebe já começou a voltar.\nVolte com calma para a escovação.",
         perguntas: [
           {
             id: "como_foi",
@@ -961,7 +961,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se der vontade de mastigar rápido e engolir, é o piloto automático.\nBrinque com essa vontade, mastigue devagar e volte a atenção para o sabor.",
+          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou, e esse é o primeiro passo.\nQuem percebe já começou a voltar.\nVolte a mastigar devagar e a perceber o sabor.",
         perguntas: [
           {
             id: "como_foi",
@@ -1031,7 +1031,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para um pensamento, tudo bem.\nVolte para o som que lhe chama mais atenção.",
+          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou, e esse é o primeiro passo.\nQuem percebe já começou a voltar.\nVolte para o som que lhe chama mais atenção.",
         aviso_meditacao: "Leia as orientações antes de praticar. Depois, ouça o áudio.",
         itens_meditacao: [
           "Escute os sons ao redor, sem procurar nada.",
@@ -1104,7 +1104,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se percebeu que está\npensando em outra coisa,\ntudo bem, é normal.\nVolte sua atenção para os pés e perceba o contato\ndos pés no chão.",
+          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou, e esse é o primeiro passo.\nQuem percebe já começou a voltar.\nVolte a atenção para os pés e perceba o contato com o chão.",
         perguntas: [
           {
             id: "como_foi",
@@ -1172,7 +1172,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para o encontro de hoje à noite, tudo bem.\nVolte para o que você escuta, vê e sente agora, neste momento.",
+          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou, e esse é o primeiro passo.\nQuem percebe já começou a voltar.\nVolte para o que você escuta, vê e sente agora.",
         perguntas: [
           {
             id: "como_foi",
@@ -1456,7 +1456,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Percebeu a mente distraída, pensando em outras coisas?\nTudo bem.\nVolte a atenção para a água tocando a sua pele.",
+          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nVolte a atenção para a água tocando a sua pele.",
         perguntas: [
           {
             id: "como_foi",
@@ -1547,7 +1547,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "Cada vez que olhar para a bolinha, pare, narre o que está fazendo pelo seu nome e toque no botão.",
         },
         mente_viajou:
-          "Esqueceu da bolinha?\nTudo bem.\nNo momento em que lembrou, você já voltou ao presente.\nOlhe para ela e continue a narração.",
+          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nOlhe para a bolinha e continue a narração.",
         perguntas: [
           {
             id: "percebi",
@@ -1616,7 +1616,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Faça de 3 a 4 ciclos. Para evitar tontura, mantenha os olhos abertos. No último ciclo, feche os olhos.",
         ],
         mente_viajou:
-          "Se a mente foi para um pensamento, tudo bem.\nO pássaro percebeu.\nVolte para o movimento dos braços.",
+          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nVolte para o movimento dos braços.",
         perguntas: [
           {
             id: "como_foi",
@@ -1687,7 +1687,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se esqueceu de parar para observar? Tudo bem.\nLembrar depois também é a consciência despertando.\nFaça a pausa no próximo momento.",
+          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nSe esqueceu de parar, faça a pausa no próximo momento.",
         perguntas: [
           {
             id: "pausas",
@@ -1746,7 +1746,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Percebeu que a mente foi para outro lugar? Tudo bem, é normal se distrair. Quando você observa que a mente viajou, já está começando a assumir o lugar do piloto da sua vida.\nImagine a bolinha olhando de novo para a parte do corpo onde você parou e continue dali.",
+          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nImagine a bolinha olhando de novo para a parte do corpo onde você parou.",
         perguntas: [
           {
             id: "como_foi",
@@ -1914,7 +1914,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\nAo perceber, você já está\ndesenvolvendo presença.\nVolte a atenção para\no exercício.",
+          "Você **percebeu** que a mente viajou e **observou** para onde ela foi.\nAgora, você pode **escolher**: esse pensamento nutre ou desgasta você?\nEscolha voltar.\nVolte para a sua lembrança e perceba o que sente no corpo.",
         perguntas: [
           {
             id: "percebeu",
@@ -1993,7 +1993,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           texto: "cada vez que a mão quiser\nvoltar para o lado de sempre.",
         },
         mente_viajou:
-          "Se a mão voltou para\no lado de sempre, tudo bem:\né o piloto automático.\nAo perceber, você já está desenvolvendo presença.\n**Troque de mão com calma\ne continue.**",
+          "Você **percebeu** que a mente viajou e **observou** para onde ela foi.\nAgora, você pode **escolher**: esse pensamento nutre ou desgasta você?\nEscolha voltar.\nTroque de mão com calma e continue.",
         perguntas: [
           {
             id: "como_foi",
@@ -2082,7 +2082,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nContinue de onde se perdeu.",
+          "Você **percebeu** que a mente viajou e **observou** para onde ela foi.\nAgora, você pode **escolher**: esse pensamento nutre ou desgasta você?\nEscolha voltar.\nVolte para o sentido em que parou e agradeça.",
         perguntas: [
           {
             id: "sentido",
@@ -2157,7 +2157,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para as perguntas\ndo olhar consciente.",
+          "Você **percebeu** que a mente viajou e **observou** para onde ela foi.\nAgora, você pode **escolher**: esse pensamento nutre ou desgasta você?\nEscolha voltar.\nVolte para as perguntas do olhar consciente.",
         perguntas: [
           {
             id: "pensamento",
@@ -2253,7 +2253,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se o celular levou você\nsem perceber, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte ao que veio buscar.",
+          "Você **percebeu** que a mente viajou e **observou** para onde ela foi.\nAgora, você pode **escolher**: esse pensamento nutre ou desgasta você?\nEscolha voltar.\nVolte ao que veio buscar.",
         perguntas: [
           {
             id: "queria",
@@ -2484,7 +2484,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para onde parou.",
+          "Você já **percebe**, **observa** e **escolhe** voltar.\nAgora, repare em como você volta: com cobrança ou com carinho?\n**Acolha-se**. Recomeçar também é cuidar de si.\nEm que momento você se dispersou: ao perceber, ao escolher ou ao se acolher?\nVolte para ele.",
         perguntas: [
           {
             id: "percebeu",
@@ -2582,7 +2582,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para as bolhas.",
+          "Você já **percebe**, **observa** e **escolhe** voltar.\nAgora, repare em como você volta: com cobrança ou com carinho?\n**Acolha-se**. Recomeçar também é cuidar de si.\nEm que momento a brincadeira parou?\nVolte para as bolhas.",
         perguntas: [
           {
             id: "sentiu",
@@ -2671,7 +2671,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para onde parou.",
+          "Você já **percebe**, **observa** e **escolhe** voltar.\nAgora, repare em como você volta: com cobrança ou com carinho?\n**Acolha-se**. Recomeçar também é cuidar de si.\nEm que parte do ciclo a mente fugiu?\nVolte para ela.",
         perguntas: [
           {
             id: "momento",
@@ -2788,7 +2788,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Exemplos**\n• O ônibus atrasou de novo. → **O que posso fazer?** Sair mais cedo amanhã.\n• Ninguém me ajuda em casa. → **O que posso fazer?** Pedir ajuda com carinho.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Tudo bem.\n**No momento em que lembra,**\n**você já está presente.**",
+        mente_viajou:
+          "Você já **percebe**, **observa** e **escolhe** voltar.\nAgora, repare em como você volta: com cobrança ou com carinho?\n**Acolha-se**. Recomeçar também é cuidar de si.\nQue queixa passou sem você perceber?\nVolte para a pergunta: **O que posso fazer?**",
         perguntas: [
           {
             id: "reclamou",
@@ -2860,7 +2861,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Transformar**\n**O que escolho fazer?**\nA bolinha pergunta:\n**E agora, o que você escolhe fazer diferente?**\n• **O que esse erro me ensina?**\n• Escolha **uma atitude para fazer diferente** da próxima vez. Você vai escrever no seu registro.\n• Se for preciso: pedir desculpas, corrigir o que for possível, tentar de novo, com mais atenção.",
         ],
         destaque_tela2: null,
-        mente_viajou: "Tudo bem.\n**No momento em que percebe,**\n**você já está presente.**",
+        mente_viajou:
+          "Você já **percebe**, **observa** e **escolhe** voltar.\nAgora, repare em como você volta: com cobrança ou com carinho?\n**Acolha-se**. Recomeçar também é cuidar de si.\nVocê se dispersou ao reconhecer, ao acolher ou ao transformar?\nVolte para esse passo.",
         perguntas: [
           { id: "erro", tipo: "texto", texto: "Qual erro você lembrou?" },
           {
@@ -3038,7 +3040,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro\nlugar, tudo bem:\né o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o seu corpo.",
+          "Você já **percebe**, **observa**, **escolhe** voltar e se **acolhe**.\nAgora, **sinta**: quando a mente viajou, o seu corpo contraiu ou expandiu?\nO corpo mostra o caminho de volta.\nPergunte de novo: contraído ou expandido?",
         perguntas: [
           {
             id: "estava",
@@ -3139,7 +3141,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Se a mente foi para outro lugar,\nou disse que isto é bobagem,\ntudo bem: é o piloto automático.\n**Ao perceber, você já está**\n**desenvolvendo presença.**\nVolte para o seu corpo.",
+          "Você já **percebe**, **observa**, **escolhe** voltar e se **acolhe**.\nAgora, **sinta**: quando a mente viajou, o seu corpo contraiu ou expandiu?\nO corpo mostra o caminho de volta.\nVolte a sacudir e a soltar.",
         perguntas: [
           {
             id: "antes",

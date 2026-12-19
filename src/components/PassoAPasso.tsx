@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TextoViagem } from "@/components/TextoViagem";
 import { TextoNegrito } from "@/components/TextoNegrito";
 import { hojeNoBrasil } from "@/lib/conteudo-prosperando";
 
@@ -219,15 +220,15 @@ export function PassoAPasso({
           <img
             src="/icones/app/mente-viajou.png"
             alt=""
-            className="h-24 w-24 shrink-0 rounded-full drop-shadow-sm"
+            className="h-32 w-32 shrink-0 rounded-full drop-shadow-sm"
           />
-          <p className="shrink-0 text-left text-2xl leading-tight font-bold tracking-wide text-vinho uppercase">
+          <p className="shrink-0 text-left text-xl leading-tight font-bold text-vinho">
             A mente
             <br />
             viajou?
           </p>
         </div>
-        <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-oliva">{menteViajou}</p>
+        <TextoViagem texto={menteViajou} />
       </div>
 
       <button
