@@ -1666,7 +1666,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Terça",
         duracao: "3 pausas no dia",
         tipo: "exercicio",
-        imagem: "/imagens/encontro-bolinha.jpg",
+        imagem: "/imagens/sem2-terca.jpg",
         icones_tela2: icones("s2-d4v2", 5),
         titulo: "Encontro com a bolinha: Onde está sua atenção?",
         subtitulo:
