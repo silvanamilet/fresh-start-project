@@ -2911,7 +2911,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     ],
   },
   {
-    // Semana 5 em montagem: por enquanto, só a quinta (a equipe vê; participantes seguem o calendário)
+    // Semana 5 em montagem: quinta, sexta e terça prontas (a equipe vê; participantes seguem o calendário)
     numero: 5,
     titulo: "O seu corpo já sabia",
     abertura:
@@ -2921,7 +2921,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     cartao_texto:
       "Sabe aquele **aperto no peito**\nantes de uma conversa difícil?\n\nO **nó na garganta**\nquando você cala\no que queria dizer?\n\nO **alívio nos ombros**\nquando recebe um abraço?\n\n**v:É o seu corpo falando.**\n\nEle se expressa através\nde **sensações**, muitas vezes\nantes da mente entender.\n\nMas, no **piloto automático**,\nvocê engole o choro,\ntoma um café e segue.\n\nNesta semana, o convite é\nparar e **sentir**.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\nQuando ele **g:expande**,\nvocê está perto do que\nfavorece a sua vida.",
     cartao_fechamento: "**v:O que o seu corpo\nquer lhe mostrar hoje?**",
-    imagem_cartao: "/imagens/semana/sentir-semana5.jpg",
+    imagem_cartao: "/imagens/semana/sentir-semana5-vinho.jpg",
     convite:
       "Nesta semana, o convite é sentir.\nCada vez que sinto o meu corpo,\ncom atenção, já estou presente.",
     frase_semana: "O corpo percebe antes.\nO coração confirma. E a\nmente compreende depois.",
@@ -2939,7 +2939,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       secoes: [
         {
           titulo: "A sua primeira casa",
-          imagem_larga: "/imagens/semana/sentir-semana5.jpg",
+          imagem_larga: "/imagens/semana/sentir-semana5-vinho.jpg",
           texto:
             "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\nQuantas vezes você só\nse lembrou dele quando doeu?\n\nNa semana passada, você\naprendeu a se acolher. Agora,\no convite é voltar para essa casa\ne **sentir**: onde ela está apertada?\nOnde ela está leve?\n\nCada sensação é um recado.\nVocê não precisa entender\ntudo agora. Basta parar\ne perceber.\n\n{{**Como está a sua casa hoje?**}}",
         },
@@ -3175,6 +3175,107 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
         perola: "Sacudir é permitir\nque o corpo solte o que\nnão precisa carregar.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        // Terça: texto do documento aprovado por Silvana (19/12), com os quatro ajustes dos pilares
+        id: "a1b2c3d4-0000-4000-8000-000000000502",
+        semana: 5,
+        dia: 4,
+        ordem: 1,
+        dia_semana: "Terça",
+        duracao: "ao longo do dia",
+        tipo: "exercicio",
+        imagem: "/imagens/sem5-terca.jpg",
+        imagem_inteira: true,
+        duas_colunas: true,
+        icones_tela2: [
+          "/icones/app/sem5-t-exemplos.png",
+          "/icones/app/sem5-t-presenca.png",
+          "/icones/app/sem5-t-percepcao.png",
+          "/icones/app/sem5-t-nome.png",
+          "/icones/app/sem5-t-escolha.png",
+        ],
+        contadores: {
+          titulo: "Contador do dia",
+          texto: "Cada vez que você perceber\nonde o corpo sente, toque aqui.",
+          itens: [
+            {
+              rotulo: "Percebi\nno corpo!",
+              icone: "/icones/app/sem5-t-contador.png",
+              cor: "#EDE5D8",
+            },
+          ],
+        },
+        icone_mente_viajou: "/icones/app/sem5-t-viajou.png",
+        icones_perguntas: {
+          aconteceu: "/icones/app/sem5-t-aconteceu.png",
+          onde: "/icones/app/sem5-t-onde.png",
+          emocao: "/icones/app/sem5-t-emocao.png",
+        },
+        titulo: "Onde eu sinto?",
+        subtitulo:
+          "Na aula, você viu que quem não sabe dizer **o que** sente, muitas vezes sabe dizer **onde** sente.\n\nAcontece uma situação,\no corpo sente e, depois, chega\na emoção ou o sentimento.",
+        descricao_tela1:
+          "Hoje, o convite é: quando algo mexer com você, perguntar primeiro ao seu corpo onde\u00a0ele\u00a0sente.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Onde eu sinto?",
+        aviso_pratica: "Leia agora e leve a prática\ncom você. À noite, volte\npara registrar.",
+        preparo_tela2:
+          "**v:Cuide de você**\nComece por situações simples do dia. Dor forte, ou que não passa, pede atendimento\u00a0médico.",
+        itens_tela2: [
+          "**VEJA COMO ACONTECE**\n• Alguém cobra você. O estômago aperta. Chega a **preocupação**.\n• Alguém fala alto com você. A garganta dá um nó. Chega a **raiva**.\n• Alguém elogia o seu trabalho. O peito aquece. Chega a **alegria**.",
+          "**PRESENÇA**\n• Quando algo mexer com você, bom ou difícil, **pare por um instante**.\n• Respire devagar 2\u00a0vezes.",
+          "**PERCEPÇÃO**\n• Pergunte em silêncio: **Meu querido corpo, onde você sente?**\n• Leve a atenção ao estômago, ao peito, à garganta e aos ombros.\n• Perceba a sensação: aperto, nó ou peso, quando o corpo **v:contrai**; calor ou leveza, quando ele **g:expande**.",
+          "**DAR NOME**\n• Pergunte: **que emoção ou sentimento chegou?**\n• Se o nome não vier, tudo bem. Saber onde você sente já é\u00a0perceber.",
+          "**ESCOLHA**\n• Escolha acolher o que sentiu, sem brigar e sem se\u00a0julgar.\n• Coloque a mão no lugar onde você sentiu.\n• Diga em silêncio: **Meu querido corpo, eu percebo o que você sente e acolho esta\u00a0emoção.**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Você já **percebe**, **observa**, **escolhe** voltar e se **acolhe**.\nAgora, **sinta**: quando a mente viajou, o seu corpo contraiu ou expandiu?\nO corpo mostra o caminho de volta.\nSe você só lembrou agora, volte a um momento de hoje: onde o seu corpo sentiu?",
+        perguntas: [
+          {
+            id: "aconteceu",
+            tipo: "texto",
+            texto: "O que aconteceu?\n(em poucas palavras)",
+          },
+          {
+            id: "onde",
+            tipo: "checkbox",
+            texto: "Onde você sentiu\nno corpo?\n(pode marcar várias)",
+            opcoes: [
+              "Estômago",
+              "Garganta",
+              "Cabeça",
+              "Não percebi",
+              "Peito",
+              "Ombros",
+              "Costas",
+              "Em outro local",
+            ],
+          },
+          {
+            id: "emocao",
+            tipo: "checkbox",
+            texto: "Que emoção ou\nsentimento chegou?\n(pode marcar várias)",
+            opcoes: [
+              "Preocupação",
+              "Ansiedade",
+              "Medo",
+              "Raiva",
+              "Tristeza",
+              "Alegria",
+              "Gratidão",
+              "Não percebi",
+              "Outra",
+            ],
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola:
+          "Nossa consciência se amplia quando aprendemos a observar nossos pensamentos, emoções e sensações, em vez de sermos conduzidos por eles.",
         audio_url: null,
         video_url: null,
       },

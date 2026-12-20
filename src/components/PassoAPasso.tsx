@@ -369,7 +369,9 @@ export function Contadores({
     <div className="mt-6 rounded-3xl border-2 border-dourado bg-[#FFFDF6] px-4 py-5 text-center shadow-suave">
       <p className="text-xl leading-snug font-bold text-vinho">{titulo}</p>
       <p className="mt-2 whitespace-pre-line text-base leading-snug">{texto}</p>
-      <div className="mt-5 grid grid-cols-2 gap-3">
+      <div
+        className={`mt-5 grid gap-3 ${itens.length === 1 ? "mx-auto max-w-[220px] grid-cols-1" : "grid-cols-2"}`}
+      >
         {itens.map((it, i) => (
           <div
             key={it.rotulo}

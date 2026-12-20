@@ -507,8 +507,14 @@ function ExercicioPage() {
             )}
             {ex.contadores && (
               <div className="rounded-2xl border-2 border-dourado bg-[#FFFDF6] p-5 text-center shadow-suave">
-                <p className="text-lg font-semibold text-vinho">Os meus contadores de hoje</p>
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <p className="text-lg font-semibold text-vinho">
+                  {ex.contadores.itens.length === 1
+                    ? "O meu contador de hoje"
+                    : "Os meus contadores de hoje"}
+                </p>
+                <div
+                  className={`mt-3 grid gap-3 ${ex.contadores.itens.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
+                >
                   {ex.contadores.itens.map((it, i) => (
                     <div key={it.rotulo}>
                       <p className="whitespace-pre-line text-base leading-tight">{it.rotulo}</p>
