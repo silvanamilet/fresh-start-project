@@ -213,6 +213,8 @@ export type SemanaProsperando = {
   cartao_lista?: string[];
   /** Mantém as quebras de linha do cartao_texto exatamente como escritas. */
   cartao_quebras?: boolean;
+  /** Sem cartão branco, imagem antes do título, letra 16 e espaços menores (arquivo de Silvana, 20/12) */
+  cartao_compacto?: boolean;
   /** Imagem do cartão da semana, com duas legendas embaixo */
   imagem_cartao?: string;
   /** tom: quadrinho com tracinho sob o título; "vinho" (creme e dourado) ou "verde" (verde-claro). */
@@ -2916,11 +2918,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     titulo: "O seu corpo já sabia",
     abertura:
       "Na semana passada, aprendemos a acolher. Agora, o convite é parar e sentir o que o corpo mostra, antes mesmo de a mente entender.",
-    // Texto aprovado por Silvana (16/12)
+    // Texto, quebras e espaços do arquivo de Silvana (20/12)
     cartao_quebras: true,
+    cartao_compacto: true,
     cartao_texto:
-      "Sabe aquele **aperto no peito**\nantes de uma conversa difícil?\n\nO **nó na garganta**\nquando você cala\no que queria dizer?\n\nO **alívio nos ombros**\nquando recebe um abraço?\n\n**v:É o seu corpo falando.**\n\nEle se expressa através\nde **sensações**, muitas vezes\nantes da mente entender.\n\nMas, no **piloto automático**,\nvocê engole o choro,\ntoma um café e segue.\n\nNesta semana, o convite é\nparar e **sentir**.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\nQuando ele **g:expande**,\nvocê está perto do que\nfavorece a sua vida.",
-    cartao_fechamento: "**v:O que o seu corpo\nquer lhe mostrar hoje?**",
+      "Sabe aquele **aperto no peito**,\nantes de uma conversa difícil?\n\nO **nó na garganta** quando você\ncala, o que deseja dizer?\n\nO **alívio nos ombros**\nquando você recebe um abraço?\n\n**v:É o seu corpo falando.**\n\nEle se expressa através de **sensações**,\nàs vezes, antes da mente entender.\n\nMas, quando você está no\n**piloto automático**, você engole o\nchoro, toma um café e segue.\n\nNesta semana, o convite é\nparar, respirar e **sentir**.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\n\nQuando o corpo **g:expande**,\nvocê está no caminho do que\nfavorece harmonia na sua vida.",
+    cartao_fechamento: "**v:O que seu corpo\nquer lhe mostrar hoje?**",
     imagem_cartao: "/imagens/semana/sentir-semana5-vinho.jpg",
     convite:
       "Nesta semana, o convite é sentir.\nCada vez que sinto o meu corpo,\ncom atenção, já estou presente.",

@@ -185,123 +185,129 @@ function Inicio() {
         <>
           <ConviteDaSemana texto={semana.convite} numero={semana.numero} />
 
-          <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
-            <h2 className="text-xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
-            {semana.imagem_cartao && (
-              <>
-                <img
-                  src={semana.imagem_cartao}
-                  alt=""
-                  className="mt-4 w-full rounded-2xl object-cover"
-                />
-                {semana.legendas_cartao && (
-                  <div className="mt-6 grid grid-cols-2 gap-3">
-                    {semana.legendas_cartao.map((l) =>
-                      l.tom ? (
-                        // Quadrinho com tracinho sob o título (Silvana, 15/12): os dois títulos na mesma altura
-                        <div
-                          key={l.titulo}
-                          className={`rounded-2xl border px-2 pt-3 pb-3.5 text-[15px] leading-snug ${
-                            l.tom === "verde"
-                              ? "border-[#8A9A5B] bg-[#F3F5EA]"
-                              : "border-dourado bg-[#FBF7F0]"
-                          }`}
-                        >
-                          <p
-                            className={`flex min-h-[44px] items-center justify-center whitespace-pre-line font-bold ${
-                              l.tom === "verde" ? "text-[#556339]" : "text-vinho"
+          {semana.cartao_compacto ? (
+            <CartaoCompacto semana={semana} />
+          ) : (
+            <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
+              <h2 className="text-xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
+              {semana.imagem_cartao && (
+                <>
+                  <img
+                    src={semana.imagem_cartao}
+                    alt=""
+                    className="mt-4 w-full rounded-2xl object-cover"
+                  />
+                  {semana.legendas_cartao && (
+                    <div className="mt-6 grid grid-cols-2 gap-3">
+                      {semana.legendas_cartao.map((l) =>
+                        l.tom ? (
+                          // Quadrinho com tracinho sob o título (Silvana, 15/12): os dois títulos na mesma altura
+                          <div
+                            key={l.titulo}
+                            className={`rounded-2xl border px-2 pt-3 pb-3.5 text-[15px] leading-snug ${
+                              l.tom === "verde"
+                                ? "border-[#8A9A5B] bg-[#F3F5EA]"
+                                : "border-dourado bg-[#FBF7F0]"
                             }`}
                           >
-                            {l.titulo}
-                          </p>
-                          <div
-                            className={`mx-auto mt-2 mb-2.5 h-0.5 w-10 rounded ${
-                              l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
-                            }`}
-                          />
-                          {l.legenda.split("\n\n").map((item, k) => (
                             <p
-                              key={item}
-                              className={`whitespace-pre-line text-foreground ${k > 0 ? "mt-2" : ""}`}
+                              className={`flex min-h-[44px] items-center justify-center whitespace-pre-line font-bold ${
+                                l.tom === "verde" ? "text-[#556339]" : "text-vinho"
+                              }`}
                             >
-                              {item}
+                              {l.titulo}
                             </p>
-                          ))}
-                        </div>
-                      ) : (
-                        <div
-                          key={l.titulo}
-                          className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[15px] leading-snug"
-                        >
-                          <p className="whitespace-pre-line font-semibold text-vinho">{l.titulo}</p>
-                          {l.legenda.startsWith("• ") ? (
-                            // Lista com bolinha (pedido de Silvana, 12/12): bloco centralizado, itens alinhados à esquerda
-                            // Com linha em branco entre os itens (semana 4): cada item pode ter mais de uma
-                            // linha e ganha um pequeno espaço antes do próximo (arquivo de Silvana, 14/12)
-                            <ul className="mx-auto mt-0.5 inline-block text-left text-foreground">
-                              {(l.legenda.includes("\n\n")
-                                ? l.legenda.split("\n\n")
-                                : l.legenda.split("\n")
-                              ).map((item, k) => (
-                                <li
-                                  key={item}
-                                  className={`flex items-baseline gap-1.5 ${k > 0 && l.legenda.includes("\n\n") ? "mt-1.5" : ""}`}
-                                >
-                                  <span>•</span>
-                                  <span className="whitespace-pre-line">
-                                    {item.replace(/^•\s*/, "")}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            // Sem bolinha: itens centralizados, com um pequeno espaço entre eles
-                            <div className="mt-0.5 text-foreground">
-                              {l.legenda.split("\n\n").map((item, k) => (
-                                <p
-                                  key={item}
-                                  className={`whitespace-pre-line ${k > 0 ? "mt-1.5" : ""}`}
-                                >
-                                  {item}
-                                </p>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ),
-                    )}
-                  </div>
-                )}
-              </>
-            )}
-            {semana.cartao_texto.split("\n\n").map((par, i) => (
-              <p key={i} className="mt-4 whitespace-pre-line text-lg leading-relaxed">
-                <TextoNegrito texto={semana.cartao_quebras ? par : par.replace(/\n/g, " ")} />
-              </p>
-            ))}
-            {semana.cartao_lista && (
-              <ul className="mx-auto mt-3 inline-block text-left text-lg leading-relaxed">
-                {semana.cartao_lista.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span className="text-ocre">•</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {semana.mentes && <CarrosQuemConduz />}
-            {semana.cartao_fechamento && (
-              <p className="mt-5 whitespace-pre-line text-lg leading-relaxed">
-                <TextoNegrito
-                  texto={
-                    semana.cartao_quebras && semana.numero >= 5
-                      ? semana.cartao_fechamento
-                      : semana.cartao_fechamento.replace(/\n/g, " ")
-                  }
-                />
-              </p>
-            )}
-          </section>
+                            <div
+                              className={`mx-auto mt-2 mb-2.5 h-0.5 w-10 rounded ${
+                                l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
+                              }`}
+                            />
+                            {l.legenda.split("\n\n").map((item, k) => (
+                              <p
+                                key={item}
+                                className={`whitespace-pre-line text-foreground ${k > 0 ? "mt-2" : ""}`}
+                              >
+                                {item}
+                              </p>
+                            ))}
+                          </div>
+                        ) : (
+                          <div
+                            key={l.titulo}
+                            className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-[#C6B3A2] bg-[#FBF7F0] px-2 py-2.5 text-[15px] leading-snug"
+                          >
+                            <p className="whitespace-pre-line font-semibold text-vinho">
+                              {l.titulo}
+                            </p>
+                            {l.legenda.startsWith("• ") ? (
+                              // Lista com bolinha (pedido de Silvana, 12/12): bloco centralizado, itens alinhados à esquerda
+                              // Com linha em branco entre os itens (semana 4): cada item pode ter mais de uma
+                              // linha e ganha um pequeno espaço antes do próximo (arquivo de Silvana, 14/12)
+                              <ul className="mx-auto mt-0.5 inline-block text-left text-foreground">
+                                {(l.legenda.includes("\n\n")
+                                  ? l.legenda.split("\n\n")
+                                  : l.legenda.split("\n")
+                                ).map((item, k) => (
+                                  <li
+                                    key={item}
+                                    className={`flex items-baseline gap-1.5 ${k > 0 && l.legenda.includes("\n\n") ? "mt-1.5" : ""}`}
+                                  >
+                                    <span>•</span>
+                                    <span className="whitespace-pre-line">
+                                      {item.replace(/^•\s*/, "")}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              // Sem bolinha: itens centralizados, com um pequeno espaço entre eles
+                              <div className="mt-0.5 text-foreground">
+                                {l.legenda.split("\n\n").map((item, k) => (
+                                  <p
+                                    key={item}
+                                    className={`whitespace-pre-line ${k > 0 ? "mt-1.5" : ""}`}
+                                  >
+                                    {item}
+                                  </p>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ),
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+              {semana.cartao_texto.split("\n\n").map((par, i) => (
+                <p key={i} className="mt-4 whitespace-pre-line text-lg leading-relaxed">
+                  <TextoNegrito texto={semana.cartao_quebras ? par : par.replace(/\n/g, " ")} />
+                </p>
+              ))}
+              {semana.cartao_lista && (
+                <ul className="mx-auto mt-3 inline-block text-left text-lg leading-relaxed">
+                  {semana.cartao_lista.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="text-ocre">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {semana.mentes && <CarrosQuemConduz />}
+              {semana.cartao_fechamento && (
+                <p className="mt-5 whitespace-pre-line text-lg leading-relaxed">
+                  <TextoNegrito
+                    texto={
+                      semana.cartao_quebras && semana.numero >= 5
+                        ? semana.cartao_fechamento
+                        : semana.cartao_fechamento.replace(/\n/g, " ")
+                    }
+                  />
+                </p>
+              )}
+            </section>
+          )}
 
           {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
           <section className="mt-7 mb-9 px-2 text-center">
@@ -564,6 +570,41 @@ function CartaoTarefa({
     <div className={classe} aria-disabled="true">
       {conteudo}
     </div>
+  );
+}
+
+/**
+ * Página da semana como no arquivo de Silvana (20/12): imagem, título e textos direto no fundo,
+ * letra 16, entrelinha 1,15 do PowerPoint (1,39 no aplicativo) e parágrafos mais próximos.
+ */
+function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
+  return (
+    <section className="fade-in-up mt-5 text-center">
+      {semana.imagem_cartao && (
+        <img src={semana.imagem_cartao} alt="" className="w-full rounded-[22px] object-cover" />
+      )}
+      <h2 className="mt-[18px] text-[25px] leading-tight font-bold text-vinho">{semana.titulo}</h2>
+      <div className="mt-[18px]">
+        {semana.cartao_texto.split("\n\n").map((par, i) => {
+          const destaque = /^\*\*v:[^*]+\*\*$/.test(par);
+          return (
+            <p
+              key={i}
+              className={`whitespace-pre-line leading-[1.39] ${
+                destaque ? "my-[11px] text-xl" : i > 0 ? "mt-[9px] text-base" : "text-base"
+              }`}
+            >
+              <TextoNegrito texto={par} />
+            </p>
+          );
+        })}
+      </div>
+      {semana.cartao_fechamento && (
+        <p className="mt-[13px] whitespace-pre-line text-[17.5px] leading-[1.39]">
+          <TextoNegrito texto={semana.cartao_fechamento} />
+        </p>
+      )}
+    </section>
   );
 }
 
