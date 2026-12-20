@@ -578,29 +578,51 @@ function CartaoTarefa({
  * letra 16, entrelinha 1,15 do PowerPoint (1,39 no aplicativo) e parágrafos mais próximos.
  */
 function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
+  const c = semana.cartao_compacto!;
   return (
     <section className="fade-in-up mt-5 text-center">
       {semana.imagem_cartao && (
         <img src={semana.imagem_cartao} alt="" className="w-full rounded-[22px] object-cover" />
       )}
       <h2 className="mt-[18px] text-[25px] leading-tight font-bold text-vinho">{semana.titulo}</h2>
-      <div className="mt-[18px]">
-        {semana.cartao_texto.split("\n\n").map((par, i) => {
-          const destaque = /^\*\*v:[^*]+\*\*$/.test(par);
-          return (
-            <p
-              key={i}
-              className={`whitespace-pre-line leading-[1.39] ${
-                destaque ? "my-[11px] text-xl" : i > 0 ? "mt-[9px] text-base" : "text-base"
-              }`}
-            >
-              <TextoNegrito texto={par} />
+      <div className="mt-4 space-y-3">
+        {c.sinais.map((s) => (
+          <div key={s.titulo} className="flex items-center gap-4 text-left">
+            <img src={s.icone} alt="" className="h-[88px] w-[88px] shrink-0" />
+            <p className="text-[17px] leading-[1.4]">
+              <span className="block text-lg font-bold text-vinho">{s.titulo}</span>
+              <span className="whitespace-pre-line">{s.texto}</span>
             </p>
-          );
-        })}
+          </div>
+        ))}
+      </div>
+      <p className="my-[22px] rounded-[18px] bg-vinho px-3 py-3.5 text-xl font-bold text-white">
+        {c.faixa}
+      </p>
+      {c.texto.split("\n\n").map((par, i) => (
+        <p key={i} className={`whitespace-pre-line text-[17px] leading-[1.4] ${i ? "mt-3" : ""}`}>
+          <TextoNegrito texto={par} />
+        </p>
+      ))}
+      <div className="my-[22px] rounded-[20px] border-[1.5px] border-dourado bg-[#FFFDF6] px-2.5 py-4 shadow-suave">
+        <p className="text-base">{c.convite[0]}</p>
+        <p className="mt-1 text-[21px] font-bold text-vinho">{c.convite[1]}</p>
+      </div>
+      <div className="overflow-hidden rounded-[22px] border border-dourado bg-white">
+        <p className="pt-3 pb-1 text-[17px]">{c.lados.titulo}</p>
+        <p className="bg-[#FBF1EC] px-3.5 py-4 text-[17px] leading-[1.4]">
+          <span className="text-[19px] font-bold text-vinho">Contrai</span>
+          <br />
+          <span className="whitespace-pre-line">{c.lados.contrai}</span>
+        </p>
+        <p className="border-t border-[#E2D4C0] bg-[#EEF3E8] px-3.5 py-4 text-[17px] leading-[1.4]">
+          <span className="text-[19px] font-bold text-[#2F5D4A]">Expande</span>
+          <br />
+          <span className="whitespace-pre-line">{c.lados.expande}</span>
+        </p>
       </div>
       {semana.cartao_fechamento && (
-        <p className="mt-[13px] whitespace-pre-line text-[17.5px] leading-[1.39]">
+        <p className="mt-[22px] whitespace-pre-line text-xl leading-[1.35]">
           <TextoNegrito texto={semana.cartao_fechamento} />
         </p>
       )}

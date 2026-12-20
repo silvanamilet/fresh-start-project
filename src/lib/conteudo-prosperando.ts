@@ -214,7 +214,13 @@ export type SemanaProsperando = {
   /** Mantém as quebras de linha do cartao_texto exatamente como escritas. */
   cartao_quebras?: boolean;
   /** Sem cartão branco, imagem antes do título, letra 16 e espaços menores (arquivo de Silvana, 20/12) */
-  cartao_compacto?: boolean;
+  cartao_compacto?: {
+    sinais: { icone: string; titulo: string; texto: string }[];
+    faixa: string;
+    texto: string;
+    convite: [string, string];
+    lados: { titulo: string; contrai: string; expande: string };
+  };
   /** Imagem do cartão da semana, com duas legendas embaixo */
   imagem_cartao?: string;
   /** tom: quadrinho com tracinho sob o título; "vinho" (creme e dourado) ou "verde" (verde-claro). */
@@ -2920,9 +2926,36 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Na semana passada, aprendemos a acolher. Agora, o convite é parar e sentir o que o corpo mostra, antes mesmo de a mente entender.",
     // Texto, quebras e espaços do arquivo de Silvana (20/12)
     cartao_quebras: true,
-    cartao_compacto: true,
-    cartao_texto:
-      "Sabe aquele **aperto no peito**,\nantes de uma conversa difícil?\n\nO **nó na garganta** quando você\ncala, o que deseja dizer?\n\nO **alívio nos ombros**\nquando você recebe um abraço?\n\n**v:É o seu corpo falando.**\n\nEle se expressa através de **sensações**,\nàs vezes, antes da mente entender.\n\nMas, quando você está no\n**piloto automático**, você engole o\nchoro, toma um café e segue.\n\nNesta semana, o convite é\nparar, respirar e **sentir**.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\n\nQuando o corpo **g:expande**,\nvocê está no caminho do que\nfavorece harmonia na sua vida.",
+    // Página de entrada no desenho escolhido por Silvana (20/12): Opção 1 com ícones e cartão contrai/expande (C)
+    cartao_compacto: {
+      sinais: [
+        {
+          icone: "/icones/app/sem5-e-peito.png",
+          titulo: "Aperto no peito",
+          texto: "antes de uma\nconversa difícil?",
+        },
+        {
+          icone: "/icones/app/sem5-e-garganta.png",
+          titulo: "Nó na garganta",
+          texto: "quando você cala\no que deseja dizer?",
+        },
+        {
+          icone: "/icones/app/sem5-e-ombros.png",
+          titulo: "Alívio nos ombros",
+          texto: "quando você recebe\num abraço?",
+        },
+      ],
+      faixa: "É o seu corpo falando.",
+      texto:
+        "Ele se expressa através\nde **sensações**, às vezes,\nantes da mente entender.\n\nMas, quando você está no\n**piloto automático**, você engole o\nchoro, toma um café e segue.",
+      convite: ["Nesta semana, o convite é", "parar, respirar e sentir."],
+      lados: {
+        titulo: "Quando o corpo:",
+        contrai: "algo pede atenção.",
+        expande: "é sinal de que\nalgo lhe faz bem.",
+      },
+    },
+    cartao_texto: "",
     cartao_fechamento: "**v:O que seu corpo\nquer lhe mostrar hoje?**",
     imagem_cartao: "/imagens/semana/sentir-semana5-vinho.jpg",
     convite:
