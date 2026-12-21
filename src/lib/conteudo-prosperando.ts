@@ -3304,7 +3304,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Cada vez que você sorrir para o seu corpo, fortalece os novos caminhos neurais do cuidado com você.",
+          "Cada vez que você sorri para o seu corpo, fortalece os novos caminhos neurais das emoções que nutrem paz e serenidade.",
         perola: "Quando o coração encontra paz, a mente se aquieta.",
         audio_url: null,
         video_url: null,
