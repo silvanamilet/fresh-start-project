@@ -21,10 +21,13 @@ export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | 
                   ? "font-bold text-vinho"
                   : parte.startsWith("**g:")
                     ? "font-bold text-[#2F5D4A]"
-                    : "font-bold"
+                    : // **z:palavra** em azul-petróleo
+                      parte.startsWith("**z:")
+                      ? "font-bold text-[#215968]"
+                      : "font-bold"
             }
           >
-            {parte.slice(2, -2).replace(/^[vg]:/, "")}
+            {parte.slice(2, -2).replace(/^[vgz]:/, "")}
           </span>
         ) : (
           parte

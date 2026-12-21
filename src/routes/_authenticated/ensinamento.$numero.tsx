@@ -42,7 +42,16 @@ function EnsinamentoPage() {
           <h1
             className={`mt-1 text-2xl leading-snug font-bold whitespace-pre-line text-vinho ${semana.numero >= 4 ? "text-center" : ""}`}
           >
-            {semana.numero >= 4 && ens.titulo_chamada ? ens.titulo_chamada : ens.titulo}
+            {ens.titulo_pagina ? (
+              <>
+                {ens.titulo_pagina[0]}
+                <span className="block text-oliva">{ens.titulo_pagina[1]}</span>
+              </>
+            ) : semana.numero >= 4 && ens.titulo_chamada ? (
+              ens.titulo_chamada
+            ) : (
+              ens.titulo
+            )}
           </h1>
           <div className="mt-6 space-y-4">
             {ens.secoes.map((s, n) => (
@@ -174,7 +183,7 @@ function EnsinamentoPage() {
                     return (
                       <p
                         key={i}
-                        className={`${margem} whitespace-pre-line ${par.startsWith("# ") ? "text-lg" : "text-base"} ${linha} ${centro ? "text-center" : ""}`}
+                        className={`${margem} whitespace-pre-line text-balance ${par.startsWith("# ") ? "text-lg" : "text-base"} ${linha} ${centro ? "text-center" : ""}`}
                       >
                         <TextoCor texto={par.replace(/^# /, "")} />
                       </p>
@@ -196,7 +205,7 @@ function EnsinamentoPage() {
               <img
                 src="/imagens/semana/espiral.png"
                 alt=""
-                className="mx-auto h-[140px] w-[140px] rounded-full object-cover"
+                className="mx-auto h-[150px] w-[150px] rounded-full object-cover"
               />
               <h2 className="mt-3 text-xl leading-snug font-bold text-vinho">O passo da semana</h2>
               {ens.passo_semana.split("\n\n").map((par) => (

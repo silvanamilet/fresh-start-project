@@ -258,6 +258,8 @@ export type SemanaProsperando = {
     /** Chamada na página da semana: imagem redonda grande e título com quebra de linha */
     imagem_chamada?: string;
     titulo_chamada?: string;
+    /** Título no alto do resumo: 1ª parte em vinho, 2ª em oliva (sem este campo, usa titulo_chamada) */
+    titulo_pagina?: [string, string];
     secoes: {
       titulo: string;
       texto: string;
@@ -2981,10 +2983,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     autor_frase: "Silvana Milet",
     // Resumo da Aula 5 (PDF revisado por Silvana, 16/12)
     ensinamento: {
-      titulo: "O corpo fala: a linguagem do corpo e as emoções",
+      titulo: "O corpo fala. A linguagem do corpo e das emoções",
       // Texto e desenho do arquivo de Silvana (v2 ajustado, 21/12), com as melhorias aprovadas por ela
       imagem_chamada: "/imagens/sem5-quinta.jpg",
-      titulo_chamada: "O corpo fala:\na linguagem\ndo corpo e\nas emoções",
+      titulo_chamada: "O corpo fala.\nA linguagem\ndo corpo e\ndas emoções",
+      titulo_pagina: ["O corpo fala.", "A linguagem do corpo\ne das emoções"],
       frase_final:
         'Quando percebo e "escuto"\no meu corpo, descubro\no que sinto e posso cuidar\nde mim com mais carinho.',
       passo_semana:
@@ -2994,7 +2997,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "A sua primeira casa",
           imagem_larga: "/imagens/semana/sentir-semana5-terracota.jpg",
           texto:
-            "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\n{{**Quantas vezes você só\nse lembrou dele quando doeu?**}}\n\nNa semana passada, você\naprendeu a se acolher.\nAgora, o convite é\n**voltar para essa casa e sentir:**\nOnde ela está apertada?\nOnde ela está leve?\n\nCada sensação é um recado.\nVocê não precisa\nentender tudo neste momento.\nAgora, basta parar e perceber.\n\n# {{**Como está a sua casa hoje?**}}",
+            "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\n{{**Quantas vezes você só\nse lembrou dele quando doeu?**}}\n\nNa semana passada, você\naprendeu a se acolher.\n**z:Agora, o convite é**\n**z:voltar para essa casa e sentir.**\n**v:- Onde ela está apertada?**\n**g:- Onde ela está leve?**\n\nCada sensação é um recado.\nVocê não precisa entender\ntudo neste momento.\nAgora, basta **parar e perceber**.\n\n{{**Como está a sua casa hoje?**}}",
         },
         {
           titulo: "O corpo fala\nantes da mente",
@@ -3027,7 +3030,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           imagem: "/icones/app/sem5-t-percepcao.png",
           imagem_px: 128,
           texto:
-            "Quem não sabe dizer o que sente,\nmuitas vezes sabe dizer\n**onde** sente.\n\n**Acontece a situação:**\nA mãe cobra alguma coisa.\n\n↓\n\n**O corpo sente:**\nO estômago aperta.\n\n↓\n\n**Chega a emoção\nou o sentimento:**\nPeso da cobrança,\npreocupação.\n\n{{**Quando você percebe o seu corpo,\nfica mais fácil dar nome\nao que sente.**}}",
+            "Quem não sabe dizer o que sente,\nmuitas vezes sabe dizer\n**onde** sente.\n\n**Acontece a situação:**\na mãe cobra alguma coisa.\n\n↓\n\n**O corpo sente:**\no estômago aperta.\n\n↓\n\n**Chega emoção ou sentimento:**\npeso da cobrança ou\nda preocupação.\n\n{{**Quando você percebe o seu corpo,\nfica mais fácil dar nome\nao que sente.**}}",
         },
         {
           titulo: "Emoções e órgãos",
@@ -3084,19 +3087,19 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             {
               icone: "/icones/app/sem5-w-dificil.png",
               titulo: "2. Dê um nome",
-              texto: "É medo? É raiva?\nÉ tristeza?",
+              texto: "É medo?\nÉ raiva?\nÉ tristeza?",
             },
             {
               icone: "/icones/app/sem5-w-acolher.png",
               titulo: "3. Respire e diga",
               texto:
-                "em silêncio:\n**v:Meu querido corpo,**\n**v:eu percebo o que**\n**v:você sente e acolho**\n**v:esta emoção.**",
+                "em silêncio:\n**Meu querido corpo,**\n**eu percebo o que**\n**você sente e acolho**\n**esta emoção.**",
             },
             {
               icone: "/icones/app/sem5-w-presenca.png",
               titulo: "4. Pergunte",
               texto:
-                "ao seu corpo:\n**v:O que você quer**\n**v:me mostrar?**\n**v:O que você está**\n**v:precisando agora?**",
+                "ao seu corpo:\n**O que você quer**\n**me mostrar?**\n**O que você está**\n**precisando agora?**",
             },
           ],
           texto:
@@ -3110,7 +3113,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               icone: "/icones/app/sem5-w-cultivar.png",
               titulo: "",
               texto:
-                "Quando você para\nde lutar contra a\nemoção, abre espaço\npara cultivar\n**g:a que nutre**.",
+                "Quando você para\nde lutar contra a\nemoção, abre espaço\npara cultivar\n**g:a emoção que nutre**.",
             },
           ],
           texto: "[passos]\n\n{{**Posso acolher a emoção difícil\ne cultivar a que nutre.**}}",
@@ -3119,13 +3122,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "O sintoma\né um mensageiro",
           imagem: "/icones/app/sem5-t-onde.png",
           texto:
-            "O sintoma não é o inimigo.\nEle mostra o que precisa\nde cuidado.\n\n{{**Perceber o corpo:**\nO que este sinal quer me mostrar?\nO que estou sentindo?}}\n\n**Cuidar da saúde:**\nPerceber o corpo caminha junto\ncom os cuidados médicos\ne não substitui o médico.\n\nSe a dor for forte, não passar\nou preocupar você,\n**procure atendimento médico.**",
+            "O sintoma não é o inimigo.\nEle mostra o que precisa\nde cuidado.\n\n{{**Perceber o corpo:**\nO que este sinal quer me mostrar?\nO que estou sentindo?}}\n\n**Cuidando da sua saúde:**\nPerceber o corpo caminha junto\ncom os cuidados médicos\ne não substitui o médico.\n\nSe a dor for forte, não passar\nou preocupar você,\n**procure atendimento médico.**",
         },
         {
           titulo: "Prática para a semana:\nsentir o corpo todos os dias",
           imagem: "/icones/app/sem5-q-sensacao.png",
           texto:
-            "**Uma vez por dia,**\npergunte ao seu corpo:\n\n{{**Meu querido corpo,\nvocê está contraído\nou expandido?\nOnde percebo e sinto?**}}\n\n**Para observar:**\nQue situações deixam\no seu corpo contraído?",
+            "**Uma vez por dia,**\npergunte ao seu corpo:\n\n{{**Meu querido corpo,\nvocê está contraído ou expandido?\nOnde percebo e sinto?**}}\n\n**Para observar:**\nQue situações deixam\no seu corpo contraído?",
         },
       ],
     },
