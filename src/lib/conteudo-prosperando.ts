@@ -2931,17 +2931,17 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       sinais: [
         {
           icone: "/icones/app/sem5-e-peito.png",
-          titulo: "Sabe o **v:aperto no peito**",
+          titulo: "Sabe o **v:aperto no peito**,",
           texto: "antes de uma\nconversa difícil?",
         },
         {
           icone: "/icones/app/sem5-e-garganta.png",
-          titulo: "Sabe o **v:nó na garganta**",
+          titulo: "Sabe o **v:nó na garganta**,",
           texto: "quando você cala\no que deseja dizer?",
         },
         {
           icone: "/icones/app/sem5-e-ombros.png",
-          titulo: "Sabe o **v:alívio nos ombros**",
+          titulo: "Sabe o **v:alívio nos ombros**,",
           texto: "quando você recebe\num abraço?",
         },
       ],
