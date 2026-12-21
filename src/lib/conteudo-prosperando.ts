@@ -3429,6 +3429,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         imagem: "/imagens/sem5-quarta.jpg",
         imagem_inteira: true,
         duas_colunas: true,
+        // Como na segunda (PowerPoint de Silvana, 21/12): ícone no canto de cima e texto no cartão todo
+        passos_icone_canto: true,
         icones_tela2: [
           "/icones/app/sem5-w-presenca.png",
           "/icones/app/sem5-w-percepcao.png",
@@ -3445,7 +3447,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Da emoção que contrai à que nutre",
         subtitulo:
-          "Na aula, você viu que as emoções também se ajudam: quando uma emoção difícil **v:contrai**, outra emoção pode chegar para ajudar.\n\nCom essa ajuda, o corpo encontra o equilíbrio, e nasce a emoção que **g:nutre**.",
+          "Na aula, você viu que as emoções também se ajudam: quando uma **v:emoção difícil contrai**, outra emoção pode chegar para ajudar.\n\nCom essa ajuda, o corpo encontra o equilíbrio, e nasce a **g:emoção que nutre**.",
         descricao_tela1:
           "Hoje, o convite é: acolher uma emoção difícil desta semana, receber ajuda e abrir espaço para a emoção que\u00a0nutre.",
         titulo_tela2: "A prática de hoje",
