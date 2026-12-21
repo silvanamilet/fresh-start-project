@@ -741,12 +741,23 @@ function TarefaPage() {
               outro dia?
             </CabecalhoPlantinha>
             <p className="mt-4 text-lg leading-relaxed">
-              Você pode repetir esta tarefa. Depois de fazer, toque aqui
-              <br />
-              para registrar.
+              {t.novo_registro ? (
+                "A cada dia, uma nova situação. Toque aqui para registrar."
+              ) : (
+                <>
+                  Você pode repetir esta tarefa. Depois de fazer, toque aqui
+                  <br />
+                  para registrar.
+                </>
+              )}
             </p>
             <button
               onClick={() => {
+                if (t.novo_registro) {
+                  setRespostas({});
+                  setTela(2);
+                  return;
+                }
                 setVezes(somarVez(t.id));
                 void supabase.auth.getUser().then(({ data }) => {
                   if (data.user)

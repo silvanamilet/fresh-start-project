@@ -201,6 +201,8 @@ export type TarefaProsperando = {
   acolhimento?: string;
   /** Quadro de acolhimento na tela da tarefa, logo depois do convite */
   aviso_tela1?: string;
+  /** Tarefa para vários dias: na página final, "Registrar de novo" abre um registro em branco */
+  novo_registro?: boolean;
   /** Até quando a tarefa fica disponível */
   ate: string;
 };
@@ -729,6 +731,111 @@ function tarefaAceitacao(): TarefaProsperando {
     frase_final:
       "Cada vez que sai da aceitação\npassiva para a ativa, você\nassume o lugar de piloto\nda sua vida.",
     icone_final: ic("escolho"),
+    ate: "domingo",
+  };
+}
+
+/** Semana 5 · Tarefa de Reforço "Que situações contraem o meu corpo?" (a mulher da terça, blusa oliva). */
+function tarefaSituacoes(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem5-t-${c}.png`;
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000591",
+    semana: 5,
+    dia: 4,
+    dia_semana: "Terça",
+    rotulo: "TAREFA DE REFORÇO",
+    titulo: "Que situações contraem\no meu corpo?",
+    // Provisória: a mesma abertura do exercício da terça, até chegar a imagem nova
+    imagem: "/imagens/sem5-terca.jpg",
+    quando: "De terça a domingo · uma vez por dia",
+    intro:
+      "No exercício Onde eu sinto?, você percebe **onde** o seu corpo sente.\nAgora, dê mais um passo: descubra **quando** ele contrai.",
+    convite:
+      "uma vez por dia, perguntar ao seu corpo como ele está e perceber que situação aconteceu antes.",
+    aviso_tela1:
+      "Cuide de você: comece por situações simples do dia. Se alguma lembrança for forte demais, pare, respire e escolha outra.",
+    passos: [
+      {
+        icone: ic("presenca"),
+        texto: "**1. Presença**\nPare por um instante e respire devagar 2 vezes.",
+      },
+      {
+        icone: ic("percepcao"),
+        texto: "**2. Pergunte**\nMeu querido corpo, você está **contraído** ou **expandido**?",
+      },
+      {
+        icone: ic("aconteceu"),
+        texto:
+          "**3. Lembre**\nSe estiver contraído, **que situação aconteceu antes?**\nConte só o fato, sem se julgar.",
+      },
+      {
+        icone: ic("onde"),
+        texto: "**4. Perceba**\n**Onde** você sente?\nQue emoção ou sentimento chegou?",
+      },
+      {
+        icone: ic("escolha"),
+        texto: "**5. Escolha acolher**\nColoque a mão nesse lugar e diga:",
+        destaque: "Meu querido corpo, eu percebo o que você sente e acolho esta emoção.",
+      },
+      {
+        icone: ic("emocao"),
+        texto:
+          "**E se estiver expandido?**\nQue bom! Agradeça e registre também: perceba **o que fez bem a você**.",
+      },
+    ],
+    registro: [
+      {
+        id: "corpo",
+        tipo: "radio",
+        texto: "Como estava o seu corpo?",
+        opcoes: ["Contraído", "Expandido", "Um pouco dos dois", "Não percebi"],
+      },
+      {
+        id: "situacao",
+        tipo: "texto",
+        icone: ic("aconteceu"),
+        texto: "Que situação\naconteceu antes?",
+      },
+      {
+        id: "onde",
+        tipo: "checkbox",
+        icone: ic("onde"),
+        texto: "Onde você sentiu no corpo?",
+        opcoes: [
+          "Estômago",
+          "Peito",
+          "Garganta",
+          "Ombros",
+          "Cabeça",
+          "Costas",
+          "Não percebi",
+          "Em outro local",
+        ],
+      },
+      {
+        id: "emocao",
+        tipo: "checkbox",
+        icone: ic("emocao"),
+        texto: "Que emoção ou sentimento\nchegou?",
+        opcoes: [
+          "Preocupação",
+          "Ansiedade",
+          "Medo",
+          "Raiva",
+          "Tristeza",
+          "Alegria",
+          "Não percebi",
+          "Outra",
+        ],
+      },
+    ],
+    repito: "Eu percebo o que\no meu corpo sente\ne acolho esta emoção.",
+    icone_repito: ic("escolha"),
+    aviso_registro: "Pode registrar de terça até domingo",
+    novo_registro: true,
+    frase_final:
+      "Alguma situação se repetiu?\nLeve essa descoberta\npara a próxima aula.\nVocê vai aprender o nome dela:\n**gatilho**.",
+    icone_final: ic("nome"),
     ate: "domingo",
   };
 }
@@ -3133,7 +3240,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       ],
     },
     tarefa: null,
-    tarefa_maestria: null,
+    tarefa_maestria: tarefaSituacoes(),
     caderno: "",
     praticas: [
       {
