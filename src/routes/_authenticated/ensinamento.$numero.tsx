@@ -18,6 +18,11 @@ function EnsinamentoPage() {
   const { numero } = Route.useParams();
   const semana = SEMANAS_PROSPERANDO.find((s) => s.numero === Number(numero));
   const ens = semana?.ensinamento;
+  // Da semana 5 em diante (Silvana, 21/12): entrelinha 1,15 do PowerPoint (1,40 aqui), textos mais
+  // próximos e ícone no alto do cartão, metade para fora
+  const novo = (semana?.numero ?? 0) >= 5;
+  const linha = novo ? "leading-[1.4]" : "leading-relaxed";
+  const margem = novo ? "mt-2" : "mt-3";
 
   return (
     <main className="mx-auto min-h-screen max-w-md bg-background px-5 pt-6 pb-16">
@@ -40,10 +45,10 @@ function EnsinamentoPage() {
             {semana.numero >= 4 && ens.titulo_chamada ? ens.titulo_chamada : ens.titulo}
           </h1>
           <div className="mt-6 space-y-4">
-            {ens.secoes.map((s) => (
+            {ens.secoes.map((s, n) => (
               <section
-                key={s.titulo}
-                className="rounded-3xl border border-[#C6B3A2] bg-card px-5 py-5 shadow-suave"
+                key={s.titulo || n}
+                className={`relative rounded-3xl border border-[#C6B3A2] bg-card px-5 shadow-suave ${novo && s.imagem ? "!mt-[72px] pt-[52px] pb-5" : "py-5"}`}
               >
                 {ESTILO === "centro" ? (
                   <>
@@ -77,12 +82,18 @@ function EnsinamentoPage() {
                       <img
                         src={s.imagem}
                         alt=""
-                        className="mx-auto h-24 w-24 rounded-full object-cover"
+                        className={
+                          novo
+                            ? "absolute -top-[54px] left-1/2 h-[108px] w-[108px] -translate-x-1/2 rounded-full object-cover"
+                            : "mx-auto h-24 w-24 rounded-full object-cover"
+                        }
                       />
                     )}
-                    <h2 className="mt-3 text-center text-xl leading-snug font-bold whitespace-pre-line text-vinho">
-                      {s.titulo}
-                    </h2>
+                    {s.titulo && (
+                      <h2 className="mt-3 text-center text-xl leading-snug font-bold whitespace-pre-line text-vinho">
+                        {s.titulo}
+                      </h2>
+                    )}
                   </>
                 ) : (
                   <div
@@ -112,7 +123,7 @@ function EnsinamentoPage() {
                       return (
                         <p
                           key={i}
-                          className="mt-2 text-center text-2xl leading-none font-bold text-ocre"
+                          className={`text-center leading-none font-bold text-ocre ${novo ? "mt-1 text-4xl" : "mt-2 text-2xl"}`}
                         >
                           ↓
                         </p>
@@ -121,7 +132,7 @@ function EnsinamentoPage() {
                       return (
                         <div
                           key={i}
-                          className={`mt-3 text-base leading-relaxed ${centro ? "text-center" : ""}`}
+                          className={`${margem} text-base ${linha} ${centro ? "text-center" : ""}`}
                         >
                           {par.split("\n").map((linha, k) =>
                             linha.startsWith("• ") ? (
@@ -149,7 +160,7 @@ function EnsinamentoPage() {
                     return (
                       <p
                         key={i}
-                        className={`mt-3 whitespace-pre-line text-base leading-relaxed ${centro ? "text-center" : ""}`}
+                        className={`${margem} whitespace-pre-line text-base ${linha} ${centro ? "text-center" : ""}`}
                       >
                         <TextoCor texto={par} />
                       </p>
@@ -161,10 +172,25 @@ function EnsinamentoPage() {
           </div>
           {ens.frase_final && (
             <p
-              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg leading-relaxed whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-semibold italic" : "font-semibold"}`}
+              className={`mt-6 rounded-3xl border border-dourado bg-[#FBF3E3] px-6 py-5 text-center text-lg ${linha} whitespace-pre-line text-vinho ${semana.numero >= 4 ? "font-semibold italic" : "font-semibold"}`}
             >
               {ens.frase_final}
             </p>
+          )}
+          {ens.passo_semana && (
+            <section className="mt-5 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-5 text-center shadow-suave">
+              <img
+                src="/imagens/semana/espiral.png"
+                alt=""
+                className="mx-auto h-[140px] w-[140px] rounded-full object-cover"
+              />
+              <h2 className="mt-3 text-xl leading-snug font-bold text-vinho">O passo da semana</h2>
+              {ens.passo_semana.split("\n\n").map((par) => (
+                <p key={par} className="mt-2 text-base leading-[1.4] whitespace-pre-line">
+                  <TextoNegrito texto={par} />
+                </p>
+              ))}
+            </section>
           )}
           <Link
             to="/inicio"
@@ -229,7 +255,9 @@ function Quadrinhos({
   itens: { titulo: string; legenda: string; tom: "vinho" | "verde"; icone?: string }[];
 }) {
   return (
-    <div className="mt-4 grid grid-cols-2 gap-3 text-center">
+    <div
+      className={`grid grid-cols-2 gap-3 text-center ${itens.some((l) => l.icone) ? "mt-[70px] mb-4" : "mt-4"}`}
+    >
       {itens.map((l) => (
         <div
           key={l.titulo}
@@ -238,7 +266,11 @@ function Quadrinhos({
           }`}
         >
           {l.icone && (
-            <img src={l.icone} alt="" className="mx-auto h-24 w-24 rounded-full object-cover" />
+            <img
+              src={l.icone}
+              alt=""
+              className="mx-auto -mt-[70px] h-[107px] w-[107px] rounded-full object-cover"
+            />
           )}
           <p
             className={`flex min-h-[44px] items-center justify-center whitespace-pre-line font-bold ${
@@ -252,39 +284,100 @@ function Quadrinhos({
               l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
             }`}
           />
-          {l.legenda.split("\n\n").map((item, k) => (
-            <p key={item} className={`whitespace-pre-line text-foreground ${k > 0 ? "mt-2" : ""}`}>
-              {item}
-            </p>
-          ))}
+          {l.legenda.startsWith("• ") ? (
+            <ul className="space-y-0.5 pl-1 text-left text-foreground">
+              {l.legenda.split("\n").map((item) => (
+                <li key={item} className="whitespace-nowrap">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            l.legenda.split("\n\n").map((item, k) => (
+              <p
+                key={item}
+                className={`whitespace-pre-line text-foreground ${k > 0 ? "mt-2" : ""}`}
+              >
+                {item}
+              </p>
+            ))
+          )}
         </div>
       ))}
     </div>
   );
 }
 
-/** Emoções e órgãos (semana 5): ícone, nome do órgão, a emoção que contrai e a que nutre */
+/**
+ * Emoções e órgãos (semana 5), como no arquivo de Silvana (21/12): a emoção que nutre um órgão
+ * acalma a emoção difícil do órgão seguinte, e o ciclo volta ao primeiro.
+ */
 function Orgaos({
   itens,
 }: {
   itens: { icone: string; nome: string; contrai: string; nutre: string }[];
 }) {
+  const primeiro = itens[0];
+  if (!primeiro) return null;
+  const volta = itens.length;
   return (
-    <ul className="mt-5 mb-6 space-y-4">
-      {itens.map((o) => (
-        <li key={o.nome} className="flex items-center gap-4">
-          <img src={o.icone} alt="" className="h-24 w-24 shrink-0 rounded-full object-cover" />
-          <div className="text-base leading-relaxed">
-            <p className="text-lg font-bold text-vinho">{o.nome}</p>
-            <p>
-              Contrai: <span className="font-semibold text-vinho">{o.contrai}</span>
-            </p>
-            <p>
-              Nutre: <span className="font-semibold text-[#2F5D4A]">{o.nutre}</span>
-            </p>
-          </div>
-        </li>
-      ))}
+    <ul className="mt-3">
+      {[...itens, primeiro].map((o, i) => {
+        const proximo = i + 1 < volta ? itens[i + 1] : primeiro;
+        // altura da seta: da linha "Nutre" até a linha "Contrai" do órgão seguinte
+        const altura = i === volta - 1 ? 139 : 89;
+        const longe = Math.max(o.nutre.length, proximo?.contrai.length ?? 0) > 10;
+        return (
+          <li key={i}>
+            {i === volta && (
+              <p className="mt-[30px] mb-3 h-5 text-center text-[15px] leading-5 font-bold text-ocre">
+                O ciclo volta ao coração
+              </p>
+            )}
+            <div
+              className={`flex h-24 items-center gap-3 min-[380px]:gap-4 ${i > 0 && i < volta ? "mt-4" : ""}`}
+            >
+              <img
+                src={o.icone}
+                alt=""
+                className="h-20 w-20 shrink-0 rounded-full object-cover min-[380px]:h-24 min-[380px]:w-24"
+              />
+              <div className="relative h-[70px] text-base leading-[22px] whitespace-nowrap">
+                <p className="text-lg leading-[26px] font-bold text-vinho">{o.nome}</p>
+                <p>
+                  Contrai: <span className="font-bold text-vinho">{o.contrai}</span>
+                </p>
+                <p>
+                  Nutre: <span className="font-bold text-[#2F5D4A]">{o.nutre}</span>
+                </p>
+                {i < volta && (
+                  <div
+                    className="absolute top-[60px] text-[#2A7286]"
+                    style={{ left: longe ? 181 : 156, height: altura }}
+                  >
+                    <svg width="24" height={altura} viewBox={`0 0 24 ${altura}`} aria-hidden="true">
+                      <path
+                        d={`M1 2 C 24 8, 24 ${altura - 18}, 7 ${altura - 7}`}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d={`M0 ${altura - 3} L 5 ${altura - 14} L 12 ${altura - 5} Z`}
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span className="absolute top-[24px] right-[14px] text-[15px] leading-5 font-bold">
+                      {o.nutre.includes(" e ") ? "acalmam" : "acalma"}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }

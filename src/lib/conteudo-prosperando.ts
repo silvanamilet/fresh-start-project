@@ -253,6 +253,8 @@ export type SemanaProsperando = {
     em_montagem?: boolean;
     /** Frase em destaque no fim da página */
     frase_final?: string;
+    /** "O passo da semana", com a espiral, depois da frase final (ideia de Silvana, 21/12) */
+    passo_semana?: string;
     /** Chamada na página da semana: imagem redonda grande e título com quebra de linha */
     imagem_chamada?: string;
     titulo_chamada?: string;
@@ -2974,12 +2976,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     // Resumo da Aula 5 (PDF revisado por Silvana, 16/12)
     ensinamento: {
       titulo: "O corpo fala: a linguagem do corpo e as emoções",
-      // Todos os cartões já têm ícone (21/12); escondido até Silvana aprovar o texto
-      em_montagem: true,
+      // Texto e desenho do arquivo de Silvana (v2 ajustado, 21/12), com as melhorias aprovadas por ela
       imagem_chamada: "/imagens/sem5-quinta.jpg",
       titulo_chamada: "O corpo fala:\na linguagem\ndo corpo e\nas emoções",
       frase_final:
         'Quando percebo e "escuto"\no meu corpo, descubro\no que sinto e posso cuidar\nde mim com mais carinho.',
+      passo_semana:
+        "**Sentir quando o corpo** **v:contrai**\n**e quando o corpo** **g:expande**.\n\nCada vez que você **percebe e sente**,\ndá mais um passo para conduzir\n**a cocriação da própria vida**.",
       secoes: [
         {
           titulo: "A sua primeira casa",
@@ -2999,27 +3002,27 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             {
               icone: "/icones/app/sem5-x-antes.png",
               titulo: "Contração",
-              legenda: "aperto\npeso\nnó\ntensão\npalpitação\nqueimação",
+              legenda: "• Aperto\n• Peso\n• Nó\n• Tensão\n• Palpitação\n• Queimação",
               tom: "vinho",
             },
             {
               icone: "/icones/app/sem5-x-depois.png",
               titulo: "Expansão",
-              legenda: "leveza\nalívio\nrelaxamento\ncalor no peito\nbem-estar",
+              legenda: "• Leveza\n• Alívio\n• Relaxamento\n• Calor no peito\n• Bem-estar",
               tom: "verde",
             },
           ],
           texto:
-            "{{**Quando o corpo contrai,**}}\nalgo pede atenção.\nPare, reflita,\nnão prossiga agora.\n\n**g:Quando o corpo expande,**\né sinal de que você está\nno caminho do que favorece\numa vida abundante.",
+            "{{**Quando o corpo contrai,**}}\nalgo pede atenção.\nPare, reflita.\nNão prossiga agora.\n\n**g:Quando o corpo expande,**\né sinal de que\nalgo está lhe fazendo bem.",
         },
         {
           titulo: "Onde eu sinto?",
           imagem: "/icones/app/sem5-t-percepcao.png",
           texto:
-            "Quem não sabe dizer o que sente,\nmuitas vezes sabe dizer\n**onde** sente.\n\n**Acontece a situação:**\nA mãe cobra alguma coisa.\n\n↓\n\n**O corpo sente:**\nO estômago aperta.\n\n↓\n\n**Chega a emoção\nou o sentimento:**\nPeso da cobrança,\npreocupação.\n\n{{**Perceber o corpo ajuda\na dar nome ao que você sente.**}}",
+            "Quem não sabe dizer o que sente,\nmuitas vezes sabe dizer\n**onde** sente.\n\n**Acontece a situação:**\nA mãe cobra alguma coisa.\n\n↓\n\n**O corpo sente:**\nO estômago aperta.\n\n↓\n\n**Chega a emoção\nou o sentimento:**\nPeso da cobrança,\npreocupação.\n\n{{**Quando você percebe o seu corpo,\nfica mais fácil dar nome\nao que sente.**}}",
         },
         {
-          titulo: "Emoções e órgãos:\na que contrai\ne a que nutre",
+          titulo: "Emoções e órgãos",
           orgaos: [
             {
               icone: "/icones/app/sem5-s-coracao.png",
@@ -3053,7 +3056,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             },
           ],
           texto:
-            "Cada órgão se liga a uma\n**v:emoção difícil, que contrai**,\ne a uma **g:emoção**\n**g:que nutre e expande**.\n\n[orgaos]\n\n**As emoções também se ajudam:**\nO **v:medo** chega.\nA **coragem** ajuda.\nNasce a **g:serenidade**.\n\nEste é um saber tradicional\nchinês. Ele caminha junto com\nos cuidados médicos\ne não os substitui.",
+            "Cada órgão metaboliza uma\n**v:emoção difícil, que contrai**.\nEm equilíbrio, faz nascer uma\n**g:emoção que nutre e expande**.\n\n{{**CINCO ÓRGÃOS “MÃES”**}}\n\n[orgaos]",
+        },
+        {
+          titulo: "",
+          texto:
+            "Quando o seu corpo sente **v:medo**,\na **coragem** chega para ajudar,\ne a **g:serenidade** floresce no corpo.\n\nEsta é uma sabedoria tradicional\nchinesa. Ela caminha junto com\nos cuidados médicos\ne não os substitui.",
         },
         {
           titulo: "Como acolher\na emoção difícil?",
@@ -3307,7 +3315,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Pulmões**\n• Coloque as mãos nos pulmões, uma de cada lado do peito.\n• Leve o sorriso para os pulmões.\n• Respire 2 vezes lentamente.\n• Se perceber **tristeza, acolha.**\n• Diga: meus queridos pulmões eu lhes **envio equilíbrio.**\n• Respire profunda e lentamente 3 vezes equilíbrio para **nutrir e fortalecer os pulmões e neutralizar a tristeza.**\n• Respire lentamente e deixe chegar o sentimento da **coragem do pulmão**.",
           "**Rins**\n• Coloque as duas mãos nos rins, nas costas, um pouco acima da cintura.\n• Leve o sorriso para os rins.\n• Respire 2 vezes lentamente.\n• Se houver **medo, acolha**.\n• Diga: meus queridos rins eu lhes **envio coragem**.\n• Respire profunda e lentamente 3 vezes coragem para **nutrir e fortalecer os rins e neutralizar o medo.**\n• Respire lentamente e deixe chegar o sentimento da **serenidade**.",
           "**Fígado**\n• Coloque a mão no fígado, do lado direito, embaixo das costelas.\n• Leve o sorriso para o fígado.\n• Respire 2 vezes lentamente.\n• Se houver **raiva, acolha,** sem brigar com ela.\n• Diga: meu querido fígado eu lhe **envio serenidade.**\n• Respire profunda e lentamente 3 vezes serenidade para **nutrir e fortalecer o fígado e neutralizar a raiva.**\n• Respire lentamente e deixe chegar o sentimento da **bondade**.",
-          "**^Escolha**\n• Deixe o sorriso se espalhar pelo corpo inteiro.\n• Volte a atenção para a mão no coração e diga em silêncio:\n**Gratidão, meu querido corpo.**\n**Eu cuido de você com carinho.**",
+          "**^Escolha expandir o\u00a0seu\u00a0corpo**\n• Deixe o sorriso se espalhar pelo corpo inteiro.\n• Volte a atenção para a mão no coração e diga em silêncio:\n**Gratidão, meu querido corpo.**\n**Eu cuido de você com carinho.**",
         ],
         destaque_tela2: null,
         mente_viajou:
