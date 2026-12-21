@@ -310,7 +310,7 @@ function Inicio() {
           )}
 
           {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
-          <section className="mt-7 mb-9 px-2 text-center">
+          <section className={`${semana.cartao_compacto ? "mt-14" : "mt-7"} mb-9 px-2 text-center`}>
             <div className="flex items-center gap-3">
               <span className="h-px flex-1 bg-dourado" />
               <span className="text-sm font-bold tracking-[0.2em] text-ocre uppercase">
@@ -626,9 +626,11 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
         </p>
       </div>
       {semana.cartao_fechamento && (
-        <p className="mt-[22px] whitespace-pre-line text-xl leading-[1.35]">
-          <TextoNegrito texto={semana.cartao_fechamento} />
-        </p>
+        <div className="mt-[22px] rounded-[20px] border-[1.5px] border-dourado bg-white px-3 py-4 shadow-suave">
+          <p className="whitespace-pre-line text-xl leading-[1.35]">
+            <TextoNegrito texto={semana.cartao_fechamento} />
+          </p>
+        </div>
       )}
     </section>
   );
