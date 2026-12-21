@@ -48,7 +48,15 @@ function EnsinamentoPage() {
             {ens.secoes.map((s, n) => (
               <section
                 key={s.titulo || n}
-                className={`relative rounded-3xl border border-[#C6B3A2] bg-card px-5 shadow-suave ${novo && s.imagem ? "!mt-[72px] pt-[52px] pb-5" : "py-5"}`}
+                className={`relative rounded-3xl border px-5 shadow-suave ${s.creme ? "border-dourado bg-[#FBF3E3]" : "border-[#C6B3A2] bg-card"} ${novo && s.imagem ? "pb-5" : "py-5"}`}
+                style={
+                  novo && s.imagem
+                    ? {
+                        marginTop: (s.imagem_px ?? 108) / 2 + 18,
+                        paddingTop: (s.imagem_px ?? 108) / 2 - 2,
+                      }
+                    : undefined
+                }
               >
                 {ESTILO === "centro" ? (
                   <>
@@ -84,8 +92,13 @@ function EnsinamentoPage() {
                         alt=""
                         className={
                           novo
-                            ? "absolute -top-[54px] left-1/2 h-[108px] w-[108px] -translate-x-1/2 rounded-full object-cover"
+                            ? "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
                             : "mx-auto h-24 w-24 rounded-full object-cover"
+                        }
+                        style={
+                          novo
+                            ? { width: s.imagem_px ?? 108, height: s.imagem_px ?? 108 }
+                            : undefined
                         }
                       />
                     )}
@@ -119,11 +132,12 @@ function EnsinamentoPage() {
                   s.texto.split("\n\n").map((par, i) => {
                     const centro = ESTILO === "centro" || semana.numero >= 4;
                     if (par === "[orgaos]") return <Orgaos key={i} itens={s.orgaos ?? []} />;
+                    if (par === "[passos]") return <Passos key={i} itens={s.passos ?? []} />;
                     if (par === "↓")
                       return (
                         <p
                           key={i}
-                          className={`text-center leading-none font-bold text-ocre ${novo ? "mt-1 text-4xl" : "mt-2 text-2xl"}`}
+                          className={`text-center leading-none font-bold text-ocre ${novo ? "mt-0.5 -mb-1 text-4xl" : "mt-2 text-2xl"}`}
                         >
                           ↓
                         </p>
@@ -160,9 +174,9 @@ function EnsinamentoPage() {
                     return (
                       <p
                         key={i}
-                        className={`${margem} whitespace-pre-line text-base ${linha} ${centro ? "text-center" : ""}`}
+                        className={`${margem} whitespace-pre-line ${par.startsWith("# ") ? "text-lg" : "text-base"} ${linha} ${centro ? "text-center" : ""}`}
                       >
-                        <TextoCor texto={par} />
+                        <TextoCor texto={par.replace(/^# /, "")} />
                       </p>
                     );
                   })}
@@ -280,12 +294,12 @@ function Quadrinhos({
             {l.titulo}
           </p>
           <div
-            className={`mx-auto mt-2 mb-2.5 h-0.5 w-10 rounded ${
+            className={`mx-auto mt-2 mb-2.5 h-0.5 rounded ${l.icone ? "w-20" : "w-10"} ${
               l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
             }`}
           />
           {l.legenda.startsWith("• ") ? (
-            <ul className="space-y-0.5 pl-1 text-left text-foreground">
+            <ul className="space-y-0.5 pl-3 text-left text-foreground">
               {l.legenda.split("\n").map((item) => (
                 <li key={item} className="whitespace-nowrap">
                   {item}
@@ -379,6 +393,29 @@ function Orgaos({
         );
       })}
     </ul>
+  );
+}
+
+/** Passos numerados com ícone ao lado, separados por uma linha fina (Silvana, 21/12) */
+function Passos({ itens }: { itens: { icone: string; titulo: string; texto: string }[] }) {
+  return (
+    <ol className="divide-y divide-[#E2D0A8]">
+      {itens.map((p) => (
+        <li key={p.icone} className="flex items-center gap-3 py-3.5 min-[380px]:gap-4">
+          <img
+            src={p.icone}
+            alt=""
+            className="h-[92px] w-[92px] shrink-0 rounded-full object-cover min-[380px]:h-[104px] min-[380px]:w-[104px]"
+          />
+          <div className="text-base leading-[1.4]">
+            {p.titulo && <p className="text-[19px] font-bold text-vinho">{p.titulo}</p>}
+            <p className="whitespace-pre-line">
+              <TextoNegrito texto={p.texto} />
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
