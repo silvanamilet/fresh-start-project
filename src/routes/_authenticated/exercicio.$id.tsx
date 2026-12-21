@@ -329,6 +329,7 @@ function ExercicioPage() {
                 </p>
               )}
               <ListaPassos
+                canto={!!ex.passos_icone_canto}
                 respiro={ex.semana >= 4 || !!ex.centro_tela2}
                 iconeGrande={!!ex.anotar_passos}
                 anotar={ex.anotar_passos}
@@ -540,7 +541,7 @@ function ExercicioPage() {
               const [pergunta, ...ajuda] = p.texto.split("\n(");
               const icone = ex.icones_perguntas?.[p.id];
               // Ícone no meio, metade para fora do cartão, e pergunta centralizada (meditação dos cinco sentidos)
-              const iconeTopo = !!icone && !!ex.centro_tela2;
+              const iconeTopo = !!icone && !!ex.centro_tela2 && !ex.registro_icone_lateral;
               return (
                 <div
                   key={p.id}
@@ -849,8 +850,11 @@ function ListaPassos({
   respiro,
   anotar,
   iconeGrande,
+  canto,
 }: {
   itens: string[];
+  /** Ícone no canto de cima do cartão, chamada ao lado e texto embaixo (PowerPoint de Silvana, 21/12) */
+  canto?: boolean;
   /** Ícones 20% maiores (como na semana 4) */
   iconeGrande?: boolean;
   icones?: string[] | undefined;
@@ -860,6 +864,53 @@ function ListaPassos({
   /** Padrão da semana 4: chamada em maiúsculas e vinho, espaço entre as bolinhas */
   respiro?: boolean;
 }) {
+  if (canto)
+    return (
+      <ul className="mt-8 space-y-6">
+        {itens.map((item, i) => {
+          const [primeira = "", ...resto] = item.split("\n");
+          const m = primeira.match(/^\*\*(\^?)(.+)\*\*$/);
+          const chamada = m ? m[2] : "";
+          return (
+            <li key={i} className="relative pt-4">
+              {icones?.[i] && (
+                <img
+                  src={icones[i]}
+                  alt=""
+                  loading="lazy"
+                  className="absolute left-0 top-0 z-10 h-[112px] w-[112px] rounded-full drop-shadow-sm"
+                />
+              )}
+              <div className="ml-[16px] rounded-2xl border border-[#C6B3A2] bg-card pb-4 pl-4 pr-4 pt-0">
+                <div className="flex min-h-[100px] items-center pl-[100px] pt-2">
+                  <span
+                    className={`text-[19px] font-bold leading-tight text-vinho ${m && !m[1] ? "uppercase tracking-wide" : ""}`}
+                  >
+                    {chamada}
+                  </span>
+                </div>
+                <div className="text-[16.5px] leading-[1.4]">
+                  {(m ? resto : item.split("\n")).map((linha, j) =>
+                    linha.startsWith("• ") ? (
+                      <span key={j} className={`flex gap-2 ${j > 0 ? "mt-[12px]" : ""}`}>
+                        <span aria-hidden="true">•</span>
+                        <span>
+                          <TextoNegrito texto={linha.slice(2)} />
+                        </span>
+                      </span>
+                    ) : (
+                      <span key={j} className="block pl-[14px]">
+                        <TextoNegrito texto={linha} />
+                      </span>
+                    ),
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    );
   return (
     <ul className="mt-6 space-y-3">
       {itens.map((item, i) =>
