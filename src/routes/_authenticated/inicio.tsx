@@ -624,14 +624,12 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
           <br />
           <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.expande}</span>
         </p>
-      </div>
-      {semana.cartao_fechamento && (
-        <div className="mt-[22px] rounded-[20px] border-[1.5px] border-dourado bg-white px-3 py-4 shadow-suave">
-          <p className="whitespace-pre-line text-xl leading-[1.35]">
+        {semana.cartao_fechamento && (
+          <p className="border-t border-dourado bg-white px-3 py-4 whitespace-pre-line text-xl leading-[1.35]">
             <TextoNegrito texto={semana.cartao_fechamento} />
           </p>
-        </div>
-      )}
+        )}
+      </div>
     </section>
   );
 }
