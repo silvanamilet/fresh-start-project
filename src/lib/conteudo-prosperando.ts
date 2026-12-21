@@ -2931,33 +2931,33 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       sinais: [
         {
           icone: "/icones/app/sem5-e-peito.png",
-          titulo: "Aperto no peito",
+          titulo: "Sabe o **v:aperto no peito**",
           texto: "antes de uma\nconversa difícil?",
         },
         {
           icone: "/icones/app/sem5-e-garganta.png",
-          titulo: "Nó na garganta",
+          titulo: "Sabe o **v:nó na garganta**",
           texto: "quando você cala\no que deseja dizer?",
         },
         {
           icone: "/icones/app/sem5-e-ombros.png",
-          titulo: "Alívio nos ombros",
+          titulo: "Sabe o **v:alívio nos ombros**",
           texto: "quando você recebe\num abraço?",
         },
       ],
       faixa: "É o seu corpo falando.",
       texto:
-        "Ele se expressa através\nde **sensações**, às vezes,\nantes da mente entender.\n\nMas, quando você está no\n**piloto automático**, você engole o\nchoro, toma um café e segue.",
+        "Seu corpo se expressa através de\n**sensações**, muitas vezes, antes\nda mente entender.\n\nMas, quando você está no\n**piloto automático**, você engole o\nchoro, toma um café e segue.",
       convite: ["Nesta semana, o convite é", "parar, respirar e sentir."],
       lados: {
-        titulo: "Quando o corpo:",
+        titulo: "**Quando o corpo:**",
         contrai: "algo pede atenção.",
         expande: "é sinal de que\nalgo lhe faz bem.",
       },
     },
     cartao_texto: "",
     cartao_fechamento: "**v:O que seu corpo\nquer lhe mostrar hoje?**",
-    imagem_cartao: "/imagens/semana/sentir-semana5-vinho.jpg",
+    imagem_cartao: "/imagens/semana/sentir-semana5-terracota.jpg",
     convite:
       "Nesta semana, o convite é sentir.\nCada vez que sinto o meu corpo,\ncom atenção, já estou presente.",
     frase_semana: "O corpo percebe antes.\nO coração confirma. E a\nmente compreende depois.",
@@ -2975,7 +2975,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       secoes: [
         {
           titulo: "A sua primeira casa",
-          imagem_larga: "/imagens/semana/sentir-semana5-vinho.jpg",
+          imagem_larga: "/imagens/semana/sentir-semana5-terracota.jpg",
           texto:
             "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\nQuantas vezes você só\nse lembrou dele quando doeu?\n\nNa semana passada, você\naprendeu a se acolher. Agora,\no convite é voltar para essa casa\ne **sentir**: onde ela está apertada?\nOnde ela está leve?\n\nCada sensação é um recado.\nVocê não precisa entender\ntudo agora. Basta parar\ne perceber.\n\n{{**Como está a sua casa hoje?**}}",
         },

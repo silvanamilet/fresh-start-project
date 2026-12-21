@@ -590,7 +590,9 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
           <div key={s.titulo} className="flex items-center gap-4 text-left">
             <img src={s.icone} alt="" className="h-[88px] w-[88px] shrink-0" />
             <p className="text-[17px] leading-[1.4]">
-              <span className="block text-lg font-bold text-vinho">{s.titulo}</span>
+              <span className="block">
+                <TextoNegrito texto={s.titulo} />
+              </span>
               <span className="whitespace-pre-line">{s.texto}</span>
             </p>
           </div>
@@ -609,7 +611,9 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
         <p className="mt-1 text-[21px] font-bold text-vinho">{c.convite[1]}</p>
       </div>
       <div className="overflow-hidden rounded-[22px] border border-dourado bg-white">
-        <p className="pt-3 pb-1 text-[17px]">{c.lados.titulo}</p>
+        <p className="pt-3 pb-1 text-[17px]">
+          <TextoNegrito texto={c.lados.titulo} />
+        </p>
         <p className="bg-[#FBF1EC] px-3.5 py-4 text-[17px] leading-[1.4]">
           <span className="text-[19px] font-bold text-vinho">Contrai</span>
           <br />
