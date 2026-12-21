@@ -102,7 +102,7 @@ export type PraticaProsperando = Exercicio & {
   };
   /** Comparação temporária: repete a lista da prática com os destaques em semi-negrito */
   comparar_negrito?: boolean;
-  /** Passos com o ícone no canto de cima, chamada ao lado e texto embaixo (semana 5, segunda) */
+  /** Passos com o ícone no canto de cima, chamada ao lado e texto embaixo (semana 5, segunda e quarta). Padrão de Silvana (21/12) para a semana 6 em diante: já vale sozinho. */
   passos_icone_canto?: boolean;
   /** No registro, ícone à esquerda da pergunta mesmo com centro_tela2 */
   registro_icone_lateral?: boolean;

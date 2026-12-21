@@ -329,7 +329,7 @@ function ExercicioPage() {
                 </p>
               )}
               <ListaPassos
-                canto={!!ex.passos_icone_canto}
+                canto={!!ex.passos_icone_canto || ex.semana >= 6}
                 respiro={ex.semana >= 4 || !!ex.centro_tela2}
                 iconeGrande={!!ex.anotar_passos}
                 anotar={ex.anotar_passos}
