@@ -455,6 +455,14 @@ function ExercicioPage() {
             </div>
             <TextoViagem texto={ex.mente_viajou} />
           </div>
+          {ex.caixa_tela2 && (
+            <div className="mt-6 rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-4 text-center">
+              <p className="text-xl font-bold leading-tight text-vinho">{ex.caixa_tela2.titulo}</p>
+              <p className="mt-2 whitespace-pre-line text-lg leading-snug">
+                <TextoNegrito texto={ex.caixa_tela2.texto} />
+              </p>
+            </div>
+          )}
           <button
             onClick={() => {
               if (ex.desafio_bolinha)

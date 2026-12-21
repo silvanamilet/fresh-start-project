@@ -102,6 +102,8 @@ export type PraticaProsperando = Exercicio & {
   };
   /** Comparação temporária: repete a lista da prática com os destaques em semi-negrito */
   comparar_negrito?: boolean;
+  /** Caixa champanhe depois de "A mente viajou?" (semana 5, segunda: Foi difícil sorrir?) */
+  caixa_tela2?: { titulo: string; texto: string };
   /** Texto próprio do cartão "Quer fazer mais uma vez?" da página final */
   fiz_de_novo?: { titulo: string; texto: string };
 };
@@ -3211,6 +3213,99 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
         perola: "Sacudir é permitir\nque o corpo solte o que\nnão precisa carregar.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        // Segunda: texto do documento ajustado por Silvana (20/12), com o ciclo dos órgãos
+        id: "a1b2c3d4-0000-4000-8000-000000000504",
+        semana: 5,
+        dia: 3,
+        ordem: 1,
+        dia_semana: "Segunda",
+        duracao: "8 a 10 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/sem5-segunda.jpg",
+        imagem_inteira: true,
+        duas_colunas: true,
+        icones_tela2: [
+          "/icones/app/sem5-s-presenca.png",
+          "/icones/app/sem5-s-sorriso.png",
+          "/icones/app/sem5-s-coracao.png",
+          "/icones/app/sem5-s-estomago.png",
+          "/icones/app/sem5-s-pulmoes.png",
+          "/icones/app/sem5-s-rins.png",
+          "/icones/app/sem5-s-figado.png",
+          "/icones/app/sem5-s-escolha.png",
+        ],
+        // Falta o ícone A mente viajou? (com a mesma mulher, blusa verde-escuro)
+        icones_perguntas: {
+          facil: "/icones/app/sem5-s-facil.png",
+          emocao: "/icones/app/sem5-s-emocao.png",
+          final: "/icones/app/sem5-s-final.png",
+        },
+        titulo: "Meditação: O sorriso interior",
+        subtitulo:
+          "Na aula, você viu que cada órgão se liga a uma emoção difícil, que **v:contrai**, e a uma emoção que nutre e **g:expande**.\n\nQuantas vezes você só lembra do seu corpo para reclamar dele?",
+        descricao_tela1:
+          "Hoje, o convite é: sorrir para o seu corpo, parte por parte, acolher o que ele sente e deixar chegar a emoção que nutre.",
+        titulo_tela2: "A meditação de hoje",
+        subtitulo_tela2: "O sorriso interior",
+        centro_tela2: true,
+        audio_no_topo: true,
+        preparo_tela2:
+          "**v:Cuide de você**\nEsta meditação vem de uma sabedoria tradicional e não substitui os cuidados médicos. Não faça enquanto estiver\u00a0dirigindo.",
+        aviso_pratica: "Leia os passos com calma.\nDepois, feche os olhos e\nfaça no seu tempo.",
+        itens_tela2: [
+          "**^Esteja presente**\n• Sente-se de forma confortável, com os pés apoiados no chão.\n• Coloque a mão no centro do peito.\n• **Inspire** contando até 4 e **solte o ar** contando até 6. Faça 2\u00a0vezes.",
+          "**O sorriso**\n• Lembre de algo que faz você sorrir: uma pessoa, um bichinho, um lugar.\n• Deixe um **sorriso suave** chegar aos olhos e aos lábios.",
+          "**Coração**\n• Coloque a mão sobre o coração.\n• Leve o sorriso ao seu coração.\n• Respire 2 vezes lentamente.\n• Se perceber **ansiedade, acolha.**\n• Diga: meu querido coração eu lhe envio **bondade e gentileza.**\n• Respire profunda e lentamente 3 vezes bondade e gentileza para **nutrir e fortalecer o coração e neutralizar a ansiedade.**\n• Respire lentamente e deixe chegar o sentimento de **amor** e **alegria no seu coração**.",
+          "**Estômago**\n• Coloque a mão sobre o estômago.\n• Leve o sorriso para o estômago.\n• Respire 2 vezes lentamente.\n• Se perceber **preocupação, acolha.**\n• Diga: meu querido estômago eu lhe envio **amor e alegria**.\n• Respire profunda e lentamente 3 vezes amor e alegria para **nutrir e fortalecer o estômago e neutralizar a preocupação.**\n• Respire lentamente e deixe chegar o sentimento de **equilíbrio no estômago.**",
+          "**Pulmões**\n• Coloque as mãos nos pulmões, uma de cada lado do peito.\n• Leve o sorriso para os pulmões.\n• Respire 2 vezes lentamente.\n• Se perceber **tristeza, acolha.**\n• Diga: meus queridos pulmões eu lhes **envio equilíbrio.**\n• Respire profunda e lentamente 3 vezes equilíbrio para **nutrir e fortalecer os pulmões e neutralizar a tristeza.**\n• Respire lentamente e deixe chegar o sentimento da **coragem do pulmão**.",
+          "**Rins e bexiga**\n• Coloque as duas mãos nos rins, nas costas, um pouco acima da cintura.\n• Leve o sorriso para os rins e a bexiga.\n• Respire 2 vezes lentamente.\n• Se houver **medo, acolha**.\n• Diga: meus queridos rins e minha querida bexiga eu lhes **envio coragem**.\n• Respire profunda e lentamente 3 vezes coragem para **nutrir e fortalecer os rins e a bexiga e neutralizar o medo.**\n• Respire lentamente e deixe chegar o sentimento da **serenidade**.",
+          "**Fígado**\n• Coloque a mão no fígado, do lado direito, embaixo das costelas.\n• Leve o sorriso para o fígado.\n• Respire 2 vezes lentamente.\n• Se houver **raiva, acolha,** sem brigar com ela.\n• Diga: meu querido fígado eu lhe **envio serenidade.**\n• Respire profunda e lentamente 3 vezes serenidade para **nutrir e fortalecer o fígado e neutralizar a raiva.**\n• Respire lentamente e deixe chegar o sentimento da **bondade**.",
+          "**^Escolha**\n• Deixe o sorriso se espalhar pelo corpo inteiro.\n• Volte a atenção para a mão no coração e diga em silêncio: **Gratidão, meu querido corpo. Eu cuido de você com carinho.**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Você já aprendeu a **perceber**, **observar**, **escolher** voltar e se **acolher**.\nAgora, **sinta**: quando a mente viajou, o seu corpo contraiu ou expandiu?\nPerceber e observar o seu corpo traz você de volta ao presente.\nVolte para o sorriso, na parte do corpo em que você parou.",
+        caixa_tela2: {
+          titulo: "Foi difícil sorrir?",
+          texto:
+            "Foi difícil sorrir para alguma parte do corpo? Tudo bem. Isso significa que essa parte precisa de atenção.\n**Perceber e observar também é cuidar.**",
+        },
+        perguntas: [
+          {
+            id: "facil",
+            tipo: "radio",
+            texto: "Para que parte do corpo\nfoi mais fácil sorrir?\n(escolha uma)",
+            opcoes: ["Coração", "Estômago", "Pulmões", "Rins e bexiga", "Fígado", "Não percebi"],
+          },
+          {
+            id: "emocao",
+            tipo: "checkbox",
+            texto: "Que emoção ou\nsentimento chegou?\n(pode marcar várias)",
+            opcoes: [
+              "Amor e alegria",
+              "Equilíbrio",
+              "Coragem",
+              "Serenidade",
+              "Bondade",
+              "Não percebi",
+              "Outra",
+            ],
+          },
+          {
+            id: "final",
+            tipo: "radio",
+            texto: "Como ficou o seu corpo\nno final?\n(escolha uma)",
+            opcoes: ["Mais leve", "Mais calmo", "Com sono", "Igual", "Não percebi", "Outra"],
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final:
+          "Cada vez que você sorrir para o seu corpo, fortalece os novos caminhos neurais do cuidado com você.",
+        perola: "Quando o coração encontra paz, a mente se aquieta.",
         audio_url: null,
         video_url: null,
       },
