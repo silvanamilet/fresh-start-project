@@ -3242,7 +3242,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "/icones/app/sem5-s-figado.png",
           "/icones/app/sem5-s-escolha.png",
         ],
-        // Falta o ícone A mente viajou? (com a mesma mulher, blusa verde-escuro)
+        icone_mente_viajou: "/icones/app/sem5-s-viajou.png",
         icones_perguntas: {
           facil: "/icones/app/sem5-s-facil.png",
           emocao: "/icones/app/sem5-s-emocao.png",
