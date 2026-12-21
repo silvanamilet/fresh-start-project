@@ -3294,7 +3294,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Meditação: O sorriso interior",
         subtitulo:
-          "Na aula, você viu que cada órgão se liga a uma **v:emoção difícil, que contrai**, e a uma **g:emoção que nutre e expande**.\n\nQuantas vezes você só lembra do seu corpo para reclamar dele?",
+          "Na aula, você viu que cada órgão metaboliza uma **v:emoção difícil, que contrai**, e, em equilíbrio, faz nascer uma **g:emoção que nutre e expande**.\n\nQuantas vezes você só lembra do seu corpo para reclamar dele?",
         descricao_tela1:
           "Hoje, o convite é: sorrir para o seu corpo, parte por parte, acolher o que ele sente e deixar chegar a emoção que nutre.",
         titulo_tela2: "A meditação de hoje",
@@ -3310,11 +3310,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "**^Esteja presente**\n• Sente-se de forma confortável, com os pés apoiados no chão.\n• Coloque a mão no centro do peito.\n• **Inspire** contando até 4 e **solte o ar** contando até 6. Repita 2\u00a0vezes.",
           "**O sorriso**\n• Lembre de algo que faz você sorrir: uma pessoa, um bichinho, um lugar.\n• Deixe um **sorriso suave** chegar aos olhos e aos lábios.",
-          "**Coração**\n• Coloque a mão sobre o coração.\n• Leve o sorriso ao seu coração.\n• Respire 2 vezes lentamente.\n• Se perceber **ansiedade, acolha.**\n• Diga: meu querido coração eu lhe envio **bondade e gentileza.**\n• Respire profunda e lentamente 3 vezes bondade e gentileza para **nutrir e fortalecer o coração e neutralizar a ansiedade.**\n• Respire lentamente e deixe chegar o sentimento de **amor** e **alegria no seu coração**.",
-          "**Estômago**\n• Coloque a mão sobre o estômago.\n• Leve o sorriso para o estômago.\n• Respire 2 vezes lentamente.\n• Se perceber **preocupação, acolha.**\n• Diga: meu querido estômago eu lhe envio **amor e alegria**.\n• Respire profunda e lentamente 3 vezes amor e alegria para **nutrir e fortalecer o estômago e neutralizar a preocupação.**\n• Respire lentamente e deixe chegar o sentimento de **equilíbrio no estômago.**",
-          "**Pulmões**\n• Coloque as mãos nos pulmões, uma de cada lado do peito.\n• Leve o sorriso para os pulmões.\n• Respire 2 vezes lentamente.\n• Se perceber **tristeza, acolha.**\n• Diga: meus queridos pulmões eu lhes **envio equilíbrio.**\n• Respire profunda e lentamente 3 vezes equilíbrio para **nutrir e fortalecer os pulmões e neutralizar a tristeza.**\n• Respire lentamente e deixe chegar o sentimento da **coragem do pulmão**.",
-          "**Rins**\n• Coloque as duas mãos nos rins, nas costas, um pouco acima da cintura.\n• Leve o sorriso para os rins.\n• Respire 2 vezes lentamente.\n• Se houver **medo, acolha**.\n• Diga: meus queridos rins eu lhes **envio coragem**.\n• Respire profunda e lentamente 3 vezes coragem para **nutrir e fortalecer os rins e neutralizar o medo.**\n• Respire lentamente e deixe chegar o sentimento da **serenidade**.",
-          "**Fígado**\n• Coloque a mão no fígado, do lado direito, embaixo das costelas.\n• Leve o sorriso para o fígado.\n• Respire 2 vezes lentamente.\n• Se houver **raiva, acolha,** sem brigar com ela.\n• Diga: meu querido fígado eu lhe **envio serenidade.**\n• Respire profunda e lentamente 3 vezes serenidade para **nutrir e fortalecer o fígado e neutralizar a raiva.**\n• Respire lentamente e deixe chegar o sentimento da **bondade**.",
+          "**Coração**\n• Coloque a mão sobre o coração.\n• Leve o sorriso ao seu coração.\n• Respire 2 vezes lentamente.\n• Se perceber **ansiedade, acolha.**\n• Diga: meu querido coração eu lhe envio **bondade e gentileza.**\n• Respire profunda e lentamente 3 vezes bondade e gentileza para **nutrir e fortalecer o coração e acalmar a ansiedade.**\n• Respire lentamente e deixe chegar o sentimento de **amor** e **alegria no seu coração**.",
+          "**Estômago**\n• Coloque a mão sobre o estômago.\n• Leve o sorriso para o estômago.\n• Respire 2 vezes lentamente.\n• Se perceber **preocupação, acolha.**\n• Diga: meu querido estômago eu lhe envio **amor e alegria**.\n• Respire profunda e lentamente 3 vezes amor e alegria para **nutrir e fortalecer o estômago e acalmar a preocupação.**\n• Respire lentamente e deixe chegar o sentimento de **equilíbrio no estômago.**",
+          "**Pulmões**\n• Coloque as mãos nos pulmões, uma de cada lado do peito.\n• Leve o sorriso para os pulmões.\n• Respire 2 vezes lentamente.\n• Se perceber **tristeza, acolha.**\n• Diga: meus queridos pulmões eu lhes **envio equilíbrio.**\n• Respire profunda e lentamente 3 vezes equilíbrio para **nutrir e fortalecer os pulmões e acalmar a tristeza.**\n• Respire lentamente e deixe chegar o sentimento da **coragem do pulmão**.",
+          "**Rins**\n• Coloque as duas mãos nos rins, nas costas, um pouco acima da cintura.\n• Leve o sorriso para os rins.\n• Respire 2 vezes lentamente.\n• Se houver **medo, acolha**.\n• Diga: meus queridos rins eu lhes **envio coragem**.\n• Respire profunda e lentamente 3 vezes coragem para **nutrir e fortalecer os rins e acalmar o medo.**\n• Respire lentamente e deixe chegar o sentimento da **serenidade**.",
+          "**Fígado**\n• Coloque a mão no fígado, do lado direito, embaixo das costelas.\n• Leve o sorriso para o fígado.\n• Respire 2 vezes lentamente.\n• Se houver **raiva, acolha,** sem brigar com ela.\n• Diga: meu querido fígado eu lhe **envio serenidade.**\n• Respire profunda e lentamente 3 vezes serenidade para **nutrir e fortalecer o fígado e acalmar a raiva.**\n• Respire lentamente e deixe chegar o sentimento da **bondade**.",
           "**^Escolha expandir o\u00a0seu\u00a0corpo**\n• Deixe o sorriso se espalhar pelo corpo inteiro.\n• Volte a atenção para a mão no coração e diga em silêncio:\n**Gratidão, meu querido corpo.**\n**Eu cuido de você com carinho.**",
         ],
         destaque_tela2: null,
@@ -3330,7 +3330,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "facil",
             tipo: "radio",
             texto: "Para que órgão\nfoi mais fácil sorrir?\n(escolha uma)",
-            opcoes: ["Coração", "Estômago", "Pulmões", "Rins e bexiga", "Fígado", "Não percebi"],
+            opcoes: ["Coração", "Estômago", "Pulmões", "Rins", "Fígado", "Não percebi"],
           },
           {
             id: "emocao",
