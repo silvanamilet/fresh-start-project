@@ -107,6 +107,7 @@ function EnsinamentoPage() {
                 {s.texto &&
                   s.texto.split("\n\n").map((par, i) => {
                     const centro = ESTILO === "centro" || semana.numero >= 4;
+                    if (par === "[orgaos]") return <Orgaos key={i} itens={s.orgaos ?? []} />;
                     if (par === "↓")
                       return (
                         <p
@@ -225,7 +226,7 @@ function Etapas({ etapas }: { etapas: string[] }) {
 function Quadrinhos({
   itens,
 }: {
-  itens: { titulo: string; legenda: string; tom: "vinho" | "verde" }[];
+  itens: { titulo: string; legenda: string; tom: "vinho" | "verde"; icone?: string }[];
 }) {
   return (
     <div className="mt-4 grid grid-cols-2 gap-3 text-center">
@@ -236,6 +237,9 @@ function Quadrinhos({
             l.tom === "verde" ? "border-[#8A9A5B] bg-[#F3F5EA]" : "border-dourado bg-[#FBF7F0]"
           }`}
         >
+          {l.icone && (
+            <img src={l.icone} alt="" className="mx-auto h-24 w-24 rounded-full object-cover" />
+          )}
           <p
             className={`flex min-h-[44px] items-center justify-center whitespace-pre-line font-bold ${
               l.tom === "verde" ? "text-[#556339]" : "text-vinho"
@@ -256,6 +260,32 @@ function Quadrinhos({
         </div>
       ))}
     </div>
+  );
+}
+
+/** Emoções e órgãos (semana 5): ícone, nome do órgão, a emoção que contrai e a que nutre */
+function Orgaos({
+  itens,
+}: {
+  itens: { icone: string; nome: string; contrai: string; nutre: string }[];
+}) {
+  return (
+    <ul className="mt-5 mb-6 space-y-4">
+      {itens.map((o) => (
+        <li key={o.nome} className="flex items-center gap-4">
+          <img src={o.icone} alt="" className="h-24 w-24 shrink-0 rounded-full object-cover" />
+          <div className="text-base leading-relaxed">
+            <p className="text-lg font-bold text-vinho">{o.nome}</p>
+            <p>
+              Contrai: <span className="font-semibold text-vinho">{o.contrai}</span>
+            </p>
+            <p>
+              Nutre: <span className="font-semibold text-[#2F5D4A]">{o.nutre}</span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

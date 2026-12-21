@@ -268,7 +268,9 @@ export type SemanaProsperando = {
       /** Etapas em coluna, ligadas por setas (antes do texto) */
       etapas?: string[];
       /** Dois quadrinhos lado a lado (como na página da semana), antes do texto */
-      quadrinhos?: { titulo: string; legenda: string; tom: "vinho" | "verde" }[];
+      quadrinhos?: { titulo: string; legenda: string; tom: "vinho" | "verde"; icone?: string }[];
+      /** Lista com ícone (emoções e órgãos, semana 5): aparece no lugar do parágrafo "[orgaos]" do texto */
+      orgaos?: { icone: string; nome: string; contrai: string; nutre: string }[];
       /** Ciclo redondo da aula (anel com 5 etapas numeradas), depois do texto */
       ciclo_redondo?: {
         titulo: string;
@@ -2972,7 +2974,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     // Resumo da Aula 5 (PDF revisado por Silvana, 16/12)
     ensinamento: {
       titulo: "O corpo fala: a linguagem do corpo e as emoções",
-      // Fica para o fim da montagem da semana (Silvana, 17/12): falta ícone em alguns cartões
+      // Todos os cartões já têm ícone (21/12); escondido até Silvana aprovar o texto
       em_montagem: true,
       imagem_chamada: "/imagens/sem5-quinta.jpg",
       titulo_chamada: "O corpo fala:\na linguagem\ndo corpo e\nas emoções",
@@ -2983,7 +2985,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "A sua primeira casa",
           imagem_larga: "/imagens/semana/sentir-semana5-terracota.jpg",
           texto:
-            "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\nQuantas vezes você só\nse lembrou dele quando doeu?\n\nNa semana passada, você\naprendeu a se acolher. Agora,\no convite é voltar para essa casa\ne **sentir**: onde ela está apertada?\nOnde ela está leve?\n\nCada sensação é um recado.\nVocê não precisa entender\ntudo agora. Basta parar\ne perceber.\n\n{{**Como está a sua casa hoje?**}}",
+            "Existe uma casa onde você mora\ndesde o primeiro dia de vida:\n{{**o seu corpo.**}}\n\nEle esteve com você em tudo:\nnos sustos e nas alegrias,\nnas despedidas e nos recomeços.\n\nQuantas vezes você só\nse lembrou dele quando doeu?\n\nNa semana passada, você\naprendeu a se acolher. Agora,\no convite é voltar para essa casa\ne **sentir**: onde ela está apertada?\nOnde ela está leve?\n\nCada sensação é um recado.\nVocê não precisa\nentender tudo agora.\nBasta parar e perceber.\n\n{{**Como está a sua casa hoje?**}}",
         },
         {
           titulo: "O corpo fala\nantes da mente",
@@ -2993,41 +2995,75 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         {
           titulo: "Contração e expansão",
-          imagem: "/icones/app/sem5-q-expande.png",
           quadrinhos: [
             {
+              icone: "/icones/app/sem5-x-antes.png",
               titulo: "Contração",
               legenda: "aperto\npeso\nnó\ntensão\npalpitação\nqueimação",
               tom: "vinho",
             },
             {
+              icone: "/icones/app/sem5-x-depois.png",
               titulo: "Expansão",
               legenda: "leveza\nalívio\nrelaxamento\ncalor no peito\nbem-estar",
               tom: "verde",
             },
           ],
           texto:
-            "{{**Quando o corpo contrai,**}}\nalgo pede atenção.\nPare, reflita,\nnão prossiga agora.\n\n**Quando o corpo expande,**\nsão sinais de que você está\nno caminho do que favorece\numa vida abundante.",
+            "{{**Quando o corpo contrai,**}}\nalgo pede atenção.\nPare, reflita,\nnão prossiga agora.\n\n**g:Quando o corpo expande,**\né sinal de que você está\nno caminho do que favorece\numa vida abundante.",
         },
         {
           titulo: "Onde eu sinto?",
-          imagem: "/icones/app/sem5-q-onde.png",
+          imagem: "/icones/app/sem5-t-percepcao.png",
           texto:
             "Quem não sabe dizer o que sente,\nmuitas vezes sabe dizer\n**onde** sente.\n\n**Acontece a situação:**\nA mãe cobra alguma coisa.\n\n↓\n\n**O corpo sente:**\nO estômago aperta.\n\n↓\n\n**Chega a emoção\nou o sentimento:**\nPeso da cobrança,\npreocupação.\n\n{{**Perceber o corpo ajuda\na dar nome ao que você sente.**}}",
         },
         {
           titulo: "Emoções e órgãos:\na que contrai\ne a que nutre",
+          orgaos: [
+            {
+              icone: "/icones/app/sem5-s-coracao.png",
+              nome: "Coração",
+              contrai: "ansiedade",
+              nutre: "amor e alegria",
+            },
+            {
+              icone: "/icones/app/sem5-s-estomago.png",
+              nome: "Estômago",
+              contrai: "preocupação",
+              nutre: "equilíbrio",
+            },
+            {
+              icone: "/icones/app/sem5-s-pulmoes.png",
+              nome: "Pulmões",
+              contrai: "tristeza",
+              nutre: "coragem",
+            },
+            {
+              icone: "/icones/app/sem5-s-rins.png",
+              nome: "Rins",
+              contrai: "medo",
+              nutre: "serenidade",
+            },
+            {
+              icone: "/icones/app/sem5-s-figado.png",
+              nome: "Fígado",
+              contrai: "raiva",
+              nutre: "bondade",
+            },
+          ],
           texto:
-            "Cada órgão se liga a uma\nemoção difícil, que contrai,\ne também a uma que\nnutre e expande.\n\n{{**Coração**}}\nAnsiedade → **Amor e alegria**\n\n{{**Estômago**}}\nPreocupação → **Equilíbrio**\n\n{{**Pulmões**}}\nTristeza → **Coragem**\n\n{{**Rins e bexiga**}}\nMedo → **Serenidade**\n\n{{**Fígado**}}\nRaiva → **Bondade**\n\nEste é um saber tradicional\nchinês. Ele caminha junto com\nos cuidados médicos\ne não os substitui.",
+            "Cada órgão se liga a uma\n**v:emoção difícil, que contrai**,\ne a uma **g:emoção**\n**g:que nutre e expande**.\n\n[orgaos]\n\n**As emoções também se ajudam:**\nO **v:medo** chega.\nA **coragem** ajuda.\nNasce a **g:serenidade**.\n\nEste é um saber tradicional\nchinês. Ele caminha junto com\nos cuidados médicos\ne não os substitui.",
         },
         {
           titulo: "Como acolher\na emoção difícil?",
-          imagem: "/icones/app/sem5-q-percepcao.png",
+          imagem: "/icones/app/sem5-w-acolher.png",
           texto:
-            "Acolher não é gostar da emoção\nnem se entregar a ela.\nÉ **reconhecer que ela chegou**,\nsem brigar e sem se julgar.\n\n**1. Perceba**\nOnde ela aparece\nno seu corpo?\n\n**2. Dê um nome**\nÉ medo? É raiva? É tristeza?\n\n**3. Respire e diga em silêncio**\n{{**Meu querido corpo,\neu percebo o que você sente\ne acolho esta emoção.**}}\n\n**4. Pergunte ao seu corpo**\nO que você quer me mostrar?\nO que você está\nprecisando agora?\n\nQuando você para de lutar\ncontra a emoção, abre espaço\npara cultivar a que nutre.\n\n{{**Posso acolher a emoção difícil\ne cultivar a que nutre.**}}",
+            "Acolher não é gostar da emoção\nnem se entregar a ela.\nÉ **reconhecer que ela chegou**,\nsem brigar e sem se julgar.\n\n**1. Perceba**\nOnde ela aparece\nno seu corpo?\n\n**2. Dê um nome**\nÉ medo? É raiva? É tristeza?\n\n**3. Respire e diga em silêncio**\n{{**Meu querido corpo,\neu percebo o que você sente\ne acolho esta emoção.**}}\n\n**4. Pergunte ao seu corpo**\nO que você quer me mostrar?\nO que você está precisando agora?\n\nQuando você para de lutar\ncontra a emoção, abre espaço\npara cultivar a que nutre.\n\n{{**Posso acolher a emoção difícil\ne cultivar a que nutre.**}}",
         },
         {
           titulo: "O sintoma\né um mensageiro",
+          imagem: "/icones/app/sem5-t-onde.png",
           texto:
             "O sintoma não é o inimigo.\nEle mostra o que precisa\nde cuidado.\n\n**Perceber o corpo:**\nO que este sinal quer me mostrar?\nO que estou sentindo?\n\n**Cuidar da saúde:**\nPerceber o corpo caminha junto\ncom os cuidados médicos\ne não substitui o médico.\n\nSe a dor for forte, não passar\nou preocupar você,\n**procure atendimento médico.**",
         },
@@ -3470,7 +3506,15 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "dificil",
             tipo: "radio",
             texto: "Que emoção difícil\napareceu mais nesta\nsemana?\n(escolha uma)",
-            opcoes: ["Ansiedade", "Preocupação", "Tristeza", "Medo", "Raiva", "Não percebi", "Outra"],
+            opcoes: [
+              "Ansiedade",
+              "Preocupação",
+              "Tristeza",
+              "Medo",
+              "Raiva",
+              "Não percebi",
+              "Outra",
+            ],
           },
           {
             id: "onde",
@@ -3491,7 +3535,15 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "nasceu",
             tipo: "radio",
             texto: "Que emoção nasceu\nem você?\n(escolha uma)",
-            opcoes: ["Serenidade", "Bondade", "Amor e alegria", "Equilíbrio", "Coragem", "Não percebi", "Outra"],
+            opcoes: [
+              "Serenidade",
+              "Bondade",
+              "Amor e alegria",
+              "Equilíbrio",
+              "Coragem",
+              "Não percebi",
+              "Outra",
+            ],
           },
           {
             id: "final",
