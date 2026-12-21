@@ -2928,7 +2928,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "Na semana passada, aprendemos a acolher. Agora, o convite é parar e sentir o que o corpo mostra, antes mesmo de a mente entender.",
     // Texto, quebras e espaços do arquivo de Silvana (20/12)
     cartao_quebras: true,
-    // Página de entrada no desenho escolhido por Silvana (20/12): Opção 1 com ícones e cartão contrai/expande (C)
+    // Página de entrada como no arquivo de Silvana App-Semana5-Pagina-de-Entrada_2 (20/12): Opção 1 com ícones e cartão contrai/expande (C)
     cartao_compacto: {
       sinais: [
         {
@@ -2953,8 +2953,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       convite: ["Nesta semana, o convite é", "parar, respirar e sentir."],
       lados: {
         titulo: "**Quando o corpo:**",
-        contrai: "algo pede atenção.",
-        expande: "é sinal de que\nalgo lhe faz bem.",
+        contrai: "Algo pede atenção.",
+        expande: "É sinal de que\nalgo está lhe fazendo bem.",
       },
     },
     cartao_texto: "",

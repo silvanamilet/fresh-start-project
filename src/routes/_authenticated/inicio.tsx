@@ -611,18 +611,18 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
         <p className="mt-1 text-[21px] font-bold text-vinho">{c.convite[1]}</p>
       </div>
       <div className="overflow-hidden rounded-[22px] border border-dourado bg-white">
-        <p className="pt-3 pb-1 text-[17px]">
+        <p className="pt-2.5 pb-2 text-[19.5px] leading-[1.39]">
           <TextoNegrito texto={c.lados.titulo} />
         </p>
-        <p className="bg-[#FBF1EC] px-3.5 py-4 text-[17px] leading-[1.4]">
+        <p className="border-t border-dourado bg-[#FDEADA] px-3.5 py-4 leading-[1.39]">
           <span className="text-[19px] font-bold text-vinho">Contrai</span>
           <br />
-          <span className="whitespace-pre-line">{c.lados.contrai}</span>
+          <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.contrai}</span>
         </p>
-        <p className="border-t border-[#E2D4C0] bg-[#EEF3E8] px-3.5 py-4 text-[17px] leading-[1.4]">
+        <p className="border-t border-dourado bg-[#EEF3E8] px-3.5 py-4 leading-[1.39]">
           <span className="text-[19px] font-bold text-[#2F5D4A]">Expande</span>
           <br />
-          <span className="whitespace-pre-line">{c.lados.expande}</span>
+          <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.expande}</span>
         </p>
       </div>
       {semana.cartao_fechamento && (
