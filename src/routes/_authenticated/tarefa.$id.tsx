@@ -132,6 +132,33 @@ function Pergunta({
 }) {
   const cartao = "rounded-2xl border border-[#C6B3A2] bg-card p-5";
 
+  if (p.tipo === "radio" && p.icone && !p.icones) {
+    const marcada = respostas[p.id] as string | undefined;
+    return (
+      <div className="rounded-2xl border-2 border-dourado bg-[#FBF1DC] px-5 py-5 text-center">
+        <img src={p.icone} alt="" className="mx-auto mb-3 h-32 w-32 rounded-full" />
+        <p className="whitespace-pre-line text-xl font-semibold leading-snug text-vinho">
+          {p.texto}
+        </p>
+        <p className="mb-4 mt-1 text-base text-muted-foreground">Escolha uma opção</p>
+        <div className="grid grid-cols-2 gap-3">
+          {p.opcoes.map((op) => (
+            <button
+              key={op}
+              type="button"
+              onClick={() =>
+                setRespostas((r) => ({ ...r, [p.id]: marcada === op ? undefined : op }))
+              }
+              className={`rounded-full border-2 px-3 py-3 text-lg font-semibold transition ${marcada === op ? "border-verde bg-verde text-primary-foreground" : "border-[#C6B3A2] bg-card text-foreground"}`}
+            >
+              {op}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (p.tipo === "radio") {
     const marcada = respostas[p.id] as string | undefined;
     return (

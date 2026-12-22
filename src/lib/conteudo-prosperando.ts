@@ -144,6 +144,8 @@ export type PerguntaTarefa =
       texto: string;
       opcoes: string[];
       icones?: Record<string, string>;
+      /** Ícone redondo acima da pergunta, com pergunta e opções centralizadas */
+      icone?: string;
     }
   | {
       id: string;
@@ -827,8 +829,8 @@ function tarefaCavalo(): TarefaProsperando {
       {
         id: "corpo",
         tipo: "radio",
-        texto:
-          "Diga agora em voz alta\no seu caminho novo\ne observe o que\no seu corpo mostra.\nO seu corpo:",
+        icone: ic("escolhe"),
+        texto: "Diga agora em voz alta\no seu caminho novo.\nO que o seu corpo mostra?",
         opcoes: ["Expandiu", "Ficou igual", "Contraiu", "Não percebi"],
       },
     ],
