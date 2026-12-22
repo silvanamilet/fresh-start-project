@@ -597,22 +597,22 @@ function TarefaPage() {
           {comecou && (
             <>
               {t.passos_icone_canto ? (
-                <ul id="passos-tarefa" className="mt-8 scroll-mt-4 space-y-6">
+                <ul id="passos-tarefa" className="mt-6 scroll-mt-4 space-y-5">
                   {t.passos.map((passo, i) => {
                     const [primeira = "", ...resto] = passo.texto.split("\n");
                     const m = primeira.match(/^\*\*(.+)\*\*$/);
                     return (
-                      <li key={i} className="relative pt-4">
+                      <li key={i} className="relative pt-[67px]">
                         {passo.icone && (
                           <img
                             src={passo.icone}
                             alt=""
                             loading="lazy"
-                            className="absolute left-0 top-0 z-10 h-[112px] w-[112px] rounded-full drop-shadow-sm"
+                            className="absolute left-0 top-0 z-10 h-[134px] w-[134px] rounded-full drop-shadow-sm"
                           />
                         )}
                         <div className="ml-[16px] rounded-2xl border border-[#C6B3A2] bg-card pb-4 pl-4 pr-4 pt-0">
-                          <div className="flex min-h-[100px] items-center pl-[100px] pt-2">
+                          <div className="flex min-h-[67px] items-center pl-[122px] pt-1">
                             <span className="text-[19px] font-bold uppercase leading-tight tracking-wide text-vinho">
                               {m ? m[1] : ""}
                             </span>
