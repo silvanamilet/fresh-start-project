@@ -628,43 +628,53 @@ function TarefaPage() {
                   {t.passos.map((passo, i) => {
                     const [primeira = "", ...resto] = passo.texto.split("\n");
                     const m = primeira.match(/^\*\*(.+)\*\*$/);
+                    // Texto curto: fica ao lado do ícone, embaixo da chamada (Silvana, 22/12)
+                    const curto =
+                      !!m && resto.length === 1 && !passo.destaque && (resto[0] ?? "").length <= 40;
                     return (
-                      <li key={i} className="relative pt-[67px]">
+                      <li key={i} className="relative pt-4">
                         {passo.icone && (
                           <img
                             src={passo.icone}
                             alt=""
                             loading="lazy"
-                            className="absolute left-0 top-0 z-10 h-[134px] w-[134px] rounded-full drop-shadow-sm"
+                            className="absolute left-0 top-0 z-10 h-[112px] w-[112px] rounded-full drop-shadow-sm"
                           />
                         )}
                         <div className="ml-[16px] rounded-2xl border border-[#C6B3A2] bg-card pb-4 pl-4 pr-4 pt-0">
-                          <div className="flex min-h-[67px] items-center pl-[122px] pt-1">
+                          <div className="flex min-h-[100px] flex-col justify-center pl-[100px] pt-2">
                             <span className="text-[19px] font-bold uppercase leading-tight tracking-wide text-vinho">
                               {m ? m[1] : ""}
                             </span>
-                          </div>
-                          <div className="text-[16.5px] leading-[1.4]">
-                            {(m ? resto : passo.texto.split("\n")).map((linha, j) =>
-                              linha.startsWith("• ") ? (
-                                <span key={j} className="mt-[10px] flex gap-2">
-                                  <span aria-hidden="true">•</span>
-                                  <span>
-                                    <TextoNegrito texto={linha.slice(2)} />
-                                  </span>
-                                </span>
-                              ) : (
-                                <span key={j} className="block pl-[14px]">
-                                  <TextoNegrito texto={linha} />
-                                </span>
-                              ),
-                            )}
-                            {passo.destaque && (
-                              <span className="mt-[7px] block pl-[14px] font-semibold text-vinho">
-                                {passo.destaque}
+                            {curto && (
+                              <span className="mt-1 text-[16.5px] leading-[1.4]">
+                                <TextoNegrito texto={resto[0] ?? ""} />
                               </span>
                             )}
                           </div>
+                          {!curto && (
+                            <div className="mt-2 text-[16.5px] leading-[1.4]">
+                              {(m ? resto : passo.texto.split("\n")).map((linha, j) =>
+                                linha.startsWith("• ") ? (
+                                  <span key={j} className="mt-[10px] flex gap-2">
+                                    <span aria-hidden="true">•</span>
+                                    <span>
+                                      <TextoNegrito texto={linha.slice(2)} />
+                                    </span>
+                                  </span>
+                                ) : (
+                                  <span key={j} className="block pl-[14px]">
+                                    <TextoNegrito texto={linha} />
+                                  </span>
+                                ),
+                              )}
+                              {passo.destaque && (
+                                <span className="mt-[7px] block pl-[14px] font-semibold text-vinho">
+                                  {passo.destaque}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </li>
                     );
