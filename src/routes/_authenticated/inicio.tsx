@@ -667,16 +667,20 @@ export function CarrosQuemConduz() {
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
           titulo: "O carona",
-          sub: "piloto automático",
-          legenda: "Banco do carona:\n**mente inconsciente** conduz e escolhe o caminho.",
+          sub: "Estar no piloto automático",
+          selo: "bg-[#F6E3DF]",
+          negrito: "",
+          legenda: "Banco do carona:\n**v:mente inconsciente** conduz e escolhe o caminho.",
           cor: "text-vinho",
           invertido: false,
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
           titulo: "O piloto",
-          sub: "com presença",
-          legenda: "Banco do piloto:\n**mente consciente** presente, conduz e escolhe o caminho.",
+          sub: "Estar presente",
+          selo: "bg-[#E3EFE6]",
+          negrito: "[&_.font-bold]:!text-verde",
+          legenda: "Banco do piloto:\n**g:mente consciente presente**, conduz e escolhe o caminho.",
           cor: "text-verde",
           invertido: true,
         },
@@ -690,8 +694,14 @@ export function CarrosQuemConduz() {
           <img src={c.img} alt="" className="w-[48%] shrink-0 rounded-full" />
           <div className="flex-1 text-center leading-snug">
             <p className={`text-[22px] font-bold leading-tight ${c.cor}`}>{c.titulo}</p>
-            {c.sub && <p className={`text-[15px] font-semibold ${c.cor}`}>({c.sub})</p>}
-            <p className="mt-2 whitespace-pre-line text-[15px] text-foreground">
+            {c.sub && (
+              <span
+                className={`mt-1.5 inline-block rounded-full px-3 py-1 text-[14px] font-semibold leading-tight ${c.selo} ${c.cor}`}
+              >
+                {c.sub}
+              </span>
+            )}
+            <p className={`mt-2 whitespace-pre-line text-[15px] text-foreground ${c.negrito}`}>
               <TextoNegrito texto={c.legenda} />
             </p>
           </div>
