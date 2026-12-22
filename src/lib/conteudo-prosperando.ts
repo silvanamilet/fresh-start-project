@@ -201,6 +201,13 @@ export type TarefaProsperando = {
   acolhimento?: string;
   /** Quadro de acolhimento na tela da tarefa, logo depois do convite */
   aviso_tela1?: string;
+  /** Passos com o ícone solto em cima do cartão e o texto na largura toda (Silvana, 22/12) */
+  passos_icone_canto?: boolean;
+  /** Quadro "A mente viajou?" depois dos passos (texto crescente da semana) */
+  mente_viajou?: string;
+  icone_mente_viajou?: string;
+  /** "Repito para mim" em destaque: cartão dourado, ícone em cima e letra maior */
+  repito_destaque?: boolean;
   /** Tarefa para vários dias: na página final, "Registrar de novo" abre um registro em branco */
   novo_registro?: boolean;
   /** Até quando a tarefa fica disponível */
@@ -748,9 +755,10 @@ function tarefaCavalo(): TarefaProsperando {
     imagem: "/imagens/sem5-tarefa-cavalo.jpg",
     quando: "De quinta a quarta · uma vez por dia",
     intro:
-      "Diz o ditado: Para cavalo comedor, rédeas curtas.\n\nImagine que você está sobre um cavalo. Ele conhece muitos caminhos e, de tanto repetir, segue sozinho pelos caminhos de sempre.\n\n• **O cavalo** é o seu piloto automático: os hábitos, as crenças e os padrões que você aprendeu ao longo da vida.\n• **Quem conduz** é você, presente, que pode observar e escolher.\n• **As rédeas** são a sua atenção.\n\nO cavalo não é seu inimigo. Ele tem força para levar você longe. Rédea curta não é puxar com força: é estar presente e conduzir com firmeza e carinho.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo pega o caminho de sempre, o seu corpo **v:contrai**. Quando você escolhe um caminho novo, ele pode **g:expandir**.",
+      "Diz o ditado: Para cavalo comedor, rédeas curtas.\n\nImagine que você está sobre um cavalo. Ele conhece muitos caminhos e, de tanto repetir, segue sozinho pelos caminhos de sempre.\n\n• **O cavalo** é o seu piloto automático: os hábitos, as crenças e os padrões que você aprendeu ao longo da vida.\n• **Quem conduz** é você, estando presente. Presente, você pode observar e escolher a direção que quer seguir.\n• **As rédeas curtas** são a sua observação.\n\nO cavalo não é seu inimigo. Ele tem força para levar você longe. Manter as rédeas curtas não é puxar com força: é observar e conduzir com firmeza e carinho.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo pega um caminho de sempre, que você não quer mais seguir, o seu corpo pode enviar um sinal e **v:contrair**. Experimente pegar nas rédeas e escolher um caminho novo, que **g:expande** a sua vida.",
     convite:
-      "perceber quando o seu cavalo leva você pelo caminho de sempre, principalmente quando o assunto é dinheiro e trabalho, e escolher um caminho novo.",
+      "perceber quando o seu cavalo (piloto automático) leva você para o caminho de sempre. Nesta tarefa, o assunto é o seu trabalho: você vai escolher um caminho novo, que leve você à prosperidade.",
+    passos_icone_canto: true,
     passos: [
       {
         icone: ic("percebe"),
@@ -770,7 +778,7 @@ function tarefaCavalo(): TarefaProsperando {
       {
         icone: ic("escolhe"),
         texto:
-          "**4. Escolha um caminho novo**\nPergunte: **É para lá que eu quero ir?** Que pensamento me leva para um caminho melhor? Por exemplo:\n• Não vai dar. → Qual pequeno passo posso dar hoje?\n• Dinheiro é difícil. → Posso aprender a cuidar bem do meu dinheiro.\n• Ninguém vai comprar. → O meu trabalho tem valor para quem precisa dele.",
+          "**4. Escolha um caminho novo**\nPergunte: **É para lá que eu quero ir?** Que pensamento me leva para um caminho melhor? Por exemplo:\n• **v:Não vai dar.**\n↓ **g:Qual pequeno passo posso dar hoje?**\n• **v:Dinheiro é difícil.**\n↓ **g:Posso aprender a cuidar bem do meu dinheiro.**\n• **v:Ninguém vai comprar.**\n↓ **g:O meu trabalho tem valor para quem precisa dele.**",
       },
       {
         icone: ic("fala"),
@@ -819,12 +827,17 @@ function tarefaCavalo(): TarefaProsperando {
       {
         id: "corpo",
         tipo: "radio",
-        texto: "Ao dizer o caminho novo em voz alta,\no seu corpo:",
+        texto:
+          "Diga agora em voz alta\no seu caminho novo\ne observe o que\no seu corpo mostra.\nO seu corpo:",
         opcoes: ["Expandiu", "Ficou igual", "Contraiu", "Não percebi"],
       },
     ],
-    repito: "O meu cavalo conhece\no caminho antigo, mas sou eu\nque escolho o caminho novo.",
+    repito: "O meu cavalo conhece\no caminho antigo,\nmas sou eu que escolho\no caminho novo.",
     icone_repito: ic("redeas"),
+    repito_destaque: true,
+    mente_viajou:
+      "Você já **percebe**, **observa**, **escolhe** voltar, se **acolhe** e **sente** o seu corpo.\nAgora, você também **conduz**: quando a mente viajou, o cavalo pegou o caminho de sempre.\nSorria para ele, segure as rédeas curtas e volte para o caminho que você escolheu.",
+    icone_mente_viajou: ic("percebe"),
     aviso_registro: "Pode registrar de quinta até quarta",
     novo_registro: true,
     frase_final: "Cada vez que você\nsegura as rédeas,\no caminho novo fica\nmais conhecido.",

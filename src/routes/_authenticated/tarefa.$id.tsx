@@ -8,6 +8,7 @@ import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { CabecalhoPlantinha } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
+import { TextoViagem } from "@/components/TextoViagem";
 import {
   Etapas,
   PassoComIcone,
@@ -595,33 +596,97 @@ function TarefaPage() {
           {!comecou && <PaginaAnterior onClick={() => void navigate({ to: "/inicio" })} />}
           {comecou && (
             <>
-              <ul id="passos-tarefa" className="mt-6 scroll-mt-4 space-y-3">
-                {t.passos.map((passo, i) => (
-                  <PassoComIcone key={i} icone={passo.icone} grande={t.semana >= 4}>
-                    <div>
-                      {t.semana >= 4 ? (
-                        <TextoPasso texto={passo.texto} />
-                      ) : (
-                        <VerboInicial texto={passo.texto} />
-                      )}
-                      {passo.lista && (
-                        <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
-                          {passo.lista.map((l) => (
-                            <li key={l}>{l}</li>
-                          ))}
-                        </ul>
-                      )}
-                      {passo.destaque && (
-                        <span
-                          className={`block font-semibold text-vinho ${t.semana >= 4 ? "mt-[7px]" : ""}`}
-                        >
-                          {passo.destaque}
-                        </span>
-                      )}
-                    </div>
-                  </PassoComIcone>
-                ))}
-              </ul>
+              {t.passos_icone_canto ? (
+                <ul id="passos-tarefa" className="mt-8 scroll-mt-4 space-y-6">
+                  {t.passos.map((passo, i) => {
+                    const [primeira = "", ...resto] = passo.texto.split("\n");
+                    const m = primeira.match(/^\*\*(.+)\*\*$/);
+                    return (
+                      <li key={i} className="relative pt-4">
+                        {passo.icone && (
+                          <img
+                            src={passo.icone}
+                            alt=""
+                            loading="lazy"
+                            className="absolute left-0 top-0 z-10 h-[112px] w-[112px] rounded-full drop-shadow-sm"
+                          />
+                        )}
+                        <div className="ml-[16px] rounded-2xl border border-[#C6B3A2] bg-card pb-4 pl-4 pr-4 pt-0">
+                          <div className="flex min-h-[100px] items-center pl-[100px] pt-2">
+                            <span className="text-[19px] font-bold uppercase leading-tight tracking-wide text-vinho">
+                              {m ? m[1] : ""}
+                            </span>
+                          </div>
+                          <div className="text-[16.5px] leading-[1.4]">
+                            {(m ? resto : passo.texto.split("\n")).map((linha, j) =>
+                              linha.startsWith("• ") ? (
+                                <span key={j} className="mt-[10px] flex gap-2">
+                                  <span aria-hidden="true">•</span>
+                                  <span>
+                                    <TextoNegrito texto={linha.slice(2)} />
+                                  </span>
+                                </span>
+                              ) : (
+                                <span key={j} className="block pl-[14px]">
+                                  <TextoNegrito texto={linha} />
+                                </span>
+                              ),
+                            )}
+                            {passo.destaque && (
+                              <span className="mt-[7px] block pl-[14px] font-semibold text-vinho">
+                                {passo.destaque}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <ul id="passos-tarefa" className="mt-6 scroll-mt-4 space-y-3">
+                  {t.passos.map((passo, i) => (
+                    <PassoComIcone key={i} icone={passo.icone} grande={t.semana >= 4}>
+                      <div>
+                        {t.semana >= 4 ? (
+                          <TextoPasso texto={passo.texto} />
+                        ) : (
+                          <VerboInicial texto={passo.texto} />
+                        )}
+                        {passo.lista && (
+                          <ul className="mt-1.5 list-disc space-y-0.5 pl-5 font-semibold text-vinho">
+                            {passo.lista.map((l) => (
+                              <li key={l}>{l}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {passo.destaque && (
+                          <span
+                            className={`block font-semibold text-vinho ${t.semana >= 4 ? "mt-[7px]" : ""}`}
+                          >
+                            {passo.destaque}
+                          </span>
+                        )}
+                      </div>
+                    </PassoComIcone>
+                  ))}
+                </ul>
+              )}
+              {t.mente_viajou && (
+                <div className="mt-6 rounded-2xl border border-dourado bg-marfim2 p-5">
+                  <div className="flex items-center justify-center gap-3">
+                    <img
+                      src={t.icone_mente_viajou ?? "/icones/app/mente-viajou.png"}
+                      alt=""
+                      className="h-36 w-36 shrink-0 rounded-full drop-shadow-sm"
+                    />
+                    <p className="shrink-0 whitespace-pre-line text-xl font-bold leading-tight text-vinho">
+                      {"A mente\nviajou?"}
+                    </p>
+                  </div>
+                  <TextoViagem texto={t.mente_viajou} />
+                </div>
+              )}
               <button
                 onClick={() => setTela(2)}
                 className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
@@ -646,7 +711,20 @@ function TarefaPage() {
             {t.registro.map((p) => (
               <Pergunta key={p.id} p={p} respostas={respostas} setRespostas={setRespostas} />
             ))}
-            {t.repito && (
+            {t.repito && t.repito_destaque && (
+              <div className="rounded-2xl border-2 border-dourado bg-[#FBF1DC] px-5 py-5 text-center shadow-suave">
+                <img
+                  src={t.icone_repito ?? "/icones/app/digo-bolinha.png"}
+                  alt=""
+                  className="mx-auto mb-3 h-32 w-32 rounded-full"
+                />
+                <p className="text-lg font-semibold text-oliva">Repito para mim:</p>
+                <p className="mt-1 whitespace-pre-line text-[22px] font-bold leading-snug text-vinho">
+                  {t.repito}
+                </p>
+              </div>
+            )}
+            {t.repito && !t.repito_destaque && (
               <div className="flex items-center gap-3 rounded-2xl border border-[#C6B3A2] bg-card px-4 py-3">
                 <img
                   src={
