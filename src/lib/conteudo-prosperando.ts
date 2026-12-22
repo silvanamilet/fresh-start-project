@@ -3318,7 +3318,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     imagem_cartao: "/imagens/semana/sentir-semana5-terracota.jpg",
     convite:
       "Nesta semana, o convite é sentir.\nCada vez que sinto o meu corpo,\ncom atenção, já estou presente.",
-    frase_semana: "O corpo percebe antes.\nO coração confirma. E a\nmente compreende depois.",
+    frase_semana: "O corpo percebe antes.\nO coração confirma.\nA mente compreende depois.",
     frase_quebras: true,
     autor_frase: "Silvana Milet",
     // Resumo da Aula 5 (PDF revisado por Silvana, 16/12)
