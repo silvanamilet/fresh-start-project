@@ -735,6 +735,92 @@ function tarefaAceitacao(): TarefaProsperando {
   };
 }
 
+/** Semana 5 · Tarefa de Prosperidade "Desenhando um desejo que faz o meu corpo expandir" (a moça ruiva, blusa mostarda). */
+function tarefaDesejo(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem5-d-${c}.png`;
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000590",
+    semana: 5,
+    dia: 1,
+    dia_semana: "Quinta",
+    rotulo: "TAREFA DE PROSPERIDADE",
+    titulo: "Desenhando um desejo\nque faz o meu\ncorpo expandir",
+    imagem: "/imagens/sem5-tarefa-desejo.jpg",
+    quando: "De quinta a quarta · uma vez",
+    intro:
+      "Na aula, você viu que o corpo contrai ou expande, muitas vezes antes da mente entender. Ele também responde quando você pensa em algo que **deseja**.",
+    convite:
+      "dizer um desejo em voz alta, perceber como o seu corpo responde e desenhar o desejo que faz você expandir.",
+    passos: [
+      {
+        icone: ic("presenca"),
+        texto: "**1. Presença**\nSente-se com os **pés no chão**. Respire devagar 2 vezes.",
+      },
+      {
+        icone: ic("deseje"),
+        texto:
+          "**2. Deseje**\nPense em algo que você quer **realizar na sua vida**. Escolha **um desejo só**.",
+      },
+      {
+        icone: ic("fale"),
+        texto: "**3. Diga em voz alta**\nComplete a frase:",
+        destaque: "Eu desejo...",
+      },
+      {
+        icone: ic("perceba"),
+        texto: "**4. Perceba**\nO seu corpo **contraiu** ou **expandiu**?\nOnde você sentiu?",
+      },
+      {
+        icone: ic("acolha"),
+        texto:
+          "**5. Acolha**\nSe o corpo contraiu, coloque a mão nesse lugar e respire. Depois, diga o desejo **de outro jeito** ou experimente **outro desejo**.",
+      },
+      {
+        icone: ic("desenhe"),
+        texto:
+          "**6. Desenhe**\nQuando sentir o corpo expandir, **desenhe esse desejo já realizado**, com você no desenho. Use as cores de que você gosta. Não precisa saber desenhar: deixe a mão brincar.\n**Guarde o desenho**, porque você vai usar na próxima semana.",
+      },
+    ],
+    registro: [
+      {
+        id: "desejo",
+        tipo: "texto",
+        icone: ic("desenhe"),
+        texto: "Qual desejo\nvocê desenhou?",
+      },
+      {
+        id: "onde",
+        tipo: "checkbox",
+        icone: ic("perceba"),
+        texto: "Onde você sentiu no corpo?",
+        opcoes: [
+          "Estômago",
+          "Peito",
+          "Garganta",
+          "Ombros",
+          "Cabeça",
+          "Costas",
+          "Não percebi",
+          "Em outro local",
+        ],
+      },
+      {
+        id: "sentiu",
+        tipo: "checkbox",
+        icone: ic("fale"),
+        texto: "O que você sentiu ao\ndizer o seu desejo?",
+        opcoes: ["Alegria", "Esperança", "Entusiasmo", "Medo", "Vergonha", "Não percebi", "Outra"],
+      },
+    ],
+    repito: "Eu percebo o meu corpo\ne acolho o meu desejo.",
+    icone_repito: ic("acolha"),
+    aviso_registro: "Pode registrar de quinta até quarta",
+    frase_final: "Um desejo que faz\no corpo expandir\nmerece espaço\nna sua vida.",
+    icone_final: ic("deseje"),
+    ate: "quarta",
+  };
+}
+
 /** Semana 5 · Tarefa de Reforço "Que situações contraem o meu corpo?" (a mulher da terça, blusa oliva). */
 function tarefaSituacoes(): TarefaProsperando {
   const ic = (c: string) => `/icones/app/sem5-t-${c}.png`;
@@ -1798,7 +1884,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "onde",
             tipo: "checkbox",
             texto: "Onde você percebeu\nalguma sensação\nno corpo?\n(pode marcar várias)",
-            opcoes: ["Pescoço", "Ombros", "Peito", "Estômago", "Não percebi", "Percebi em outro local"],
+            opcoes: [
+              "Pescoço",
+              "Ombros",
+              "Peito",
+              "Estômago",
+              "Não percebi",
+              "Percebi em outro local",
+            ],
           },
           {
             id: "detalhe",
@@ -1809,7 +1902,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
           "Observar um detalhe de cada vez é um jeito simples de voltar para o seu centro.",
-        perola: "Quando mudamos a forma de olhar, encontramos caminhos que antes pareciam invisíveis.",
+        perola:
+          "Quando mudamos a forma de olhar, encontramos caminhos que antes pareciam invisíveis.",
         audio_url: null,
         video_url: "https://drive.google.com/file/d/1th8UimBdAo1RURBbpE-Jxgs7FhdXsv_P/preview",
       },
@@ -3261,7 +3355,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
       ],
     },
-    tarefa: null,
+    tarefa: tarefaDesejo(),
     tarefa_maestria: tarefaSituacoes(),
     caderno: "",
     praticas: [
