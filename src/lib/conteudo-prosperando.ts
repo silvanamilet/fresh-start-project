@@ -748,7 +748,7 @@ function tarefaDesejo(): TarefaProsperando {
     imagem: "/imagens/sem5-tarefa-desejo.jpg",
     quando: "De quinta a quarta · uma vez",
     intro:
-      "Na aula, você viu que o corpo contrai ou expande, muitas vezes antes da mente entender. Ele também responde quando você pensa em algo que **deseja**.\nQuando você desenha um desejo, ele ganha forma, e você começa a **cocriar** algo que você deseja mudar na sua vida.",
+      "Na aula, você viu que o corpo contrai ou expande, muitas vezes antes da mente entender. Ele também responde quando você pensa em algo que **deseja**.\nQuando você desenha um desejo, ele ganha forma, e você começa a **cocriar** algo que você quer mudar na sua vida.",
     convite:
       "dizer um desejo em voz alta, perceber como o seu corpo responde e desenhar o desejo que faz você expandir.",
     passos: [
