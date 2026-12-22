@@ -748,7 +748,7 @@ function tarefaDesejo(): TarefaProsperando {
     imagem: "/imagens/sem5-tarefa-desejo.jpg",
     quando: "De quinta a quarta · uma vez",
     intro:
-      "Na aula, você viu que o corpo contrai ou expande, muitas vezes antes da mente entender. Ele também responde quando você pensa em algo que **deseja**.",
+      "Na aula, você viu que o corpo contrai ou expande, muitas vezes antes da mente entender. Ele também responde quando você pensa em algo que **deseja**.\nDesenhar um desejo é dar forma a ele: é o começo da **cocriação** da sua vida.",
     convite:
       "dizer um desejo em voz alta, perceber como o seu corpo responde e desenhar o desejo que faz você expandir.",
     passos: [
@@ -815,7 +815,8 @@ function tarefaDesejo(): TarefaProsperando {
     repito: "Eu percebo o meu corpo\ne acolho o meu desejo.",
     icone_repito: ic("acolha"),
     aviso_registro: "Pode registrar de quinta até quarta",
-    frase_final: "Um desejo que faz\no corpo expandir\nmerece espaço\nna sua vida.",
+    frase_final:
+      "Um desejo que faz\no corpo expandir\nmerece espaço na sua vida.\nAo desenhá-lo, você começa\na **cocriar** o seu caminho.",
     icone_final: ic("deseje"),
     ate: "quarta",
   };
