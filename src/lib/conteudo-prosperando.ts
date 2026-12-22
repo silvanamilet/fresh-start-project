@@ -843,7 +843,7 @@ function tarefaCavalo(): TarefaProsperando {
     aviso_registro: "Pode registrar de quinta até quarta",
     novo_registro: true,
     frase_final: "Cada vez que você\nsegura as rédeas,\no caminho novo fica\nmais conhecido.",
-    icone_final: ic("final"),
+    icone_final: "/imagens/sem5-tarefa-cavalo-final.jpg",
     ate: "quarta",
   };
 }
