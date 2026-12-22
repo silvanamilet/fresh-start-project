@@ -735,12 +735,110 @@ function tarefaAceitacao(): TarefaProsperando {
   };
 }
 
-/** Semana 5 · Tarefa de Prosperidade "Desenhando um desejo que faz o meu corpo expandir" (a moça ruiva, blusa mostarda). */
-function tarefaDesejo(): TarefaProsperando {
-  const ic = (c: string) => `/icones/app/sem5-d-${c}.png`;
+/** Semana 5 · Tarefa de Prosperidade "Quem conduz o meu cavalo?" (mulher morena de olhos claros, blusa amarelo-ouro). */
+function tarefaCavalo(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem5-c-${c}.png`;
   return {
     id: "a1b2c3d4-0000-4000-8000-000000000590",
     semana: 5,
+    dia: 1,
+    dia_semana: "Quinta",
+    rotulo: "TAREFA DE PROSPERIDADE",
+    titulo: "Quem conduz\no meu cavalo?",
+    imagem: "/imagens/sem5-tarefa-cavalo.jpg",
+    quando: "De quinta a quarta · uma vez por dia",
+    intro:
+      "Diz o ditado: Para cavalo comedor, rédeas curtas.\n\nImagine que você está sobre um cavalo. Ele conhece muitos caminhos e, de tanto repetir, segue sozinho pelos caminhos de sempre.\n\n• **O cavalo** é o seu piloto automático: os hábitos, as crenças e os padrões que você aprendeu ao longo da vida.\n• **Quem conduz** é você, presente, que pode observar e escolher.\n• **As rédeas** são a sua atenção.\n\nO cavalo não é seu inimigo. Ele tem força para levar você longe. Rédea curta não é puxar com força: é estar presente e conduzir com firmeza e carinho.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo pega o caminho de sempre, o seu corpo **v:contrai**. Quando você escolhe um caminho novo, ele pode **g:expandir**.",
+    convite:
+      "perceber quando o seu cavalo leva você pelo caminho de sempre, principalmente quando o assunto é dinheiro e trabalho, e escolher um caminho novo.",
+    passos: [
+      {
+        icone: ic("percebe"),
+        texto:
+          "**1. Perceba o cavalo**\nDurante o dia, perceba quando chegam pensamentos como:\n• Não vai dar.\n• Dinheiro é difícil.\n• Ninguém vai comprar.\n• Não sou capaz.",
+      },
+      {
+        icone: ic("sente"),
+        texto: "**2. Sinta o corpo**\nOnde ele **contraiu**?",
+      },
+      {
+        icone: ic("cavalinho"),
+        texto:
+          "**3. Segure as rédeas**\nSinta os **pés no chão** e respire devagar 3 vezes. Sorria para o seu cavalinho e diga, com humor:",
+        destaque: "Ô, cavalinho! Quem escolhe o caminho aqui sou eu!",
+      },
+      {
+        icone: ic("escolhe"),
+        texto:
+          "**4. Escolha um caminho novo**\nPergunte: **É para lá que eu quero ir?** Que pensamento me leva para um caminho melhor? Por exemplo:\n• Não vai dar. → Qual pequeno passo posso dar hoje?\n• Dinheiro é difícil. → Posso aprender a cuidar bem do meu dinheiro.\n• Ninguém vai comprar. → O meu trabalho tem valor para quem precisa dele.",
+      },
+      {
+        icone: ic("fala"),
+        texto:
+          "**5. Diga em voz alta**\nRepita o caminho novo **3 vezes** e perceba: o seu corpo **expandiu**? Onde?\nNão é negar o que você sente. É escolher o que fazer com o que está sentindo.",
+      },
+    ],
+    registro: [
+      {
+        id: "cavalo",
+        tipo: "checkbox",
+        icone: ic("cavalinho"),
+        texto: "Para onde o seu cavalo\nquis levar você?",
+        opcoes: [
+          "Não vai dar",
+          "Dinheiro é difícil",
+          "Ninguém vai comprar",
+          "Não sou capaz",
+          "Medo de cobrar",
+          "Não percebi",
+          "Outro",
+        ],
+      },
+      {
+        id: "onde",
+        tipo: "checkbox",
+        icone: ic("garganta"),
+        texto: "Onde o seu corpo contraiu?",
+        opcoes: [
+          "Estômago",
+          "Peito",
+          "Garganta",
+          "Ombros",
+          "Cabeça",
+          "Costas",
+          "Não percebi",
+          "Em outro local",
+        ],
+      },
+      {
+        id: "caminho",
+        tipo: "texto",
+        icone: ic("escreve"),
+        texto: "Que caminho novo\nvocê escolheu?",
+      },
+      {
+        id: "corpo",
+        tipo: "radio",
+        texto: "Ao dizer o caminho novo em voz alta,\no seu corpo:",
+        opcoes: ["Expandiu", "Ficou igual", "Contraiu", "Não percebi"],
+      },
+    ],
+    repito: "O meu cavalo conhece\no caminho antigo, mas sou eu\nque escolho o caminho novo.",
+    icone_repito: ic("redeas"),
+    aviso_registro: "Pode registrar de quinta até quarta",
+    novo_registro: true,
+    frase_final: "Cada vez que você\nsegura as rédeas,\no caminho novo fica\nmais conhecido.",
+    icone_final: ic("final"),
+    ate: "quarta",
+  };
+}
+
+/** Semana 10 (guardada) · Tarefa de Prosperidade "Desenhando um desejo que faz o meu corpo expandir" (a moça ruiva, blusa mostarda). */
+function tarefaDesejo(): TarefaProsperando {
+  const ic = (c: string) => `/icones/app/sem5-d-${c}.png`;
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000001090",
+    semana: 10,
     dia: 1,
     dia_semana: "Quinta",
     rotulo: "TAREFA DE PROSPERIDADE",
@@ -926,6 +1024,9 @@ function tarefaSituacoes(): TarefaProsperando {
     ate: "domingo",
   };
 }
+
+/** Guardada para a Semana 10 (duas etapas, a estruturar com Silvana). */
+export const TAREFA_DESEJO_SEMANA10 = tarefaDesejo;
 
 export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
   {
@@ -3356,7 +3457,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
       ],
     },
-    tarefa: tarefaDesejo(),
+    tarefa: tarefaCavalo(),
     tarefa_maestria: tarefaSituacoes(),
     caderno: "",
     praticas: [
