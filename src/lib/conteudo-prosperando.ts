@@ -1180,7 +1180,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "Quando a mente consciente se distrai, quem assume o volante é a mente inconsciente. Esse é o **piloto automático**: reagimos do jeito de sempre, repetimos os mesmos padrões e colhemos os mesmos resultados. Muitas vezes, só percebemos depois que já passou.",
         },
         {
-          titulo: "Piloto ou carona?",
+          titulo: "Você é o piloto ou o carona?",
           carros: true,
           texto:
             "Na vivência da aula, sentimos no corpo a diferença:\n\n**Ser carona:** de olhos fechados, alguém conduz e eu apenas sigo. Assim é viver no piloto automático: a vida vai acontecendo, e eu não escolho o caminho.\n\n**Ser piloto:** de olhos abertos, eu percebo onde estou e escolho para onde ir. Assim é viver com **presença**: eu assumo a direção da minha vida.\n\nNinguém deixa de ter piloto automático, e ele é necessário. O convite é **perceber quando ele está no comando**. No momento em que percebo, já estou de volta ao volante.",

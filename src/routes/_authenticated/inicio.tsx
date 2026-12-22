@@ -666,16 +666,16 @@ export function CarrosQuemConduz() {
       {[
         {
           img: "/imagens/semana/carro-piloto-automatico.png",
-          titulo: "Piloto automático",
-          sub: "o carona",
+          titulo: "O carona",
+          sub: "piloto automático",
           legenda: "Banco do carona:\n**mente inconsciente** conduz e escolhe o caminho.",
           cor: "text-vinho",
           invertido: false,
         },
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
-          titulo: "Piloto com presença",
-          sub: "",
+          titulo: "O piloto",
+          sub: "com presença",
           legenda: "Banco do piloto:\n**mente consciente** presente, conduz e escolhe o caminho.",
           cor: "text-verde",
           invertido: true,
@@ -689,7 +689,7 @@ export function CarrosQuemConduz() {
         >
           <img src={c.img} alt="" className="w-[48%] shrink-0 rounded-full" />
           <div className="flex-1 text-center leading-snug">
-            <p className={`text-[17px] font-bold ${c.cor}`}>{c.titulo}</p>
+            <p className={`text-[22px] font-bold leading-tight ${c.cor}`}>{c.titulo}</p>
             {c.sub && <p className={`text-[15px] font-semibold ${c.cor}`}>({c.sub})</p>}
             <p className="mt-2 whitespace-pre-line text-[15px] text-foreground">
               <TextoNegrito texto={c.legenda} />
