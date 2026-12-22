@@ -1711,50 +1711,67 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         video_url: null,
       },
       {
+        // Segunda da semana 2 (21/12): Movimento Consciente da Cabeça, no lugar do Pássaro Observador
+        // (o Pássaro fica guardado no histórico do git, commit 786bb4e, para outra semana)
         id: "a1b2c3d4-0000-4000-8000-000000000204",
         semana: 2,
         dia: 3,
         ordem: 1,
         dia_semana: "Segunda",
-        duracao: "3 a 4 ciclos",
+        duracao: "4 a 5 minutos",
         tipo: "meditacao",
-        imagem: "/imagens/sem2-segunda.jpg",
-        icones_tela2: icones("s2-d3v2", 6),
-        icones_meditacao: icones("s2-d3v2-m", 6),
-        titulo: "Meditação: O Pássaro Observador",
+        imagem: "/imagens/sem2-segunda-cabeca.jpg",
+        duas_colunas: true,
+        icones_tela2: [
+          "/icones/app/sem2-c-perceba.png",
+          "/icones/app/sem2-c-sente-se.png",
+          "/icones/app/sem2-c-respiracao.png",
+          "/icones/app/sem2-c-cabeca-um-lado.png",
+          "/icones/app/sem2-c-detalhes.png",
+          "/icones/app/sem2-c-outro-lado.png",
+          "/icones/app/sem2-c-centro.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem2-c-viajou.png",
+        icones_perguntas: {
+          como_foi: "/icones/app/sem2-c-acelerar.png",
+          onde: "/icones/app/sem2-c-sensacoes.png",
+          detalhe: "/icones/app/sem2-c-detalhes.png",
+        },
+        titulo: "Meditação: Movimento Consciente da Cabeça",
         subtitulo:
-          "Na semana passada, a âncora foram os sons. Hoje, a meditação é em movimento: os braços sobem e descem devagar, como asas, e eu me observo de fora, como um pássaro.",
-        descricao_tela1: "O convite é: voar devagar e me observar, como o pássaro observador.",
-        nota_tela1:
-          "Esta meditação é feita em pé. Escolha um lugar com espaço para abrir os braços.",
-        titulo_tela2: "Preparando o corpo para meditar",
-        aviso_pratica:
-          "Esta meditação é feita em pé. Se você tem labirintite, mantenha os olhos abertos durante todo o tempo.",
+          "Na aula, você conheceu o observador: aquele que fica entre a emoção e a reação.\n\nVocê está em casa, tomando o café da manhã. Chega uma mensagem, uma preocupação, e uma emoção toma conta. É o piloto automático que **sequestra** você.\n\nEsta meditação ajuda a voltar para o **momento presente**, aí mesmo onde você está: a xícara na mesa, a janela, a flor.",
+        descricao_tela1:
+          "Hoje, o convite é: mover a cabeça bem devagar e observar cada detalhe do que você vê.",
+        titulo_tela2: "A meditação de hoje",
+        subtitulo_tela2: "Movimento Consciente da Cabeça",
+        centro_tela2: true,
+        passos_icone_canto: true,
+        registro_icone_lateral: true,
+        preparo_tela2:
+          "**v:Cuide de você**\nMova a cabeça só até onde for confortável, com os olhos abertos. Se sentir dor ou tontura, pare e descanse. Não faça esta prática\u00a0dirigindo.",
+        aviso_pratica: "Leia os passos com calma.\nDepois, assista ao vídeo\ne faça junto.",
         itens_tela2: [
-          "Escolha um lugar tranquilo, com espaço para abrir os braços.",
-          "Solte o corpo: sacuda as pernas, os braços e os ombros.",
-          "Posicione os pés paralelos, na largura dos quadris.",
-          "Encaixe a pelve, sem curvar as costas.",
-          "Relaxe os ombros e o rosto.",
-          "Respire fundo 3 vezes.",
+          "**Perceba**\n• Como você está agora? Há alguma emoção presente?\n• Se não perceber nada, tudo bem. Continue.",
+          "**Sente-se**\n• Pode ser na sala, na cozinha ou no quarto. Mantenha a coluna ereta e os pés apoiados no chão.\n• Olhe para o que está à sua frente. Apenas observe.",
+          "**Deixe a respiração livre**\n• Se estiver ofegante, deixe ofegante. Se estiver serena, deixe serena.",
+          "**Mova a cabeça para um lado**\n• Vá bem devagar, até onde for confortável.\n• Observe tudo o que o seu olhar alcança, lentamente, sem pressa. Mova a cabeça em **câmara lenta**.",
+          "**Observe os detalhes**\n• Veja cada coisa que surgir ao alcance dos seus olhos: observe o formato, as cores e as nuances das tonalidades de cada cor.\n• Pode ser a janela, a xícara, um quadro, uma caixa ou uma planta.",
+          "**Volte e vá para o outro lado**\n• Volte em **câmara lenta**, sem parar de observar o que você vê e também a sua respiração.\n• Siga para o outro lado, no mesmo ritmo.",
+          "**Retorne ao centro**\n• Pare um instante. Perceba como está o seu corpo agora.\n• Repita o movimento completo **3 vezes**, sem pressa.",
         ],
         destaque_tela2: null,
-        aviso_meditacao: "Leia as orientações abaixo e assista ao vídeo da aula depois.",
-        itens_meditacao: [
-          "Abra os braços bem devagar, inspirando, até lá em cima.",
-          "Desça os braços lentamente, soltando o ar.",
-          "Sinta-se como um pássaro voando. Observe o seu corpo de fora, sem julgamentos. Apenas observe.",
-          "Perceba os braços, as mãos, os ombros e as emoções que chegam.",
-          "Se a pelve sair do lugar, encaixe de novo, com calma.",
-          "Faça de 3 a 4 ciclos. Para evitar tontura, mantenha os olhos abertos. No último ciclo, feche os olhos.",
-        ],
         mente_viajou:
-          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nVolte para o movimento dos braços.",
+          "Você já sabe **perceber** que a mente viajou.\nAgora, dê um passo a mais: **observe**, com curiosidade e sem julgar.\nPara onde ela foi?\nVolte para o detalhe que você estava olhando.",
+        caixa_tela2: {
+          titulo: "Leve para o seu dia",
+          texto:
+            "Você pode fazer esta meditação mais de uma vez por dia, em qualquer cômodo da casa.\nPercebeu que uma emoção sequestrou você?\n**Pare, olhe ao redor e comece.**",
+        },
         perguntas: [
           {
             id: "como_foi",
             tipo: "radio",
-            texto: "Como foi meditar como o pássaro observador?",
+            texto: "Como foi mover\na cabeça bem devagar?\n(escolha uma)",
             opcoes: [
               "Foi fácil ficar presente",
               "Consegui em alguns momentos",
@@ -1765,9 +1782,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "percebi",
             tipo: "checkbox",
-            texto: "O que você percebeu?",
+            texto: "O que você percebeu?\n(pode marcar várias)",
             opcoes: [
-              "Os braços subindo e descendo",
+              "Cores e detalhes que eu não tinha visto",
               "Sensações no corpo",
               "Leveza",
               "Emoções",
@@ -1778,18 +1795,23 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             ],
           },
           {
-            id: "de_fora",
+            id: "onde",
+            tipo: "checkbox",
+            texto: "Onde você percebeu\nalguma sensação\nno corpo?\n(pode marcar várias)",
+            opcoes: ["Pescoço", "Ombros", "Peito", "Estômago", "Não percebi", "Percebi em outro local"],
+          },
+          {
+            id: "detalhe",
             tipo: "texto",
-            texto: "O que você percebeu quando se observou de fora?",
+            texto: "Que detalhe chamou\na sua atenção?",
           },
         ],
         gratidao: "Hoje eu agradeço por:",
         mensagem_final:
-          "Quando eu observo, o piloto automático deixa de me conduzir.\nÉ a minha consciência\nquem observa meu corpo\ne minha mente.",
-        perola: "Eu não sou os meus pensamentos. Eu sou a consciência que os observa.",
+          "Observar um detalhe de cada vez é um jeito simples de voltar para o seu centro.",
+        perola: "Quando mudamos a forma de olhar, encontramos caminhos que antes pareciam invisíveis.",
         audio_url: null,
-        video_url: null,
-        midia_pendente: "O vídeo da meditação será colocado aqui.",
+        video_url: "https://drive.google.com/file/d/1th8UimBdAo1RURBbpE-Jxgs7FhdXsv_P/preview",
       },
       {
         id: "a1b2c3d4-0000-4000-8000-000000000202",
