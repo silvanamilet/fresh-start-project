@@ -964,7 +964,7 @@ function tarefaSituacoes(): TarefaProsperando {
         texto: "**2. Pergunte**\nMeu querido corpo, você está **contraído** ou **expandido**?",
       },
       {
-        icone: ic("aconteceu"),
+        icone: ic("exemplos"),
         texto:
           "**3. Lembre**\nSe estiver contraído, **que situação aconteceu antes?**\nConte só o fato, sem se julgar.",
       },
