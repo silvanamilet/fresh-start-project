@@ -937,7 +937,8 @@ function tarefaDesejo(): TarefaProsperando {
 
 /** Semana 5 · Tarefa de Reforço "Que situações contraem o meu corpo?" (a mulher da terça, blusa oliva). */
 function tarefaSituacoes(): TarefaProsperando {
-  const ic = (c: string) => `/icones/app/sem5-t-${c}.png`;
+  // Os ícones da terça com a blusa azul da abertura do reforço (Silvana, 22/12)
+  const ic = (c: string) => `/icones/app/sem5-r-${c}.png`;
   return {
     id: "a1b2c3d4-0000-4000-8000-000000000591",
     semana: 5,
@@ -945,8 +946,7 @@ function tarefaSituacoes(): TarefaProsperando {
     dia_semana: "Terça",
     rotulo: "TAREFA DE REFORÇO",
     titulo: "Que situações contraem\no meu corpo?",
-    // Provisória: a mesma abertura do exercício da terça, até chegar a imagem nova
-    imagem: "/imagens/sem5-terca.jpg",
+    imagem: "/imagens/sem5-tarefa-reforco.jpg",
     quando: "De terça a domingo · uma vez por dia",
     intro:
       "No exercício Onde eu sinto?, você percebe **onde** o seu corpo sente.\nAgora, dê mais um passo: descubra **quando** ele contrai.",
