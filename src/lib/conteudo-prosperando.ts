@@ -3473,7 +3473,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           titulo: "O sintoma\né um mensageiro",
           imagem: "/icones/app/sem5-t-onde.png",
           texto:
-            "O sintoma não é o inimigo.\nEle mostra o que precisa\nde cuidado.\n\n{{**Perceber o corpo:**\nO que este sinal quer me mostrar?\nO que estou sentindo?}}\n\n**Cuidando da sua saúde:**\nPerceber o corpo caminha junto\ncom os cuidados médicos\ne não substitui o médico.\n\nSe a dor for forte, não passar\nou preocupar você,\n**procure atendimento médico.**",
+            "O sintoma é um mensageiro.\nEle mostra o que precisa\nde cuidado.\n\n{{**Perceber o corpo:**\nO que este sinal quer me mostrar?\nO que estou sentindo?}}\n\n**Cuidando da sua saúde:**\nPerceber o corpo caminha junto\ncom os cuidados médicos\ne não substitui o médico.\n\nSe a dor for forte, não passar\nou preocupar você,\n**procure atendimento médico.**",
         },
         {
           titulo: "Prática para a semana:\nsentir o corpo todos os dias",
