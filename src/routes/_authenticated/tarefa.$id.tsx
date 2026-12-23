@@ -511,6 +511,9 @@ function TarefaPage() {
   const [vezes, setVezes] = useState(() => vezesFeitas(id));
   const [salvando, setSalvando] = useState(false);
   const [maisAberto, setMaisAberto] = useState(false);
+  // A pessoa precisa abrir a segunda parte antes de começar (Silvana, 23/12)
+  const [viuMais, setViuMais] = useState(false);
+  const [avisoMais, setAvisoMais] = useState(false);
   const [comecou, setComecou] = useState(false);
 
   useEffect(() => {
@@ -597,10 +600,23 @@ function TarefaPage() {
           </p>
           {t.intro_mais && (
             <>
+              {avisoMais && (
+                <p
+                  role="status"
+                  className="fade-in-up mt-7 text-balance rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center text-lg leading-snug font-semibold text-vinho"
+                >
+                  {t.intro_mais.aviso}
+                </p>
+              )}
               <button
+                id="intro-mais"
                 type="button"
                 aria-expanded={maisAberto}
-                onClick={() => setMaisAberto((v) => !v)}
+                onClick={() => {
+                  setMaisAberto((v) => !v);
+                  setViuMais(true);
+                  setAvisoMais(false);
+                }}
                 className="mt-7 flex w-full items-center gap-4 rounded-3xl border border-dourado bg-[#FFFDF9] p-3 pr-4 text-left shadow-suave transition active:scale-[0.99]"
               >
                 <img
@@ -640,6 +656,20 @@ function TarefaPage() {
           {!comecou && (
             <button
               onClick={() => {
+                if (t.intro_mais && !viuMais) {
+                  setMaisAberto(true);
+                  setViuMais(true);
+                  setAvisoMais(true);
+                  setTimeout(() => {
+                    const el = document.getElementById("intro-mais");
+                    if (el)
+                      window.scrollTo({
+                        top: el.getBoundingClientRect().top + window.scrollY - 130,
+                        behavior: "smooth",
+                      });
+                  }, 80);
+                  return;
+                }
                 setComecou(true);
                 setTimeout(
                   () =>

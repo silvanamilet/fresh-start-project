@@ -184,7 +184,7 @@ export type TarefaProsperando = {
   /** Texto de abertura; **trecho** fica em negrito */
   intro: string;
   /** Segunda parte da abertura, fechada atrás de um botão com imagem (Silvana, 23/12: divide o texto longo) */
-  intro_mais?: { titulo: string; convite: string; imagem: string; texto: string };
+  intro_mais?: { titulo: string; convite: string; aviso: string; imagem: string; texto: string };
   /** Texto que vem depois de "Hoje, o convite é:" */
   convite: string;
   passos: PassoTarefa[];
@@ -764,6 +764,7 @@ function tarefaCavalo(): TarefaProsperando {
     intro_mais: {
       titulo: "Quem está\nconduzindo\no seu cavalo?",
       convite: "Toque e descubra",
+      aviso: "Antes de começar, descubra quem está conduzindo o seu cavalo.",
       imagem: "/imagens/sem5-tarefa-cavalo-final.jpg",
       texto:
         "Quando você está com atenção no momento presente, pode segurar as rédeas e direcionar o cavalo para onde quer desenvolver a sua vida.\n\nPor isso, o cavalo azougado pede **rédeas curtas**. Manter as rédeas curtas é manter a atenção: observar e conduzir com firmeza e carinho, sem puxar com força. O cavalo não é seu inimigo. Ele tem força para levar você longe, desde que você conduza.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo escolhe o caminho em que está habituado, mas que você não quer mais seguir, o seu corpo pode enviar um sinal e **v:contrair**. No momento em que você perceber, pegue as rédeas e direcione as suas escolhas para um caminho que **g:expande** a sua vida.",
