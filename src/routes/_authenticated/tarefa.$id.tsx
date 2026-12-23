@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { CaixaQueCresce } from "@/components/CaixaQueCresce";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
@@ -510,6 +510,7 @@ function TarefaPage() {
   const [respostas, setRespostas] = useState<Respostas>({});
   const [vezes, setVezes] = useState(() => vezesFeitas(id));
   const [salvando, setSalvando] = useState(false);
+  const [maisAberto, setMaisAberto] = useState(false);
   const [comecou, setComecou] = useState(false);
 
   useEffect(() => {
@@ -594,7 +595,40 @@ function TarefaPage() {
           <p className="mt-8 whitespace-pre-line text-lg leading-relaxed">
             <TextoNegrito texto={t.intro} />
           </p>
-          <p className="mt-4 text-lg leading-relaxed">
+          {t.intro_mais && (
+            <>
+              <button
+                type="button"
+                aria-expanded={maisAberto}
+                onClick={() => setMaisAberto((v) => !v)}
+                className="mt-7 flex w-full items-center gap-4 rounded-3xl border border-dourado bg-[#FFFDF9] p-3 pr-4 text-left shadow-suave transition active:scale-[0.99]"
+              >
+                <img
+                  src={t.intro_mais.imagem}
+                  alt=""
+                  className="h-[112px] w-[112px] shrink-0 rounded-full border-2 border-dourado object-cover object-[56%_50%]"
+                />
+                <span>
+                  <span className="block whitespace-pre-line text-lg leading-snug font-bold text-vinho">
+                    {t.intro_mais.titulo}
+                  </span>
+                  <span className="mt-1 flex items-center gap-1.5 text-base font-semibold text-verde">
+                    {maisAberto ? "Fechar" : t.intro_mais.convite}
+                    <ChevronDown
+                      size={20}
+                      className={`shrink-0 transition ${maisAberto ? "rotate-180" : ""}`}
+                    />
+                  </span>
+                </span>
+              </button>
+              {maisAberto && (
+                <p className="fade-in-up mt-5 whitespace-pre-line text-lg leading-relaxed">
+                  <TextoNegrito texto={t.intro_mais.texto} />
+                </p>
+              )}
+            </>
+          )}
+          <p className={`${t.intro_mais ? "mt-7" : "mt-4"} text-lg leading-relaxed`}>
             <span className="block font-bold">Hoje, o convite é:</span>
             {t.convite}
           </p>

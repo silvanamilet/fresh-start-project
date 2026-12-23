@@ -8,6 +8,7 @@ import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/Cartoes
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
+import { lembrarCrianca } from "@/lib/conteudo-prosperando";
 import { Raminho } from "@/components/Raminho";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
 import {
@@ -237,6 +238,14 @@ function ExercicioPage() {
             <p className="mt-5 whitespace-pre-line rounded-2xl border border-vinho/40 bg-card px-4 py-3 text-center text-lg font-semibold leading-relaxed text-vinho shadow-suave">
               {ex.nota_tela1}
             </p>
+          )}
+          {ex.dia_semana === "Sexta" && (
+            <div className="mt-7 rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center">
+              <p className="text-lg font-bold text-ocre">Hoje é dia de brincadeira!</p>
+              <p className="mt-1.5 text-balance text-lg leading-snug">
+                {lembrarCrianca(ex.semana)}
+              </p>
+            </div>
           )}
           <button
             onClick={() => setTela(2)}
@@ -793,7 +802,7 @@ function ExercicioPage() {
               <p className="mt-3 whitespace-pre-line font-serif text-[25px] leading-snug font-semibold text-[#5E2224] italic">
                 “{ex.perola}”
               </p>
-              {ex.semana >= 6 && <Raminho />}
+              <Raminho />
               <p className="mt-3 text-sm font-semibold text-ocre">Silvana Milet</p>
             </div>
           )}

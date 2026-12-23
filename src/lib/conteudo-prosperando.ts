@@ -183,6 +183,8 @@ export type TarefaProsperando = {
   quando?: string;
   /** Texto de abertura; **trecho** fica em negrito */
   intro: string;
+  /** Segunda parte da abertura, fechada atrás de um botão com imagem (Silvana, 23/12: divide o texto longo) */
+  intro_mais?: { titulo: string; convite: string; imagem: string; texto: string };
   /** Texto que vem depois de "Hoje, o convite é:" */
   convite: string;
   passos: PassoTarefa[];
@@ -758,7 +760,14 @@ function tarefaCavalo(): TarefaProsperando {
     imagem: "/imagens/sem5-tarefa-cavalo.jpg",
     quando: "De quinta a quarta · uma vez por dia",
     intro:
-      "Diz o ditado popular:\n**Para cavalo comilão ou azougado,** **v:rédeas curtas.**\n\nImagine que você está sobre um cavalo. Ele conhece muitos caminhos e, de tanto repetir, segue sozinho pelos caminhos de sempre.\n\nPodemos dizer que o seu piloto automático é um **cavalo azougado**: inquieto, ele segue o caminho de sempre, guiado pelos hábitos, pelas crenças e pelos padrões que você aprendeu ao longo da vida.\n\n**Quem está conduzindo o seu cavalo automático?**\nQuando você está com atenção no momento presente, pode segurar as rédeas e direcionar o cavalo para onde quer desenvolver a sua vida.\n\nPor isso, o cavalo azougado pede **rédeas curtas**. Manter as rédeas curtas é manter a atenção: observar e conduzir com firmeza e carinho, sem puxar com força. O cavalo não é seu inimigo. Ele tem força para levar você longe, desde que você conduza.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo escolhe o caminho em que está habituado, mas que você não quer mais seguir, o seu corpo pode enviar um sinal e **v:contrair**. No momento em que você perceber, pegue as rédeas e direcione as suas escolhas para um caminho que **g:expande** a sua vida.",
+      "Diz o ditado popular:\n**Para cavalo comilão ou azougado,** **v:rédeas curtas.**\n\nImagine que você está sobre um cavalo. Ele conhece muitos caminhos e, de tanto repetir, segue sozinho pelos caminhos de sempre.\n\nPodemos dizer que o seu piloto automático é um **cavalo azougado**: inquieto, ele segue o caminho de sempre, guiado pelos hábitos, pelas crenças e pelos padrões que você aprendeu ao longo da vida.",
+    intro_mais: {
+      titulo: "Quem está\nconduzindo\no seu cavalo?",
+      convite: "Toque e descubra",
+      imagem: "/imagens/sem5-tarefa-cavalo-final.jpg",
+      texto:
+        "Quando você está com atenção no momento presente, pode segurar as rédeas e direcionar o cavalo para onde quer desenvolver a sua vida.\n\nPor isso, o cavalo azougado pede **rédeas curtas**. Manter as rédeas curtas é manter a atenção: observar e conduzir com firmeza e carinho, sem puxar com força. O cavalo não é seu inimigo. Ele tem força para levar você longe, desde que você conduza.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo escolhe o caminho em que está habituado, mas que você não quer mais seguir, o seu corpo pode enviar um sinal e **v:contrair**. No momento em que você perceber, pegue as rédeas e direcione as suas escolhas para um caminho que **g:expande** a sua vida.",
+    },
     convite:
       "perceber quando o seu cavalo (piloto automático) leva você para o caminho de sempre. Nesta tarefa, o assunto é o seu trabalho: você vai escolher um caminho novo, que favoreça uma vida de prosperidade e abundância.",
     passos_icone_canto: true,
@@ -4144,6 +4153,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         icone_mente_viajou: "/icones/app/sem6-s-viajou.png",
         icones_perguntas: {
+          nome: "/icones/app/sem6-s-vista.png",
           frase: "/icones/app/sem6-s-gatilho.png",
           redeas: "/icones/app/sem6-s-redeas.png",
           sentiu: "/icones/app/sem6-s-monte.png",
@@ -4164,7 +4174,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**^Leve a bolinha até o\u00a0peito**\n• Feche os olhos e respire lenta e profundamente 3\u00a0vezes.\n• Agradeça à bolinha pelo aprendizado que ela trouxe para a sua\u00a0vida.",
           "**^Agora é você quem\u00a0observa**\n• Você assume o papel da bolinha e pode escolher os caminhos que quer seguir, para uma vida mais próspera e\u00a0abundante.\n• Diga:\n**v:Eu sou a consciência que observa meu corpo e a\u00a0mente.**\n**Eu conduzo minhas reações e escolhas para cocriar uma vida mais abundante e\u00a0próspera.**",
           "**^Guarde a bolinha**\n• Escolha um lugar especial para\u00a0ela.\n• A consciência agora está em\u00a0você.",
-          "**^Monte no seu cavalinho**\n• Segure as rédeas e chame o cavalinho pelo\u00a0nome.\n• Trote pela casa. **Pode\u00a0rir!**",
+          "**^Monte no seu cavalinho**\n• Escolha um nome para ele. Como a sua criança gostaria de chamar este\u00a0cavalinho?\n• Segure as rédeas e chame o cavalinho pelo\u00a0nome.\n• Trote pela casa. **Pode\u00a0rir!**",
           "**^O gatilho apareceu**\n• Diga em voz alta, com uma voz bem engraçada, uma destas\u00a0frases:\n• **v:Achei caro!**\n• **v:Faz mais barato?**\n• **v:A vizinha vende por menos!**",
           "**^O cavalinho quer disparar**\n• Trote mais rápido por alguns\u00a0passos.\n• É assim que o **piloto automático** leva\u00a0você.",
           "**^Segure as rédeas**\n• Pare. Sinta os pés no chão e respire devagar 3\u00a0vezes.\n• Sorria para ele e\u00a0diga:\n**Ô, cavalinho!**\n**Quem escolhe o caminho\u00a0aqui\u00a0sou\u00a0eu!**",
@@ -4175,6 +4185,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         mente_viajou:
           "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar: uma preocupação, uma lembrança, um medo?\nAcolha o que encontrou e escolha voltar.\nSegure as rédeas, sorria e volte a trotar.",
         perguntas: [
+          {
+            id: "nome",
+            tipo: "texto",
+            texto: "Qual é o nome\ndo seu cavalinho?",
+          },
           {
             id: "frase",
             tipo: "radio",
@@ -4375,4 +4390,15 @@ export function concluidasNoCelular(): string[] {
   } catch {
     return [];
   }
+}
+
+/** Sextas: a brincadeira lembra a criança de cada pessoa. Três textos que se revezam pelas semanas (Silvana, 23/12). */
+const LEMBRAR_CRIANCA = [
+  "Brincar é uma forma de encontrar a criança que vive em você. Convide essa criança para brincar também.",
+  "A sua criança sabe rir, inventar e experimentar. Olhe para ela com carinho e deixe o dia mais leve.",
+  "Lembre-se de uma brincadeira de que você gostava quando criança. Traga essa leveza e essa criatividade para hoje.",
+];
+
+export function lembrarCrianca(semana: number): string {
+  return LEMBRAR_CRIANCA[(semana - 1) % LEMBRAR_CRIANCA.length] ?? "";
 }
