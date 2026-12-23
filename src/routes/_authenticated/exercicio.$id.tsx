@@ -302,17 +302,22 @@ function ExercicioPage() {
               {ex.aviso_pratica}
             </p>
           )}
+          {ex.etapas_tela2 && ex.semana >= 6 && ex.preparo_tela2 && (
+            <Preparo texto={ex.preparo_tela2} />
+          )}
           {ex.etapas_tela2 ? (
             ex.etapas_tela2.map((et, n) => {
               const fim = ex.etapas_tela2![n + 1]?.inicio ?? ex.itens_tela2.length;
               const cor =
                 et.cor === "verde" ? "bg-verde" : et.cor === "ocre" ? "bg-ocre" : "bg-vinho";
               return (
-                <div key={et.titulo} className="mt-6">
+                <div key={et.titulo} className={ex.semana >= 6 ? "mt-9" : "mt-6"}>
                   <p className={`rounded-full ${cor} px-4 py-2 text-center text-lg text-white`}>
                     <span className="font-bold">{et.titulo}</span> · {et.sub}
                   </p>
                   <ListaPassos
+                    canto={ex.semana >= 6}
+                    folga={ex.semana >= 6}
                     itens={ex.itens_tela2.slice(et.inicio, fim)}
                     icones={ex.icones_tela2?.slice(et.inicio, fim)}
                   />
@@ -950,6 +955,15 @@ function ListaPassos({
         ),
       )}
     </ul>
+  );
+}
+
+/** Cuide de você (semana 6 em diante), acima dos passos separados em partes */
+function Preparo({ texto }: { texto: string }) {
+  return (
+    <p className="mt-6 rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-3 text-center text-[16.5px] leading-[1.45] whitespace-pre-line [&_.font-bold]:text-lg">
+      <TextoNegrito texto={texto} />
+    </p>
   );
 }
 
