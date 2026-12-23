@@ -3959,7 +3959,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     ],
   },
   {
-    // Semana 6, em montagem: só a página de entrada. Sem práticas, a semana fica fechada no aplicativo.
+    // Semana 6, em montagem: página de entrada e quinta.
     numero: 6,
     titulo: "O corpo avisa\nantes da reação",
     abertura:
@@ -4007,7 +4007,90 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     tarefa: null,
     tarefa_maestria: null,
     caderno: "",
-    praticas: [],
+    praticas: [
+      {
+        // Quinta: texto do documento revisado por Silvana (22/12)
+        id: "a1b2c3d4-0000-4000-8000-000000000601",
+        semana: 6,
+        dia: 1,
+        ordem: 1,
+        dia_semana: "Quinta",
+        duracao: "5 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/sem6-quinta.jpg",
+        imagem_inteira: true,
+        duas_colunas: true,
+        icones_tela2: [
+          "/icones/app/sem6-q-presenca.png",
+          "/icones/app/sem6-q-lembrar.png",
+          "/icones/app/sem6-q-perceber.png",
+          "/icones/app/sem6-q-nome.png",
+          "/icones/app/sem6-q-respirar.png",
+          "/icones/app/sem6-q-compreender.png",
+          "/icones/app/sem6-q-responder.png",
+        ],
+        icone_mente_viajou: "/icones/app/sem6-q-viajou.png",
+        icones_perguntas: {
+          gatilho: "/icones/app/sem6-q-lembrar.png",
+          onde: "/icones/app/sem6-q-perceber.png",
+          emocao: "/icones/app/sem6-q-nome.png",
+          resposta: "/icones/app/sem6-q-escreve.png",
+        },
+        titulo: "A pausa antes da resposta",
+        subtitulo:
+          "Na aula, você viu que um **gatilho** dispara uma reação automática, antes mesmo de você\u00a0pensar.\n\nEntre o gatilho e a sua resposta, existe um espaço. Quando você faz uma **pausa**, o piloto automático deixa de responder por\u00a0você.",
+        descricao_tela1:
+          "Hoje, o convite é: lembrar de uma situação que fez você reagir, compreender o que aconteceu e experimentar uma resposta\u00a0nova.",
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "A pausa antes da resposta",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        preparo_tela2:
+          "**v:Cuide de você**\nEscolha uma situação simples do dia a dia, e não a mais difícil da sua vida. Se a lembrança ficar forte demais, abra os olhos, sinta os pés no chão e\u00a0pare.",
+        itens_tela2: [
+          "**^Esteja presente**\n• Sente-se com os pés no chão.\n• Respire devagar 2\u00a0vezes.",
+          "**LEMBRAR**\n• Lembre de uma situação desta semana em que você **reagiu sem\u00a0pensar**.\n• Pode ser uma cobrança, uma frase ou um tom de\u00a0voz.\n• Conte para você só o que aconteceu, sem se\u00a0julgar.",
+          "**PERCEBER**\n• Pergunte em silêncio: **Meu querido corpo, onde você\u00a0contraiu?**\n• Leve a atenção ao rosto, à garganta, ao peito e ao\u00a0estômago.",
+          "**DAR NOME**\n• Pergunte: **Que emoção ou sentimento chegou?**\n• Se o nome não vier, tudo bem. Saber onde você sente já é\u00a0perceber.",
+          "**RESPIRAR**\n• Coloque a mão no lugar que\u00a0contraiu.\n• Respire 3 vezes e solte o ar bem\u00a0devagar.",
+          "**COMPREENDER**\n• Pergunte: **O que eu pensei naquele momento?**\n• Talvez apareça um pensamento antigo, como: **Se eu não baixar o preço, vou perder a\u00a0cliente.**\n• Não é para se culpar. É para conhecer o que faz você\u00a0reagir.",
+          "**^Escolha responder**\n• Imagine a mesma situação de novo. Agora, faça a pausa e diga em voz alta a sua **resposta nova**, como nestes\u00a0exemplos:\n• **v:Achei caro.**\n**g:Entendo. Posso lhe contar como ele é\u00a0feito?**\n• **v:Faz mais barato?**\n**g:Este é um valor que acho justo para o meu trabalho e para\u00a0você.**\n• **v:Você sempre esquece.**\n**g:Desta vez, eu esqueci. Vou\u00a0resolver.**\n• Para terminar, diga: **Eu percebo, respiro e escolho como\u00a0responder.**",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar: uma preocupação, uma lembrança, um medo?\nAcolha o que encontrou e escolha voltar.\nSinta os pés no chão e volte para o passo em que você parou.",
+        perguntas: [
+          {
+            id: "gatilho",
+            tipo: "radio",
+            texto: "O que fez\nvocê reagir?\n(escolha uma)",
+            opcoes: ["Uma cobrança", "Uma frase", "Um tom de voz", "Uma crítica", "Um atraso", "Outra"],
+          },
+          {
+            id: "onde",
+            tipo: "checkbox",
+            texto: "Onde o seu corpo\ncontraiu?\n(pode marcar várias)",
+            opcoes: ["Rosto", "Peito", "Ombros", "Não percebi", "Garganta", "Estômago", "Em outro local"],
+          },
+          {
+            id: "emocao",
+            tipo: "checkbox",
+            texto: "Que emoção ou\nsentimento chegou?\n(pode marcar várias)",
+            opcoes: ["Raiva", "Tristeza", "Preocupação", "Não percebi", "Medo", "Vergonha", "Outra"],
+          },
+          {
+            id: "resposta",
+            tipo: "texto",
+            texto: "Que resposta nova\nvocê experimentou?",
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        perola:
+          "Cada sequestro percebido\né um momento de liberdade\ne um passo para um caminho\nmais harmonioso e abundante.",
+        audio_url: null,
+        video_url: null,
+      },
+    ],
   },
 ];
 
