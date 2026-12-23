@@ -677,7 +677,7 @@ export function CarrosQuemConduz() {
         {
           img: "/imagens/semana/carro-eu-conduzo.png",
           titulo: "O piloto",
-          sub: "Estar presente",
+          sub: "Estar no comando",
           selo: "bg-[#E3EFE6]",
           negrito: "[&_.font-bold]:!text-verde",
           legenda: "Banco do piloto:\n**g:mente consciente presente**, conduz e escolhe o caminho.",

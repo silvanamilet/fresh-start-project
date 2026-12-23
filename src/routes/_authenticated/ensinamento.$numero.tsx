@@ -128,7 +128,9 @@ function EnsinamentoPage() {
                         className="h-24 w-24 shrink-0 rounded-full object-cover"
                       />
                     )}
-                    <h2 className="flex-1 text-xl leading-snug font-bold whitespace-pre-line text-vinho">
+                    <h2
+                      className={`flex-1 text-xl leading-snug font-bold whitespace-pre-line text-vinho ${s.carros ? "text-center" : ""}`}
+                    >
                       {s.titulo}
                     </h2>
                   </div>
