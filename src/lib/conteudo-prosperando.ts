@@ -3969,17 +3969,17 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     cartao_compacto: {
       sinais: [
         {
-          icone: "/icones/app/sem6-e-cobranca.png",
+          icone: "/icones/app/sem6-e-cobranca-goiaba.png",
           titulo: "Sabe aquela **v:cobrança**,",
           texto: "que chega na hora em\nque você menos espera?",
         },
         {
-          icone: "/icones/app/sem6-e-frase.png",
+          icone: "/icones/app/sem6-e-frase-goiaba.png",
           titulo: "Sabe aquela **v:frase**,",
           texto: "Achei caro, que fica na\nsua cabeça o dia inteiro?",
         },
         {
-          icone: "/icones/app/sem6-e-tom.png",
+          icone: "/icones/app/sem6-e-tom-goiaba.png",
           titulo: "Sabe aquele **v:tom de voz**,",
           texto: "que faz o seu corpo\ncontrair na mesma hora?",
         },
@@ -3997,7 +3997,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     },
     cartao_texto: "",
     cartao_fechamento: "**v:O que faz você\nreagir sem pensar?**",
-    imagem_cartao: "/imagens/semana/compreender-semana6.jpg",
+    imagem_cartao: "/imagens/semana/compreender-semana6-goiaba.jpg",
     convite:
       "Nesta semana, o convite é compreender.\nCada vez que compreendo\no que me faz reagir,\njá estou presente.",
     frase_semana:
@@ -4017,7 +4017,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Quinta",
         duracao: "5 minutos",
         tipo: "exercicio",
-        imagem: "/imagens/sem6-quinta.jpg",
+        imagem: "/imagens/sem6-quinta-ocre.jpg",
         imagem_inteira: true,
         duas_colunas: true,
         icones_tela2: [
