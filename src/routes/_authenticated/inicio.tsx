@@ -320,7 +320,11 @@ function Inicio() {
               </span>
               <span className="h-px flex-1 bg-dourado" />
             </div>
-            <p className="mt-4 whitespace-pre-line text-[21px] leading-relaxed font-medium text-vinho italic">
+            <p
+              className={`mt-4 whitespace-pre-line font-medium text-vinho italic ${
+                semana.numero >= 6 ? "text-[19.5px] leading-[1.4]" : "text-[21px] leading-relaxed"
+              }`}
+            >
               {semana.frase_quebras ? semana.frase_semana : semana.frase_semana.replace(/\n/g, " ")}
             </p>
             <svg
@@ -586,8 +590,10 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
       {semana.imagem_cartao && (
         <img src={semana.imagem_cartao} alt="" className="w-full rounded-[22px] object-cover" />
       )}
-      <h2 className="mt-[18px] text-[25px] leading-tight font-bold text-vinho">{semana.titulo}</h2>
-      <div className="mt-4 space-y-3">
+      <h2 className="mt-[18px] whitespace-pre-line text-[25px] leading-tight font-bold text-vinho">
+        {semana.titulo}
+      </h2>
+      <div className={`mt-4 space-y-3 ${semana.numero >= 6 ? "pl-[9px]" : ""}`}>
         {c.sinais.map((s) => (
           <div key={s.titulo} className="flex items-center gap-4 text-left">
             <img src={s.icone} alt="" className="h-[88px] w-[88px] shrink-0" />
@@ -610,19 +616,25 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
       ))}
       <div className="my-[22px] rounded-[20px] border-[1.5px] border-dourado bg-[#FFFDF6] px-2.5 py-4 shadow-suave">
         <p className="text-base">{c.convite[0]}</p>
-        <p className="mt-1 text-[21px] font-bold text-vinho">{c.convite[1]}</p>
+        <p className="mt-1 whitespace-pre-line text-[21px] leading-tight font-bold text-vinho">
+          {c.convite[1]}
+        </p>
       </div>
       <div className="overflow-hidden rounded-[22px] border border-dourado bg-white">
         <p className="pt-2.5 pb-2 text-[19.5px] leading-[1.39]">
           <TextoNegrito texto={c.lados.titulo} />
         </p>
         <p className="border-t border-dourado bg-[#FDEADA] px-3.5 py-4 leading-[1.39]">
-          <span className="text-[19px] font-bold text-vinho">Contrai</span>
+          <span className="text-[19px] font-bold text-vinho">
+            {c.lados.nomes?.[0] ?? "Contrai"}
+          </span>
           <br />
           <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.contrai}</span>
         </p>
         <p className="border-t border-dourado bg-[#EEF3E8] px-3.5 py-4 leading-[1.39]">
-          <span className="text-[19px] font-bold text-[#2F5D4A]">Expande</span>
+          <span className="text-[19px] font-bold text-[#2F5D4A]">
+            {c.lados.nomes?.[1] ?? "Expande"}
+          </span>
           <br />
           <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.expande}</span>
         </p>

@@ -236,7 +236,8 @@ export type SemanaProsperando = {
     faixa: string;
     texto: string;
     convite: [string, string];
-    lados: { titulo: string; contrai: string; expande: string };
+    /** nomes: rótulos das duas faixas (padrão: Contrai e Expande) */
+    lados: { titulo: string; contrai: string; expande: string; nomes?: [string, string] };
   };
   /** Imagem do cartão da semana, com duas legendas embaixo */
   imagem_cartao?: string;
@@ -3956,6 +3957,57 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         video_url: null,
       },
     ],
+  },
+  {
+    // Semana 6, em montagem: só a página de entrada. Sem práticas, a semana fica fechada no aplicativo.
+    numero: 6,
+    titulo: "O corpo avisa\nantes da reação",
+    abertura:
+      "Na semana passada, aprendemos a sentir o corpo. Agora, o convite é fazer uma pausa e compreender o que faz você reagir.",
+    cartao_quebras: true,
+    // Página de entrada como no arquivo de Silvana App-Semana6-Pagina-de-Abertura-v4_AJUSTADA (22/12)
+    cartao_compacto: {
+      sinais: [
+        {
+          icone: "/icones/app/sem6-e-cobranca.png",
+          titulo: "Sabe aquela **v:cobrança**,",
+          texto: "que chega na hora em\nque você menos espera?",
+        },
+        {
+          icone: "/icones/app/sem6-e-frase.png",
+          titulo: "Sabe aquela **v:frase**,",
+          texto: "Achei caro, que fica na\nsua cabeça o dia inteiro?",
+        },
+        {
+          icone: "/icones/app/sem6-e-tom.png",
+          titulo: "Sabe aquele **v:tom de voz**,",
+          texto: "que faz o seu corpo\ncontrair na mesma hora?",
+        },
+      ],
+      faixa: "Isso é um gatilho.",
+      texto:
+        "Ele dispara uma **reação automática**,\nantes mesmo de você pensar.\n\nNo **piloto automático**, você responde\ncom raiva, baixa o preço ou engole\no que sente. Depois, fica remoendo.\n\n**Mas o seu corpo avisa antes.**\nNa semana passada, você aprendeu\na sentir esse sinal. Agora, ele pode\najudar você a fazer uma pausa.",
+      convite: ["Nesta semana, o convite é", "fazer uma pausa\ne compreender."],
+      lados: {
+        titulo: "**Quando você:**",
+        nomes: ["Reage", "Responde"],
+        contrai: "O piloto automático conduz.",
+        expande: "Você escolhe o caminho.",
+      },
+    },
+    cartao_texto: "",
+    cartao_fechamento: "**v:O que faz você\nreagir sem pensar?**",
+    imagem_cartao: "/imagens/semana/compreender-semana6.jpg",
+    convite:
+      "Nesta semana, o convite é compreender.\nCada vez que compreendo\no que me faz reagir,\njá estou presente.",
+    frase_semana:
+      "“Assumir o volante\nda própria vida não significa\ncontrolar tudo o que acontece.\nSignifica escolher\nconscientemente como\nresponder ao que acontece.”",
+    frase_quebras: true,
+    autor_frase: "Silvana Milet",
+    tarefa: null,
+    tarefa_maestria: null,
+    caderno: "",
+    praticas: [],
   },
 ];
 
