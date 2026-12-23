@@ -323,12 +323,13 @@ function ExercicioPage() {
             <>
               {ex.preparo_tela2 && (
                 <p
-                  className={`mt-6 rounded-2xl border border-dourado ${ex.semana >= 5 ? "bg-[#EDE5D8]" : "bg-[#FBF1DC]"} px-4 py-3 text-lg leading-snug whitespace-pre-line ${ex.centro_tela2 || ex.semana >= 5 ? "text-center" : ""}`}
+                  className={`mt-6 rounded-2xl border border-dourado ${ex.semana >= 5 ? "bg-[#EDE5D8]" : "bg-[#FBF1DC]"} px-4 py-3 leading-snug whitespace-pre-line ${ex.semana >= 6 ? "text-[16.5px] leading-[1.45] [&_.font-bold]:text-lg" : "text-lg"} ${ex.centro_tela2 || ex.semana >= 5 ? "text-center" : ""}`}
                 >
                   <TextoNegrito texto={ex.preparo_tela2} />
                 </p>
               )}
               <ListaPassos
+                folga={ex.semana >= 6}
                 canto={!!ex.passos_icone_canto || ex.semana >= 6}
                 respiro={ex.semana >= 4 || !!ex.centro_tela2}
                 iconeGrande={!!ex.anotar_passos}
@@ -545,7 +546,7 @@ function ExercicioPage() {
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-24 pt-[72px]" : icone ? "mt-10" : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? "mt-12" : "mt-10") : ""}`}
                 >
                   {iconeTopo && (
                     <img
@@ -558,11 +559,11 @@ function ExercicioPage() {
                     <img
                       src={icone}
                       alt=""
-                      className={`absolute -top-8 -left-3 rounded-full drop-shadow-sm ${ex.semana >= 4 ? "h-[106px] w-[106px]" : "h-24 w-24"}`}
+                      className={`absolute ${ex.semana >= 6 ? "-top-10 -left-[9px]" : "-top-8 -left-3"} rounded-full drop-shadow-sm ${ex.semana >= 4 ? "h-[106px] w-[106px]" : "h-24 w-24"}`}
                     />
                   )}
                   <p
-                    className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${iconeTopo ? "text-center" : icone ? "min-h-[48px] pl-20" : ""}`}
+                    className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${iconeTopo ? "text-center" : icone ? `min-h-[48px] ${ex.semana >= 6 ? "pl-[90px]" : "pl-20"}` : ""}`}
                   >
                     {pergunta}
                     {ajuda.length > 0 && (
@@ -585,11 +586,11 @@ function ExercicioPage() {
 
                   {p.tipo === "radio" && !temIcones(p.opcoes ?? []) && (
                     <div
-                      className={
+                      className={`${
                         iconeTopo || ex.centro_titulos || ex.duas_colunas
                           ? "grid grid-cols-2 gap-x-3"
                           : ""
-                      }
+                      } ${ex.semana >= 6 ? "-mr-2 pl-1.5 [&>label]:gap-2 !gap-x-1" : ""}`}
                     >
                       {p.opcoes?.map((op) => (
                         <label
@@ -633,11 +634,11 @@ function ExercicioPage() {
                     // Opções curtas em duas colunas, lidas de cima para baixo (como nos arquivos
                     // de Silvana); opções longas continuam uma embaixo da outra.
                     <div
-                      className={
+                      className={`${
                         p.opcoes.every((o) => o.length <= 18)
                           ? "grid grid-flow-col grid-cols-2 gap-x-3"
                           : ""
-                      }
+                      } ${ex.semana >= 6 ? "-mr-2 pl-1.5 [&>label]:gap-2 !gap-x-1" : ""}`}
                       style={
                         p.opcoes.every((o) => o.length <= 18)
                           ? { gridTemplateRows: `repeat(${Math.ceil(p.opcoes.length / 2)}, auto)` }
@@ -675,7 +676,9 @@ function ExercicioPage() {
                       const campo = campoDoOutro(op, p.texto);
                       return (
                         <div className="mt-3">
-                          <p className="mb-1 text-base font-semibold text-vinho">
+                          <p
+                            className={`mb-1 text-base font-semibold text-vinho ${ex.semana >= 6 ? "pl-1.5" : ""}`}
+                          >
                             {campo.pergunta}
                           </p>
                           <CaixaQueCresce
@@ -851,8 +854,11 @@ function ListaPassos({
   anotar,
   iconeGrande,
   canto,
+  folga,
 }: {
   itens: string[];
+  /** Ícone mais para fora do cartão e mais espaço antes do texto (PowerPoint de Silvana, 23/12, semana 6) */
+  folga?: boolean;
   /** Ícone no canto de cima do cartão, chamada ao lado e texto embaixo (PowerPoint de Silvana, 21/12) */
   canto?: boolean;
   /** Ícones 20% maiores (como na semana 4) */
@@ -872,7 +878,7 @@ function ListaPassos({
           const m = primeira.match(/^\*\*(\^?)(.+)\*\*$/);
           const chamada = m ? m[2] : "";
           return (
-            <li key={i} className="relative pt-4">
+            <li key={i} className={`relative ${folga ? "pt-[30px]" : "pt-4"}`}>
               {icones?.[i] && (
                 <img
                   src={icones[i]}
@@ -882,7 +888,9 @@ function ListaPassos({
                 />
               )}
               <div className="ml-[16px] rounded-2xl border border-[#C6B3A2] bg-card pb-4 pl-4 pr-4 pt-0">
-                <div className="flex min-h-[100px] items-center pl-[100px] pt-2">
+                <div
+                  className={`flex items-center pl-[100px] ${folga ? "min-h-[96px] pb-[14px]" : "min-h-[100px] pt-2"}`}
+                >
                   <span
                     className={`text-[19px] font-bold leading-tight text-vinho ${m && !m[1] ? "uppercase tracking-wide" : ""}`}
                   >
@@ -892,7 +900,10 @@ function ListaPassos({
                 <div className="text-[16.5px] leading-[1.4]">
                   {(m ? resto : item.split("\n")).map((linha, j) =>
                     linha.startsWith("• ") ? (
-                      <span key={j} className={`flex gap-2 ${j > 0 ? "mt-[12px]" : ""}`}>
+                      <span
+                        key={j}
+                        className={`flex gap-2 ${j > 0 ? (folga && !(m ? resto : item.split("\n"))[j - 1]?.startsWith("• ") ? "mt-[16px]" : "mt-[12px]") : ""}`}
+                      >
                         <span aria-hidden="true">•</span>
                         <span>
                           <TextoNegrito texto={linha.slice(2)} />

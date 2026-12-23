@@ -4045,7 +4045,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "A pausa antes da resposta",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         preparo_tela2:
-          "**v:Cuide de você**\nEscolha uma situação simples do dia a dia, e não a mais difícil da sua vida. Se a lembrança ficar forte demais, abra os olhos, sinta os pés no chão e\u00a0pare.",
+          "**v:Cuide de você**\nEscolha uma situação simples do dia a dia, e não a mais difícil da sua vida. Se a lembrança ficar forte demais, abra os olhos, sinta os pés no\u00a0chão\u00a0e\u00a0pare.",
         itens_tela2: [
           "**^Esteja presente**\n• Sente-se com os pés no chão.\n• Respire devagar 2\u00a0vezes.",
           "**LEMBRAR**\n• Lembre de uma situação desta semana em que você **reagiu sem\u00a0pensar**.\n• Pode ser uma cobrança, uma frase ou um tom de\u00a0voz.\n• Conte para você só o que aconteceu, sem se\u00a0julgar.",
@@ -4053,7 +4053,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**DAR NOME**\n• Pergunte: **Que emoção ou sentimento chegou?**\n• Se o nome não vier, tudo bem. Saber onde você sente já é\u00a0perceber.",
           "**RESPIRAR**\n• Coloque a mão no lugar que\u00a0contraiu.\n• Respire 3 vezes e solte o ar bem\u00a0devagar.",
           "**COMPREENDER**\n• Pergunte: **O que eu pensei naquele momento?**\n• Talvez apareça um pensamento antigo, como: **Se eu não baixar o preço, vou perder a\u00a0cliente.**\n• Não é para se culpar. É para conhecer o que faz você\u00a0reagir.",
-          "**^Escolha responder**\n• Imagine a mesma situação de novo. Agora, faça a pausa e diga em voz alta a sua **resposta nova**, como nestes\u00a0exemplos:\n• **v:Achei caro.**\n**g:Entendo. Posso lhe contar como ele é\u00a0feito?**\n• **v:Faz mais barato?**\n**g:Este é um valor que acho justo para o meu trabalho e para\u00a0você.**\n• **v:Você sempre esquece.**\n**g:Desta vez, eu esqueci. Vou\u00a0resolver.**\n• Para terminar, diga: **Eu percebo, respiro e escolho como\u00a0responder.**",
+          "**^Escolha responder**\n• Imagine a mesma situação de novo. Agora, faça a pausa e diga em voz alta a sua **resposta nova**, como nestes\u00a0exemplos:\n• **v:Achei caro.**\n**g:Entendo. Posso lhe contar como ele é\u00a0feito?**\n• **v:Faz mais barato?**\n**g:Este é um valor que acho justo para o meu trabalho e para\u00a0você.**\n• **v:Você sempre esquece.**\n**g:Desta vez, eu esqueci. Vou\u00a0resolver.**\n• Para terminar, diga:\n**Eu percebo, respiro e escolho como\u00a0responder.**",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -4063,19 +4063,42 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             id: "gatilho",
             tipo: "radio",
             texto: "O que fez\nvocê reagir?\n(escolha uma)",
-            opcoes: ["Uma cobrança", "Uma frase", "Um tom de voz", "Uma crítica", "Um atraso", "Outra"],
+            opcoes: [
+              "Uma cobrança",
+              "Uma frase",
+              "Um tom de voz",
+              "Uma crítica",
+              "Um atraso",
+              "Outra",
+            ],
           },
           {
             id: "onde",
             tipo: "checkbox",
             texto: "Onde o seu corpo\ncontraiu?\n(pode marcar várias)",
-            opcoes: ["Rosto", "Peito", "Ombros", "Não percebi", "Garganta", "Estômago", "Em outro local"],
+            opcoes: [
+              "Rosto",
+              "Peito",
+              "Ombros",
+              "Não percebi",
+              "Garganta",
+              "Estômago",
+              "Em outro local",
+            ],
           },
           {
             id: "emocao",
             tipo: "checkbox",
             texto: "Que emoção ou\nsentimento chegou?\n(pode marcar várias)",
-            opcoes: ["Raiva", "Tristeza", "Preocupação", "Não percebi", "Medo", "Vergonha", "Outra"],
+            opcoes: [
+              "Raiva",
+              "Tristeza",
+              "Preocupação",
+              "Não percebi",
+              "Medo",
+              "Vergonha",
+              "Outra",
+            ],
           },
           {
             id: "resposta",
