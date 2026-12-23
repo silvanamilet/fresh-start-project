@@ -8,6 +8,7 @@ import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/Cartoes
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
+import { Raminho } from "@/components/Raminho";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
 import {
   Contadores,
@@ -792,6 +793,7 @@ function ExercicioPage() {
               <p className="mt-3 whitespace-pre-line font-serif text-[25px] leading-snug font-semibold text-[#5E2224] italic">
                 “{ex.perola}”
               </p>
+              {ex.semana >= 6 && <Raminho />}
               <p className="mt-3 text-sm font-semibold text-ocre">Silvana Milet</p>
             </div>
           )}
@@ -915,7 +917,10 @@ function ListaPassos({
                         </span>
                       </span>
                     ) : (
-                      <span key={j} className="block pl-[14px]">
+                      <span
+                        key={j}
+                        className={`block pl-[14px] ${folga && linha.startsWith("**") && (m ? resto : item.split("\n"))[j - 1]?.startsWith("**v:") ? "mt-[7px]" : ""}`}
+                      >
                         <TextoNegrito texto={linha} />
                       </span>
                     ),

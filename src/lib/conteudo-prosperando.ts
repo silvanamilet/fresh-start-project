@@ -4151,7 +4151,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Brincadeira: Trotando com o\u00a0meu\u00a0cavalinho",
         subtitulo:
-          "A bolinha ajudou você a perceber quem observa. Agora você já sabe: a **consciência** que observa está dentro de\u00a0você.\n\nO cavalinho é o seu **piloto automático**. Ele tem força, conhece o caminho de sempre e, quando aparece um gatilho, quer\u00a0disparar.\n\nVocê é quem segura as\u00a0**rédeas**.",
+          "A bolinha ajudou você a perceber quem observa. Agora você já sabe: a **consciência** que observa está dentro de\u00a0você.\n\nO cavalinho é o seu **piloto automático**. Ele tem força, conhece o caminho de sempre e, quando aparece um gatilho, quer\u00a0disparar.\n\n**v:Você é quem segura as\u00a0rédeas.**",
         descricao_tela1:
           "Hoje, a brincadeira é: trotar com o seu cavalinho, perceber quando ele quer disparar e escolher o\u00a0caminho.",
         titulo_tela2: "A brincadeira de hoje",
@@ -4162,14 +4162,14 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "**^Segure a sua bolinha**\n• Lembre-se: ela ajudou você a perceber e entender quem é o\u00a0observador.",
           "**^Leve a bolinha até o\u00a0peito**\n• Feche os olhos e respire lenta e profundamente 3\u00a0vezes.\n• Agradeça à bolinha pelo aprendizado que ela trouxe para a sua\u00a0vida.",
-          "**^Agora é você quem\u00a0observa**\n• Você assume o papel da bolinha e pode escolher os caminhos que quer seguir, para uma vida mais próspera e\u00a0abundante.\n• Diga:\n**Eu sou a consciência que observa. Eu conduzo a minha\u00a0vida.**",
+          "**^Agora é você quem\u00a0observa**\n• Você assume o papel da bolinha e pode escolher os caminhos que quer seguir, para uma vida mais próspera e\u00a0abundante.\n• Diga:\n**v:Eu sou a consciência que observa meu corpo e a\u00a0mente.**\n**Eu conduzo minhas reações e escolhas para cocriar uma vida mais abundante e\u00a0próspera.**",
           "**^Guarde a bolinha**\n• Escolha um lugar especial para\u00a0ela.\n• A consciência agora está em\u00a0você.",
           "**^Monte no seu cavalinho**\n• Segure as rédeas e chame o cavalinho pelo\u00a0nome.\n• Trote pela casa. **Pode\u00a0rir!**",
-          "**^O gatilho apareceu**\n• Diga em voz alta, com uma voz bem engraçada, uma destas\u00a0frases:\n**v:Achei caro!**\n**v:Faz mais barato?**\n**v:A vizinha vende por menos!**",
+          "**^O gatilho apareceu**\n• Diga em voz alta, com uma voz bem engraçada, uma destas\u00a0frases:\n• **v:Achei caro!**\n• **v:Faz mais barato?**\n• **v:A vizinha vende por menos!**",
           "**^O cavalinho quer disparar**\n• Trote mais rápido por alguns\u00a0passos.\n• É assim que o **piloto automático** leva\u00a0você.",
-          "**^Segure as rédeas**\n• Pare. Sinta os pés no chão e respire devagar 3\u00a0vezes.\n• Sorria para ele e\u00a0diga:\n**Ô, cavalinho! Quem escolhe o caminho aqui sou\u00a0eu!**",
+          "**^Segure as rédeas**\n• Pare. Sinta os pés no chão e respire devagar 3\u00a0vezes.\n• Sorria para ele e\u00a0diga:\n**Ô, cavalinho!**\n**Quem escolhe o caminho\u00a0aqui\u00a0sou\u00a0eu!**",
           "**^Escolha o caminho**\n• Vire o cavalinho para outra\u00a0direção.\n• Diga em voz alta a sua **resposta nova** e volte a trotar, no seu\u00a0ritmo.\n• Repita com as outras frases. A cada vez, o caminho novo fica mais\u00a0conhecido.",
-          "**^Agora, é você quem olha para\u00a0ele**\n• A bolinha olhava para você. Agora, é você quem olha para o\u00a0cavalinho.\n• Encaixe o cabo na base e deixe o cavalinho onde você passa muitas\u00a0vezes.\n• Cada vez que olhar para ele, toque nas rédeas, respire e\u00a0pergunte:\n**Quem está conduzindo\u00a0agora?**\n• Leve o cavalinho pequeno com você. Prenda no caderno ou na bancada, para lembrar na hora de\u00a0vender.",
+          "**^Agora, é você quem olha para\u00a0ele**\n• A bolinha olhava para você.\nAgora, é você quem olha para o\u00a0cavalinho.\n• Encaixe o cabo na base e deixe o cavalinho onde você passa muitas\u00a0vezes.\n• Cada vez que olhar para ele, toque nas rédeas, respire e\u00a0pergunte:\n**Quem está conduzindo\u00a0agora?**\n• Leve o cavalinho pequeno com você. Prenda no caderno ou na bancada, para lembrar na hora de\u00a0vender.",
         ],
         destaque_tela2: null,
         mente_viajou:
