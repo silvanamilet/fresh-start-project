@@ -935,7 +935,7 @@ function tarefaDesejo(): TarefaProsperando {
   };
 }
 
-/** Semana 5 · Tarefa de Reforço "Que situações contraem o meu corpo?" (a mulher da terça, blusa oliva). */
+/** Semana 5 · Tarefa de Reforço "Que situações contraem o meu corpo?" (a mulher da terça, blusa azul médio). */
 function tarefaSituacoes(): TarefaProsperando {
   // Os ícones da terça com a blusa azul da abertura do reforço (Silvana, 22/12)
   const ic = (c: string) => `/icones/app/sem5-r-${c}.png`;
