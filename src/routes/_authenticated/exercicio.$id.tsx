@@ -553,7 +553,7 @@ function ExercicioPage() {
                 </div>
               </div>
             )}
-            {ex.perguntas.map((p) => {
+            {ex.perguntas.map((p, n) => {
               const [pergunta, ...ajuda] = p.texto.split("\n(");
               const icone = ex.icones_perguntas?.[p.id];
               // Ícone no meio, metade para fora do cartão, e pergunta centralizada (meditação dos cinco sentidos)
@@ -561,7 +561,7 @@ function ExercicioPage() {
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? "mt-12" : "mt-10") : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? (n > 0 ? "!mt-[78px]" : "mt-12") : "mt-10") : ""}`}
                 >
                   {iconeTopo && (
                     <img
