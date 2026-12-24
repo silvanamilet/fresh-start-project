@@ -393,7 +393,7 @@ export function VivenciaVenda({ t }: { t: TarefaProsperando }) {
               />
             </CartaoIcone>
             <CartaoIcone
-              icone={ic("cliente")}
+              icone={ic("cliente-esq")}
               direita
               cabecalho={<Chamada>{"3. Imagine ouvindo\na cliente falando"}</Chamada>}
             >
