@@ -4308,7 +4308,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           emocao: "/icones/app/sem6-m-acolher.png",
           final: "/icones/app/sem6-m-final.png",
         },
-        titulo: "Meditação: A respiração\né uma ponte",
+        titulo: "Meditação: A respiração é uma ponte",
         subtitulo:
           "Na aula, você viu que, quando o gatilho chega, o corpo entra em **alerta**: o coração acelera e a respiração fica\u00a0curta.\n\nA respiração acontece sozinha, mas você também pode conduzi-la. Por isso, ela é uma **ponte** entre o corpo e a\u00a0mente.\n\nHoje, você vai conhecer essa ponte com calma. Assim, fica mais fácil se lembrar dela quando o gatilho\u00a0aparecer.",
         descricao_tela1:
