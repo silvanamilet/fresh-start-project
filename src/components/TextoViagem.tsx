@@ -8,7 +8,7 @@ export function TextoViagem({ texto }: { texto: string }) {
         .replace(/piloto automático/g, "**piloto automático**")
         .split("\n")
         .map((linha, i) => (
-          <p key={i} className="text-balance">
+          <p key={i} className={`text-balance ${linha.startsWith("**A minha") ? "!mt-0.5" : ""}`}>
             <TextoNegrito texto={linha} />
           </p>
         ))}

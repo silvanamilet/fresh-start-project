@@ -345,6 +345,7 @@ function Inicio() {
                 src={semana.ensinamento.imagem_chamada}
                 alt=""
                 className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
+                style={{ objectPosition: semana.ensinamento.imagem_chamada_posicao }}
               />
               <span className="flex-1">
                 <span className="block whitespace-pre-line text-xl leading-snug font-semibold text-vinho">

@@ -81,7 +81,9 @@ function DetalheParticipante() {
   );
 
   const rotuloPergunta = (ex: Exercicio | undefined, chave: string) =>
-    ex?.perguntas?.find((p: Pergunta) => p.id === chave)?.texto ??
+    ex?.perguntas
+      ?.find((p: Pergunta) => p.id === chave)
+      ?.texto.replace(/\*\*(?:[vgzo]:)?/g, "") ??
     ex?.perguntas?.find((p: Pergunta) => `${p.id}_extra` === chave)?.campo_extra ??
     ex?.perguntas?.flatMap((p: Pergunta) => p.grupos ?? []).find((g) => g.id === chave)?.rotulo ??
     ROTULOS_AVALIACAO[chave] ??

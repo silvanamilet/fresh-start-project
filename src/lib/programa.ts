@@ -6,6 +6,8 @@ export type Pergunta = {
   /** Pergunta de escrever dentro do mesmo cartão, embaixo das opções */
   campo_extra?: string;
   /** Mesma pergunta em dois momentos, com as mesmas opções (antes e depois); cada resposta é guardada com o id do grupo */
+  /** Opções uma embaixo da outra */
+  uma_coluna?: boolean;
   grupos?: { id: string; rotulo: string }[];
   /** Fim da pergunta em oliva e negrito (ex.: Eu vejo você?) */
   destaque?: string;

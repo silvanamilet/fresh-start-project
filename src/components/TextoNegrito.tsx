@@ -19,15 +19,17 @@ export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | 
                 : // **v:palavra** em vinho e **g:palavra** em verde (cores dos arquivos de Silvana)
                   parte.startsWith("**v:")
                   ? "font-bold text-vinho"
-                  : parte.startsWith("**g:")
-                    ? "font-bold text-[#2F5D4A]"
-                    : // **z:palavra** em azul-petróleo
-                      parte.startsWith("**z:")
-                      ? "font-bold text-[#215968]"
-                      : "font-bold"
+                  : parte.startsWith("**o:")
+                    ? "font-bold text-oliva"
+                    : parte.startsWith("**g:")
+                      ? "font-bold text-[#2F5D4A]"
+                      : // **z:palavra** em azul-petróleo
+                        parte.startsWith("**z:")
+                        ? "font-bold text-[#215968]"
+                        : "font-bold"
             }
           >
-            {parte.slice(2, -2).replace(/^[vgz]:/, "")}
+            {parte.slice(2, -2).replace(/^[vgzo]:/, "")}
           </span>
         ) : (
           parte

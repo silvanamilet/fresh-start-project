@@ -143,6 +143,10 @@ export type PerguntaTarefa =
       icones?: Record<string, string>;
       /** Ícone redondo acima da pergunta */
       icone?: string;
+      /** Ícone metade para fora do cartão (Silvana, 24/12) */
+      icone_topo?: boolean;
+      /** Opções uma embaixo da outra, na ordem da lista */
+      uma_coluna?: boolean;
     }
   | {
       id: string;
@@ -161,6 +165,7 @@ export type PerguntaTarefa =
       varios?: boolean;
       /** Ícone redondo acima da pergunta */
       icone?: string;
+      icone_topo?: boolean;
     }
   | { id: string; tipo: "textos"; texto: string; campos: string[]; icone?: string }
   | {
@@ -281,6 +286,8 @@ export type SemanaProsperando = {
     passo_semana?: string;
     /** Chamada na página da semana: imagem redonda grande e título com quebra de linha */
     imagem_chamada?: string;
+    /** Enquadramento da foto redonda (object-position), para a cabeça aparecer inteira */
+    imagem_chamada_posicao?: string;
     titulo_chamada?: string;
     /** Título no alto do resumo: 1ª parte em vinho, 2ª em oliva (sem este campo, usa titulo_chamada) */
     titulo_pagina?: [string, string];
@@ -1018,7 +1025,7 @@ function tarefaCheque(): TarefaProsperando {
     rotulo: "TAREFA DE REFORÇO",
     titulo: "Meus compromissos\ne o meu cheque",
     imagem: "/imagens/sem6-tarefa-cheque.jpg",
-    quando: "De terça a domingo · uma vez · 8 minutos",
+    quando: "De terça a domingo · 8 minutos",
     intro:
       "Chega uma conta. Antes mesmo de abrir, o corpo já contraiu. Isso também é um\u00a0**gatilho**.",
     convite:
@@ -1047,7 +1054,7 @@ function tarefaCheque(): TarefaProsperando {
       {
         icone: ic("desenhe"),
         texto:
-          "**4. Desenhe o seu cheque**\n• Some os\u00a0compromissos.\n• Acrescente um valor para um desejo\u00a0simples.\n• Desenhe um cheque com o seu nome e esse total, bem\u00a0colorido.",
+          "**4. Desenhe o|seu cheque**\n• Some os\u00a0compromissos.\n• Acrescente um valor para um desejo\u00a0simples.\n• Desenhe um cheque com o seu nome e esse total, bem\u00a0colorido.",
       },
       {
         icone: ic("sinta"),
@@ -1065,6 +1072,7 @@ function tarefaCheque(): TarefaProsperando {
         id: "compromisso",
         tipo: "texto",
         icone: ic("compromisso"),
+        icone_topo: true,
         texto: "Que compromisso mais\ncontraiu o seu corpo?",
         ajuda: "Escreva sem o valor.",
       },
@@ -1072,6 +1080,7 @@ function tarefaCheque(): TarefaProsperando {
         id: "onde",
         tipo: "checkbox",
         icone: ic("onde"),
+        icone_topo: true,
         texto: "Onde o seu corpo\ncontraiu?",
         opcoes: [
           "Rosto",
@@ -1086,13 +1095,15 @@ function tarefaCheque(): TarefaProsperando {
       {
         id: "pensamento",
         tipo: "checkbox",
+        uma_coluna: true,
         icone: ic("pensamento"),
-        texto: "Que pensamento\nchegou?",
+        icone_topo: true,
+        texto: "Qual pensamento chegou?",
         opcoes: [
           "Nunca vai dar",
           "A culpa é minha",
-          "Eu não sei lidar com\u00a0dinheiro",
           "Prefiro nem olhar",
+          "Eu não sei lidar com dinheiro",
           "Não percebi",
           "Outro",
         ],
@@ -1107,7 +1118,7 @@ function tarefaCheque(): TarefaProsperando {
     ],
     icone_final: ic("sinta"),
     frase_final:
-      "**Para levar com você**\n\nGuarde o cheque num lugar onde você possa ver.\n\nEscolha **uma** conta para cuidar nesta\u00a0semana.\n\nQuando a próxima conta chegar, respire antes de\u00a0abrir.\n\n**Quando eu olho para os meus compromissos com presença, eu volto a segurar as\u00a0rédeas.**",
+      "**Para levar com você**\n\nGuarde o cheque num lugar onde você possa ver.\n\nEscolha um compromisso\npara cuidar nesta semana.\n\nQuando a próxima conta chegar, respire 2 vezes antes de\u00a0abrir.\n\n**o:Quando eu olho para os meus compromissos com presença,** **eu volto a segurar as\u00a0rédeas.**",
     ate: "domingo",
   };
 }
@@ -4183,6 +4194,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
     ensinamento: {
       titulo: "Do sinal à resposta: reconhecendo meus gatilhos",
       imagem_chamada: "/imagens/sem6-quinta-ocre.jpg",
+      imagem_chamada_posicao: "28% 50%",
       titulo_chamada: "Do sinal\nà resposta:\nreconhecendo\nmeus gatilhos",
       titulo_pagina: ["Do sinal à resposta:", "reconhecendo\nmeus gatilhos"],
       frase_final:
@@ -4265,7 +4277,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           imagem_px: 149,
           lista_verde: true,
           texto:
-            "A respiração acontece sozinha, mas você também pode conduzi-la.\n\nQuando o gatilho chega, o {{**corpo entra em alerta**}}: o coração acelera e a respiração fica curta.\n\nQuando você respira lentamente, ajuda o corpo a {{**sair do estado de alerta**}} e **passar para o estado de calma**:\n\n• O coração pode desacelerar.\n• A mente percebe as emoções.\n• O corpo solta as tensões.\n\nParece simples, mas pede treino. No começo, a mente viaja e a respiração demora a acalmar.\n{{Isso é natural.}}\n**Pratique um pouco todos os dias.**\nA cada treino, fica mais fácil lembrar de perceber o ar e soltar lentamente quando o gatilho\u00a0chega.\n\n{{**Quando eu respiro e percebo o meu corpo, crio a oportunidade de responder com mais consciência.**}}",
+            "A respiração acontece sozinha, mas você também pode conduzi-la.\n\nQuando o gatilho chega, o {{**corpo entra em alerta**}}: o coração acelera e a respiração fica curta.\n\nQuando você respira lentamente, ajuda o corpo a {{**sair do estado de alerta**}} e **passar para o estado de calma**:\n\n• O coração pode desacelerar.\n• A mente percebe as emoções.\n• O corpo solta as tensões.\n\nParece simples, mas pede treino. No começo, a mente viaja e a respiração demora a acalmar.\n**Pratique um pouco todos os dias.**\nA cada treino, fica mais fácil lembrar de perceber o ar e soltar lentamente quando o gatilho\u00a0chega.\n\n{{**Quando eu respiro e percebo o meu corpo, crio a oportunidade de responder com mais consciência.**}}",
         },
         {
           titulo: "Reagir ou responder?",
@@ -4725,11 +4737,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         preparo_tela2:
           "**v:Cuide de você**\nEscolha uma situação simples. Se alguém ameaçar ou machucar você, a prática não é ficar e respirar: procure um lugar seguro e peça\u00a0ajuda.",
         itens_tela2: [
-          "**^Esteja presente**\n• Pela manhã, sinta os pés no chão e respire lentamente 3\u00a0vezes.\n• Diga: **Meu querido corpo, me avise quando um gatilho\u00a0chegar.**",
+          "**^Esteja presente**\n• Pela manhã, sinta os pés no chão e respire lentamente 3\u00a0vezes.\n• Diga:\n**Meu querido corpo, me avise quando um gatilho\u00a0chegar.**",
           "**PERCEBER**\n• Durante o dia, fique com atenção aos sinais do corpo: um aperto, um calor, um nó, um\u00a0peso.\n• O sinal pode aparecer em casa, na rua, no celular ou no\u00a0trabalho.\n• Quando perceber, diga em silêncio: **É\u00a0um\u00a0gatilho.**",
           "**^Percebi antes de\u00a0reagir**\n• Sinta os pés totalmente apoiados no\u00a0chão.\n• Solte o ar\u00a0lentamente.\n• Escolha como responder. Pode ser: **Vou pensar e respondo mais\u00a0tarde.**\n• Toque no contador **Percebi\u00a0antes**.",
-          "**^Percebi depois de\u00a0reagir**\n• Coloque a mão no lugar que contraiu e\u00a0respire.\n• Tire uma folhinha da sua plantinha e cole no caderno. Ao lado, anote o que\u00a0aconteceu.\n• A folhinha não é um castigo. **Ela mostra que você\u00a0percebeu.**\n• Toque no contador **Percebi\u00a0depois**.",
-          "**COMPREENDER**\n• À noite, escolha um gatilho do dia e refaça o caminho\u00a0dele:\n**v:O que aconteceu?**\n↓\n**v:Onde o corpo contraiu?**\n↓\n**v:Que emoção ou sentimento chegou?**\n↓\n**v:O que você fez?**",
+          "**^Percebi depois de\u00a0reagir**\n• Coloque a mão no lugar que contraiu e\u00a0respire.\n• Tire uma folhinha da sua plantinha e cole no caderno.\nAo lado, anote o que\u00a0aconteceu.\n• A folhinha não é um castigo.\n**Ela mostra que você\u00a0percebeu.**\n• Toque no contador **Percebi\u00a0depois**.",
+          "**COMPREENDER**\nÀ noite, escolha um gatilho do dia e refaça o caminho\u00a0dele:\n**v:O que aconteceu?**\n↓\n**v:Onde o corpo contraiu?**\n↓\n**v:Que emoção ou sentimento chegou?**\n↓\n**v:O que você fez?**",
           "**^Escolha aprender com o seu\u00a0dia**\n• Olhe para esse caminho sem se\u00a0julgar.\n• Diga: **Hoje eu conheci um pouco mais o que me faz reagir. Amanhã, posso perceber mais\u00a0cedo.**",
         ],
         destaque_tela2: null,
@@ -4844,16 +4856,16 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Escolhendo águas limpas\npara a minha mente",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         preparo_tela2:
-          "**v:Cuide de você**\nNeste exercício, deixe de fora as lembranças muito dolorosas, pois elas pedem o apoio de alguém de confiança ou de um\u00a0profissional.\n**Escolha um pensamento simples do dia a\u00a0dia.**",
+          "**v:Cuide de você**\nNeste exercício, deixe de fora as lembranças muito dolorosas, pois elas pedem o apoio de alguém de confiança ou de um\u00a0profissional.\n**Escolha um pensamento**\n**simples do dia a dia.**",
         itens_tela2: [
           "**^Esteja presente**\n• Coloque o copo com água dentro da\u00a0bacia.\n• Sinta os pés totalmente apoiados no\u00a0chão.\n• Respire lentamente 3 vezes, olhando para a água\u00a0limpa.",
           "**A GOTA**\n• Lembre-se de um pensamento que voltou muitas vezes nesta semana. Por\u00a0exemplo:\n• **v:Ela não respondeu a minha mensagem. Deve estar com raiva de\u00a0mim.**\n• **v:Achou caro o valor que pedi. O meu trabalho não tem\u00a0valor.**\n• **v:Isso sempre acontece\u00a0comigo.**\n• Pegue o café com o conta-gotas e pingue na água, lentamente, até mudar a cor. A cada gota, repita o\u00a0pensamento.\n• Observe como o café se espalha sozinho na\u00a0água.",
           "**^Perceba quem embaçou a\u00a0água**\n• Olhe para o copo. A água estava\u00a0transparente.\n• Cada gota foi uma vez em que você repetiu o\u00a0pensamento.\n• Diga:\n**v:Eu percebo que, sem querer, embacei a minha própria\u00a0água.**\n• Perceba o seu corpo agora: ele está contraído ou\u00a0expandido?\n• Não é para se culpar: foi você, no piloto automático, quem embaçou a sua\u00a0água.\n• **Se é você quem pinga o café, você pode escolher parar de embaçar a sua\u00a0água.**\n• Agora, tome essa decisão e deixe o café de lado. Ao deixar de lado, você escolheu não alimentar mais esse\u00a0pensamento.",
-          "**^1ª água · Presença**\n• Despeje a água da jarra no copo, um pouco de cada vez. O copo vai transbordar na bacia. É\u00a0assim\u00a0mesmo.\n• Sinta de novo os pés no chão. Você está aqui,\u00a0agora.",
-          "**^2ª água · Percepção**\n• Despeje mais um pouco de\u00a0água.\n• O que você sente e onde sente no\u00a0corpo?\n• Dê nome à emoção e coloque a mão nesse lugar, com\u00a0carinho.",
-          "**^3ª água · Compreensão**\n• Despeje mais um pouco de\u00a0água.\n• Pergunte: **Isso aconteceu mesmo ou é a minha\u00a0interpretação?**",
-          "**^4ª água · Escolha**\n• Despeje o restante da\u00a0água.\n• Pergunte: **Que pequena atitude posso escolher hoje para cuidar de\u00a0mim?**",
-          "**^Olhe para a\u00a0sua\u00a0água**\n• Poucas gotas mudaram a cor. Para clarear, foi preciso muita água\u00a0limpa.\n• Com os pensamentos também é assim. Por isso, a prática precisa ser todos os\u00a0dias.\n• A água não precisa ficar totalmente limpa. **A mudança já\u00a0começou.**\n• Diga:\n**v:Nem toda gota que chega eu posso impedir.**\n**v:Mas posso escolher alimentar a minha mente com pensamentos que trazem\u00a0clareza.**\n• A água da bacia não é para beber. Se quiser, regue uma\u00a0planta.",
+          "**^1ª água|Presença**\n• Despeje a água da jarra no copo, um pouco de cada vez. O copo vai transbordar na bacia. É\u00a0assim\u00a0mesmo.\n• Sinta de novo os pés no chão. Você está aqui,\u00a0agora.",
+          "**^2ª água|Percepção**\n• Despeje mais um pouco de\u00a0água.\n• O que você sente e onde sente no\u00a0corpo?\n• Dê nome à emoção e coloque a mão nesse lugar, com\u00a0carinho.",
+          "**^3ª água|Compreensão**\n• Despeje mais um pouco de\u00a0água.\n• Pergunte: **Isso aconteceu mesmo ou é a minha\u00a0interpretação?**",
+          "**^4ª água|Escolha**\n• Despeje o restante da\u00a0água.\n• Pergunte: **Que pequena atitude posso escolher hoje para cuidar de\u00a0mim?**",
+          "**^Olhe para a\u00a0sua\u00a0água**\n• Poucas gotas mudaram a cor. Para clarear, foi preciso muita água\u00a0limpa.\n• Com os pensamentos também é assim. Por isso, a prática precisa ser todos os\u00a0dias.\n• A água não precisa ficar totalmente limpa. **A mudança já\u00a0começou.**\n• Diga:\n**v:Nem toda gota que chega eu posso impedir.**\n**Mas posso escolher alimentar a minha mente com pensamentos que trazem\u00a0clareza.**\n• A água da bacia não é para beber. Se quiser, regue uma\u00a0planta.",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -4890,6 +4902,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "pensando",
             tipo: "radio",
+            uma_coluna: true,
             texto: "O que você estava\npensando era:\n(escolha uma)",
             opcoes: [
               "Aconteceu mesmo",

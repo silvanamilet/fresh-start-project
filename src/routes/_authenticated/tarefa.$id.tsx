@@ -43,11 +43,13 @@ function Quadradinhos({
   marcadas,
   alternar,
   semIcones = false,
+  umaColuna = false,
 }: {
   opcoes: string[];
   marcadas: string[];
   alternar: (op: string) => void;
   semIcones?: boolean;
+  umaColuna?: boolean | undefined;
 }) {
   if (!semIcones && temIcones(opcoes)) {
     return <CartoesIcones opcoes={opcoes} marcadas={marcadas} alternar={alternar} />;
@@ -56,8 +58,8 @@ function Quadradinhos({
   const linhas = Math.ceil(opcoes.length / 2);
   return (
     <div
-      className="grid grid-flow-col grid-cols-2 gap-x-3 gap-y-2.5"
-      style={{ gridTemplateRows: `repeat(${linhas}, auto)` }}
+      className={umaColuna ? "grid gap-y-3" : "grid grid-flow-col grid-cols-2 gap-x-3 gap-y-2.5"}
+      style={umaColuna ? undefined : { gridTemplateRows: `repeat(${linhas}, auto)` }}
     >
       {opcoes.map((op) => (
         <label key={op} className="flex items-center gap-2.5 text-base leading-snug">
@@ -239,17 +241,30 @@ function Pergunta({
   if (p.tipo === "checkbox") {
     const marcadas = (respostas[p.id] as string[]) ?? [];
     return (
-      <div className={cartao}>
-        {p.icone && <img src={p.icone} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full" />}
+      <div
+        className={`${cartao} ${p.icone && p.icone_topo ? "relative !mt-[84px] pt-[76px]" : ""}`}
+      >
+        {p.icone && (
+          <img
+            src={p.icone}
+            alt=""
+            className={
+              p.icone_topo
+                ? "absolute -top-16 left-1/2 h-[132px] w-[132px] -translate-x-1/2 rounded-full"
+                : "mx-auto mb-3 h-28 w-28 rounded-full"
+            }
+          />
+        )}
         <p
           className={`whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${p.icone ? "text-center" : ""}`}
         >
           {p.texto}
         </p>
         <p className={`mb-4 text-base text-muted-foreground ${p.icone ? "text-center" : ""}`}>
-          Pode marcar mais de uma opção
+          {p.uma_coluna ? "(Pode marcar mais de uma opção)" : "Pode marcar mais de uma opção"}
         </p>
         <Quadradinhos
+          umaColuna={p.uma_coluna}
           opcoes={p.opcoes}
           marcadas={marcadas}
           alternar={(op) =>
@@ -291,8 +306,20 @@ function Pergunta({
       });
     return (
       <div>
-        <div className={cartao}>
-          {p.icone && <img src={p.icone} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full" />}
+        <div
+          className={`${cartao} ${p.icone && p.icone_topo ? "relative !mt-[84px] pt-[76px]" : ""}`}
+        >
+          {p.icone && (
+            <img
+              src={p.icone}
+              alt=""
+              className={
+                p.icone_topo
+                  ? "absolute -top-16 left-1/2 h-[132px] w-[132px] -translate-x-1/2 rounded-full"
+                  : "mx-auto mb-3 h-28 w-28 rounded-full"
+              }
+            />
+          )}
           <p
             className={`whitespace-pre-line text-lg leading-snug font-semibold text-vinho ${p.icone ? "text-center" : ""}`}
           >
@@ -728,7 +755,11 @@ function TarefaPage() {
                         <div className="ml-[16px] rounded-2xl border border-[#C6B3A2] bg-card pb-4 pl-4 pr-4 pt-0">
                           <div className="flex min-h-[100px] flex-col justify-center pl-[100px] pt-2">
                             <span className="text-[19px] font-bold uppercase leading-tight tracking-wide text-vinho">
-                              {m ? m[1] : ""}
+                              {(m?.[1] ?? "").split("|").map((l) => (
+                                <span key={l} className="block">
+                                  {l}
+                                </span>
+                              ))}
                             </span>
                             {curto && (
                               <span className="mt-1 text-[16.5px] leading-[1.4]">

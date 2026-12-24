@@ -640,7 +640,7 @@ function ExercicioPage() {
                   {p.tipo === "radio" && !p.grupos && !temIcones(p.opcoes ?? []) && (
                     <div
                       className={`${
-                        iconeTopo || ex.centro_titulos || ex.duas_colunas
+                        !p.uma_coluna && (iconeTopo || ex.centro_titulos || ex.duas_colunas)
                           ? "grid grid-cols-2 gap-x-3"
                           : ""
                       } ${ex.semana >= 6 ? "-mr-2 pl-1.5 [&>label]:gap-2 !gap-x-1" : ""}`}
@@ -949,7 +949,11 @@ function ListaPassos({
                   <span
                     className={`text-[19px] font-bold leading-tight text-vinho ${m && !m[1] ? "uppercase tracking-wide" : ""}`}
                   >
-                    {chamada}
+                    {chamada?.split("|").map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
                   </span>
                 </div>
                 <div className="text-[16.5px] leading-[1.4]">
@@ -964,7 +968,10 @@ function ListaPassos({
                           <TextoNegrito texto={linha.slice(2)} />
                         </span>
                       </span>
-                    ) : (
+                    ) : linha === "↓" ? (
+                      <span key={j} className="my-0.5 block pl-[12px] text-[26px] leading-none font-bold">
+                        ↓
+                      </span>                    ) : (
                       <span
                         key={j}
                         className={`block pl-[14px] ${folga && linha.startsWith("**") && (m ? resto : item.split("\n"))[j - 1]?.startsWith("**v:") ? "mt-[7px]" : ""}`}
