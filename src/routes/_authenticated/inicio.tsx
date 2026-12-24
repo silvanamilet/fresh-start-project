@@ -1,8 +1,9 @@
 import { Raminho } from "@/components/Raminho";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, Headphones, Sparkles, Smile, Check, Lock, LogOut } from "lucide-react";
 import { TextoNegrito } from "@/components/TextoNegrito";
+import { abrirNaFrase, marcarAberturaVista } from "@/lib/abertura-semana";
 import { vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -125,6 +126,55 @@ function Inicio() {
   const tarefas = [semana.tarefa, semana.tarefa_maestria].filter(
     (t): t is TarefaProsperando => !!t,
   );
+
+  // Depois que a pessoa já viu a abertura da semana, a página abre na frase da semana
+  // (ideia de Silvana, 24/12). Na segunda, a primeira vez abre no início, para relembrar o convite.
+  const fraseRef = useRef<HTMLDivElement>(null);
+  const semanaDaPagina = useRef(numeroSemana);
+  const [abriuNaFrase, setAbriuNaFrase] = useState(false);
+  useEffect(() => {
+    if (carregando) return;
+    if (abrirNaFrase(semanaDaPagina.current, dataDeHoje)) setAbriuNaFrase(true);
+    else window.scrollTo({ top: 0 });
+  }, [carregando, dataDeHoje]);
+  useEffect(() => {
+    if (!abriuNaFrase) return;
+    // As imagens de cima podem carregar depois: acerta a posição até a pessoa tocar na tela.
+    const ir = () => {
+      const el = fraseRef.current;
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 12 });
+    };
+    ir();
+    const relogio = setInterval(ir, 120);
+    const parar = () => clearInterval(relogio);
+    const fim = setTimeout(parar, 2500);
+    const gestos = ["touchstart", "wheel", "keydown", "mousedown"] as const;
+    gestos.forEach((g) => window.addEventListener(g, parar, { passive: true }));
+    return () => {
+      parar();
+      clearTimeout(fim);
+      gestos.forEach((g) => window.removeEventListener(g, parar));
+    };
+  }, [abriuNaFrase]);
+  // Aplicativo que ficou aberto de um dia para o outro: recarrega ao voltar, para abrir no lugar certo.
+  useEffect(() => {
+    const voltou = () => {
+      if (document.visibilityState === "visible" && hojeNoBrasil() !== dataDeHoje)
+        window.location.reload();
+    };
+    document.addEventListener("visibilitychange", voltou);
+    return () => document.removeEventListener("visibilitychange", voltou);
+  }, [dataDeHoje]);
+  // A abertura conta como vista quando a pessoa chega até a frase da semana.
+  useEffect(() => {
+    const el = fraseRef.current;
+    if (carregando || !el) return;
+    const olho = new IntersectionObserver((v) => {
+      if (v.some((e) => e.isIntersecting)) marcarAberturaVista(numeroSemana, dataDeHoje);
+    });
+    olho.observe(el);
+    return () => olho.disconnect();
+  }, [carregando, numeroSemana, dataDeHoje]);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
@@ -309,6 +359,18 @@ function Inicio() {
               )}
             </section>
           )}
+
+          <div ref={fraseRef}>
+            {abriuNaFrase && numeroSemana === semanaDaPagina.current && (
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="mx-auto mt-4 block py-2 text-[15px] font-semibold text-verde underline underline-offset-4"
+              >
+                ↑ Rever a abertura da semana
+              </button>
+            )}
+          </div>
 
           {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
           <section
@@ -654,7 +716,7 @@ export function CarrosQuemConduz() {
           sub: "Estar no comando",
           selo: "bg-[#E3EFE6]",
           negrito: "[&_.font-bold]:!text-verde",
-          legenda: "Banco do piloto:\n**g:mente consciente presente**, conduz e escolhe o caminho.",
+          legenda: "Quando estou presente, a **g:mente consciente** conduz e escolhe o caminho.",
           cor: "text-verde",
           invertido: true,
         },

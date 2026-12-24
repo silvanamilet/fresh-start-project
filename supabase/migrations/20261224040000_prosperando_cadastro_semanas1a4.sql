@@ -1,0 +1,36 @@
+-- Cadastro das Semanas 1 a 4, com os nomes atuais, e do que faltava da Semana 6 (24/12/2026).
+-- Só acrescenta práticas; não apaga nem altera registros.
+INSERT INTO public.exercicios (id, semana, dia, ordem, titulo, tipo)
+VALUES
+  ('a1b2c3d4-0000-4000-8000-000000000101', 101, 1, 1, 'Prosperando · Semana 1 · Quinta · Escovar os dentes com presença', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000105', 101, 2, 1, 'Prosperando · Semana 1 · Sexta · Brincadeira: Comer de olhos fechados', 'ludica'),
+  ('a1b2c3d4-0000-4000-8000-000000000104', 101, 3, 1, 'Prosperando · Semana 1 · Segunda · Meditação: Presença através dos sons', 'meditacao'),
+  ('a1b2c3d4-0000-4000-8000-000000000102', 101, 4, 1, 'Prosperando · Semana 1 · Terça · Percebendo os pés ao caminhar', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000103', 101, 5, 1, 'Prosperando · Semana 1 · Quarta · Percebendo o lugar onde estou', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000190', 101, 0, 1, 'Prosperando · Semana 1 · Tarefa de Prosperidade · Toco, reconheço e agradeço', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000191', 101, 0, 2, 'Prosperando · Semana 1 · Tarefa de Reforço · Tenho sabotadores inconscientes?', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000201', 102, 1, 1, 'Prosperando · Semana 2 · Quinta · Banho com presença', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000205', 102, 2, 1, 'Prosperando · Semana 2 · Sexta · Brincadeira: A bolinha narra o meu dia', 'ludica'),
+  ('a1b2c3d4-0000-4000-8000-000000000204', 102, 3, 1, 'Prosperando · Semana 2 · Segunda · Meditação: Movimento Consciente da Cabeça', 'meditacao'),
+  ('a1b2c3d4-0000-4000-8000-000000000202', 102, 4, 1, 'Prosperando · Semana 2 · Terça · Encontro com a bolinha: Onde está sua atenção?', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000203', 102, 5, 1, 'Prosperando · Semana 2 · Quarta · Como está o meu corpo agora?', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000290', 102, 0, 1, 'Prosperando · Semana 2 · Tarefa de Prosperidade · Quem acrescenta algo de bom à minha vida?', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000291', 102, 0, 2, 'Prosperando · Semana 2 · Tarefa de Reforço · Quando eu fui piloto ou carona?', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000301', 103, 1, 1, 'Prosperando · Semana 3 · Quinta · Sentir a gratidão no corpo', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000305', 103, 2, 1, 'Prosperando · Semana 3 · Sexta · Brincadeira: A outra mão', 'ludica'),
+  ('a1b2c3d4-0000-4000-8000-000000000306', 103, 3, 1, 'Prosperando · Semana 3 · Segunda · Meditação: Gratidão pelos meus cinco sentidos', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000302', 103, 4, 1, 'Prosperando · Semana 3 · Terça · Do pensamento automático ao olhar consciente', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000303', 103, 5, 1, 'Prosperando · Semana 3 · Quarta · O ambiente que me cerca', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000390', 103, 0, 1, 'Prosperando · Semana 3 · Tarefa de Prosperidade · O que eu sinto quando penso em dinheiro?', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000391', 103, 0, 2, 'Prosperando · Semana 3 · Tarefa de Reforço · Que alimentos chegaram à minha mente?', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000401', 104, 1, 1, 'Prosperando · Semana 4 · Quinta · Acolher o que sinto', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000405', 104, 2, 1, 'Prosperando · Semana 4 · Sexta · Brincadeira: Bolhas de sabão', 'ludica'),
+  ('a1b2c3d4-0000-4000-8000-000000000404', 104, 3, 1, 'Prosperando · Semana 4 · Segunda · O ciclo dos erros: onde eu entro?', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000402', 104, 4, 1, 'Prosperando · Semana 4 · Terça · Da queixa à pergunta', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000403', 104, 5, 1, 'Prosperando · Semana 4 · Quarta · Acolher e transformar', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000490', 104, 0, 1, 'Prosperando · Semana 4 · Tarefa de Prosperidade · Pessoas prósperas que me inspiram', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000491', 104, 0, 2, 'Prosperando · Semana 4 · Tarefa de Reforço · Aceitação passiva ou aceitação ativa?', 'tarefa'),
+  ('a1b2c3d4-0000-4000-8000-000000000604', 106, 4, 1, 'Prosperando · Semana 6 · Terça · Um gatilho no meu dia', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000605', 106, 5, 1, 'Prosperando · Semana 6 · Quarta · Escolhendo águas limpas para a minha mente', 'exercicio'),
+  ('a1b2c3d4-0000-4000-8000-000000000691', 106, 0, 2, 'Prosperando · Semana 6 · Tarefa de Reforço · Meus compromissos e o meu cheque', 'tarefa')
+ON CONFLICT (id) DO UPDATE SET titulo = EXCLUDED.titulo, tipo = EXCLUDED.tipo;
