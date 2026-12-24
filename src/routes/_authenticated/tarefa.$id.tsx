@@ -299,7 +299,11 @@ function Pergunta({
             {p.texto}
           </p>
           {p.ajuda && (
-            <p className="mt-1 text-base leading-snug text-muted-foreground">{p.ajuda}</p>
+            <p
+              className={`mt-1 text-base leading-snug text-muted-foreground ${p.icone ? "text-center" : ""}`}
+            >
+              {p.ajuda}
+            </p>
           )}
           <div className="mt-3 space-y-3">
             {valores.map((v, i) => (
@@ -652,7 +656,19 @@ function TarefaPage() {
             <span className="block font-bold">Hoje, o convite é:</span>
             {t.convite}
           </p>
-          {t.aviso_tela1 && (
+          {t.semana >= 6 &&
+            [t.deixe_por_perto, t.aviso_tela1].map(
+              (quadro) =>
+                quadro && (
+                  <p
+                    key={quadro}
+                    className="mt-6 rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-4 text-center text-[16.5px] leading-[1.45] whitespace-pre-line text-balance [&_.font-bold]:text-lg"
+                  >
+                    <TextoNegrito texto={quadro} />
+                  </p>
+                ),
+            )}
+          {t.semana < 6 && t.aviso_tela1 && (
             <p className="mt-6 whitespace-pre-line rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center text-lg leading-relaxed font-semibold text-vinho">
               {t.aviso_tela1}
             </p>

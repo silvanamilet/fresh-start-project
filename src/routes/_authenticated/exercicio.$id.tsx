@@ -601,7 +601,29 @@ function ExercicioPage() {
                     />
                   )}
 
-                  {p.tipo === "radio" && !temIcones(p.opcoes ?? []) && (
+                  {p.grupos?.map((g, gi) => (
+                    // Mesma pergunta em dois momentos, no mesmo cartão (semana 6, quarta: antes e depois)
+                    <div key={g.id} className={gi > 0 ? "mt-3 border-t border-dourado pt-4" : ""}>
+                      <p className="mb-3 text-base font-semibold text-vinho">{g.rotulo}</p>
+                      <div className="-mr-2 grid grid-cols-2 gap-x-1 pl-1.5 [&>label]:gap-2">
+                        {p.opcoes?.map((op) => (
+                          <label key={op} className="mb-3 flex items-center gap-3 text-base text-balance">
+                            <input
+                              type="radio"
+                              name={g.id}
+                              value={op}
+                              checked={respostas[g.id] === op}
+                              onChange={() => setRespostas((r) => ({ ...r, [g.id]: op }))}
+                              className="h-4 w-4 shrink-0 accent-[var(--vinho)]"
+                            />
+                            {op}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+
+                  {p.tipo === "radio" && !p.grupos && !temIcones(p.opcoes ?? []) && (
                     <div
                       className={`${
                         iconeTopo || ex.centro_titulos || ex.duas_colunas
@@ -840,6 +862,7 @@ function ExercicioPage() {
               });
             }}
           />
+          {ex.convite_encontro && <Preparo texto={ex.convite_encontro} />}
           <button
             onClick={() => {
               guardarGratidao(ex.id, gratidao);

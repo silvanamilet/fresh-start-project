@@ -23,6 +23,8 @@ function EnsinamentoPage() {
   const novo = (semana?.numero ?? 0) >= 5;
   const linha = novo ? "leading-[1.4]" : "leading-relaxed";
   const margem = novo ? "mt-2" : "mt-3";
+  // Da semana 6 em diante, texto um pouco maior (arquivo de Silvana, 24/12: 12 pt)
+  const corpo = (semana?.numero ?? 0) >= 6 ? "text-[16.7px]" : "text-base";
 
   return (
     <main className="mx-auto min-h-screen max-w-md bg-background px-5 pt-6 pb-16">
@@ -157,7 +159,7 @@ function EnsinamentoPage() {
                       return (
                         <div
                           key={i}
-                          className={`${margem} text-base ${linha} ${centro ? "text-center" : ""}`}
+                          className={`${s.lista_verde ? "my-4 rounded-2xl border border-[#8A9A5B] bg-[#F3F5EA] px-2 pt-1.5 pb-3" : margem} ${corpo} ${linha} ${centro ? "text-center" : ""}`}
                         >
                           {par.split("\n").map((linha, k) =>
                             linha.startsWith("• ") ? (
@@ -185,7 +187,7 @@ function EnsinamentoPage() {
                     return (
                       <p
                         key={i}
-                        className={`${margem} whitespace-pre-line text-balance ${par.startsWith("# ") ? "text-lg" : "text-base"} ${linha} ${centro ? "text-center" : ""}`}
+                        className={`${margem} whitespace-pre-line text-balance ${par.startsWith("# ") ? "text-lg" : corpo} ${linha} ${centro ? "text-center" : ""}`}
                       >
                         <TextoCor texto={par.replace(/^# /, "")} />
                       </p>
@@ -211,7 +213,7 @@ function EnsinamentoPage() {
               />
               <h2 className="mt-3 text-xl leading-snug font-bold text-vinho">O passo da semana</h2>
               {ens.passo_semana.split("\n\n").map((par) => (
-                <p key={par} className="mt-2 text-base leading-[1.4] whitespace-pre-line">
+                <p key={par} className={`mt-2 ${corpo} leading-[1.4] whitespace-pre-line`}>
                   <TextoNegrito texto={par} />
                 </p>
               ))}
@@ -309,7 +311,17 @@ function Quadrinhos({
               l.tom === "verde" ? "bg-[#8A9A5B]" : "bg-dourado"
             }`}
           />
-          {l.legenda.startsWith("• ") ? (
+          {l.legenda.includes("\n\n• ") ? (
+            // frases de mais de uma linha, com a bolinha à esquerda (Silvana, 24/12)
+            <ul className="space-y-2 pl-0.5 text-left text-foreground">
+              {l.legenda.split("\n\n").map((item) => (
+                <li key={item} className="flex gap-1.5">
+                  <span aria-hidden="true">•</span>
+                  <span className="whitespace-pre-line">{item.replace(/^• /, "")}</span>
+                </li>
+              ))}
+            </ul>
+          ) : l.legenda.startsWith("• ") ? (
             <ul className="space-y-0.5 pl-3 text-left text-foreground">
               {l.legenda.split("\n").map((item) => (
                 <li key={item} className="whitespace-nowrap">

@@ -5,6 +5,8 @@ export type Pergunta = {
   opcoes?: string[];
   /** Pergunta de escrever dentro do mesmo cartão, embaixo das opções */
   campo_extra?: string;
+  /** Mesma pergunta em dois momentos, com as mesmas opções (antes e depois); cada resposta é guardada com o id do grupo */
+  grupos?: { id: string; rotulo: string }[];
 };
 
 export type Exercicio = {

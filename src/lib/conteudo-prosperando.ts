@@ -110,6 +110,8 @@ export type PraticaProsperando = Exercicio & {
   caixa_tela2?: { titulo: string; texto: string };
   /** Texto próprio do cartão "Quer fazer mais uma vez?" da página final */
   fiz_de_novo?: { titulo: string; texto: string };
+  /** Caixa champanhe no fim da página da pérola, antes de Concluir (semana 6, quarta: dia de encontro) */
+  convite_encontro?: string;
 };
 
 /** Ícones aprovados pela Silvana, recortados dos arquivos finais (public/icones/app) */
@@ -205,6 +207,8 @@ export type TarefaProsperando = {
   acolhimento?: string;
   /** Quadro de acolhimento na tela da tarefa, logo depois do convite */
   aviso_tela1?: string;
+  /** Quadro dos materiais, antes do aviso (semana 6 em diante) */
+  deixe_por_perto?: string;
   /** Passos com o ícone solto em cima do cartão e o texto na largura toda (Silvana, 22/12) */
   passos_icone_canto?: boolean;
   /** Quadro "A mente viajou?" depois dos passos (texto crescente da semana) */
@@ -293,6 +297,8 @@ export type SemanaProsperando = {
       orgaos?: { icone: string; nome: string; contrai: string; nutre: string }[];
       /** Tamanho do ícone do alto, em px (semana 5 em diante; sem este campo, 108) */
       imagem_px?: number;
+      /** Lista com bolinhas dentro de um quadro verde (semana 6: a respiração) */
+      lista_verde?: boolean;
       /** Passos numerados, cada um com o seu ícone ao lado: aparecem no lugar do parágrafo "[passos]" */
       passos?: { icone: string; titulo: string; texto: string }[];
       /** Fundo creme e contorno dourado (cartão de fechamento) */
@@ -903,7 +909,7 @@ function tarefaVenda(): TarefaProsperando {
       { id: "corpo_resposta", tipo: "texto", texto: "Ao dizer a resposta nova: o seu corpo" },
     ],
     mente_viajou:
-      "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar? Uma\u00a0preocupação, uma lembrança ou um\u00a0medo?\nAcolha o que encontrou e escolha voltar para o exercício.\nVolte para o momento da venda em que a sua mente viajou.",
+      "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA mente costuma ir para o passado, para o futuro ou para uma tarefa.\nFale para você, em voz alta:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para a cena da venda:**\nSinta os pés no chão. Solte o ar lentamente. Volte para o momento em que você parou.",
     icone_mente_viajou: "/icones/app/sem6-v-viajou.png",
     ate: "quarta",
   };
@@ -997,6 +1003,111 @@ function tarefaDesejo(): TarefaProsperando {
 }
 
 /** Semana 5 · Tarefa de Reforço "Que situações contraem o meu corpo?" (a mulher da terça, blusa azul médio). */
+function tarefaCheque(): TarefaProsperando {
+  // Texto do documento revisado por Silvana (24/12)
+  const ic = (c: string) => `/icones/app/sem6-c-${c}.png`;
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000691",
+    semana: 6,
+    dia: 4,
+    dia_semana: "Terça",
+    rotulo: "TAREFA DE REFORÇO",
+    titulo: "Meus compromissos\ne o meu cheque",
+    imagem: "/imagens/sem6-tarefa-cheque.jpg",
+    quando: "De terça a domingo · uma vez · 8 minutos",
+    intro:
+      "Chega uma conta. Antes mesmo de abrir, o corpo já contraiu. Isso também é um\u00a0**gatilho**.",
+    convite:
+      "descobrir qual compromisso mais contrai o seu corpo e olhar para ele com\u00a0presença.",
+    deixe_por_perto:
+      "**v:Deixe por perto**\nPapel, caneta e lápis de cor.\nOs valores ficam só no seu papel. O aplicativo não pergunta quanto você ganha nem quanto\u00a0deve.",
+    aviso_tela1:
+      "**v:Cuide de você**\nSe uma dívida tira o seu sono ou se alguém ameaça você, procure ajuda. Fale com alguém de\u00a0confiança.",
+    passos_icone_canto: true,
+    passos: [
+      {
+        icone: ic("escreva"),
+        texto:
+          "**1. Escreva**\n• Anote até 6 compromissos do mês, com o valor ao\u00a0lado.\n• Pode incluir uma\u00a0dívida.",
+      },
+      {
+        icone: ic("perceba"),
+        texto:
+          "**2. Perceba**\n• Leia um de cada vez,\u00a0lentamente.\n• Circule o que mais contraiu o seu corpo. **Esse é o seu\u00a0gatilho.**",
+      },
+      {
+        icone: ic("pausa"),
+        texto:
+          "**3. Faça a pausa**\n• Sinta os pés totalmente apoiados no\u00a0chão.\n• Coloque a mão no lugar que\u00a0contraiu.\n• Respire 3 vezes, soltando o ar\u00a0lentamente.",
+      },
+      {
+        icone: ic("desenhe"),
+        texto:
+          "**4. Desenhe o seu cheque**\n• Some os\u00a0compromissos.\n• Acrescente um valor para um desejo\u00a0simples.\n• Desenhe um cheque com o seu nome e esse total, bem\u00a0colorido.",
+      },
+      {
+        icone: ic("sinta"),
+        texto:
+          "**5. Sinta**\n• Segure o cheque junto ao peito e imagine-se cuidando de cada compromisso, um de cada\u00a0vez.\n• Se o corpo contrair, escolha um desejo de valor menor e respire de\u00a0novo.\n• Diga 3\u00a0vezes:",
+        destaque:
+          "Eu honro os meus compromissos e me abro para cocriar novos caminhos de prosperidade. Gratidão.",
+      },
+    ],
+    icone_mente_viajou: ic("viajou"),
+    mente_viajou:
+      "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA mente costuma ir para o passado, para o futuro ou para uma tarefa.\nFale para você, em voz alta:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para o seu papel:**\nOlhe para o que você escreveu ou desenhou. Sinta os pés no chão. Solte o ar lentamente e continue a tarefa.",
+    registro: [
+      {
+        id: "compromisso",
+        tipo: "texto",
+        icone: ic("compromisso"),
+        texto: "Que compromisso mais\ncontraiu o seu corpo?",
+        ajuda: "Escreva sem o valor.",
+      },
+      {
+        id: "onde",
+        tipo: "checkbox",
+        icone: ic("onde"),
+        texto: "Onde o seu corpo\ncontraiu?",
+        opcoes: [
+          "Rosto",
+          "Garganta",
+          "Peito",
+          "Estômago",
+          "Ombros",
+          "Não percebi",
+          "Em outro local",
+        ],
+      },
+      {
+        id: "pensamento",
+        tipo: "checkbox",
+        icone: ic("pensamento"),
+        texto: "Que pensamento\nchegou?",
+        opcoes: [
+          "Nunca vai dar",
+          "A culpa é minha",
+          "Eu não sei lidar com\u00a0dinheiro",
+          "Prefiro nem olhar",
+          "Não percebi",
+          "Outro",
+        ],
+      },
+      {
+        id: "cheque",
+        tipo: "radio",
+        icone: ic("segurar"),
+        texto: "Ao segurar o cheque,\no seu corpo:",
+        opcoes: ["Expandiu", "Ficou igual", "Contraiu", "Não percebi"],
+      },
+    ],
+    icone_final: ic("sinta"),
+    frase_final:
+      "**Para levar com você**\n\nGuarde o cheque num lugar onde você possa ver.\n\nEscolha **uma** conta para cuidar nesta\u00a0semana.\n\nQuando a próxima conta chegar, respire antes de\u00a0abrir.\n\n**Quando eu olho para os meus compromissos com presença, eu volto a segurar as\u00a0rédeas.**",
+    ate: "domingo",
+  };
+}
+
 function tarefaSituacoes(): TarefaProsperando {
   // Os ícones da terça com a blusa azul da abertura do reforço (Silvana, 22/12)
   const ic = (c: string) => `/icones/app/sem5-r-${c}.png`;
@@ -4064,8 +4175,180 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "“Assumir o volante\nda própria vida não significa\ncontrolar tudo o que acontece.\nSignifica escolher\nconscientemente como\nresponder ao que acontece.”",
     frase_quebras: true,
     autor_frase: "Silvana Milet",
+    // Resumo da Aula 6: texto do documento revisado por Silvana (22/12), com ícones dos dias da semana
+    ensinamento: {
+      titulo: "Do sinal à resposta: reconhecendo meus gatilhos",
+      imagem_chamada: "/imagens/sem6-quinta-ocre.jpg",
+      titulo_chamada: "Do sinal\nà resposta:\nreconhecendo\nmeus gatilhos",
+      titulo_pagina: ["Do sinal à resposta:", "reconhecendo\nmeus gatilhos"],
+      frase_final:
+        "Quando percebo\no sinal do corpo\ne faço uma pausa,\nposso escolher\ncomo responder.",
+      passo_semana:
+        "**Compreender o que**\n**faz você reagir e fazer uma**\n**pausa antes de responder.**\n\nCada vez que você **percebe**,\n**compreende e escolhe**, dá mais um\npasso para conduzir **a cocriação**\n**da própria vida**.",
+      secoes: [
+        {
+          titulo: "Quem respondeu\npor você?",
+          imagem_larga: "/imagens/semana/compreender-semana6-goiaba.jpg",
+          texto:
+            "Alguém diz uma frase. Em segundos, o corpo aperta, a voz muda e a **resposta sai**.\n\nDepois, vem a pergunta:\n{{**Por que eu falei assim?**}}\n\nFoi o **piloto automático** que respondeu por você.\n\nNa semana passada, você aprendeu a sentir quando o corpo contrai. **Agora, o convite é compreender o que acontece entre o sinal do corpo e a sua resposta.**\n\nNão é para se culpar. Perceber a reação, mesmo depois que ela aconteceu, também faz parte do aprendizado.",
+        },
+        {
+          titulo: "O que é um gatilho?",
+          passos: [
+            {
+              icone: "/icones/app/sem6-e-cobranca-goiaba.png",
+              titulo: "Uma situação",
+              texto: "Uma cobrança,\num atraso,\numa crítica.",
+            },
+            {
+              icone: "/icones/app/sem6-e-frase-goiaba.png",
+              titulo: "Uma frase",
+              texto: "Achei caro.\nVocê sempre esquece.",
+            },
+            {
+              icone: "/icones/app/sem6-e-tom-goiaba.png",
+              titulo: "Um tom de voz",
+              texto: "Um grito,\numa ironia,\num descaso.",
+            },
+          ],
+          texto:
+            "É uma situação, uma frase ou um tom de voz que {{**dispara uma reação automática**}}, antes mesmo de você pensar.\n\n[passos]\n\nCada pessoa tem os seus gatilhos.\nO que faz uma pessoa reagir pode não incomodar outra.",
+        },
+        {
+          titulo: "O caminho do gatilho",
+          imagem: "/icones/app/sem6-v-c-caro.png",
+          imagem_px: 128,
+          texto:
+            "**A situação acontece:**\na cliente pede desconto.\n\n↓\n\n**O corpo sente:**\no estômago aperta.\n\n↓\n\n**A emoção chega:**\nmedo de perder a venda.\n\n↓\n\n**A reação sai no automático:**\nvocê baixa o preço sem pensar.\n\nTudo isso acontece muito rápido. {{**O sinal do corpo é a sua chance de parar no meio do caminho.**}}\n\nVocê pode treinar o seu corpo para ajudar você a reconhecer o gatilho assim que ele for acionado e evitar a reação automática.\n\nDiga ao seu corpo:\n{{**Meu querido corpo, me avise antes, para evitar que eu reaja automaticamente.**}}",
+        },
+        {
+          titulo: "Por trás do gatilho,\numa crença",
+          imagem: "/icones/app/sem6-q-compreender.png",
+          imagem_px: 128,
+          texto:
+            "Por que o mesmo gatilho se repete? Porque, por trás dele, existe uma {{**crença aprendida**}}.\n\n**A crença:**\nSe eu cobrar o preço justo,\nvou perder clientes.\n\n↓\n\n**A interpretação:**\no pedido de desconto\nparece uma ameaça.\n\n↓\n\n**O corpo:**\ncontrai.\n\n↓\n\n**A reação:**\nvocê baixa o preço.\n\n↓\n\n**A crença se reforça,**\ne o ciclo recomeça.\n\n**g:A saída do ciclo:**\n**g:fazer uma pausa e escolher.**\n\nCada vez que você faz essa pausa, o caminho neural antigo perde força e um novo se fortalece.",
+        },
+        {
+          titulo: "A pausa que\npermite escolher",
+          passos: [
+            {
+              icone: "/icones/app/sem6-q-perceber.png",
+              titulo: "1. Perceba o corpo",
+              texto: "Onde ele contraiu?",
+            },
+            {
+              icone: "/icones/app/sem6-q-nome.png",
+              titulo: "2. Dê um nome",
+              texto: "É raiva?\nÉ medo?\nÉ tristeza?",
+            },
+            {
+              icone: "/icones/app/sem6-q-respirar.png",
+              titulo: "3. Respire",
+              texto: "Solte o ar\nmais lentamente\ndo que inspirou.",
+            },
+            {
+              icone: "/icones/app/sem6-q-responder.png",
+              titulo: "4. Responda",
+              texto: "Agora, é você\nque escolhe.",
+            },
+          ],
+          texto:
+            "Entre o que acontece e a forma como você responde, existe um espaço. É nesse espaço que você pode {{**agir, em vez de reagir**}}.\n\n{{**QUATRO PASSOS**}}\n\n[passos]",
+        },
+        {
+          titulo: "A respiração é uma ponte\nentre o corpo e a mente",
+          imagem: "/icones/app/sem6-m-ponte.png",
+          imagem_px: 149,
+          lista_verde: true,
+          texto:
+            "A respiração acontece sozinha, mas você também pode conduzi-la.\n\nQuando o gatilho chega, o {{**corpo entra em alerta**}}: o coração acelera e a respiração fica curta.\n\nQuando você respira lentamente, ajuda o corpo a {{**sair do estado de alerta**}} e **passar para o estado de calma**:\n\n• O coração pode desacelerar.\n• A mente percebe as emoções.\n• O corpo solta as tensões.\n\nParece simples, mas pede treino. No começo, a mente viaja e a respiração demora a acalmar.\n{{Isso é natural.}}\n**Pratique um pouco todos os dias.**\nA cada treino, fica mais fácil lembrar de perceber o ar e soltar lentamente quando o gatilho\u00a0chega.\n\n{{**Quando eu respiro e percebo o meu corpo, crio a oportunidade de responder com mais consciência.**}}",
+        },
+        {
+          titulo: "Reagir ou responder?",
+          quadrinhos: [
+            {
+              icone: "/icones/app/sem6-s-disparar.png",
+              titulo: "Reagir\né o automático",
+              legenda:
+                "• Responder\ncom raiva.\n\n• Baixar o preço\nsem pensar.\n\n• Engolir e ficar\nremoendo.\n\n• Desistir\nda venda.",
+              tom: "vinho",
+            },
+            {
+              icone: "/icones/app/sem6-s-redeas.png",
+              titulo: "Responder\né escolher",
+              legenda:
+                "• Respirar\ne escutar.\n\n• Explicar o valor\ndo trabalho.\n\n• Combinar\na data de\npagamento.\n\n• Dizer não\ncom respeito.",
+              tom: "verde",
+            },
+          ],
+          texto:
+            "**Na aula, em duplas,\nvocê ouviu frases de cliente:**\n\n• Faz mais barato?\n• Vou pagar mês que vem.\n• Achei caro.\n• A vizinha vende por menos.\n\n{{**O que mudou quando houve uma pausa antes da resposta?**}}",
+        },
+        {
+          titulo: "O seu gatilho\nmais frequente",
+          imagem: "/icones/app/sem6-q-lembrar.png",
+          imagem_px: 128,
+          texto:
+            "Na aula, você escolheu um gatilho que se repete na sua vida ou no seu trabalho. **Relembre:**\n\n{{**Qual é a situação?**}}\n\n{{**Onde você sente no corpo?**}}\n\n{{**Que emoção chega?**}}\n\n{{**Que resposta nova você quer experimentar?**}}\n\nConhecer o seu gatilho ajuda você a perceber a chegada dele mais cedo.",
+        },
+        {
+          titulo: "Para o momento\ndo gatilho",
+          passos: [
+            {
+              icone: "/icones/app/sem6-m-presenca.png",
+              titulo: "1. Sinta",
+              texto: "os pés no chão.",
+            },
+            {
+              icone: "/icones/app/sem6-m-observar.png",
+              titulo: "2. Observe",
+              texto: "a respiração\npor 3 ciclos.",
+            },
+            {
+              icone: "/icones/app/sem6-m-escutar.png",
+              titulo: "3. Toque",
+              texto: "onde o corpo\npede atenção.",
+            },
+            {
+              icone: "/icones/app/sem6-m-conduzir.png",
+              titulo: "4. Respire",
+              texto: "Faça 3 respirações\nprofundas e lentas.",
+            },
+            {
+              icone: "/icones/app/sem6-m-acolher.png",
+              titulo: "5. Diga para você",
+              texto:
+                "**Eu vejo você.**\n**Eu olho para você**\n**com carinho.**\n**Eu aceito você**\n**da forma que**\n**você foi e é.**",
+            },
+          ],
+          texto:
+            "[passos]\n\nSe não der tempo de fazer tudo, sinta os pés no chão e respire uma vez. {{**A pausa já começou.**}}",
+        },
+        {
+          titulo: "A sua caminhada\naté aqui",
+          imagem: "/icones/app/sem6-s-caminho.png",
+          imagem_px: 128,
+          texto:
+            "Você chegou ao final do primeiro módulo. Veja o que aprendeu em cada semana:\n\n{{**Semana 1 · Perceber**\nQuem conduz a minha vida?}}\n\n**Semana 2 · Observar**\nDespertando a presença\n\n{{**Semana 3 · Escolher**\nO que alimenta a minha mente}}\n\n**Semana 4 · Acolher**\nAceitação, amor-próprio e alegria\n\n{{**Semana 5 · Sentir**\nO corpo fala}}\n\n**Semana 6 · Compreender**\nDo sinal à resposta\n\n{{**O que mudou na forma como você conduz a sua vida?**}}",
+        },
+        {
+          titulo: "Prática para a semana:\nreconhecer os gatilhos\nno dia a dia",
+          imagem: "/icones/app/sem6-t-compreender.png",
+          imagem_px: 128,
+          passos: [
+            {
+              icone: "/icones/app/sem6-t-depois.png",
+              titulo: "",
+              texto: "**A planta que**\n**ajuda você**\n**a perceber**",
+            },
+          ],
+          texto:
+            "**Escolha um gatilho por dia\ne pergunte:**\n\n{{**Qual foi a situação?**}}\n\n{{**Onde apareceu no corpo?**}}\n\n{{**Qual foi a emoção?**}}\n\n[passos]\n\nCuide de uma plantinha com bastantes folhas. Quando perceber que reagiu no automático, tire uma folhinha, cole no caderno e anote o que aconteceu.\n\nA folhinha não é um castigo.\n{{**Ela mostra que você percebeu.**}}",
+        },
+      ],
+    },
     tarefa: tarefaVenda(),
-    tarefa_maestria: null,
+    tarefa_maestria: tarefaCheque(),
     caderno: "",
     praticas: [
       {
@@ -4117,7 +4400,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar: uma preocupação, uma lembrança, um medo?\nAcolha o que encontrou e escolha voltar.\nSinta os pés no chão e volte para o passo em que você parou.",
+          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA mente costuma ir para o passado, para o futuro ou para uma tarefa.\nFale para você, em voz alta:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para a sua pausa:**\nSinta os pés no chão. Coloque a mão no peito. Solte o ar lentamente e continue a prática.",
         perguntas: [
           {
             id: "gatilho",
@@ -4234,7 +4517,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar: uma preocupação, uma lembrança, um medo?\nAcolha o que encontrou e escolha voltar.\nSegure as rédeas, sorria e volte a trotar.",
+          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA mente costuma ir para o passado, para o futuro ou para uma tarefa.\nFale para você, em voz alta:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para o seu cavalinho:**\nSegure as rédeas. Sinta os pés no chão. Sorria e volte a trotar.",
         perguntas: [
           {
             id: "nome",
@@ -4330,7 +4613,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar: uma preocupação, uma lembrança, um medo?\nAcolha o que encontrou e escolha voltar.\nSolte o ar lentamente e volte para a sua ponte.",
+          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA mente costuma ir para o passado, para o futuro ou para uma tarefa.\nFale para você, em voz baixa:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para a sua respiração:**\nSinta o ar entrando e saindo. Solte o ar lentamente e continue a meditação.",
         perguntas: [
           {
             id: "comeco",
@@ -4443,7 +4726,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que levou a sua atenção: a pressa, uma preocupação, o celular?\nAcolha o que encontrou e escolha voltar.\nLembrar agora já é perceber. Comece deste momento.",
+          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA atenção costuma ir para a pressa, para o celular ou para uma tarefa.\nFale para você, em voz baixa:\n**A minha atenção foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para o seu corpo:**\nSinta os pés no chão. Solte o ar lentamente e perceba: o seu corpo está contraído ou expandido?",
         perguntas: [
           {
             id: "origem",
@@ -4497,6 +4780,133 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         mensagem_final: null,
         perola:
           "Ampliar nossa consciência\nnão elimina os desafios da vida.\nEla nos permite atravessá-los\ncom mais clareza,\nresponsabilidade e leveza.",
+        audio_url: null,
+        video_url: null,
+      },
+      {
+        // Quarta: texto do documento revisado por Silvana (24/12)
+        id: "a1b2c3d4-0000-4000-8000-000000000605",
+        semana: 6,
+        dia: 5,
+        ordem: 1,
+        dia_semana: "Quarta",
+        duracao: "7 minutos",
+        tipo: "exercicio",
+        imagem: "/imagens/sem6-quarta.jpg",
+        imagem_inteira: true,
+        duas_colunas: true,
+        icones_tela2: [
+          "/icones/app/sem6-a-presenca.png",
+          "/icones/app/sem6-a-gota.png",
+          "/icones/app/sem6-a-embacou.png",
+          "/icones/app/sem6-a-agua.png",
+          "/icones/app/sem6-a-onde.png",
+          "/icones/app/sem6-a-interpretei.png",
+          "/icones/app/sem6-a-escolha.png",
+          "/icones/app/sem6-a-olhe.png",
+        ],
+        etapas_tela2: [
+          { inicio: 0, titulo: "PARTE 1", sub: "A gota", cor: "ocre" },
+          { inicio: 3, titulo: "PARTE 2", sub: "As quatro águas", cor: "verde" },
+        ],
+        icone_mente_viajou: "/icones/app/sem6-a-viajou.png",
+        icones_perguntas: {
+          embacou: "/icones/app/sem6-a-embacou.png",
+          onde: "/icones/app/sem6-a-onde.png",
+          pensando: "/icones/app/sem6-a-interpretei.png",
+          clarear: "/icones/app/sem6-a-clarear.png",
+        },
+        titulo: "Escolhendo águas limpas para a minha\u00a0mente",
+        subtitulo:
+          "Imagine que a sua mente é como um copo de água\u00a0**transparente**.\n\nUm pensamento que se repete é como uma gota de café. Ela é pequena, mas se espalha, **embaça** a água, e você já não vê com\u00a0clareza.\n\nFoi o que você viu na aula: algo acontece, você **interpreta**, o corpo contrai e a reação vem\u00a0sozinha.",
+        descricao_tela1:
+          "Hoje, o convite é: perceber um pensamento que tem embaçado a sua mente e escolher águas limpas para\u00a0ela.",
+        materiais: {
+          icone: "/icones/app/sem6-a-embacou.png",
+          titulo: "Deixe\npor perto",
+          itens: [
+            "Um copo pequeno e transparente, com\u00a0água",
+            "Um copinho de café bem\u00a0forte",
+            "Um conta-gotas",
+            "Uma jarra com 1 litro de água\u00a0limpa",
+            "Uma bacia, para colocar o copo\u00a0dentro",
+          ],
+        },
+        titulo_tela2: "A prática de hoje",
+        subtitulo_tela2: "Escolhendo águas limpas\npara a minha mente",
+        aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
+        preparo_tela2:
+          "**v:Cuide de você**\nNeste exercício, deixe de fora as lembranças muito dolorosas, pois elas pedem o apoio de alguém de confiança ou de um\u00a0profissional.\n**Escolha um pensamento simples do dia a\u00a0dia.**",
+        itens_tela2: [
+          "**^Esteja presente**\n• Coloque o copo com água dentro da\u00a0bacia.\n• Sinta os pés totalmente apoiados no\u00a0chão.\n• Respire lentamente 3 vezes, olhando para a água\u00a0limpa.",
+          "**A GOTA**\n• Lembre-se de um pensamento que voltou muitas vezes nesta semana. Por\u00a0exemplo:\n• **v:Ela não respondeu a minha mensagem. Deve estar com raiva de\u00a0mim.**\n• **v:Achou caro o valor que pedi. O meu trabalho não tem\u00a0valor.**\n• **v:Isso sempre acontece\u00a0comigo.**\n• Pegue o café com o conta-gotas e pingue na água, lentamente, até mudar a cor. A cada gota, repita o\u00a0pensamento.\n• Observe como o café se espalha sozinho na\u00a0água.",
+          "**^Perceba quem embaçou a\u00a0água**\n• Olhe para o copo. A água estava\u00a0transparente.\n• Cada gota foi uma vez em que você repetiu o\u00a0pensamento.\n• Diga:\n**v:Eu percebo que, sem querer, embacei a minha própria\u00a0água.**\n• Perceba o seu corpo agora: ele está contraído ou\u00a0expandido?\n• Não é para se culpar: foi você, no piloto automático, quem embaçou a sua\u00a0água.\n• **Se é você quem pinga o café, você pode escolher parar de embaçar a sua\u00a0água.**\n• Agora, tome essa decisão e deixe o café de lado. Ao deixar de lado, você escolheu não alimentar mais esse\u00a0pensamento.",
+          "**^1ª água · Presença**\n• Despeje a água da jarra no copo, um pouco de cada vez. O copo vai transbordar na bacia. É\u00a0assim\u00a0mesmo.\n• Sinta de novo os pés no chão. Você está aqui,\u00a0agora.",
+          "**^2ª água · Percepção**\n• Despeje mais um pouco de\u00a0água.\n• O que você sente e onde sente no\u00a0corpo?\n• Dê nome à emoção e coloque a mão nesse lugar, com\u00a0carinho.",
+          "**^3ª água · Compreensão**\n• Despeje mais um pouco de\u00a0água.\n• Pergunte: **Isso aconteceu mesmo ou é a minha\u00a0interpretação?**",
+          "**^4ª água · Escolha**\n• Despeje o restante da\u00a0água.\n• Pergunte: **Que pequena atitude posso escolher hoje para cuidar de\u00a0mim?**",
+          "**^Olhe para a\u00a0sua\u00a0água**\n• Poucas gotas mudaram a cor. Para clarear, foi preciso muita água\u00a0limpa.\n• Com os pensamentos também é assim. Por isso, a prática precisa ser todos os\u00a0dias.\n• A água não precisa ficar totalmente limpa. **A mudança já\u00a0começou.**\n• Diga:\n**v:Nem toda gota que chega eu posso impedir.**\n**v:Mas posso escolher alimentar a minha mente com pensamentos que trazem\u00a0clareza.**\n• A água da bacia não é para beber. Se quiser, regue uma\u00a0planta.",
+        ],
+        destaque_tela2: null,
+        mente_viajou:
+          "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nA mente costuma ir para o passado, para o futuro ou para uma tarefa.\nFale para você, em voz alta:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para o seu copo:**\nOlhe para a água. Sinta os pés no chão. Solte o ar lentamente e continue a prática.",
+        perguntas: [
+          {
+            id: "embacou",
+            tipo: "checkbox",
+            texto: "O que embaçou\na sua água?\n(pode marcar várias)",
+            opcoes: [
+              "Preocupação",
+              "Medo",
+              "Tristeza",
+              "Não percebi",
+              "Raiva",
+              "Insegurança",
+              "Outra",
+            ],
+          },
+          {
+            id: "onde",
+            tipo: "checkbox",
+            texto: "Onde você sentiu\nno corpo?\n(pode marcar várias)",
+            opcoes: [
+              "Rosto",
+              "Peito",
+              "Ombros",
+              "Não percebi",
+              "Garganta",
+              "Estômago",
+              "Em outro local",
+            ],
+          },
+          {
+            id: "pensando",
+            tipo: "radio",
+            texto: "O que você estava\npensando era:\n(escolha uma)",
+            opcoes: [
+              "Aconteceu mesmo",
+              "A minha interpretação",
+              "Um pouco dos\u00a0dois",
+              "Ainda não sei",
+            ],
+          },
+          {
+            id: "clarear",
+            tipo: "radio",
+            texto: "Como ficou\no seu corpo?\n(escolha uma em cada)",
+            grupos: [
+              { id: "corpo_embacar", rotulo: "Ao ver a água embaçar:" },
+              { id: "corpo_clarear", rotulo: "Ao ver a água clarear:" },
+            ],
+            opcoes: ["Expandiu", "Ficou igual", "Contraiu", "Não percebi"],
+          },
+        ],
+        gratidao: "Hoje eu agradeço por:",
+        mensagem_final: null,
+        convite_encontro:
+          "**v:Hoje é dia de encontro**\nVocê já reconhece os seus gatilhos. Agora, vai conhecer o que está por trás deles: **as\u00a0crenças**.",
+        perola:
+          "A vida me apresenta o caminho.\nCom presença,\neu assumo o volante\ne escolho como responder.",
         audio_url: null,
         video_url: null,
       },
