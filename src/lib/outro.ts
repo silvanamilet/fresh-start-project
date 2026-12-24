@@ -5,7 +5,7 @@
 const LOCAIS = ["Em outro local", "Percebi em outro local", "Outro lugar"];
 
 export function opcaoComCampo(opcoes: string[] | undefined): string | undefined {
-  return opcoes?.find((o) => o === "Outra" || LOCAIS.includes(o));
+  return opcoes?.find((o) => o === "Outra" || o === "Outro" || LOCAIS.includes(o));
 }
 
 export function campoDoOutro(opcao: string, pergunta: string): { pergunta: string; dica: string } {

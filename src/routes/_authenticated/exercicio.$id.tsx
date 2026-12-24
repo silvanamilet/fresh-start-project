@@ -385,6 +385,8 @@ function ExercicioPage() {
                   />
                   {ex.contadores.depois_do_passo !== undefined && (
                     <ListaPassos
+                      folga={ex.semana >= 6}
+                      canto={ex.semana >= 6}
                       respiro={ex.semana >= 4}
                       itens={ex.itens_tela2.slice(ex.contadores.depois_do_passo + 1)}
                       icones={ex.icones_tela2?.slice(ex.contadores.depois_do_passo + 1)}
