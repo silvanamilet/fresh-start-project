@@ -214,6 +214,8 @@ export type TarefaProsperando = {
   repito_destaque?: boolean;
   /** Tarefa para vários dias: na página final, "Registrar de novo" abre um registro em branco */
   novo_registro?: boolean;
+  /** Tarefa com telas próprias, em que a pessoa registra enquanto vive a cena (Semana 6, 23/12) */
+  vivencia?: "venda";
   /** Até quando a tarefa fica disponível */
   ate: string;
 };
@@ -355,7 +357,7 @@ function tarefaDinheiro(versao: "a" | "b", id: string): TarefaProsperando {
         icone: ic("d1"),
         texto: "Sente-se num lugar **tranquilo**, com os pés no chão, e respire fundo 3 vezes.",
       },
-      { icone: ic("d2"), texto: "Diga em voz alta, devagar, 3 vezes:", destaque: "Dinheiro." },
+      { icone: ic("d2"), texto: "Diga em voz alta, lentamente, 3 vezes:", destaque: "Dinheiro." },
       {
         icone: ic("d3"),
         texto:
@@ -668,7 +670,7 @@ function tarefaAceitacao(): TarefaProsperando {
     passos: [
       {
         icone: ic("presenca"),
-        texto: "**1. Presença**\nSente-se com os **pés no chão** e respire devagar três vezes.",
+        texto: "**1. Presença**\nSente-se com os **pés no chão** e respire lentamente três vezes.",
       },
       {
         icone: ic("aconteceu"),
@@ -785,7 +787,7 @@ function tarefaCavalo(): TarefaProsperando {
       {
         icone: ic("cavalinho"),
         texto:
-          "**3. Segure as rédeas**\nSinta os **pés no chão** e respire devagar 3 vezes. Sorria para o seu cavalinho e diga, com humor:",
+          "**3. Segure as rédeas**\nSinta os **pés no chão** e respire lentamente 3 vezes. Sorria para o seu cavalinho e diga, com humor:",
         destaque: "Ô, cavalinho! Quem escolhe o caminho aqui sou eu!",
       },
       {
@@ -859,6 +861,54 @@ function tarefaCavalo(): TarefaProsperando {
   };
 }
 
+/**
+ * Semana 6 · Tarefa de Prosperidade "O que contrai meu corpo na hora de vender?" (a artesã de turbante).
+ * As telas ficam em src/components/VivenciaVenda.tsx: a pessoa vive a cena e registra na mesma hora.
+ * As respostas voltam na Tarefa de Reforço da Semana 7 (guardarRespostasTarefa).
+ */
+function tarefaVenda(): TarefaProsperando {
+  return {
+    id: "a1b2c3d4-0000-4000-8000-000000000690",
+    semana: 6,
+    dia: 1,
+    dia_semana: "Quinta",
+    rotulo: "TAREFA DE PROSPERIDADE",
+    titulo: "O que contrai meu corpo\nna hora de vender?",
+    imagem: "/imagens/sem6-tarefa-venda.jpg",
+    quando: "De quinta a quarta · uma vez\n10 minutos",
+    intro:
+      "Na aula, você viu que um **gatilho** contrai o corpo e dispara uma reação automática. Isso também acontece na hora de vender.\n\nQuando você não percebe, o piloto automático responde por você: baixa o preço, fica em silêncio ou desiste da\u00a0venda.",
+    convite:
+      "descobrir em que momento da venda o seu corpo contrai, compreender o que está por trás desta reação e preparar uma resposta nova, para cocriar uma relação mais harmoniosa e próspera com o seu trabalho.",
+    aviso_tela1: "**Se você ainda não vende:**\nimagine a cena com algo\nque você sabe fazer.",
+    vivencia: "venda",
+    passos: [],
+    // Só os textos das perguntas, para o painel da equipe
+    registro: [
+      { id: "produto", tipo: "texto", texto: "O que você quer vender?" },
+      { id: "preco", tipo: "texto", texto: "Qual é o preço?" },
+      { id: "corpo_mostrar", tipo: "texto", texto: "Mostrar o trabalho: o seu corpo" },
+      { id: "corpo_preco", tipo: "texto", texto: "Dizer o preço: o seu corpo" },
+      { id: "corpo_caro", tipo: "texto", texto: "Ouvir Achei caro: o seu corpo" },
+      { id: "corpo_cobrar", tipo: "texto", texto: "Cobrar o combinado: o seu corpo" },
+      { id: "momento", tipo: "texto", texto: "Momento em que o corpo mais contraiu" },
+      { id: "momento_firmeza", tipo: "texto", texto: "Momento em que gostaria de mais firmeza" },
+      { id: "onde", tipo: "texto", texto: "Onde você sentiu no corpo?" },
+      { id: "onde_outro", tipo: "texto", texto: "Onde você sentiu no corpo? (outro local)" },
+      { id: "emocao", tipo: "texto", texto: "Que emoção ou sentimento chegou?" },
+      { id: "emocao_outro", tipo: "texto", texto: "Que emoção ou sentimento chegou? (outra)" },
+      { id: "pensamento", tipo: "texto", texto: "Que pensamento chegou nesse momento?" },
+      { id: "pensamento_outro", tipo: "texto", texto: "Que pensamento chegou? (outro)" },
+      { id: "resposta", tipo: "texto", texto: "Que resposta nova você quer dar?" },
+      { id: "corpo_resposta", tipo: "texto", texto: "Ao dizer a resposta nova: o seu corpo" },
+    ],
+    mente_viajou:
+      "Com tudo o que você já aprendeu, dê mais um passo: **compreenda**.\nO que fez a sua mente viajar? Uma\u00a0preocupação, uma lembrança ou um\u00a0medo?\nAcolha o que encontrou e escolha voltar para o exercício.\nVolte para o momento da venda em que a sua mente viajou.",
+    icone_mente_viajou: "/icones/app/sem6-v-viajou.png",
+    ate: "quarta",
+  };
+}
+
 /** Semana 10 (guardada) · Tarefa de Prosperidade "Desenhando um desejo que faz o meu corpo expandir" (a moça ruiva, blusa mostarda). */
 function tarefaDesejo(): TarefaProsperando {
   const ic = (c: string) => `/icones/app/sem5-d-${c}.png`;
@@ -878,7 +928,7 @@ function tarefaDesejo(): TarefaProsperando {
     passos: [
       {
         icone: ic("presenca"),
-        texto: "**1. Presença**\nSente-se com os **pés no chão**. Respire devagar 2 vezes.",
+        texto: "**1. Presença**\nSente-se com os **pés no chão**. Respire lentamente 2 vezes.",
       },
       {
         icone: ic("deseje"),
@@ -968,7 +1018,7 @@ function tarefaSituacoes(): TarefaProsperando {
     passos: [
       {
         icone: ic("presenca"),
-        texto: "**1. Presença**\nPare por um instante e respire devagar 2 vezes.",
+        texto: "**1. Presença**\nPare por um instante e respire lentamente 2 vezes.",
       },
       {
         icone: ic("percepcao"),
@@ -1231,7 +1281,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         titulo_tela2: "Durante a prática, observe:",
         aviso_pratica: null,
         itens_tela2: [
-          "Antes de começar, respire devagar, 2 vezes.",
+          "Antes de começar, respire lentamente, 2 vezes.",
           "Como você pega a escova e coloca a pasta?",
           "Perceba o cheiro e o sabor da pasta.",
           "Perceba o contato da escova com os dentes e a gengiva.",
@@ -1303,12 +1353,12 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Pegue um pedaço de fruta, escolha algo que faça bem para você.",
           "Feche os olhos e sinta o cheiro primeiro.",
           "Coloque na boca e, antes de mastigar, perceba a textura e sabor.",
-          "Depois, mastigue bem devagar.",
+          "Depois, mastigue bem lentamente.",
           "Se quiser, faça com alguém da casa e tentem adivinhar o que é.",
         ],
         destaque_tela2: null,
         mente_viajou:
-          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou: nesse instante, a sua **presença** despertou.\nCada volta fortalece essa presença.\nVolte a mastigar devagar e a perceber o sabor.",
+          "Tudo bem, é o piloto automático.\nVocê **percebeu** que a mente viajou: nesse instante, a sua **presença** despertou.\nCada volta fortalece essa presença.\nVolte a mastigar lentamente e a perceber o sabor.",
         perguntas: [
           {
             id: "como_foi",
@@ -1443,7 +1493,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         aviso_pratica: AVISO_FORA_DO_CELULAR,
         itens_tela2: [
           "Fique em pé e sinta os pés apoiados no chão e respire profundamente.",
-          "Caminhe um pouco mais devagar, por cerca de 2 a 3 minutos.",
+          "Caminhe um pouco mais lentamente, por cerca de 2 a 3 minutos.",
           "Sinta o calcanhar tocando o chão, depois a planta, depois os dedos.",
           "Perceba o peso do corpo passando de um pé para o outro.",
           "Perceba também o chão: liso, áspero, firme, macio, frio ou quente.",
@@ -1955,7 +2005,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "Na aula, você conheceu o observador: aquele que fica entre a emoção e a reação.\n\nVocê está em casa, tomando o café da manhã. Chega uma mensagem, uma preocupação, e uma emoção toma conta. É o piloto automático que **sequestra** você.\n\nEsta meditação ajuda a voltar para o **momento presente**, aí mesmo onde você está: a xícara na mesa, a janela, a flor.",
         descricao_tela1:
-          "Hoje, o convite é: mover a cabeça bem devagar e observar cada detalhe do que você vê.",
+          "Hoje, o convite é: mover a cabeça bem lentamente e observar cada detalhe do que você vê.",
         titulo_tela2: "A meditação de hoje",
         subtitulo_tela2: "Movimento Consciente da Cabeça",
         centro_tela2: true,
@@ -1968,7 +2018,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**Perceba**\n• Como você está agora? Há alguma emoção presente?\n• Se não perceber nada, tudo bem. Continue.",
           "**Sente-se**\n• Pode ser na sala, na cozinha ou no quarto. Mantenha a coluna ereta e os pés apoiados no chão.\n• Olhe para o que está à sua frente. Apenas observe.",
           "**Deixe a respiração livre**\n• Se estiver ofegante, deixe ofegante. Se estiver serena, deixe serena.",
-          "**Mova a cabeça para um lado**\n• Vá bem devagar, até onde for confortável.\n• Observe tudo o que o seu olhar alcança, lentamente, sem pressa. Mova a cabeça em **câmara lenta**.",
+          "**Mova a cabeça para um lado**\n• Vá bem lentamente, até onde for confortável.\n• Observe tudo o que o seu olhar alcança, sem pressa. Mova a cabeça em **câmara lenta**.",
           "**Observe os detalhes**\n• Veja cada coisa que surgir ao alcance dos seus olhos: observe o formato, as cores e as nuances das tonalidades de cada cor.\n• Pode ser a janela, a xícara, um quadro, uma caixa ou uma planta.",
           "**Volte e vá para o outro lado**\n• Volte em **câmara lenta**, sem parar de observar o que você vê e também a sua respiração.\n• Siga para o outro lado, no mesmo ritmo.",
           "**Retorne ao centro**\n• Pare um instante. Perceba como está o seu corpo agora.\n• Repita o movimento completo **3 vezes**, sem pressa.",
@@ -1985,7 +2035,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "como_foi",
             tipo: "radio",
-            texto: "Como foi mover\na cabeça bem devagar?\n(escolha uma)",
+            texto: "Como foi mover\na cabeça bem lentamente?\n(escolha uma)",
             opcoes: [
               "Foi fácil ficar presente",
               "Consegui em alguns momentos",
@@ -2060,7 +2110,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "Olhe para a bolinha. Se ela não estiver por perto, lembre dela.",
           "Pergunte: onde está a minha atenção? Estou no piloto automático ou estou presente?",
           "Fale de si pelo nome. Por exemplo:\n• Maria está no celular sem perceber.\n• Maria está comendo com pressa.\n• Maria está preocupada com o trabalho.",
-          "Respire devagar, 2 vezes, e volte para o que estava fazendo. Agora você está presente, percebendo e sentindo.",
+          "Respire lentamente, 2 vezes, e volte para o que estava fazendo. Agora você está presente, percebendo e sentindo.",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -2107,7 +2157,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "O corpo fala o tempo todo: no cansaço, na tensão, no conforto. No **piloto automático**, a gente só escuta quando ele grita.",
         descricao_tela1:
-          "Hoje, o convite é: escutar o corpo antes. Parar 3 minutos e percorrer o corpo com a ajuda da bolinha da presença.\nPercorrer o corpo é levar a atenção, devagar, de uma parte para a outra, como se a bolinha fosse olhando cada parte: primeiro os pés, depois as pernas, a barriga, o peito, as costas, os ombros e o rosto.",
+          "Hoje, o convite é: escutar o corpo antes. Parar 3 minutos e percorrer o corpo com a ajuda da bolinha da presença.\nPercorrer o corpo é levar a atenção, lentamente, de uma parte para a outra, como se a bolinha fosse olhando cada parte: primeiro os pés, depois as pernas, a barriga, o peito, as costas, os ombros e o rosto.",
         nota_tela1:
           "Pode ser em qualquer momento do dia. Uma sugestão:\nao acordar, antes de\nlevantar da cama.",
         titulo_tela2: "A prática de hoje",
@@ -2116,8 +2166,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "Olhe para a bolinha, ou imagine a bolinha olhando para você.",
           "Pergunte: estou no piloto automático ou estou presente?",
-          "Respire 3 vezes, devagar.",
-          "Imagine a bolinha olhando para os seus pés. Depois, ela sobe devagar:\n• pernas\n• barriga\n• peito\n• costas\n• ombros\n• rosto",
+          "Respire 3 vezes, lentamente.",
+          "Imagine a bolinha olhando para os seus pés. Depois, ela sobe lentamente:\n• pernas\n• barriga\n• peito\n• costas\n• ombros\n• rosto",
           "Em cada parte, perceba: tem tensão, cansaço ou conforto?",
           "Fale de si pelo nome. Por exemplo:\n• Maria está com os ombros pesados.\n• Maria está com sede.\n• Maria está com as pernas cansadas.",
         ],
@@ -2283,7 +2333,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
           "Sente-se de forma confortável, com os **pés no chão**.",
-          "**Respire devagar**,\ntrês vezes.",
+          "**Respire lentamente**,\ntrês vezes.",
           "**Lembre algo muito valioso** para você:\n• uma pessoa,\n• um gesto,\n• uma conquista.",
           "Fique alguns instantes com essa lembrança e **perceba o que acontece no corpo**.",
           "A gratidão costuma trazer **sensação de expansão**:\n• calor no peito\n• respiração mais solta\n• ombros que relaxam\n• vontade de sorrir.",
@@ -2360,7 +2410,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         itens_tela2: [
           "Coloque a **bolinha** perto da pia, num lugar de onde ela possa **assistir**",
           "Pegue a escova com a **outra mão**, a que você não costuma usar",
-          "Coloque a pasta e escove **devagar**, percebendo cada movimento.",
+          "Coloque a pasta e escove **lentamente**, percebendo cada movimento.",
           "Cada vez que a mão quiser **voltar para o lado de sempre**, toque em **Percebi!**",
           "Se ficar sem jeito,\ntudo bem.\n**Ria com carinho**:\na bolinha está assistindo.",
         ],
@@ -2619,7 +2669,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "O ambiente que me cerca",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**Pare onde está** e\nrespire devagar 2 vezes.",
+          "**Pare onde está** e\nrespire lentamente 2 vezes.",
           "**Observe** a luz, os sons, a organização e os cheiros. Perceba como **o corpo reage**.",
           "**Antes de entrar**, pegue o celular com atenção e, com a tela ainda apagada, pergunte:\n**O que eu quero do celular agora?**\n• notícias\n• redes sociais\n• mensagens\n• vídeos",
           "Perceba **no corpo**:\n**isso vai me fortalecer ou me desgastar?**\nSe for desgastar, escolha outra coisa.",
@@ -2854,7 +2904,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Acolher o que sinto",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**\n2 vezes.",
+          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire lentamente**\n2 vezes.",
           "**Percepção**\n• Pergunte a si: **Como estou agora?**\n• Dê um **nome** ao que sente, sem julgar: calma, cansaço, preocupação, tristeza, alegria...\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
           "**Escolha**\nDiga em silêncio:\n**Eu percebo o que sinto e me acolho.**",
           "**Escolha um pequeno cuidado** para hoje:\n• Beber água com calma\n• Fazer uma pausa\n• Falar comigo com carinho\n• Pedir ajuda",
@@ -2944,7 +2994,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
             "1 canudo",
           ],
           como_fazer:
-            "Misture devagar, sem fazer espuma, e deixe descansar uns minutinhos antes de soprar.",
+            "Misture lentamente, sem fazer espuma, e deixe descansar uns minutinhos antes de soprar.",
           aviso: "Sopre pelo canudo,\nsem puxar o ar.",
         },
         titulo_tela2: "A brincadeira de hoje",
@@ -2952,7 +3002,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
         itens_tela2: [
           "**PRESENÇA**\nPrepare a mistura, **respire fundo** e sopre.",
-          "**Sopre devagar** e acompanhe a bolha com os olhos até ela estourar.",
+          "**Sopre lentamente** e acompanhe a bolha com os olhos até ela estourar.",
           "**PERCEPÇÃO**\n**Perceba o corpo:**\n• Veio vontade de rir?\n• Vergonha?\n• Alguma lembrança de criança?",
           "**ESCOLHA**\nQuando uma bolha estourar antes da hora, diga:\n**Tudo bem.**\n**Eu sopro outra.**",
           "Na última bolha, diga em silêncio:\n**Minha querida criança, eu vejo você. Eu tenho você no meu coração.**",
@@ -3028,7 +3078,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "O ciclo dos erros",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire devagar**\n2 vezes.",
+          "**Presença**\n• Sente-se com os pés no chão e a mão no coração.\n• **Respire lentamente**\n2 vezes.",
           "**Percepção**\n• Lembre a última vez que **algo deu errado**, com você ou com outra pessoa.\n• Olhe o ciclo abaixo: **em que momento você se reconhece?**\n• **Perceba onde sente** no corpo: peito, barriga, ombros, garganta...",
           "**Escolha**\nDiga em silêncio:\n**Posso errar e aprender.**",
           "**Escolha uma saída** para hoje:\n• Respirar antes de cobrar\n• Trocar a queixa por uma pergunta: **O que posso fazer?**\n• Falar comigo com carinho quando errar",
@@ -3520,9 +3570,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Meu corpo contrai ou expande?",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
         itens_tela2: [
-          "**^Esteja presente**\n• Sente-se com os pés no chão e a mão no\u00a0coração.\n• **Respire devagar**\n2 vezes.",
+          "**^Esteja presente**\n• Sente-se com os pés no chão e a mão no\u00a0coração.\n• **Respire lentamente**\n2 vezes.",
           "**Percepção**\n• Pergunte em silêncio: **Meu querido corpo, você está contraído ou expandido?**\n• Leve a atenção aos ombros, à mandíbula, à garganta, ao peito e ao estômago.\n• Perceba se o seu corpo está comunicando alguma coisa e **onde você sente**.",
-          "**^Escolha**\n• Se estiver **v:contraído**, solte o ar devagar e deixe esse lugar\u00a0relaxar.\n• Se estiver **g:expandido**, agradeça ao seu corpo por esse\u00a0bem\u2011estar.",
+          "**^Escolha**\n• Se estiver **v:contraído**, solte o ar lentamente e deixe esse lugar\u00a0relaxar.\n• Se estiver **g:expandido**, agradeça ao seu corpo por esse\u00a0bem\u2011estar.",
         ],
         destaque_tela2: null,
         mente_viajou:
@@ -3617,7 +3667,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         preparo_tela2:
           "**v:Cuide de você**\nFaça do seu jeito, sem forçar. Para sacudir os pés, apoie a mão na parede.\nSe tiver dor, tontura ou pouco equilíbrio, use uma cadeira e sacuda só as mãos.\nSe sentir algum desconforto, pare.",
         itens_tela2: [
-          "**PRESENÇA**\n• Fique em pé, diante do espelho, e **respire devagar** 2 vezes.\n• Pergunte em silêncio: **Meu querido corpo, você está contraído ou expandido?**",
+          "**PRESENÇA**\n• Fique em pé, diante do espelho, e **respire lentamente** 2 vezes.\n• Pergunte em silêncio: **Meu querido corpo, você está contraído ou expandido?**",
           "**SACUDIR**\nSacuda e conte em voz alta: **5, 4, 3, 2, 1.**\n• a mão direita\n• a mão esquerda\n• o pé direito\n• o pé esquerdo",
           "**SOLTAR OS QUADRIS**\nImagine brincando com bambolê. Solte seu quadril.",
           "**MAIS RÁPIDO!**\n• Repita tudo, contando a partir do **4**. Depois, do **3**, do **2** e do **1**.\n• Olhe para o espelho e veja o seu corpo sacudir.\n**Se der vontade de rir, ria!**",
@@ -3808,7 +3858,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**v:Cuide de você**\nComece por situações simples do dia. Dor forte, ou que não passa, pede atendimento\u00a0médico.",
         itens_tela2: [
           "**VEJA COMO ACONTECE**\n• Alguém cobra você. O estômago aperta. Chega a **preocupação**.\n• Alguém fala alto com você. A garganta dá um nó. Chega a **raiva**.\n• Alguém elogia o seu trabalho. O peito aquece. Chega a **alegria**.",
-          "**PRESENÇA**\n• Quando algo mexer com você, bom ou difícil, **pare por um instante**.\n• Respire devagar 2\u00a0vezes.",
+          "**PRESENÇA**\n• Quando algo mexer com você, bom ou difícil, **pare por um instante**.\n• Respire lentamente 2\u00a0vezes.",
           "**PERCEPÇÃO**\n• Pergunte em silêncio: **Meu querido corpo, onde você sente?**\n• Leve a atenção ao estômago, ao peito, à garganta e aos ombros.\n• Perceba a sensação: aperto, nó ou peso, quando o corpo **v:contrai**; calor ou leveza, quando ele **g:expande**.",
           "**DAR NOME**\n• Pergunte: **que emoção ou sentimento chegou?**\n• Se o nome não vier, tudo bem. Saber onde você sente já é\u00a0perceber.",
           "**ESCOLHA**\n• Escolha acolher o que sentiu, sem brigar e sem se\u00a0julgar.\n• Coloque a mão no lugar onde você sentiu.\n• Diga em silêncio: **Meu querido corpo, eu percebo o que você sente e acolho esta\u00a0emoção.**",
@@ -3900,7 +3950,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         preparo_tela2:
           "**v:Cuide de você**\nEscolha uma emoção do dia a dia, e não a mais difícil da sua vida. Esta prática vem da sabedoria tradicional chinesa e não substitui os cuidados\u00a0médicos.",
         itens_tela2: [
-          "**PRESENÇA**\n• Sente-se com os pés no chão.\n• Respire devagar 2\u00a0vezes.",
+          "**PRESENÇA**\n• Sente-se com os pés no chão.\n• Respire lentamente 2\u00a0vezes.",
           "**PERCEPÇÃO**\n• Lembre: **que emoção difícil apareceu mais nesta semana?**\n• Perceba onde o seu corpo contrai quando você se lembra\u00a0dela.",
           "**ACOLHER**\n• Coloque a mão nesse lugar, com carinho.\n• Diga em silêncio: **Meu querido corpo, eu percebo o que você sente e acolho esta\u00a0emoção.**",
           "**RECEBER AJUDA**\nEncontre a sua emoção e veja qual emoção chega para ajudar:\n• Medo: a **coragem** ajuda, e nasce a **serenidade**.\n• Raiva: a **serenidade** ajuda, e nasce a **bondade**.\n• Ansiedade: a **bondade** ajuda, e nascem o **amor** e a **alegria**.\n• Preocupação: o **amor** e a **alegria** ajudam, e nasce o **equilíbrio**.\n• Tristeza: o **equilíbrio** ajuda, e nasce a **coragem**.\nSe a sua emoção não está na lista, pergunte em silêncio: **que emoção pode me ajudar\u00a0agora?**",
@@ -4014,7 +4064,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       "“Assumir o volante\nda própria vida não significa\ncontrolar tudo o que acontece.\nSignifica escolher\nconscientemente como\nresponder ao que acontece.”",
     frase_quebras: true,
     autor_frase: "Silvana Milet",
-    tarefa: null,
+    tarefa: tarefaVenda(),
     tarefa_maestria: null,
     caderno: "",
     praticas: [
@@ -4057,11 +4107,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         preparo_tela2:
           "**v:Cuide de você**\nEscolha uma situação simples do dia a dia, e não a mais difícil da sua vida. Se a lembrança ficar forte demais, abra os olhos, sinta os pés no\u00a0chão\u00a0e\u00a0pare.",
         itens_tela2: [
-          "**^Esteja presente**\n• Sente-se com os pés no chão.\n• Respire devagar 2\u00a0vezes.",
+          "**^Esteja presente**\n• Sente-se com os pés no chão.\n• Respire lentamente 2\u00a0vezes.",
           "**LEMBRAR**\n• Lembre de uma situação desta semana em que você **reagiu sem\u00a0pensar**.\n• Pode ser uma cobrança, uma frase ou um tom de\u00a0voz.\n• Conte para você o que aconteceu, como quem assiste a um filme, sem se\u00a0julgar.",
           "**PERCEBER**\n• Pergunte em silêncio: **Meu querido corpo, onde você\u00a0contraiu?**\n• Leve a atenção ao rosto, à garganta, ao peito e ao\u00a0estômago.",
           "**DAR NOME**\n• Pergunte: **Que emoção ou sentimento chegou?**\n• Se o nome não vier, tudo bem. Saber onde você sente já é\u00a0perceber.",
-          "**RESPIRAR**\n• Coloque a mão no lugar que\u00a0contraiu.\n• Respire 3 vezes e solte o ar bem\u00a0devagar.",
+          "**RESPIRAR**\n• Coloque a mão no lugar que\u00a0contraiu.\n• Respire 3 vezes e solte o ar bem\u00a0lentamente.",
           "**COMPREENDER**\n• Pergunte: **O que eu pensei naquele momento?**\n• Talvez apareça um pensamento antigo, como: **Se eu não baixar o preço, vou perder a\u00a0cliente.**\n• Não é para se culpar. É para conhecer o que faz você\u00a0reagir.",
           "**^Escolha responder**\n• Imagine a mesma situação de novo. Agora, faça a pausa e diga em voz alta a sua **resposta nova**, como nestes\u00a0exemplos:\n• **v:Achei caro.**\n**g:Entendo. Posso lhe contar como ele é\u00a0feito?**\n• **v:Faz mais barato?**\n**g:Este é um valor que acho justo para o meu trabalho e para\u00a0você.**\n• **v:Você sempre esquece.**\n**g:Desta vez, eu esqueci. Vou\u00a0resolver.**\n• Para terminar, diga:\n**Eu percebo, respiro e escolho como\u00a0responder.**",
         ],
@@ -4169,7 +4219,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo_tela2: "Trotando com o meu cavalinho",
         aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
         preparo_tela2:
-          "**v:Cuide de você**\nEscolha um espaço livre, sem tapete solto nem móveis no caminho.\nSe trotar não for confortável, ande devagar ou brinque numa cadeira, com o cavalinho nas\u00a0mãos.",
+          "**v:Cuide de você**\nEscolha um espaço livre, sem tapete solto nem móveis no caminho.\nSe trotar não for confortável, ande lentamente ou brinque numa cadeira, com o cavalinho nas\u00a0mãos.",
         itens_tela2: [
           "**^Segure a sua bolinha**\n• Lembre-se: ela ajudou você a perceber e entender quem é o\u00a0observador.",
           "**^Leve a bolinha até o\u00a0peito**\n• Feche os olhos e respire lenta e profundamente 3\u00a0vezes.\n• Agradeça à bolinha pelo aprendizado que ela trouxe para a sua\u00a0vida.",

@@ -63,7 +63,10 @@ function DetalheParticipante() {
             semana: sem.numero,
             dia: 0,
             titulo: `${t.rotulo === "TAREFA DE REFORÇO" ? "Tarefa de Reforço" : "Tarefa de Prosperidade"}: ${t.titulo}`,
-            perguntas: [{ id: "tarefa", tipo: "texto", texto: "Tarefa" }],
+            perguntas: [
+              { id: "tarefa", tipo: "texto", texto: "Tarefa" },
+              ...t.registro.map((q) => ({ id: q.id, tipo: "texto" as const, texto: q.texto })),
+            ],
           };
         }
       });

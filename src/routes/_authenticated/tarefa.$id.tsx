@@ -8,6 +8,7 @@ import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { CabecalhoPlantinha } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
+import { VivenciaVenda } from "@/components/VivenciaVenda";
 import { TextoViagem } from "@/components/TextoViagem";
 import {
   Etapas,
@@ -532,6 +533,9 @@ function TarefaPage() {
         </button>
       </main>
     );
+
+  // Telas próprias: a pessoa vive a cena e já registra (Silvana, 23/12)
+  if (t.vivencia === "venda") return <VivenciaVenda t={t} />;
 
   const registrar = async () => {
     setSalvando(true);
