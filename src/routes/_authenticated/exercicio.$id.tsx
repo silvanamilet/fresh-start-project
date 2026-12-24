@@ -186,9 +186,15 @@ function ExercicioPage() {
             </h1>
           )}
           {ex.subtitulo && (
-            <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-foreground">
-              <TextoNegrito texto={ex.subtitulo} />
-            </p>
+            <div
+              className={`mt-4 text-lg leading-relaxed text-foreground ${ex.abertura_compacta ? "space-y-3.5" : ""}`}
+            >
+              {(ex.abertura_compacta ? ex.subtitulo.split("\n\n") : [ex.subtitulo]).map((t) => (
+                <p key={t} className="whitespace-pre-line">
+                  <TextoNegrito texto={t} />
+                </p>
+              ))}
+            </div>
           )}
           {ex.descricao_tela1 && (
             <>
@@ -559,17 +565,18 @@ function ExercicioPage() {
               const [pergunta, ...ajuda] = p.texto.split("\n(");
               const icone = ex.icones_perguntas?.[p.id];
               // Ícone no meio, metade para fora do cartão, e pergunta centralizada (meditação dos cinco sentidos)
-              const iconeTopo = !!icone && !!ex.centro_tela2 && !ex.registro_icone_lateral;
+              const iconeTopo =
+                !!icone && (!!p.icone_no_meio || (!!ex.centro_tela2 && !ex.registro_icone_lateral));
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? (n > 0 ? "!mt-[78px]" : "mt-12") : "mt-10") : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${p.icone_no_meio ? "!mt-[94px] pt-[87px]" : iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? (n > 0 ? "!mt-[78px]" : "mt-12") : "mt-10") : ""}`}
                 >
                   {iconeTopo && (
                     <img
                       src={icone}
                       alt=""
-                      className="absolute -top-16 left-1/2 h-[123px] w-[123px] -translate-x-1/2 rounded-full drop-shadow-sm"
+                      className={`absolute left-1/2 -translate-x-1/2 rounded-full drop-shadow-sm ${p.icone_no_meio ? "-top-[55px] h-[133px] w-[133px]" : "-top-16 h-[123px] w-[123px]"}`}
                     />
                   )}
                   {icone && !iconeTopo && (
@@ -582,7 +589,14 @@ function ExercicioPage() {
                   <p
                     className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${iconeTopo ? "text-center" : icone ? `min-h-[48px] ${ex.semana >= 6 ? "pl-[90px]" : "pl-20"}` : ""}`}
                   >
-                    {pergunta}
+                    {p.destaque && pergunta?.endsWith(p.destaque) ? (
+                      <>
+                        {pergunta.slice(0, -p.destaque.length)}
+                        <span className="font-bold text-oliva">{p.destaque}</span>
+                      </>
+                    ) : (
+                      pergunta
+                    )}
                     {ajuda.length > 0 && (
                       <span className="block text-base font-normal text-foreground">
                         ({ajuda.join("\n(")}
@@ -716,7 +730,7 @@ function ExercicioPage() {
                       return (
                         <div className="mt-3">
                           <p
-                            className={`mb-1 text-base font-semibold text-vinho ${ex.semana >= 6 ? "pl-1.5" : ""}`}
+                            className={`mb-1 whitespace-pre-line text-base font-semibold text-vinho ${ex.semana >= 6 ? "pl-1.5" : ""}`}
                           >
                             {campo.pergunta}
                           </p>
@@ -835,7 +849,7 @@ function ExercicioPage() {
             <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
             <p className="mb-4 text-base leading-snug text-muted-foreground">{ex.gratidao}</p>
             <textarea
-              rows={3}
+              rows={ex.gratidao_linhas ?? 3}
               maxLength={1000}
               value={gratidao}
               onChange={(e) => setGratidao(e.target.value)}

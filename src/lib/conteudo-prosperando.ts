@@ -104,6 +104,10 @@ export type PraticaProsperando = Exercicio & {
   comparar_negrito?: boolean;
   /** Passos com o ícone no canto de cima, chamada ao lado e texto embaixo (semana 5, segunda e quarta). Padrão de Silvana (21/12) para a semana 6 em diante: já vale sozinho. */
   passos_icone_canto?: boolean;
+  /** Abertura com menos espaço entre os parágrafos (semana 6, segunda; arquivo de Silvana, 24/12) */
+  abertura_compacta?: boolean;
+  /** Altura da caixa da gratidão, em linhas (padrão 3) */
+  gratidao_linhas?: number;
   /** No registro, ícone à esquerda da pergunta mesmo com centro_tela2 */
   registro_icone_lateral?: boolean;
   /** Caixa champanhe depois de "A mente viajou?" (semana 5, segunda: Foi difícil sorrir?) */
@@ -4572,8 +4576,10 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         dia_semana: "Segunda",
         duracao: "8 minutos",
         tipo: "exercicio",
-        imagem: "/imagens/sem6-segunda.jpg",
+        imagem: "/imagens/sem6-segunda-clara.jpg",
         imagem_inteira: true,
+        abertura_compacta: true,
+        gratidao_linhas: 2,
         duas_colunas: true,
         icones_tela2: [
           "/icones/app/sem6-m-presenca.png",
@@ -4638,7 +4644,9 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "emocao",
             tipo: "checkbox",
-            texto: "Que emoção ou\nsentimento chegou ao\ndizer Eu vejo você?\n(pode marcar várias)",
+            texto: "Que emoção ou sentimento\nchegou ao dizer: Eu vejo você?\n(pode marcar várias)",
+            destaque: "Eu vejo você?",
+            icone_no_meio: true,
             opcoes: [
               "Carinho",
               "Gratidão",

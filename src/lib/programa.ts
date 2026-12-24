@@ -7,6 +7,10 @@ export type Pergunta = {
   campo_extra?: string;
   /** Mesma pergunta em dois momentos, com as mesmas opções (antes e depois); cada resposta é guardada com o id do grupo */
   grupos?: { id: string; rotulo: string }[];
+  /** Fim da pergunta em oliva e negrito (ex.: Eu vejo você?) */
+  destaque?: string;
+  /** Ícone grande no meio do alto do cartão, com a pergunta centralizada */
+  icone_no_meio?: boolean;
 };
 
 export type Exercicio = {
