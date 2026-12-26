@@ -481,7 +481,12 @@ function Inicio() {
               const feito = concluidos.has(p.id);
               // "Hoje" só no dia exato da prática (sábado e domingo não marcam nenhum dia).
               const ehHoje = dataDaPratica(p) === dataDeHoje;
-              const tarefasDoDia = tarefas.filter((t) => t.dia === p.dia);
+              const tarefasDoDia = tarefas.filter(
+                (t) =>
+                  t.dia === p.dia &&
+                  // As tarefas das raízes só aparecem no dia delas, sem aviso antes (Silvana, 26/12)
+                  (t.vivencia !== "raizes" || liberada({ semana: t.semana, dia: t.dia })),
+              );
               const conteudo = (
                 <>
                   <div className="flex items-center justify-between gap-3">

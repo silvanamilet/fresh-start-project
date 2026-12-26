@@ -1,6 +1,8 @@
 /**
  * Três tarefas para olhar as raízes (Semana 7, a mãe). Texto combinado com Silvana em 25/12/2026.
  * As três são com a mesma pessoa: o que se escreve na primeira volta na segunda e na terceira.
+ * NÃO avisar à participante que são três, nem que o pai vem depois (Silvana, 26/12): quem tem
+ * dificuldade com a mãe poderia travar já na primeira.
  */
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
@@ -64,9 +66,9 @@ const PEROLAS = {
   3: "Não escolhemos\nos programas que recebemos\nna infância. Mas podemos\nescolher quais programas\ncontinuaremos executando\nna vida adulta.",
 } as const;
 const CONTINUAR = {
-  1: "**Na próxima terça**, você vai conhecer as dores e os sonhos dessa\u00a0raiz.",
-  2: "**Na próxima quinta**, você vai perceber o que repete dessa\u00a0raiz.",
-  3: "Você completou as três tarefas com esta raiz. **O pai terá o lugar dele na próxima semana.**",
+  1: "Olhar para as raízes pede coragem.\n**Acolha o que você sentiu hoje.**",
+  2: "Você olhou com respeito para a história dessa raiz. **Cuide de você hoje.**",
+  3: "Você olhou para essa raiz com sinceridade. **Leve com você o que fortalece.**",
 } as const;
 
 function P({ children, className = "" }: { children: string; className?: string }) {
@@ -291,7 +293,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
     <>
       <Uma
         texto={
-          parte === 1 ? "Quem você vai\ndescrever?" : "Com quem você\nestá fazendo as tarefas?"
+          parte === 1 ? "Quem você vai\ndescrever?" : "Para quem você\nvai olhar hoje?"
         }
         opcoes={[MAE, OUTRA_PESSOA]}
         colunas={1}
@@ -367,9 +369,9 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           {parte === 1 && (
             <>
               <p className="mt-7 text-xl leading-snug font-bold text-vinho">
-                Três tarefas para olhar
+                Olhe para uma
                 <br />
-                as suas raízes
+                das suas raízes
               </p>
               <P className="mt-3">
                 {
@@ -383,32 +385,24 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
               </P>
               <P className="mt-4">
                 {
-                  "Começamos pela **mãe**, porque foi no corpo dela que a sua vida começou. O **pai** terá o lugar dele daqui a duas semanas."
+                  "Hoje, você olha para a sua **mãe**, porque foi no corpo dela que a sua vida\u00a0começou."
                 }
               </P>
               {!mais && (
                 <button onClick={() => setMais(true)} className={BOTAO}>
-                  Conhecer as três tarefas
+                  Continuar
                 </button>
               )}
               {mais && (
                 <div className="fade-in-up">
-                  <div className={`mt-6 ${CARTAO} p-5`}>
-                    <P>{"As três tarefas são com a **v:mesma pessoa**:"}</P>
-                    <Lista
-                      numerada
-                      itens={[
-                        "Descrever a sua mãe.",
-                        "Conhecer as dores e os sonhos\u00a0dela.",
-                        "Perceber o que você repete\u00a0dela.",
-                      ]}
-                    />
-                    <P className="mt-4">
-                      {
-                        "Uma prepara a outra. Juntas, elas favorecem um **novo olhar** para a sua mãe e um **novo jeito de se relacionar** com ela, mesmo que ela já tenha partido."
-                      }
-                    </P>
-                  </div>
+                  <P className="mt-6 border-t border-dourado pt-6">
+                    {
+                      "Esta tarefa favorece um **novo olhar** para a sua mãe e um **novo jeito de se relacionar** com ela, mesmo que ela já tenha partido."
+                    }
+                  </P>
+                  <P className="mt-4">
+                    {"Faça **no seu tempo**, com calma e com carinho por você."}
+                  </P>
                   <Quadro titulo="Não conheceu a sua mãe?">
                     <p className="mt-2 text-[17px]">Você pode:</p>
                     <Lista
@@ -417,11 +411,6 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                         "imaginar uma conversa com a sua mãe, mesmo sem ter conhecido.",
                       ]}
                     />
-                    <p className="mt-3 text-[17px] leading-[1.4]">
-                      <strong>
-                        Quem você escolher agora segue com você até a terceira&nbsp;tarefa.
-                      </strong>
-                    </p>
                   </Quadro>
                 </div>
               )}
@@ -430,7 +419,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           {parte === 2 && (
             <>
               <P className="mt-7">
-                {"Na primeira tarefa, você descreveu a sua mãe ou quem ocupou esse\u00a0lugar."}
+                {"Na quinta, você descreveu a sua mãe ou quem ocupou esse\u00a0lugar."}
               </P>
               <P className="mt-4">
                 {
@@ -492,7 +481,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                             "O seu caderno e uma\u00a0caneta",
                             "O celular, para gravar um áudio só\u00a0seu",
                           ]
-                        : ["O áudio da primeira\u00a0tarefa", "O seu caderno e uma\u00a0caneta"]
+                        : ["O áudio que você guardou", "O seu caderno e uma\u00a0caneta"]
                     }
                   />
                   {parte === 3 && (
@@ -816,7 +805,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             {!txt("quem") && quem}
             <CartaoIcone
               icone={ic("c-escutar")}
-              cabecalho={<Chamada>{"O áudio da\nprimeira tarefa"}</Chamada>}
+              cabecalho={<Chamada>{"O áudio que\nvocê guardou"}</Chamada>}
             >
               <Lista
                 numerada
@@ -1015,7 +1004,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           </p>
           <CartaoFizDeNovoFinal
             titulo={"Quer fazer\nde novo em\noutro dia?"}
-            texto={"Você pode repetir esta tarefa,\nsempre com a mesma pessoa."}
+            texto={"Você pode repetir esta tarefa\nquando sentir vontade."}
             vezes={Math.max(vezes, 1)}
             registrado={deNovo}
             registrar={() => {
