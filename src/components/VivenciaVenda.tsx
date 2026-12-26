@@ -54,19 +54,19 @@ const ORDEM: Chave[] = ["mostrar", "preco", "caro", "cobrar"];
 
 type Respostas = Record<string, unknown>;
 
-const BOTAO =
+export const BOTAO =
   "mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60";
-const CARTAO = "rounded-2xl border border-[#C6B3A2] bg-card";
-const CAIXA =
+export const CARTAO = "rounded-2xl border border-[#C6B3A2] bg-card";
+export const CAIXA =
   "w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado";
 
-function Titulo({ children }: { children: ReactNode }) {
+export function Titulo({ children }: { children: ReactNode }) {
   return (
     <h1 className="whitespace-pre-line font-serif text-3xl leading-snug text-vinho">{children}</h1>
   );
 }
 
-function Chamada({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Chamada({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <p
       className={`whitespace-pre-line text-[19px] font-bold leading-tight text-vinho ${className}`}
@@ -110,7 +110,7 @@ function SeuCorpo({
 }
 
 /** Cartão com o ícone solto no canto de cima (padrão da Semana 6 em diante). */
-function CartaoIcone({
+export function CartaoIcone({
   icone,
   direita = false,
   cabecalho,
@@ -140,7 +140,7 @@ function CartaoIcone({
   );
 }
 
-function VariasOpcoes({
+export function VariasOpcoes({
   texto,
   opcoes,
   marcadas,
@@ -791,7 +791,7 @@ export function VivenciaVenda({ t }: { t: TarefaProsperando }) {
   );
 }
 
-function Bolinha({ marcada }: { marcada: boolean }) {
+export function Bolinha({ marcada }: { marcada: boolean }) {
   return (
     <span
       aria-hidden="true"

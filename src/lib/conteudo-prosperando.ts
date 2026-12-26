@@ -13,6 +13,7 @@
  *   Tela 4 · Conclusão com a pérola do dia
  */
 import type { Exercicio } from "@/lib/programa";
+import { SEMANA_7, TAREFA_MAE_3 } from "@/lib/semana-7";
 
 export type PraticaProsperando = Exercicio & {
   /** Imagem da tela 1, dentro da pasta public/imagens */
@@ -228,7 +229,9 @@ export type TarefaProsperando = {
   /** Tarefa para vários dias: na página final, "Registrar de novo" abre um registro em branco */
   novo_registro?: boolean;
   /** Tarefa com telas próprias, em que a pessoa registra enquanto vive a cena (Semana 6, 23/12) */
-  vivencia?: "venda";
+  vivencia?: "venda" | "raizes";
+  /** Qual das três tarefas de raízes (Semana 7: a mãe) */
+  parte?: 1 | 2 | 3;
   /** Até quando a tarefa fica disponível */
   ate: string;
 };
@@ -252,6 +255,9 @@ export type SemanaProsperando = {
     sinais: { icone: string; titulo: string; texto: string }[];
     faixa: string;
     texto: string;
+    /** Abertura em duas partes: botão e segunda parte do texto (Silvana, 23/12) */
+    continuar?: string;
+    texto2?: string;
     convite: [string, string];
     /** nomes: rótulos das duas faixas (padrão: Contrai e Expande) */
     lados: { titulo: string; contrai: string; expande: string; nomes?: [string, string] };
@@ -275,6 +281,8 @@ export type SemanaProsperando = {
   /** Cartão fixo da semana com a bolinha da presença (a partir da semana 2) */
   olhar_atento?: { id: string; titulo: string; texto: string };
   caderno: string;
+  /** Pequena tarefa da quinta, logo depois do cartão do dia (semana 7: o feijão) */
+  cartao_tarefinha?: { icone: string; titulo: string; itens: string[] };
   /** Página "Ensinamento da semana": resumo da aula, em seções */
   ensinamento?: {
     titulo: string;
@@ -4933,6 +4941,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       },
     ],
   },
+  SEMANA_7,
 ];
 
 export const PRATICAS_PROSPERANDO: PraticaProsperando[] = SEMANAS_PROSPERANDO.flatMap(
@@ -4944,6 +4953,8 @@ export function buscarTarefa(id: string) {
     if (s.tarefa?.id === id) return s.tarefa;
     if (s.tarefa_maestria?.id === id) return s.tarefa_maestria;
   }
+  // Pronta antes da semana dela (Semana 8)
+  if (TAREFA_MAE_3.id === id) return TAREFA_MAE_3;
   return null;
 }
 

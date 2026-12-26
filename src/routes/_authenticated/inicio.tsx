@@ -237,7 +237,7 @@ function Inicio() {
           <ConviteDaSemana texto={semana.convite} numero={semana.numero} />
 
           {semana.cartao_compacto ? (
-            <CartaoCompacto semana={semana} />
+            <CartaoCompacto key={semana.numero} semana={semana} />
           ) : (
             <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
               <h2 className="text-xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
@@ -516,6 +516,25 @@ function Inicio() {
                       {conteudo}
                     </div>
                   )}
+                  {p.dia === 1 && semana.cartao_tarefinha && (
+                    <div className="ml-6 rounded-2xl border border-dourado bg-[#E3EFE6] p-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={semana.cartao_tarefinha.icone}
+                          alt=""
+                          className="h-24 w-24 shrink-0 rounded-full"
+                        />
+                        <p className="text-lg leading-snug font-bold text-vinho">
+                          {semana.cartao_tarefinha.titulo}
+                        </p>
+                      </div>
+                      <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-snug">
+                        {semana.cartao_tarefinha.itens.map((it) => (
+                          <li key={it}>{it}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
                   {tarefasDoDia.map((t) => (
                     <CartaoTarefa
                       key={t.id}
@@ -609,6 +628,7 @@ function CartaoTarefa({
  */
 function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
   const c = semana.cartao_compacto!;
+  const [aberta, setAberta] = useState(!c.continuar);
   return (
     <section className="fade-in-up mt-5 text-center">
       {semana.imagem_cartao && (
@@ -638,6 +658,24 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
           <TextoNegrito texto={par} />
         </p>
       ))}
+      {!aberta && (
+        <button
+          onClick={() => setAberta(true)}
+          className="mt-6 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+        >
+          {c.continuar}
+        </button>
+      )}
+      {aberta && (
+        <>
+          {c.texto2?.split("\n\n").map((par, i) => (
+            <p
+              key={i}
+              className={`whitespace-pre-line text-[17px] leading-[1.4] ${i ? "mt-3" : "mt-6 border-t border-dourado pt-6"}`}
+            >
+              <TextoNegrito texto={par} />
+            </p>
+          ))}
       <div className="my-[22px] rounded-[20px] border-[1.5px] border-dourado bg-[#FFFDF6] px-2.5 py-4 shadow-suave">
         <p className="text-base">{c.convite[0]}</p>
         <p className="mt-1 whitespace-pre-line text-[21px] leading-tight font-bold text-vinho">
@@ -668,6 +706,8 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
           </p>
         )}
       </div>
+        </>
+      )}
     </section>
   );
 }

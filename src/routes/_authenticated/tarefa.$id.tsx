@@ -9,6 +9,7 @@ import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/Cartoes
 import { CabecalhoPlantinha } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
 import { VivenciaVenda } from "@/components/VivenciaVenda";
+import { VivenciaRaizes } from "@/components/VivenciaRaizes";
 import { TextoViagem } from "@/components/TextoViagem";
 import {
   Etapas,
@@ -567,6 +568,7 @@ function TarefaPage() {
 
   // Telas próprias: a pessoa vive a cena e já registra (Silvana, 23/12)
   if (t.vivencia === "venda") return <VivenciaVenda t={t} />;
+  if (t.vivencia === "raizes") return <VivenciaRaizes t={t} />;
 
   const registrar = async () => {
     setSalvando(true);
