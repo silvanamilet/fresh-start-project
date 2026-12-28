@@ -58,6 +58,10 @@ export type PraticaProsperando = Exercicio & {
   midia_pendente?: string;
   /** A imagem da tela 1 é um ícone redondo (aparece centralizado, sem cortar) */
   imagem_redonda?: boolean;
+  /** Segunda parte da abertura, aberta pelo botão Continuar (semana 7, sexta) */
+  subtitulo_parte2?: string;
+  /** Registro feito em cenas interativas, no lugar da lista de perguntas (semana 7, sexta) */
+  registro_vivo?: "bambu";
   /** Mostra a imagem da tela 1 inteira, na proporção dela (sem recortar em 16:9) */
   imagem_inteira?: boolean;
   /** Abertura e títulos das telas centralizados; respostas únicas em duas colunas */

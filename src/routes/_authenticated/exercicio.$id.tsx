@@ -9,6 +9,7 @@ import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
 import { lembrarCrianca } from "@/lib/conteudo-prosperando";
+import { ContadorCrenca, RegistroBambu } from "@/components/RegistroBambu";
 import { Raminho } from "@/components/Raminho";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
 import {
@@ -59,6 +60,7 @@ function ExercicioPage() {
   const [vezesAntes, setVezesAntes] = useState(0);
   const [vezes, setVezes] = useState(0);
   const [registrouDeNovo, setRegistrouDeNovo] = useState(false);
+  const [aberturaToda, setAberturaToda] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -116,6 +118,9 @@ function ExercicioPage() {
         </button>
       </main>
     );
+
+  // Abertura em duas partes: o convite e os materiais só aparecem depois de Continuar
+  const parte1 = !!ex.subtitulo_parte2 && !aberturaToda;
 
   const salvar = async () => {
     setErro(null);
@@ -196,7 +201,13 @@ function ExercicioPage() {
               ))}
             </div>
           )}
-          {ex.descricao_tela1 && (
+          {ex.registro_vivo === "bambu" && <ContadorCrenca />}
+          {ex.subtitulo_parte2 && aberturaToda && (
+            <p className="fade-in-up mt-6 whitespace-pre-line border-t border-dourado pt-6 text-lg leading-relaxed text-foreground">
+              <TextoNegrito texto={ex.subtitulo_parte2} />
+            </p>
+          )}
+          {!parte1 && ex.descricao_tela1 && (
             <>
               <p
                 className={`mt-7 text-lg leading-relaxed text-foreground ${ex.centro_titulos ? "text-balance" : ""}`}
@@ -210,7 +221,7 @@ function ExercicioPage() {
               )}
             </>
           )}
-          {ex.materiais && (
+          {!parte1 && ex.materiais && (
             // Quadro dos materiais com a receita (bolhas de sabão, 14/12)
             <div className="mt-6 rounded-3xl border border-[#E2D4C0] bg-[#EDE5D8] px-5 pt-5 pb-6 shadow-suave">
               <div className="flex items-center gap-4">
@@ -245,7 +256,7 @@ function ExercicioPage() {
               {ex.nota_tela1}
             </p>
           )}
-          {ex.dia_semana === "Sexta" && (
+          {!parte1 && ex.dia_semana === "Sexta" && (
             <div className="mt-7 rounded-2xl border border-dourado bg-[#FBF1DC] px-5 py-4 text-center">
               <p className="text-lg font-bold text-ocre">Hoje é dia de brincadeira!</p>
               <p className="mt-1.5 text-balance text-lg leading-snug">
@@ -254,10 +265,10 @@ function ExercicioPage() {
             </div>
           )}
           <button
-            onClick={() => setTela(2)}
+            onClick={() => (parte1 ? setAberturaToda(true) : setTela(2))}
             className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
-            Começar
+            {parte1 ? "Continuar" : "Começar"}
           </button>
           {ex.formato === "passo_a_passo" && (
             <button
@@ -507,7 +518,35 @@ function ExercicioPage() {
         </section>
       )}
 
-      {tela === 3 && (
+      {tela === 3 && ex.registro_vivo === "bambu" && (
+        <section key="t3b" className="fade-in-up">
+          <h1 className="font-serif text-3xl leading-snug text-vinho">Meu registro</h1>
+          <RegistroBambu
+            valores={respostas}
+            mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
+            voltar={() => setTela(2)}
+            fim={
+              <>
+                <AvaliacaoPiloto
+                  valores={respostas}
+                  mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
+                />
+                {erro && <p className="mt-4 text-base text-destructive">{erro}</p>}
+                <button
+                  type="button"
+                  onClick={() => void salvar()}
+                  disabled={salvando}
+                  className="mt-5 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-60"
+                >
+                  Registrar e ver a pérola do dia
+                </button>
+              </>
+            }
+          />
+        </section>
+      )}
+
+      {tela === 3 && !ex.registro_vivo && (
         <section key="t3" className="fade-in-up">
           <h1
             className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_titulos ? "text-center font-semibold" : ""}`}

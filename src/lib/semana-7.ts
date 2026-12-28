@@ -103,6 +103,7 @@ const quinta: PraticaProsperando = {
   perola: "Quem agradece\no que recebeu\nenxerga a abundância\nque já existe.",
 };
 
+/** Texto de Silvana (27 e 28/12): a crença que enrijece e a crença nova, preparando a aula das crenças. */
 const sexta: PraticaProsperando = {
   ...comum,
   id: "a1b2c3d4-0000-4000-8000-000000000702",
@@ -111,74 +112,61 @@ const sexta: PraticaProsperando = {
   duracao: "7 minutos",
   tipo: "ludica",
   imagem: "/imagens/sem7-sexta.jpg",
-  titulo: "Brincadeira: A brincadeira que eu\u00a0recebi",
+  titulo: "Brincadeira: A árvore e o\u00a0bambu",
   subtitulo: cola(
-    "Na aula, você lembrou do que recebeu desde criança. Nem tudo foi algo que se pega com a mão. Alguém também ensinou você a **brincar**.\n\nUma brincadeira passa de uma pessoa para outra, até chegar a você. É uma **herança alegre**, que também faz parte das suas raízes.",
+    "As raízes sustentam a árvore. Da nossa família, recebemos a vida, a força e também muitas **crenças**: ideias que, de tanto ouvir e viver, aprendemos como verdade.\n\nMuitas nos sustentam. Outras **nos enrijecem**, e a nossa árvore fica dura e **rígida**. São as **crenças limitantes**.\n\nNinguém tem culpa: a família também aprendeu assim.",
+  ),
+  subtitulo_parte2: cola(
+    "O **bambu** também tem raízes. Só que ele se verga, deixa a ventania passar e **se ergue novamente**.\n\nEle ensina que podemos honrar as raízes, **cocriar novas crenças** e viver com mais flexibilidade.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: escolher uma brincadeira que você recebeu na infância e brincar de novo, por alguns minutos.",
+    "Hoje, a brincadeira é: sentir no corpo a crença que enrijece e descobrir a leveza da crença que fortalece.",
   ),
   materiais: {
     icone: ic("s-materiais"),
     titulo: "Deixe\npor perto",
-    itens: ["O que a sua brincadeira pedir: giz, elástico, pedrinhas ou uma folha de papel"],
-    aviso: "Brincou pouco ou não\nse lembra? Escolha uma da lista.\nHoje, é você quem dá\nesse presente à sua criança.",
+    itens: ["Uma música de que você gosta"],
   },
   titulo_tela2: "A brincadeira de hoje",
-  subtitulo_tela2: "A brincadeira que eu recebi",
+  subtitulo_tela2: "A árvore e o bambu",
   aviso_pratica: "Leia, faça a brincadeira e\nvolte para registrar.",
+  preparo_tela2:
+    "**Cuide de você**\nEscolha um piso seco e um espaço livre. Se tiver dor, tontura ou pouco equilíbrio, use uma cadeira firme como apoio ou brinque sem se levantar\u00a0dela.",
   icones_tela2: [
     ic("s-presenca"),
-    ic("s-escolher"),
-    ic("s-brincar"),
-    ic("s-coracao"),
-    ic("s-raizes"),
-    ic("s-agradecer"),
+    ic("s-rigida"),
+    ic("s-bambu"),
+    ic("s-frase"),
+    ic("s-dancar"),
+    ic("b-raiz"),
+    ic("s-escolha"),
   ],
   itens_tela2: [
-    "**^Esteja presente**\n• Fique em pé, com os pés totalmente apoiados no chão.\n• Sacuda as mãos e solte os ombros.\n• Respire lentamente 3 vezes.",
-    "**^Escolha a sua brincadeira**\n• **v:Amarelinha**\n• **v:Cantiga de roda**\n• **v:Cinco pedrinhas**\n• **v:Bater palmas cantando**\n• **v:Pular corda ou elástico**\n• **v:Aviãozinho de papel**\n• **v:Outra de que você gostava**\n• Pular não é bom para o seu corpo? Desenhe a amarelinha no papel e pule com os dedos.",
-    "**^Brinque por 3\u00a0minutos**\n• Brinque sem pressa e sem precisar acertar.\n• Se errar, ria e recomece.\n• Se houver alguém em casa, convide para brincar com você.",
-    "**PERCEPÇÃO**\n• Pare e perceba a respiração, o rosto e o coração.\n• O seu corpo expandiu ou contraiu?",
-    "**COMPREENSÃO**\n• Alguém ensinou essa brincadeira a você: uma pessoa da família, da vizinhança ou da escola.\n• Você recebeu **alegria**. Ela também faz parte das raízes da sua prosperidade.",
-    "**^Escolha a quem agradecer**\n• Diga em voz alta:\n**v:Gratidão, .............., pela alegria que você me ensinou.**\n• Não se lembra de quem foi? Diga:\n**v:Gratidão, vida, pela alegria que chegou até mim.**\n• Se quiser, ensine essa brincadeira a alguém nesta semana.",
+    "**^Plante os pés**\n• Tire os sapatos e afaste os pés na largura dos quadris.\n• Respire lentamente 3 vezes e imagine raízes saindo dos seus pés.",
+    "**^Vire uma|árvore rígida**\n• Endureça os braços, os ombros e o rosto. Faça cara de zanga!\n• Tente dançar assim, contando até 5.\n• Perceba: o seu corpo contraiu ou expandiu?",
+    "**^Vire um bambu**\n• Solte o ar, os ombros e os joelhos.\n• Leve os braços para cima e balance para um lado e para o outro, até onde for confortável.\n• Diga:\n**v:Eu me vergo e me ergo novamente!**\n• Perceba: e agora, o que mudou no corpo?",
+    "**^Troque a crença**\n• Diga a crença limitante como árvore rígida, com voz bem grossa.\n• Depois, solte o corpo, balance como bambu e diga a crença fortalecedora:\n• Eu sempre fiz assim!\n**g:Eu posso aprender um novo jeito.**\n• Isso não é para mim!\n**g:Isso também é para mim.**\n• Na minha idade, não aprendo mais!\n**g:Sempre é tempo de aprender.**\n• Se der vontade de rir, ria!",
+    "**^Dance com|o vento**\n• Coloque a música e dance do seu jeito: os pés com raízes, o corpo como bambu.\n• Enquanto dança, repita a crença fortalecedora de que mais gostou.",
+    "**COMPREENSÃO**\n• Uma crença repetida muitas vezes vira **piloto automático**.\n• Quando ela limita a sua flexibilidade, pode ser **ressignificada**: você olha para ela de um jeito novo e a troca por uma **crença fortalecedora**.\n• Cada crença é um caminho neural. Quanto mais você usa a crença nova, mais fortalecido fica o caminho dela, e a antiga vai perdendo força.\n• Ser flexível não é perder as raízes nem aceitar tudo. O bambu se verga **e se ergue novamente**.",
+    "**ESCOLHA**\n• Com as mãos no coração, diga:\n**v:Eu honro as minhas raízes e escolho cocriar novas crenças para a minha vida.**",
   ].map(cola),
   icone_mente_viajou: ic("s-viajou"),
   mente_viajou: viagem(
     "alta",
-    "a sua brincadeira",
-    "Sacuda as mãos. Solte o ar lentamente e brinque mais uma vez.",
+    "os seus pés",
+    "Sinta o chão. Solte o ar lentamente e balance como bambu.",
   ),
-  icones_perguntas: {
-    brincou: ic("s-brincar"),
-    quem: ic("s-raizes"),
-    emocao: ic("s-coracao"),
-    ficou: ic("s-presenca"),
-  },
+  registro_vivo: "bambu",
+  // Com registro_vivo, as perguntas aparecem dentro das cenas; aqui servem de rótulo no painel da terapeuta
   perguntas: [
-    { id: "brincou", tipo: "texto", texto: "De que você\nbrincou?" },
-    {
-      id: "quem",
-      tipo: "radio",
-      uma_coluna: true,
-      texto: "Quem ensinou essa\nbrincadeira a você?\n(escolha uma)",
-      opcoes: [
-        "Alguém da família",
-        "Alguém da vizinhança",
-        "Alguém da escola",
-        "Não me lembro",
-        "Outra",
-      ],
-    },
-    {
-      id: "emocao",
-      tipo: "checkbox",
-      texto: "Que emoção ou\nsentimento chegou?\n(pode marcar várias)",
-      opcoes: ["Alegria", "Ternura", "Saudade", "Não percebi", "Vergonha", "Tristeza", "Outra"],
-    },
-    COMO_FICOU,
+    { id: "corpo_rigida", tipo: "texto", texto: "Como ficou o corpo na árvore rígida?" },
+    { id: "corpo_bambu", tipo: "texto", texto: "Como ficou o corpo no bambu?" },
+    { id: "crenca", tipo: "texto", texto: "Que crença parece mais com você?" },
+    { id: "crenca_outro", tipo: "texto", texto: "Outra crença" },
+    { id: "crenca_nova", tipo: "texto", texto: "Que crença nova escolheu fortalecer?" },
   ],
-  perola: "A alegria também\né uma herança.\nQuando eu brinco,\nela volta a viver em mim.",
+  perola:
+    "Honro as minhas raízes\ne, com a flexibilidade\ndo bambu, cocrio\nnovas crenças.",
 };
 
 const segunda: PraticaProsperando = {
