@@ -459,6 +459,141 @@ export const TAREFA_MAE_3: TarefaProsperando = {
   ate: "quarta-feira",
 };
 
+/** Relembrando a aula: segue as páginas da Aula 7 (As raízes da prosperidade). Texto a revisar por Silvana (28/12). */
+const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
+  titulo: "As raízes da prosperidade",
+  imagem_chamada: "/imagens/sem7-segunda.jpg",
+  imagem_chamada_posicao: "50% 50%",
+  titulo_chamada: "As raízes da\nprosperidade",
+  titulo_pagina: ["As raízes", "da prosperidade"],
+  frase_final:
+    "A vida que recebi\ndos meus pais é a minha\nprimeira riqueza.\nCom gratidão, sigo\nconstruindo a minha\nprosperidade.",
+  passo_semana:
+    "**Reconhecer o que você recebeu**\n**e agradecer.**\n\nCada vez que você **reconhece**\numa força das suas **raízes**,\npode usar essa força para **cocriar**\n**a sua prosperidade**.",
+  secoes: [
+    {
+      titulo: "O primeiro presente",
+      imagem_larga: "/imagens/sem7-segunda.jpg",
+      texto:
+        "Antes do primeiro trabalho e do primeiro dinheiro, você já tinha recebido um presente:\n{{**a vida**}}.\n\nEla chegou até você através da sua mãe e do seu pai.\n\nUma árvore só cresce e dá frutos porque tem raízes. Quase nunca vemos as raízes, mas são elas que sustentam a árvore.\n\nCom a prosperidade, também é assim. {{**Reconhecer e aceitar as nossas raízes nos fortalece.**}}",
+    },
+    {
+      titulo: "Reconhecer não é\naprovar tudo",
+      imagem: ic("q-raizes"),
+      imagem_px: 128,
+      texto:
+        "Honrar os pais como fonte da vida não significa aprovar o que eles fizeram.\n\nSe você não conviveu com a sua mãe ou com o seu pai, {{**quem cuidou de você também pode ocupar esse lugar**}}.\n\nVocê não precisa procurar ninguém nem ter uma conversa difícil. **O reconhecimento acontece dentro de você, no seu tempo.**",
+    },
+    {
+      titulo: "Algumas coisas me\nfaltaram, mas recebi...",
+      imagem: ic("r-lembrar"),
+      imagem_px: 128,
+      lista_verde: true,
+      texto:
+        "Toda família tem faltas. E toda família também passa forças adiante.\n\nNa aula, o **balanço do corpo** mostrou o que você recebeu da sua família:\n\n• Coragem e fé\n• Força para recomeçar\n• Trabalho e honestidade\n• Saberes da cozinha\n• Alimento e estudo\n• Cuidado, amor e alegria\n• Solidariedade\n\nA falta pode ter existido, e o que você recebeu também existe.\n\n{{**Qual dessas forças mora em você?**}}",
+    },
+    {
+      titulo: "O que meus pais\ne a vida me deram",
+      passos: [
+        {
+          icone: ic("q-lembrar"),
+          titulo: "1. Lembre",
+          texto: "5 coisas que você\nrecebeu desde\ncriança.",
+        },
+        {
+          icone: ic("q-coracao"),
+          titulo: "2. Sinta",
+          texto: "Para cada uma,\ndiga **gratidão**\ntrês vezes.",
+        },
+        {
+          icone: ic("a-escrever"),
+          titulo: "3. Escreva",
+          texto: "**Agradeço tudo**\n**o que já recebi**\n**na vida.**",
+        },
+      ],
+      texto:
+        "A escola, a merenda, um sapato, um presente, o cuidado...\n\n[passos]\n\nVale também o que veio de {{**qualquer pessoa**}} e da {{**própria vida**}}.",
+    },
+    {
+      titulo: "Ser pequeno perante os pais\né honrar a fonte da vida",
+      imagem: ic("m-atras"),
+      imagem_px: 128,
+      texto:
+        "Na aula, duas cadeiras representaram a **mãe** e o **pai**.\n\n**Primeiro, você subiu num banco**\ne ficou maior do que eles.\n\n↓\n\n**Depois, você desceu**\ne ocupou o lugar\nde filha ou de filho.\n\n↓\n\n**E disse aos pais:**\n{{**Gratidão. Por favor. Sim.**}}\n\nSer pequeno, aqui, não é ter menos valor. É reconhecer que {{**eles vieram antes, e a vida chegou até você através deles**}}.\n\n**O que o seu corpo sentiu em cada lugar: expansão ou contração?**",
+    },
+    {
+      titulo: "Acolhendo os pais\nno coração",
+      passos: [
+        {
+          icone: ic("m-coracao"),
+          titulo: "1. Coloque",
+          texto: "as mãos em cima\ndo coração.",
+        },
+        {
+          icone: ic("m-presenca"),
+          titulo: "2. Respire",
+          texto: "Inspire contando\naté 4. Solte o ar\ncontando até 6.",
+        },
+        {
+          icone: ic("m-palavra"),
+          titulo: "3. Diga",
+          texto: "**Gratidão.**\n**Por favor.**\n**Sim.**",
+        },
+        {
+          icone: ic("m-abrir"),
+          titulo: "4. Perceba",
+          texto: "O coração está\nmais sereno\nou mais inquieto?",
+        },
+      ],
+      texto:
+        "[passos]\n\nNão existe resposta certa. Se o coração ficou inquieto, **acolha**. Você está dando um passo de cada vez.\n\n{{**Quando honro minhas raízes, caminho com mais força.**}}",
+    },
+    {
+      titulo: "Da gratidão\nà abundância",
+      imagem: ic("t-receber"),
+      imagem_px: 128,
+      texto:
+        "**A vida**\nveio através dos meus pais.\n\n↓\n\n**O que recebi**\ndesde criança.\n\n↓\n\n**O que já tenho**\nhoje.\n\nA gratidão pelo que você recebeu abre os olhos para o que você já tem: um saber, uma amizade, um trabalho, a força para continuar.\n\n{{**Quem agradece o que recebeu enxerga a abundância que já existe.**}}",
+    },
+    {
+      titulo: "O que você levou da aula?",
+      passos: [
+        {
+          icone: ic("b-raiz"),
+          titulo: "Raízes",
+          texto: "Que força você\nrecebeu da sua\nfamília?",
+        },
+        {
+          icone: ic("t-perceber"),
+          titulo: "Gratidão",
+          texto: "O que a vida\ndeu para você?",
+        },
+        {
+          icone: ic("q-expandiu"),
+          titulo: "Abundância",
+          texto: "O que você\njá tem hoje?",
+        },
+      ],
+      texto:
+        "No círculo de integração, cada pessoa contou o que levava do encontro.\n**Relembre as suas respostas:**\n\n[passos]",
+    },
+    {
+      titulo: "Prática para a semana:\na fita da gratidão",
+      imagem: ic("q-fita"),
+      imagem_px: 128,
+      texto:
+        "**Amarre a fita no braço**\ne use até o próximo encontro.\n\n**Cada vez que olhar para ela:**\npare, respire, sinta a gratidão e diga:\n\n{{**Agradeço tudo o que já recebi na vida.**}}",
+    },
+    {
+      titulo: "O que a sua comunidade\nprecisa?",
+      imagem: ic("t-compreender"),
+      imagem_px: 128,
+      texto:
+        "**Durante 15 dias**, observe as pessoas ao seu redor: vizinhas, clientes, família, igreja e bairro.\n\n{{**O que elas pedem?**}}\n\n{{**O que procuram?**}}\n\n{{**Do que sentem falta?**}}\n\nDepois, conte o que você observou num **áudio de até 1\u00a0minuto**, no grupo do WhatsApp.",
+    },
+  ],
+};
+
 export const SEMANA_7: SemanaProsperando = {
   numero: 7,
   titulo: "A força que vem\ndas raízes",
@@ -515,6 +650,7 @@ export const SEMANA_7: SemanaProsperando = {
       "Olhe para ele todos os dias. Na quarta, você vai precisar dele.",
     ],
   },
+  ensinamento: RELEMBRANDO,
   tarefa: TAREFA_MAE_1,
   tarefa_maestria: TAREFA_MAE_2,
   praticas: [quinta, sexta, segunda, terca, quarta],
