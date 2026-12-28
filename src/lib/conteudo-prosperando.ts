@@ -300,6 +300,8 @@ export type SemanaProsperando = {
     imagem_chamada?: string;
     /** Enquadramento da foto redonda (object-position), para a cabeça aparecer inteira */
     imagem_chamada_posicao?: string;
+    /** Foto redonda da chamada um pouco maior (semana 7, Silvana, 28/12) */
+    imagem_chamada_maior?: boolean;
     titulo_chamada?: string;
     /** Título no alto do resumo: 1ª parte em vinho, 2ª em oliva (sem este campo, usa titulo_chamada) */
     titulo_pagina?: [string, string];

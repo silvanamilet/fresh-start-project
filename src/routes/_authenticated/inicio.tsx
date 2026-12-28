@@ -401,12 +401,12 @@ function Inicio() {
             <Link
               to="/ensinamento/$numero"
               params={{ numero: String(semana.numero) }}
-              className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+              className={`mt-6 flex items-center rounded-3xl border-2 border-dourado bg-[#FBF1DC] py-4 shadow-suave ${semana.ensinamento.imagem_chamada_maior ? "gap-3 px-3" : "gap-4 px-4"}`}
             >
               <img
                 src={semana.ensinamento.imagem_chamada}
                 alt=""
-                className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
+                className={`shrink-0 rounded-full border-2 border-dourado object-cover ${semana.ensinamento.imagem_chamada_maior ? "h-28 w-28 min-[380px]:h-[134px] min-[380px]:w-[134px]" : "h-28 w-28"}`}
                 style={{ objectPosition: semana.ensinamento.imagem_chamada_posicao }}
               />
               <span className="flex-1">

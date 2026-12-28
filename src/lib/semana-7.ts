@@ -462,8 +462,8 @@ export const TAREFA_MAE_3: TarefaProsperando = {
 /** Relembrando a aula: segue as páginas da Aula 7 (As raízes da prosperidade). Texto a revisar por Silvana (28/12). */
 const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
   titulo: "As raízes da prosperidade",
-  imagem_chamada: "/imagens/sem7-segunda.jpg",
-  imagem_chamada_posicao: "50% 50%",
+  imagem_chamada: "/imagens/sem7-chamada-raizes.jpg",
+  imagem_chamada_maior: true,
   titulo_chamada: "As raízes da\nprosperidade",
   titulo_pagina: ["As raízes", "da prosperidade"],
   frase_final:
@@ -519,7 +519,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       imagem: ic("m-atras"),
       imagem_px: 128,
       texto:
-        "Na aula, duas cadeiras representaram a **mãe** e o **pai**.\n\n**Primeiro, você subiu num banco**\ne ficou maior do que eles.\n\n↓\n\n**Depois, você desceu**\ne ocupou o lugar\nde filha ou de filho.\n\n↓\n\n**E disse aos pais:**\n{{**Gratidão. Por favor. Sim.**}}\n\nSer pequeno, aqui, não é ter menos valor. É reconhecer que {{**eles vieram antes, e a vida chegou até você através deles**}}.\n\n**O que o seu corpo sentiu em cada lugar: expansão ou contração?**",
+        "Na aula, duas cadeiras representaram a **mãe** e o **pai**.\n\n**Primeiro, você subiu num banco**\ne ficou maior do que eles.\n\n↓\n\n**Depois, você desceu**\ne ocupou o lugar\nde filha ou de filho.\n\n↓\n\n**E disse aos pais:**\n{{**Gratidão. Por favor. Sim.**}}\n\nSer pequeno, aqui, não é ter menos valor. É reconhecer que {{**eles vieram antes, e a vida chegou até você através deles**}}.\n\n[espaco]\n\n**O que o seu corpo sentiu em cada lugar: expansão ou contração?**",
     },
     {
       titulo: "Acolhendo os pais\nno coração",

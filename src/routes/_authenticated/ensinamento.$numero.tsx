@@ -145,6 +145,7 @@ function EnsinamentoPage() {
                   s.texto.split("\n\n").map((par, i) => {
                     const centro = ESTILO === "centro" || semana.numero >= 4;
                     if (par === "[orgaos]") return <Orgaos key={i} itens={s.orgaos ?? []} />;
+                    if (par === "[espaco]") return <div key={i} className="h-4" aria-hidden />;
                     if (par === "[passos]") return <Passos key={i} itens={s.passos ?? []} />;
                     if (par === "↓")
                       return (
