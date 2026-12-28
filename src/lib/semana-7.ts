@@ -467,7 +467,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
   titulo_chamada: "As raízes da\nprosperidade",
   titulo_pagina: ["As raízes", "da prosperidade"],
   frase_final:
-    "A vida que recebi\ndos meus pais é a minha\nprimeira riqueza.\nCom gratidão, sigo\nconstruindo a minha\nprosperidade.",
+    "A vida que recebi\ndos meus pais é a minha\nprimeira riqueza.\nCom gratidão, sigo\ncocriando a minha\nprosperidade.",
   passo_semana:
     "**Reconhecer o que você recebeu**\n**e agradecer.**\n\nCada vez que você **reconhece**\numa força das suas **raízes**,\npode usar essa força para **cocriar**\n**a sua prosperidade**.",
   secoes: [
@@ -475,7 +475,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       titulo: "O primeiro presente",
       imagem_larga: "/imagens/sem7-segunda.jpg",
       texto:
-        "Antes do primeiro trabalho e do primeiro dinheiro, você já tinha recebido um presente:\n{{**a vida**}}.\n\nEla chegou até você através da sua mãe e do seu pai.\n\nUma árvore só cresce e dá frutos porque tem raízes. Quase nunca vemos as raízes, mas são elas que sustentam a árvore.\n\nCom a prosperidade, também é assim. {{**Reconhecer e aceitar as nossas raízes nos fortalece.**}}",
+        "Antes do primeiro trabalho e do primeiro dinheiro, você já tinha recebido um presente:\n{{**a vida**}}.\n\nEla chegou até você através da sua mãe e do seu pai.\n\nUma árvore só cresce e dá frutos porque tem raízes. Quase nunca vemos as raízes, mas são elas que sustentam a árvore.\n\nCom a prosperidade, também é assim. {{**Reconhecer e aceitar as nossas raízes nos fortalece e favorece cocriar uma vida mais abundante e próspera.**}}",
     },
     {
       titulo: "Reconhecer não é\naprovar tudo",
@@ -490,7 +490,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       imagem_px: 128,
       lista_verde: true,
       texto:
-        "Toda família tem faltas. E toda família também passa forças adiante.\n\nNa aula, o **balanço do corpo** mostrou o que você recebeu da sua família:\n\n• Coragem e fé\n• Força para recomeçar\n• Trabalho e honestidade\n• Saberes da cozinha\n• Alimento e estudo\n• Cuidado, amor e alegria\n• Solidariedade\n\nA falta pode ter existido, e o que você recebeu também existe.\n\n{{**Qual dessas forças mora em você?**}}",
+        "Toda família tem faltas. E toda família também passa forças adiante.\n\nNa aula, o **balanço do corpo** mostrou o que você recebeu da sua família:\n\n• Coragem e fé\n• Força para recomeçar\n• Trabalho e honestidade\n• Saberes da cozinha\n• Alimento e estudo\n• Cuidado, amor e alegria\n• Solidariedade\n\nA falta pode ter existido, e o que você recebeu também existe dentro de você.\n\n{{**Quais dessas forças moram em você?**}}",
     },
     {
       titulo: "O que meus pais\ne a vida me deram",
@@ -589,7 +589,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       imagem: ic("t-compreender"),
       imagem_px: 128,
       texto:
-        "**Durante 15 dias**, observe as pessoas ao seu redor: vizinhas, clientes, família, igreja e bairro.\n\n{{**O que elas pedem?**}}\n\n{{**O que procuram?**}}\n\n{{**Do que sentem falta?**}}\n\nDepois, conte o que você observou num **áudio de até 1\u00a0minuto**, no grupo do WhatsApp.",
+        "**Durante 7 dias**, observe as pessoas ao seu redor: vizinhas, clientes, família, igreja e bairro.\n\n{{**O que elas pedem?**}}\n\n{{**O que procuram?**}}\n\n{{**Do que sentem falta?**}}\n\nDepois, conte o que você observou num **áudio de até 2\u00a0minutos** no grupo do WhatsApp.",
     },
   ],
 };
