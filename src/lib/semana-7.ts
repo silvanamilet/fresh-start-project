@@ -271,7 +271,7 @@ const terca: PraticaProsperando = {
     "Na quinta, você agradeceu o que recebeu desde criança. Hoje, você vai perceber **o que chega agora**.\n\nMuitas vezes, alguém nos dá algo e respondemos sem perceber: obrigada, não precisava. É o **piloto automático** recusando o que chegou.\n\nUma planta só cresce porque as raízes **recebem** a água. Com a prosperidade também é assim.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: perceber o que você recebe ao longo do dia e receber com presença e sentimento de gratidão por ter recebido.",
+    "Hoje, o convite é: perceber o que você recebe ao longo do dia e receber com presença e sentimento de gratidão.",
   ),
   materiais: {
     icone: ic("q-fita"),
@@ -328,7 +328,7 @@ const terca: PraticaProsperando = {
       texto: "Ao receber com\npresença, como ficou\no seu corpo?\n(escolha uma)",
     },
   ],
-  perola: "Reconhecer o que recebi\né um passo importante\npara se abrir\npara a prosperidade.",
+  perola: "Reconhecer o que recebi\né me abrir\npara a prosperidade.",
 };
 
 const quarta: PraticaProsperando = {
