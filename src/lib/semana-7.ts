@@ -80,7 +80,7 @@ const quinta: PraticaProsperando = {
   itens_tela2: [
     "**^Esteja presente**\n• Sente-se com conforto, com os pés totalmente apoiados no chão.\n• Coloque a mão em cima da fita, no seu braço.\n• Respire lentamente 3 vezes.",
     "**PERCEPÇÃO**\n• Lembre-se de **três coisas** que você recebeu desde criança. Podem ser simples:\n• **v:a merenda da escola**\n• **v:um sapato**\n• **v:um presente**\n• **v:o cuidado de uma vizinha ou de uma professora**\n• Vale o que veio de qualquer pessoa e da própria vida.\n• Pense em uma de cada vez. Diga **gratidão** três vezes, sentindo.\n• Perceba: em que parte do corpo a gratidão aparece?",
-    "**COMPREENSÃO**\n• Algumas coisas podem ter faltado. Outras chegaram até você. As duas fazem parte da sua história.\n• Agradecer o que chegou não apaga o que faltou. Ajuda você a enxergar o que já tem.\n• O que você recebeu também é **raiz da sua prosperidade**.",
+    "**COMPREENSÃO**\n• Algumas coisas podem ter faltado. Outras chegaram até você. As duas fazem parte da sua história.\n• Agradecer o que chegou não apaga o que faltou. Ajuda você a enxergar o que já tem.\n• O que você recebeu também é **raiz da prosperidade** que você está **cocriando**.",
     "**ESCOLHA**\n• Escolha usar a fita até o próximo encontro.\n• Cada vez que olhar para ela, pare, respire lentamente, sinta a gratidão e diga:\n**v:Agradeço tudo o que já recebi na vida.**",
   ].map(cola),
   icone_mente_viajou: ic("q-viajou"),
@@ -216,7 +216,7 @@ const segunda: PraticaProsperando = {
     "**PERCEPÇÃO**\n• Leve a atenção para os pés. Perceba o chão sustentando você.\n• Imagine raízes saindo dos seus pés e entrando na terra, lentamente.\n• Perceba o coração embaixo das suas mãos.",
     "**COMPREENSÃO**\n• Imagine, atrás de você, a pessoa que você escolheu. Deixe a distância que for boa para o seu corpo.\n• Você não precisa olhar para trás nem conversar. Só perceba que a vida veio de antes de você.",
     "**ESCOLHA**\n• Diga em silêncio, uma frase em cada respiração:\n**v:Gratidão, pela vida que chegou até mim.**\n**v:Por favor, olhe para mim com carinho.**\n**v:Sim, eu acolho a vida que recebi.**\n• Repita as três frases mais 2 vezes, sem pressa.\n• O seu sim é para a vida. Não é para o que machucou você.\n• Se você escolheu a árvore, a segunda frase é:\n**v:Por favor, vida, sustente os meus passos.**",
-    "**^Para terminar**\n• Solte o ar lentamente. Mexa os pés e as mãos.\n• Abra os olhos e olhe ao seu redor.\n• Leve com você a força das suas raízes. Ela também sustenta a sua prosperidade.",
+    "**^Para terminar**\n• Solte o ar lentamente. Mexa os pés e as mãos.\n• Abra os olhos e olhe ao seu redor.\n• Leve com você a força das suas raízes. Ela sustenta a **cocriação** da sua prosperidade.",
   ].map(cola),
   icone_mente_viajou: ic("m-viajou"),
   mente_viajou: viagem(
@@ -286,7 +286,7 @@ const terca: PraticaProsperando = {
     "**^Esteja presente**\n• Pare por um instante e sinta os pés no chão.\n• Toque na fita e respire lentamente 3 vezes.",
     "**PERCEPÇÃO**\n• Durante o dia, perceba o que chega até você. Pode ser simples:\n• **v:um bom-dia**\n• **v:uma ajuda**\n• **v:um elogio**\n• **v:uma comida feita com carinho**\n• **v:o pagamento pelo seu trabalho**\n• Perceba o corpo quando recebe: ele expande ou contrai?",
     "**ESCOLHA**\n• Solte o ar antes de responder.\n• Olhe para a pessoa e diga só:\n**v:Gratidão.**\n• Não explique e não diminua o que recebeu. Por exemplo, alguém diz: O seu bolo ficou lindo!\n• No piloto automático:\n**v:Ah, foi só uma coisinha simples.**\n• Com presença:\n**g:Gratidão. Fiz com carinho.**",
-    "**COMPREENSÃO**\n• Receber com presença e sentimento de gratidão também se aprende. Cada vez que você recebe com presença, um novo caminho neural se fortalece.\n• Quem recebe um elogio e um pagamento com presença também reconhece o **valor do próprio trabalho**.",
+    "**COMPREENSÃO**\n• Receber com presença e sentimento de gratidão também se aprende. Cada vez que você recebe com presença, um novo caminho neural se fortalece.\n• Quem recebe um elogio e um pagamento com presença reconhece o **valor do próprio trabalho**. Isso também é **cocriação**.",
   ].map(cola),
   contadores: {
     titulo: "Contadores do dia",
