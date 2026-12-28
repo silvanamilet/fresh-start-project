@@ -328,7 +328,7 @@ const terca: PraticaProsperando = {
       texto: "Ao receber com\npresença, como ficou\no seu corpo?\n(escolha uma)",
     },
   ],
-  perola: "Reconhecer o que recebi\né me abrir\npara a prosperidade.",
+  perola: "Reconhecer o que recebi\né um passo importante\npara cocriar\na prosperidade.",
 };
 
 const quarta: PraticaProsperando = {
