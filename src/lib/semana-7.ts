@@ -268,10 +268,10 @@ const terca: PraticaProsperando = {
   imagem: "/imagens/sem7-terca.jpg",
   titulo: "O que eu recebo hoje",
   subtitulo: cola(
-    "Na quinta, você agradeceu o que recebeu desde criança. Hoje, você vai perceber **o que chega agora**.\n\nMuitas vezes, alguém nos dá algo e respondemos sem perceber: não precisava, não foi nada. É o **piloto automático** recusando o que chegou.\n\nUma planta só cresce porque as raízes **recebem** a água. Com a prosperidade também é assim.",
+    "Na quinta, você agradeceu o que recebeu desde criança. Hoje, você vai perceber **o que chega agora**.\n\nMuitas vezes, alguém nos dá algo e respondemos sem perceber: obrigada, não precisava. É o **piloto automático** recusando o que chegou.\n\nUma planta só cresce porque as raízes **recebem** a água. Com a prosperidade também é assim.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: perceber o que você recebe ao longo do dia e receber com presença.",
+    "Hoje, o convite é: perceber o que você recebe ao longo do dia e receber com presença e sentimento de gratidão por ter recebido.",
   ),
   materiais: {
     icone: ic("q-fita"),
@@ -286,7 +286,7 @@ const terca: PraticaProsperando = {
     "**^Esteja presente**\n• Pare por um instante e sinta os pés no chão.\n• Toque na fita e respire lentamente 3 vezes.",
     "**PERCEPÇÃO**\n• Durante o dia, perceba o que chega até você. Pode ser simples:\n• **v:um bom-dia**\n• **v:uma ajuda**\n• **v:um elogio**\n• **v:uma comida feita com carinho**\n• **v:o pagamento pelo seu trabalho**\n• Perceba o corpo quando recebe: ele expande ou contrai?",
     "**ESCOLHA**\n• Solte o ar antes de responder.\n• Olhe para a pessoa e diga só:\n**v:Gratidão.**\n• Não explique e não diminua o que recebeu. Por exemplo, alguém diz: O seu bolo ficou lindo!\n• No piloto automático:\n**v:Ah, foi só uma coisinha simples.**\n• Com presença:\n**g:Gratidão. Fiz com carinho.**",
-    "**COMPREENSÃO**\n• Receber também se aprende. Cada vez que você recebe com presença, um novo caminho neural se fortalece.\n• Quem recebe um elogio e um pagamento com presença também reconhece o **valor do próprio trabalho**.",
+    "**COMPREENSÃO**\n• Receber com presença e sentimento de gratidão também se aprende. Cada vez que você recebe com presença, um novo caminho neural se fortalece.\n• Quem recebe um elogio e um pagamento com presença também reconhece o **valor do próprio trabalho**.",
   ].map(cola),
   contadores: {
     titulo: "Contadores do dia",
@@ -328,7 +328,7 @@ const terca: PraticaProsperando = {
       texto: "Ao receber com\npresença, como ficou\no seu corpo?\n(escolha uma)",
     },
   ],
-  perola: "Reconhecer o que recebi\né o primeiro passo\nda prosperidade.",
+  perola: "Reconhecer o que recebi\né um passo importante\npara se abrir\npara a prosperidade.",
 };
 
 const quarta: PraticaProsperando = {
