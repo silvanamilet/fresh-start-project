@@ -388,16 +388,16 @@ const quarta: PraticaProsperando = {
   ],
   itens_tela2: [
     "**^Esteja presente**\n• Fique em pé, com os pés totalmente apoiados no chão.\n• Segure o copo com as duas mãos.\n• Respire lentamente 3 vezes.",
-    "**PERCEPÇÃO**\n• Olhe para as raízes. Para onde elas crescem? Que cor elas têm?\n• Agora, coloque o copo na mesa e leve a atenção para os seus pés.\n• Solte o peso do corpo. Perceba o chão sustentando você.",
+    "**PERCEPÇÃO**\n• Olhe para as raízes do feijão.\n• **Para onde elas estão crescendo?**\n• **Que cor têm as raízes?**\n• Antes de mostrar as folhas, a planta cria raízes, em silêncio e sem pressa. É delas que vem a força para crescer.\n• Agora, coloque o copo na mesa e leve a atenção para os seus pés.\n• Sinta os calcanhares, a sola dos pés e os dedos tocando o chão.\n• Inspire e, ao soltar o ar, entregue o peso do corpo ao chão. Solte os ombros, o quadril, as pernas, o tronco e tudo mais que estiver tenso.\n• O chão recebe o peso e as suas tensões, como a terra recebe as raízes. **Perceba: você tem\u00a0apoio.**",
     "**COMPREENSÃO**\n• As raízes quase não aparecem, mas sustentam a planta inteira.\n• Lembre-se de uma força que você recebeu da sua família ou de quem cuidou de você.\n• Diga em voz alta:\n**v:Algumas coisas me faltaram, mas recebi ..............**",
     "**ESCOLHA**\n• Toque na fita da gratidão.\n• Escolha uma pequena atitude para usar essa força hoje. Por exemplo:\n• **v:Coragem:** mostrar o seu trabalho a uma pessoa.\n• **v:Cuidado:** preparar com carinho uma encomenda.\n• **v:Força para recomeçar:** voltar a algo que ficou parado.",
-    "**^Respire com as suas\u00a0raízes**\n• Coloque as mãos em cima do coração.\n• Inspire contando até 4. Solte o ar contando até 6. Faça 3 vezes.\n• Para terminar, diga:\n**v:Agradeço tudo o que já recebi na vida.**",
+    "**^Respire com as suas\u00a0raízes**\n• Coloque as mãos em cima do coração.\n• Imagine raízes saindo da sola dos seus pés, crescendo lentamente e entrando na terra.\n• A cada respiração, elas ficam mais profundas e mais seguras. Sinta o seu corpo se aterrando.\n• Inspire contando **até 4**. Intencione a sua força subindo pelas raízes até o coração.\n[espaco]\nSolte o ar contando **até 6**. Ao mesmo tempo, as raízes descem mais fundo na terra.\n[espaco]\n**Repita 3 vezes.**\n• Para terminar, diga:\n**v:Agradeço tudo o que já recebi na vida.**",
   ].map(cola),
   icone_mente_viajou: ic("r-viajou"),
   mente_viajou: viagem(
     "alta",
     "as suas raízes",
-    "Olhe para o copo. Sinta os pés no chão. Solte o ar lentamente e continue a prática.",
+    "Olhe para o copo. Sinta os pés no chão. Solte o ar lentamente e continue de onde parou.",
   ),
   icones_perguntas: {
     forca: ic("r-lembrar"),
@@ -424,14 +424,37 @@ const quarta: PraticaProsperando = {
     {
       id: "onde",
       tipo: "checkbox",
-      texto: "Onde você sentiu essa\nforça no corpo?\n(pode marcar várias)",
-      opcoes: ["Pés", "Pernas", "Barriga", "Não percebi", "Peito", "Costas", "Em outro local"],
+      texto: "Onde você sentiu\nessa força\nno corpo?\n(pode marcar várias)",
+      // A força escolhida na pergunta anterior aparece aqui (ideia de Silvana, 29/12)
+      conforme: {
+        id: "forca",
+        troca: "essa força",
+        textos: {
+          Coragem: "a coragem",
+          Fé: "a fé",
+          Trabalho: "a força do trabalho",
+          Cuidado: "o cuidado",
+          "Força para recomeçar": "a força para recomeçar",
+          "Não percebi": "as suas raízes",
+        },
+      },
+      opcoes: [
+        "Pés",
+        "Pernas",
+        "Barriga",
+        "Peito",
+        "Costas",
+        "Pescoço",
+        "Cabeça",
+        "Em outro local",
+        "Não percebi",
+      ],
     },
     COMO_FICOU,
     { id: "atitude", tipo: "texto", texto: "Que pequena atitude\nvocê escolheu\npara hoje?" },
   ],
   convite_encontro: "**v:Hoje é dia de encontro**\nVá com a sua fita da gratidão.\nO tema será as crenças\nque trazemos conosco.",
-  perola: "Quando honro\nminhas raízes,\ncaminho com mais força.",
+  perola: "Quando honro\nas minhas raízes,\na força de quem veio antes\nalimenta o meu coração\nde amor, e eu cocrio\nnovos caminhos\nde prosperidade.",
 };
 
 const tarefaBase = {

@@ -13,6 +13,8 @@ export type Pergunta = {
   destaque?: string;
   /** Ícone grande no meio do alto do cartão, com a pergunta centralizada */
   icone_no_meio?: boolean;
+  /** Troca um trecho do texto pela resposta de outra pergunta (Semana 7, quarta: a força escolhida) */
+  conforme?: { id: string; troca: string; textos: Record<string, string> };
 };
 
 export type Exercicio = {

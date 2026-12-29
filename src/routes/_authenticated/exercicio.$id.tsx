@@ -692,7 +692,19 @@ function ExercicioPage() {
                   <p
                     className={`mb-4 whitespace-pre-line text-lg font-semibold leading-snug text-vinho ${iconeTopo ? "text-center" : icone ? `min-h-[48px] ${ex.semana >= 6 ? "pl-[90px]" : "pl-20"}` : ""}`}
                   >
-                    {p.destaque && pergunta?.endsWith(p.destaque) ? (
+                    {p.conforme ? (
+                      <>
+                        {pergunta?.split(p.conforme.troca)[0]}
+                        <span className="font-bold break-words text-ocre">
+                          {respostas[p.conforme.id] === "Outra"
+                            ? ((respostas[`${p.conforme.id}_outro`] as string) ?? "").trim() ||
+                              p.conforme.troca
+                            : (p.conforme.textos[(respostas[p.conforme.id] as string) ?? ""] ??
+                              p.conforme.troca)}
+                        </span>
+                        {pergunta?.split(p.conforme.troca)[1]}
+                      </>
+                    ) : p.destaque && pergunta?.endsWith(p.destaque) ? (
                       <>
                         {pergunta.slice(0, -p.destaque.length)}
                         <span className="font-bold text-oliva">{p.destaque}</span>
