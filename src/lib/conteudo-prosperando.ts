@@ -89,6 +89,20 @@ export type PraticaProsperando = Exercicio & {
   titulo_mente_viajou?: string;
   /** Cartão de orientação acima dos passos da tela 2 */
   preparo_tela2?: string;
+  /** Orientações que a pessoa abre antes de começar (Semana 7, segunda; Silvana, 29/12). Com elas, os passos só aparecem depois de Começar. */
+  orientacoes_tela2?: {
+    chamada: string;
+    itens: {
+      titulo: string;
+      /** Título com quebras, ao lado da imagem */
+      titulo_quebra?: string;
+      icone?: string;
+      fundo?: "pessego";
+      /** "[quadro]" no começo põe o texto num quadro branco */
+      blocos: string[];
+      rodape?: string;
+    }[];
+  };
   /** Cabeçalho e quadro de preparo da tela 2 centralizados; chamadas dos passos em maiúsculas e vinho */
   centro_tela2?: boolean;
   /** Lugar do áudio, compacto, antes de "A mente viajou" (mostra "Em breve" enquanto não houver áudio) */
@@ -261,6 +275,8 @@ export type SemanaProsperando = {
     texto: string;
     /** Abertura em duas partes: botão e segunda parte do texto (Silvana, 23/12) */
     continuar?: string;
+    /** O segundo sinal com a imagem do lado direito */
+    alternado?: boolean;
     texto2?: string;
     convite: [string, string];
     /** nomes: rótulos das duas faixas (padrão: Contrai e Expande) */

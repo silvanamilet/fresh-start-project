@@ -81,138 +81,80 @@ export function ContadorCrenca({ texto }: { texto?: string }) {
   );
 }
 
-const BASE = 236;
+/** Cenas de Silvana (28/12): desenho em camadas; o chão fica a 452 px do alto e as raízes não se mexem. */
+const CHAO = 452;
+const LARGURA = 708;
+const CENAS = {
+  arvore: { altura: 644, topo: 14, curva: 0.028 },
+  bambu: { altura: 548, topo: 14, curva: 1 },
+} as const;
+type Camadas = { fundo: HTMLImageElement; planta: HTMLImageElement; grama: HTMLImageElement };
 
-function Folha({
-  x,
-  y,
-  a,
-  c = "#7E9A3B",
-  t = 1,
-}: {
-  x: number;
-  y: number;
-  a: number;
-  c?: string;
-  t?: number;
-}) {
-  return (
-    <path
-      d="M0 0 Q14 -8 32 0 Q14 7 0 0Z"
-      fill={c}
-      stroke="#5F7629"
-      strokeWidth="0.8"
-      transform={`translate(${x} ${y}) rotate(${a}) scale(${t})`}
-    />
-  );
+function desenhar(cv: HTMLCanvasElement, qual: "arvore" | "bambu", c: Camadas, v: number) {
+  const g = cv.getContext("2d");
+  if (!g) return;
+  const { altura, topo, curva } = CENAS[qual];
+  g.clearRect(0, 0, LARGURA, altura);
+  g.drawImage(c.fundo, 0, 0);
+  // Raízes: paradas
+  g.drawImage(c.planta, 0, CHAO, LARGURA, altura - CHAO, 0, CHAO, LARGURA, altura - CHAO);
+  // Da terra para cima, em faixas finas: quanto mais alto, mais acompanha o vento
+  const faixa = 3;
+  let x = LARGURA / 2;
+  let y = CHAO;
+  for (let b = CHAO; b > topo; b -= faixa) {
+    const a = v * curva * Math.pow((CHAO - b) / (CHAO - topo), 1.15);
+    g.save();
+    g.translate(x, y);
+    g.rotate(a);
+    g.drawImage(c.planta, 0, b - faixa, LARGURA, faixa + 1, -LARGURA / 2, -faixa, LARGURA, faixa + 1);
+    g.restore();
+    x += Math.sin(a) * faixa;
+    y -= Math.cos(a) * faixa;
+  }
+  g.drawImage(c.grama, 0, 0);
+  // O vento
+  const forca = Math.min(1, Math.abs(v) * 1.6);
+  if (forca > 0.03) {
+    g.save();
+    if (v < 0) {
+      g.translate(LARGURA, 0);
+      g.scale(-1, 1);
+    }
+    g.globalAlpha = forca;
+    g.strokeStyle = "#C5A46D";
+    g.lineWidth = 6;
+    g.lineCap = "round";
+    g.stroke(
+      new Path2D(
+        "M30 120 H140 Q172 120 164 96 Q153 80 137 93 M18 182 H112 M34 246 H158 Q190 246 181 270 Q170 286 154 273",
+      ),
+    );
+    g.restore();
+  }
 }
 
-function Raizes({ x }: { x: number }) {
-  return (
-    <g fill="none" stroke="#E3C376" strokeLinecap="round" strokeWidth="3">
-      <path
-        d={`M${x} ${BASE} q-6 22 -34 30 M${x} ${BASE} q0 24 -10 42 M${x} ${BASE} q6 22 36 30 M${x} ${BASE} q2 20 14 40`}
-      />
-      <path
-        strokeWidth="1.8"
-        d={`M${x - 18} ${BASE + 22} q-12 2 -22 0 M${x + 20} ${BASE + 23} q12 2 24 0`}
-      />
-    </g>
-  );
-}
-
-function Arvore({ v }: { v: number }) {
-  const copa: [number, number, number, number, string][] = [
-    [118, 92, 38, 33, "#6F8F3A"],
-    [204, 92, 38, 33, "#6F8F3A"],
-    [160, 64, 50, 40, "#7E9E45"],
-    [160, 104, 52, 32, "#86A64C"],
-  ];
-  return (
-    <>
-      <Raizes x={160} />
-      <g transform={`rotate(${v * 1.6} 160 ${BASE})`}>
-        <path
-          d={`M144 ${BASE} Q150 170 147 118 L173 118 Q170 170 178 ${BASE}Z`}
-          fill="#8A5A36"
-          stroke="#5E3B22"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M156 222 Q160 180 157 136 M166 226 Q167 190 165 150"
-          stroke="#6B4427"
-          strokeWidth="1.5"
-          fill="none"
-        />
-        {copa.map(([x, y, rx, ry, c]) => (
-          <ellipse
-            key={`${x}-${y}`}
-            cx={x}
-            cy={y}
-            rx={rx}
-            ry={ry}
-            fill={c}
-            stroke="#58732B"
-            strokeWidth="1.4"
-          />
-        ))}
-      </g>
-    </>
-  );
-}
-
-function Bambu({ v }: { v: number }) {
-  // Haste que se curva: quanto mais alto, mais acompanha o vento
-  const ponto = (x0: number, h: number, t: number) => ({
-    x: x0 + (v * 100 + 8) * t * t,
-    y: BASE - h * t * (1 - 0.34 * v * v * t),
-  });
-  const hastes = [
-    { x: 140, h: 146 },
-    { x: 160, h: 178 },
-    { x: 180, h: 156 },
-  ];
-  return (
-    <>
-      <Raizes x={160} />
-      {hastes.map(({ x, h }) => {
-        const pts = Array.from({ length: 21 }, (_, i) => ponto(x, h, i / 20));
-        const d = pts
-          .map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-          .join(" ");
-        const ang = (i: number) => {
-          const a = pts[Math.max(0, i - 1)]!;
-          const b = pts[Math.min(20, i + 1)]!;
-          return (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-        };
-        return (
-          <g key={x}>
-            <path d={d} fill="none" stroke="#5F7629" strokeWidth="10" strokeLinecap="round" />
-            <path d={d} fill="none" stroke="#97B24E" strokeWidth="7.6" strokeLinecap="round" />
-            {[4, 8, 12, 16].map((i) => (
-              <line
-                key={i}
-                x1="0"
-                x2="0"
-                y1="-5"
-                y2="5"
-                stroke="#D9B45B"
-                strokeWidth="2.6"
-                transform={`translate(${pts[i]!.x} ${pts[i]!.y}) rotate(${ang(i)})`}
-              />
-            ))}
-            {[12, 16, 20].map((i) => (
-              <g key={i}>
-                <Folha x={pts[i]!.x} y={pts[i]!.y} a={ang(i) + 42 - v * 20} t={0.95} />
-                <Folha x={pts[i]!.x} y={pts[i]!.y} a={ang(i) - 48 + v * 24} c="#8FAE45" t={0.95} />
-              </g>
-            ))}
-            <Folha x={pts[20]!.x} y={pts[20]!.y} a={ang(20)} />
-          </g>
-        );
-      })}
-    </>
-  );
+function useCamadas(qual: "arvore" | "bambu") {
+  const [c, setC] = useState<Camadas | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    const abrir = (n: string) =>
+      new Promise<HTMLImageElement>((ok, erro) => {
+        const im = new Image();
+        im.onload = () => ok(im);
+        im.onerror = erro;
+        im.src = `/imagens/sem7-vento-${qual}${n}.webp`;
+      });
+    void Promise.all([abrir("-fundo"), abrir(""), abrir("-grama")])
+      .then(([fundo, planta, grama]) => {
+        if (vivo) setC({ fundo: fundo!, planta: planta!, grama: grama! });
+      })
+      .catch(() => undefined);
+    return () => {
+      vivo = false;
+    };
+  }, [qual]);
+  return c;
 }
 
 /** Cena do vento: arrastar com o dedo ou tocar no botão. */
@@ -224,6 +166,11 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
   const inicio = useRef<number | null>(null);
   const atual = useRef(0);
   const bambu = qual === "bambu";
+  const tela = useRef<HTMLCanvasElement>(null);
+  const camadas = useCamadas(qual);
+  useEffect(() => {
+    if (tela.current && camadas) desenhar(tela.current, qual, camadas, v);
+  }, [camadas, qual, v]);
 
   const por = (n: number) => {
     atual.current = n;
@@ -271,21 +218,23 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
     ? "Passe o dedo na cena ou toque no botão."
     : bambu
       ? parado
-        ? "Eu me vergo e me ergo novamente!"
-        : "Fuuu! O bambu acompanha o vento..."
+        ? "Eu me vergo e\nme ergo novamente!"
+        : "Fuuuu!!! O bambu\nacompanha o vento..."
       : parado
         ? "Quase não se mexeu. Tudo rígido!"
         : "Crec! Crec!";
 
   return (
     <div>
-      <svg
-        viewBox="0 0 320 290"
+      <canvas
+        ref={tela}
+        width={LARGURA}
+        height={CENAS[qual].altura}
         role="img"
         aria-label={
-          bambu ? "Bambu que se verga com o vento" : "Árvore rígida que quase não se mexe"
+          bambu ? "Bambu que se verga com o vento" : "Árvore frondosa e rígida que quase não se mexe"
         }
-        className="w-full cursor-grab touch-pan-y select-none rounded-2xl border border-dourado"
+        className="block h-auto w-full cursor-grab touch-pan-y select-none rounded-3xl border border-dourado"
         onPointerDown={(e) => {
           cancelAnimationFrame(quadro.current);
           inicio.current = e.clientX;
@@ -308,30 +257,10 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
           inicio.current = null;
           soltar();
         }}
-      >
-        <rect width="320" height="290" fill="#FDF6EA" />
-        <rect y={BASE} width="320" height="60" fill="#A9774C" />
-        <path
-          d={`M0 ${BASE} Q80 ${BASE - 10} 160 ${BASE} T320 ${BASE} V${BASE + 7} H0Z`}
-          fill="#8FA653"
-        />
-        <g
-          fill="none"
-          stroke="#C5A46D"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          opacity={Math.min(1, Math.abs(v) * 1.6)}
-          transform={v < 0 ? "translate(320 0) scale(-1 1)" : undefined}
-        >
-          <path d="M14 70 H66 Q80 70 76 59 Q71 52 64 58" />
-          <path d="M8 102 H52" />
-          <path d="M16 134 H74 Q88 134 84 145 Q79 152 72 146" />
-        </g>
-        {bambu ? <Bambu v={v} /> : <Arvore v={v} />}
-      </svg>
+      />
       <p
         aria-live="polite"
-        className={`mt-3 min-h-[28px] text-balance text-center text-lg leading-snug font-bold ${soprou ? (bambu ? "text-[#4F5D33]" : "text-ocre") : "text-muted-foreground"}`}
+        className={`mt-3 min-h-[52px] whitespace-pre-line text-balance text-center text-lg leading-snug font-bold ${soprou ? (bambu ? "text-[#4F5D33]" : "text-ocre") : "text-muted-foreground"}`}
       >
         {fala}
       </p>
@@ -446,7 +375,7 @@ export function RegistroBambu({
 
       {parte === 1 && (
         <section key="b1" className="fade-in-up mt-6 space-y-5">
-          <Chamada>A árvore rígida</Chamada>
+          <Chamada>A árvore frondosa, porém rígida</Chamada>
           <p className="text-lg leading-[1.42]">
             Sopre o vento na árvore. Lembre-se de quando você ficou com o corpo todo&nbsp;rígido.
           </p>

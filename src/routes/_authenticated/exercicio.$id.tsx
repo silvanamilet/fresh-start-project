@@ -25,6 +25,7 @@ import {
   buscarPratica,
   guardarGratidao,
   marcarConcluidaNoCelular,
+  type PraticaProsperando,
 } from "@/lib/conteudo-prosperando";
 
 export const Route = createFileRoute("/_authenticated/exercicio/$id")({
@@ -61,6 +62,8 @@ function ExercicioPage() {
   const [vezes, setVezes] = useState(0);
   const [registrouDeNovo, setRegistrouDeNovo] = useState(false);
   const [aberturaToda, setAberturaToda] = useState(false);
+  // Prática com orientações: "inicio" (Cuide de você e botões), o número da orientação aberta ou "pratica"
+  const [passo2, setPasso2] = useState<"inicio" | "pratica" | number>("inicio");
 
   useEffect(() => {
     void (async () => {
@@ -104,7 +107,7 @@ function ExercicioPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [tela]);
+  }, [tela, passo2]);
 
   if (!ex)
     return (
@@ -121,6 +124,13 @@ function ExercicioPage() {
 
   // Abertura em duas partes: o convite e os materiais só aparecem depois de Continuar
   const parte1 = !!ex.subtitulo_parte2 && !aberturaToda;
+
+  const antesDaPratica = !!ex.orientacoes_tela2 && passo2 !== "pratica";
+  const voltarUma = () => {
+    if (tela === 2 && ex.orientacoes_tela2 && passo2 !== "inicio") setPasso2("inicio");
+    else if (tela > 1 && tela < 4) setTela(tela - 1);
+    else void navigate({ to: "/inicio" });
+  };
 
   const salvar = async () => {
     setErro(null);
@@ -148,7 +158,7 @@ function ExercicioPage() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
       <button
-        onClick={() => (tela > 1 && tela < 4 ? setTela(tela - 1) : navigate({ to: "/inicio" }))}
+        onClick={voltarUma}
         className="mb-5 inline-flex items-center gap-1.5 text-sm text-oliva"
       >
         <ArrowLeft size={16} /> Voltar
@@ -308,7 +318,61 @@ function ExercicioPage() {
         </section>
       )}
 
-      {tela === 2 && ex.formato !== "passo_a_passo" && (
+      {tela === 2 && antesDaPratica && ex.orientacoes_tela2 && (
+        <section key={`t2o${passo2}`} className="fade-in-up">
+          {typeof passo2 === "number" ? (
+            <Orientacao
+              o={ex.orientacoes_tela2.itens[passo2]!}
+              voltar={() => setPasso2("inicio")}
+            />
+          ) : (
+            <>
+              <h1 className="font-serif text-3xl leading-snug text-vinho">{ex.titulo_tela2}</h1>
+              <p className="mt-1 whitespace-pre-line text-xl leading-snug font-bold text-ocre">
+                {ex.subtitulo_tela2}
+              </p>
+              <p className="mt-4 whitespace-pre-line rounded-2xl bg-marfim2 px-4 py-3 text-center text-base font-semibold text-oliva">
+                {ex.aviso_pratica}
+              </p>
+              {ex.preparo_tela2 && (
+                <div className="mt-6 space-y-3 rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-4 text-center text-[16.5px] leading-[1.45]">
+                  {ex.preparo_tela2.split("\n").map((l, i) => (
+                    <p key={l} className={i ? "text-pretty" : "text-lg"}>
+                      <TextoNegrito texto={l} />
+                    </p>
+                  ))}
+                </div>
+              )}
+              <p className="mt-7 whitespace-pre-line text-center text-[16.5px] leading-[1.45]">
+                <TextoNegrito texto={ex.orientacoes_tela2.chamada} />
+              </p>
+              <div className="mt-4 space-y-3">
+                {ex.orientacoes_tela2.itens.map((o, i) => (
+                  <button
+                    key={o.titulo}
+                    onClick={() => setPasso2(i)}
+                    className="flex w-full items-center rounded-full border-[1.5px] border-dourado bg-white px-5 py-3.5 text-[17px] font-semibold text-vinho transition active:scale-[0.98]"
+                  >
+                    <span className="flex-1 pl-4">{o.titulo}</span>
+                    <span aria-hidden="true" className="text-2xl leading-none">
+                      ›
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <button
+                onClick={() => setPasso2("pratica")}
+                className="mt-6 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+              >
+                Começar
+              </button>
+              <PaginaAnterior onClick={() => setTela(1)} />
+            </>
+          )}
+        </section>
+      )}
+
+      {tela === 2 && ex.formato !== "passo_a_passo" && !antesDaPratica && (
         <section key="t2" className="fade-in-up">
           <h1
             className={`font-serif text-3xl leading-snug text-vinho ${ex.centro_tela2 || ex.centro_titulos ? "text-center font-semibold" : ""}`}
@@ -322,7 +386,7 @@ function ExercicioPage() {
               {ex.subtitulo_tela2}
             </p>
           )}
-          {ex.aviso_pratica && (
+          {ex.aviso_pratica && !ex.orientacoes_tela2 && (
             <p
               className={`mt-4 whitespace-pre-line rounded-2xl bg-marfim2 px-4 py-3 text-base font-semibold text-oliva ${ex.semana >= 3 ? "text-center" : ""}`}
             >
@@ -353,7 +417,7 @@ function ExercicioPage() {
             })
           ) : (
             <>
-              {ex.preparo_tela2 && (
+              {ex.preparo_tela2 && !ex.orientacoes_tela2 && (
                 <p
                   className={`mt-6 rounded-2xl border border-dourado ${ex.semana >= 5 ? "bg-[#EDE5D8]" : "bg-[#FBF1DC]"} px-4 py-3 leading-snug whitespace-pre-line ${ex.semana >= 6 ? "text-[16.5px] leading-[1.45] [&_.font-bold]:text-lg" : "text-lg"} ${ex.centro_tela2 || ex.semana >= 5 ? "text-center" : ""}`}
                 >
@@ -514,7 +578,7 @@ function ExercicioPage() {
             <br />
             vamos registrar
           </button>
-          <PaginaAnterior onClick={() => setTela(1)} />
+          <PaginaAnterior onClick={voltarUma} />
         </section>
       )}
 
@@ -968,7 +1032,26 @@ function ListaPassos({
     return (
       <ul className="mt-8 space-y-6">
         {itens.map((item, i) => {
-          const [primeira = "", ...resto] = item.split("\n");
+          if (item.startsWith("[quadro]")) {
+            const [titulo = "", ...linhas] = item.slice(8).split("\n");
+            return (
+              <li
+                key={i}
+                className="rounded-2xl border border-dourado bg-card px-5 py-4 text-center text-[16.5px] leading-[1.45]"
+              >
+                <p className="text-[19px] font-bold tracking-wide">
+                  <TextoNegrito texto={titulo} />
+                </p>
+                {linhas.map((l) => (
+                  <p key={l} className="mt-1.5 text-pretty">
+                    <TextoNegrito texto={l} />
+                  </p>
+                ))}
+              </li>
+            );
+          }
+          const [antes = "", caixa] = item.split("\n[caixa]\n");
+          const [primeira = "", ...resto] = antes.split("\n");
           const m = primeira.match(/^\*\*(\^?)(.+)\*\*$/);
           const chamada = m ? m[2] : "";
           return (
@@ -997,7 +1080,9 @@ function ListaPassos({
                 </div>
                 <div className="text-[16.5px] leading-[1.4]">
                   {(m ? resto : item.split("\n")).map((linha, j) =>
-                    linha.startsWith("• ") ? (
+                    linha === "[espaco]" ? (
+                      <span key={j} className="block h-3" />
+                    ) : linha.startsWith("• ") ? (
                       <span
                         key={j}
                         className={`flex gap-2 ${j > 0 ? (folga && !(m ? resto : item.split("\n"))[j - 1]?.startsWith("• ") ? "mt-[16px]" : "mt-[12px]") : ""}`}
@@ -1018,6 +1103,18 @@ function ListaPassos({
                         <TextoNegrito texto={linha} />
                       </span>
                     ),
+                  )}
+                  {caixa && (
+                    <span className="mt-4 block space-y-2.5 rounded-2xl border border-[#E8C9B0] bg-[#FEF2E9] px-3.5 py-3.5">
+                      {caixa.split("\n").map((l) => (
+                        <span key={l} className="flex gap-2">
+                          <span aria-hidden="true">•</span>
+                          <span>
+                            <TextoNegrito texto={l.replace(/^• /, "")} />
+                          </span>
+                        </span>
+                      ))}
+                    </span>
                   )}
                 </div>
               </div>
@@ -1063,6 +1160,66 @@ function Preparo({ texto }: { texto: string }) {
     <p className="mt-6 rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-3 text-center text-[16.5px] leading-[1.45] whitespace-pre-line [&_.font-bold]:text-lg">
       <TextoNegrito texto={texto} />
     </p>
+  );
+}
+
+/** Orientação aberta antes da prática (Semana 7, segunda) */
+function Orientacao({
+  o,
+  voltar,
+}: {
+  o: NonNullable<PraticaProsperando["orientacoes_tela2"]>["itens"][number];
+  voltar: () => void;
+}) {
+  return (
+    <>
+      <div className={`relative ${o.icone ? "mt-2 pt-9" : "mt-2"}`}>
+        {o.icone && (
+          <img
+            src={o.icone}
+            alt=""
+            className="absolute -left-1 top-0 z-10 h-[158px] w-[158px] rounded-full drop-shadow-sm"
+          />
+        )}
+        <div
+          className={`rounded-3xl border border-dourado px-5 pb-6 text-center text-[16.5px] leading-[1.45] ${o.fundo === "pessego" ? "bg-[#FEF2E9] pt-5" : "bg-card"}`}
+        >
+          <h1
+            className={`whitespace-pre-line text-[19px] leading-tight font-bold text-vinho ${o.icone ? "flex min-h-[128px] items-center justify-center pl-[136px]" : ""}`}
+          >
+            {o.titulo_quebra ?? o.titulo}
+          </h1>
+          <div className="mt-2 space-y-3.5">
+            {o.blocos.map((b) => {
+              const quadro = b.startsWith("[quadro]");
+              return (
+                <p
+                  key={b}
+                  className={`whitespace-pre-line text-pretty ${quadro ? "rounded-2xl border border-[#C6B3A2] bg-white px-4 py-3.5" : ""}`}
+                >
+                  <TextoNegrito texto={quadro ? b.slice(8) : b} />
+                </p>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      {o.rodape && (
+        <div className="mt-5 space-y-3 rounded-3xl bg-[#EDE5D8] px-5 py-4 text-center text-[16.5px] leading-[1.45]">
+          {o.rodape.split("\n\n").map((r) => (
+            <p key={r} className="whitespace-pre-line text-pretty">
+              <TextoNegrito texto={r} />
+            </p>
+          ))}
+        </div>
+      )}
+      <button
+        onClick={voltar}
+        className="mt-6 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
+      >
+        Voltar para a meditação
+      </button>
+    </>
   );
 }
 

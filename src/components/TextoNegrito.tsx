@@ -21,6 +21,9 @@ export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | 
                   ? "font-bold text-vinho"
                   : parte.startsWith("**o:")
                     ? "font-bold text-oliva"
+                    : // **c:palavra** em ocre
+                      parte.startsWith("**c:")
+                      ? "font-bold text-ocre"
                     : parte.startsWith("**g:")
                       ? "font-bold text-[#2F5D4A]"
                       : // **z:palavra** em azul-petróleo
@@ -29,7 +32,7 @@ export function TextoNegrito({ texto, semi }: { texto: string; semi?: boolean | 
                         : "font-bold"
             }
           >
-            {parte.slice(2, -2).replace(/^[vgzo]:/, "")}
+            {parte.slice(2, -2).replace(/^[vgzoc]:/, "")}
           </span>
         ) : (
           parte

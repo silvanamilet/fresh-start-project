@@ -61,7 +61,7 @@ const NOMES = {
   3: ["Abertura", "Escuta", "Semelhanças", "O corpo", "Para levar", "Pérola"],
 } as const;
 const PEROLAS = {
-  1: "A vida que recebi\ndos meus pais\né a minha\nprimeira riqueza.",
+  1: "A vida que recebi\ndos meus pais é a minha\nprimeira riqueza.",
   2: "Transformar dor\nem compreensão.\nQuando a compreensão\nchega, novas possibilidades\naparecem.",
   3: "Não escolhemos\nos programas que recebemos\nna infância. Mas podemos\nescolher quais programas\ncontinuaremos executando\nna vida adulta.",
 } as const;
@@ -324,9 +324,9 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
       <Lista
         numerada
         itens={[
-          "Sente-se com conforto, com os pés totalmente apoiados no\u00a0chão.",
+          `Sente-se ${parte === 2 ? "confortavelmente" : "com conforto"}, com os pés totalmente apoiados no\u00a0chão.`,
           "Coloque as mãos em cima do coração.",
-          "Inspire contando até 4. Solte o ar contando até 6. Faça 3\u00a0vezes.",
+          "Inspire contando **até 4**. Solte o ar contando **até 6**. Faça **3\u00a0vezes**.",
         ]}
       />
     </CartaoIcone>
@@ -404,11 +404,11 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                     {"Faça **no seu tempo**, com calma e com carinho por você."}
                   </P>
                   <Quadro titulo="Não conheceu a sua mãe?">
-                    <p className="mt-2 text-[17px]">Você pode:</p>
+                    <p className="mt-2 text-[17px]">Você pode optar por:</p>
                     <Lista
                       itens={[
-                        "escolher quem ocupou esse lugar na sua\u00a0vida;",
-                        "imaginar uma conversa com a sua mãe, mesmo sem ter conhecido.",
+                        "imaginar uma conversa com sua mãe, mesmo sem conhecê-la, ou",
+                        "escolher quem ocupou esse lugar na sua\u00a0vida.",
                       ]}
                     />
                   </Quadro>
@@ -457,7 +457,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             <>
               <p className="mt-6 text-lg leading-[1.42]">
                 <span className="block font-bold">Hoje, o convite é:</span>
-                {t.convite}
+                <TextoNegrito texto={t.convite} />
               </p>
               {parte === 2 && (
                 <div className={`mt-6 ${CARTAO} p-5`}>
@@ -466,7 +466,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                     itens={[
                       "**v:Se for possível conversar:** pergunte, com respeito e carinho: Qual foi a maior dor da sua vida? Que sonho você ainda não realizou? Depois, volte para continuar.",
                       "**v:Se essa pessoa fala pouco:** lembre-se de um momento em que ela falou sobre isso ou em que você percebeu o que ela sentia.",
-                      "**v:Se ela já partiu ou se não é bom conversar:** fique em silêncio por alguns minutos, com as mãos em cima do coração, e receba o que\u00a0vier.",
+                      "**v:Se ela já partiu ou se não é bom conversar:** fique em silêncio por alguns minutos, com as mãos em cima do coração, e perceba o que vai chegar e\u00a0acolha.",
                     ]}
                   />
                 </div>
@@ -659,7 +659,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
         <section key="b3" className="fade-in-up">
           <Titulo>As pedras no caminho</Titulo>
           <P className="mt-3">
-            {`Olhe para a história de ${nome} como quem assiste a um filme. Você está na plateia. **Essa dor pertence à história dessa pessoa.**`}
+            {`Olhe para a história de ${nome} como quem assiste a um filme. Você está na plateia. **Essa dor pertence à história dessa pessoa, não é a sua\u00a0história.**`}
           </P>
           <div className="mt-6">
             <VariasOpcoes
@@ -681,7 +681,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             />
           </div>
           <Dizer
-            chamada="Imagine essa pessoa na sua frente. Diga com respeito:"
+            chamada="Imagine sua mãe ou alguém que você escolheu na sua frente. Diga com respeito:"
             frases={[
               "Eu vejo que houve dor na sua história.",
               "Com respeito, deixo essa dor com você.",

@@ -19,8 +19,9 @@ const cola = (t: string) =>
 
 const ic = (n: string) => `/icones/app/sem7-${n}.png`;
 
+/** Texto de Silvana (29/12) */
 const viagem = (voz: "alta" | "baixa", lugar: string, acao: string) =>
-  `Com tudo o que você já aprendeu, dê mais um passo: **reconheça** o que trouxe você de volta. Foi a sua presença.\nFale para você, em voz ${voz}:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para ${lugar}:**\n${acao}`;
+  `Com tudo o que você já aprendeu, dê mais um passo: **reconheça que\u00a0viajou**.\nO que fez sua mente viajar? Uma lembrança, um receio, uma preocupação, um\u00a0medo?\nFale para você, em voz ${voz}:\n**A minha mente foi para ..............**\nEscute o que você falou, sem entrar na história.\n**v:Agora, volte para ${lugar}:**\n${acao}`;
 
 export const MENTE_VIAJOU_CADERNO = viagem(
   "alta",
@@ -62,10 +63,10 @@ const quinta: PraticaProsperando = {
   imagem: "/imagens/sem7-quinta.jpg",
   titulo: "A fita da gratidão",
   subtitulo: cola(
-    "Na aula, você lembrou do que recebeu desde criança e levou para casa a **fita da gratidão**.\n\nNo **piloto automático**, a mente costuma procurar o que falta. O que já chegou fica invisível, como as raízes de uma planta.\n\nA fita é um lembrete no seu braço. Cada vez que você olha para ela, a sua **presença** desperta.",
+    "Na aula, você lembrou do que recebeu desde criança e levou para casa a **fita da gratidão**.\n\nNo **piloto automático**, a mente costuma procurar o que falta. O que já chegou fica invisível, como algumas raízes de uma planta.\n\nA fita é um lembrete no seu braço. Cada vez que você olha para ela, sua **presença desperta**.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: reconhecer três coisas que você já recebeu da vida e agradecer, sentindo no corpo.",
+    "Hoje, o convite é: reconhecer três coisas que você já recebeu na vida, agradecer e sentir a gratidão no corpo.\nQuando o corpo sente a gratidão, ela deixa de ser só uma palavra e favorece a cocriação da sua prosperidade.",
   ),
   materiais: {
     icone: ic("q-fita"),
@@ -78,7 +79,7 @@ const quinta: PraticaProsperando = {
   aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
   icones_tela2: [ic("q-presenca"), ic("q-lembrar"), ic("q-raizes"), ic("q-escolha")],
   itens_tela2: [
-    "**^Esteja presente**\n• Sente-se com conforto, com os pés totalmente apoiados no chão.\n• Coloque a mão em cima da fita, no seu braço.\n• Respire lentamente 3 vezes.",
+    "**^Esteja presente**\n• Sente-se confortavelmente, com os pés totalmente apoiados no chão.\n• Coloque a mão em cima da fita, no seu braço.\n• Respire lentamente 3 vezes.",
     "**PERCEPÇÃO**\n• Lembre-se de **três coisas** que você recebeu desde criança. Podem ser simples:\n• **v:a merenda da escola**\n• **v:um sapato**\n• **v:um presente**\n• **v:o cuidado de uma vizinha ou de uma professora**\n• Vale o que veio de qualquer pessoa e da própria vida.\n• Pense em uma de cada vez. Diga **gratidão** três vezes, sentindo.\n• Perceba: em que parte do corpo a gratidão aparece?",
     "**COMPREENSÃO**\n• Algumas coisas podem ter faltado. Outras chegaram até você. As duas fazem parte da sua história.\n• Agradecer o que chegou não apaga o que faltou. Ajuda você a enxergar o que já tem.\n• O que você recebeu também é **raiz da prosperidade** que você está **cocriando**.",
     "**ESCOLHA**\n• Escolha usar a fita até o próximo encontro.\n• Cada vez que olhar para ela, pare, respire lentamente, sinta a gratidão e diga:\n**v:Agradeço tudo o que já recebi na vida.**",
@@ -114,7 +115,7 @@ const sexta: PraticaProsperando = {
   imagem: "/imagens/sem7-sexta.jpg",
   titulo: "Brincadeira: A árvore e o\u00a0bambu",
   subtitulo: cola(
-    "As raízes sustentam a árvore. Da nossa família, recebemos a vida, a força e também muitas **crenças**: ideias que, de tanto ouvir e viver, aprendemos como verdade.\n\nMuitas nos sustentam. Outras **nos enrijecem**, e a nossa árvore fica dura e **rígida**. São as **crenças limitantes**.\n\nNinguém tem culpa: a família também aprendeu assim.",
+    "As raízes sustentam a árvore. Da nossa família, recebemos a vida, a força e também muitas **crenças**: são ideias que, de tanto ouvir e viver, aprendemos como verdade.\n\nMuitas nos sustentam. Outras **nos enrijecem**, e a nossa árvore fica dura e **rígida**. São as **crenças limitantes**.\n\nNinguém tem culpa: a família também aprendeu assim.",
   ),
   subtitulo_parte2: cola(
     "O **bambu** também tem raízes. Só que ele se verga, deixa a ventania passar e **se ergue novamente**.\n\nEle ensina que podemos honrar as raízes, **cocriar novas crenças** e viver com mais flexibilidade.",
@@ -147,15 +148,12 @@ const sexta: PraticaProsperando = {
     "**^Vire um bambu**\n• Solte o ar, os ombros e os joelhos.\n• Leve os braços para cima e balance para um lado e para o outro, até onde for confortável.\n• Diga:\n**v:Eu me vergo e me ergo novamente!**\n• Perceba: e agora, o que mudou no corpo?",
     "**^Troque a crença**\n• Diga a crença limitante como árvore rígida, com voz bem grossa.\n• Depois, solte o corpo, balance como bambu e diga a crença fortalecedora:\n• Eu sempre fiz assim!\n**g:Eu posso aprender um novo jeito.**\n• Isso não é para mim!\n**g:Isso também é para mim.**\n• Na minha idade, não aprendo mais!\n**g:Sempre é tempo de aprender.**\n• Se der vontade de rir, ria!",
     "**^Dance com|o vento**\n• Coloque a música e dance do seu jeito: os pés com raízes, o corpo como bambu.\n• Enquanto dança, repita a crença fortalecedora de que mais gostou.",
-    "**COMPREENSÃO**\n• Uma crença repetida muitas vezes vira **piloto automático**.\n• Quando ela limita a sua flexibilidade, pode ser **ressignificada**: você olha para ela de um jeito novo e a troca por uma **crença fortalecedora**.\n• Cada crença é um caminho neural. Quanto mais você usa a crença nova, mais fortalecido fica o caminho dela, e a antiga vai perdendo força.\n• Ser flexível não é perder as raízes nem aceitar tudo. O bambu se verga **e se ergue novamente**.",
+    "**COMPREENSÃO**\n• Uma crença repetida muitas vezes vira **piloto automático**.\n• Quando a **crença limita** a sua vida, precisa ser **ressignificada**. Você pode treinar sua mente para olhar para ela de um jeito novo e exercitar a troca por uma **crença fortalecedora**.\n• Cada crença é um caminho neural. Quanto mais você usar a crença nova, mais fortalecidos ficarão os circuitos neurais dela, e a antiga vai perdendo força.\n• Ser flexível não é perder as raízes nem aceitar tudo. O bambu se verga **e se ergue novamente**.",
     "**ESCOLHA**\n• Com as mãos no coração, diga:\n**v:Eu honro as minhas raízes e escolho cocriar novas crenças para a minha vida.**",
   ].map(cola),
   icone_mente_viajou: ic("s-viajou"),
-  mente_viajou: viagem(
-    "alta",
-    "os seus pés",
-    "Sinta o chão. Solte o ar lentamente e balance como bambu.",
-  ),
+  mente_viajou:
+    "Com tudo o que você já aprendeu, dê mais um passo: **reconheça**.\nA sua mente viajou, e você percebeu. O que trouxe você de volta foi a sua **presença**. Ela é uma força que você está cultivando, e já **criou raízes em você**.\nFale para você, em voz alta:\n**A minha mente foi para ..............**\nAo falar, escute o que você falou, sem entrar na história.\n**v:Agora, volte para os seus pés:**\nSinta o chão. Solte o ar lentamente e balance como bambu.",
   registro_vivo: "bambu",
   // Com registro_vivo, as perguntas aparecem dentro das cenas; aqui servem de rótulo no painel da terapeuta
   perguntas: [
@@ -180,37 +178,75 @@ const segunda: PraticaProsperando = {
   abertura_compacta: true,
   gratidao_linhas: 2,
   audio_no_topo: true,
-  titulo: "Meditação: Acolhendo as minhas\nraízes no coração",
+  titulo: "Meditação: Olhando para as minhas\nraízes através do coração",
   subtitulo: cola(
-    "Na aula, você ocupou o lugar de filha ou de filho diante dos pais e disse três palavras: **gratidão, por favor, sim**.\n\nHoje, você volta a essas palavras em silêncio, no seu tempo.\n\nAcolher as raízes é reconhecer que a vida chegou até você através deles. Acolher as raízes não é aprovar tudo o que aconteceu.",
+    "Na aula, você ocupou o lugar de filha ou de filho diante dos pais e disse três palavras: **gratidão, por favor, sim**.\n\nHoje, você volta a essas palavras em silêncio, e no seu tempo.",
+  ),
+  subtitulo_parte2: cola(
+    "A vida chegou até você através da sua mãe e do seu pai. Antes deles, vieram os seus avós e muitas outras pessoas. Esse é o seu **sistema familiar**: são as suas raízes.\n\nUma árvore cresce com a força das raízes. Quando você olha para as suas raízes, pode reconhecer a força que recebeu e pode escolher o que não quer repetir. Assim, você cocria a sua vida com mais consciência e harmonia.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: respirar com as mãos em cima do coração e acolher a vida que você recebeu.",
+    "Hoje, o convite é: respirar com as mãos em cima do coração, olhar para as suas raízes e reconhecer a vida que chegou até você, através da sua mãe e do seu pai.",
   ),
   titulo_tela2: "A meditação de hoje",
-  subtitulo_tela2: "Acolhendo as minhas\nraízes no coração",
+  subtitulo_tela2: "Olhando para as minhas\nraízes através do coração",
   aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
   preparo_tela2:
-    "**v:Cuide de você**\nEste exercício continua o da última quinta-feira. Siga com a mesma pessoa que você\u00a0escolheu.\nSe houve violência ou se essa história ainda dói muito, imagine uma árvore de raízes fortes no lugar da\u00a0pessoa.\nSe ficar difícil, abra os olhos, sinta os pés no chão e procure alguém de confiança ou um profissional.",
+    "**v:Cuide de você**\nNesta meditação, você olha para as suas raízes: a sua mãe, o seu pai e todo o seu **sistema\u00a0familiar**.\nOlhar para seu sistema familiar não é aceitar tudo o que aconteceu. Quando você olha para a sua história **com consciência**, **pode escolher o que não quer\u00a0repetir**.",
+  orientacoes_tela2: {
+    chamada: "**v:Abaixo temos duas orientações.**\nSe você se reconhece em alguma,\nleia antes de começar.",
+    itens: [
+      {
+        titulo: "Se você sofreu violência",
+        fundo: "pessego",
+        blocos: [
+          "Olhar para as suas raízes não é aceitar o que aconteceu.\n**A violência não deve ser aceita.**",
+          "Nesta meditação, imagine a pessoa que foi violenta, numa distância segura, na qual o seu corpo fique confortável. Se preferir, imagine só quem cuidou de\u00a0você.",
+          "**Na hora das frases, fale só para quem cuidou de você, ou para a\u00a0vida.**",
+          "**v:Se ficar difícil, pare.**\nFaça a Meditação do Movimento Consciente da\u00a0Cabeça.",
+          "[quadro]Sinta seus pés apoiados no chão.\nGire, lentamente, a cabeça de um lado para o outro, observe, respirando, o que seu olhar enxerga, e perceba como seu corpo fica depois de girar 2 ou 3 vezes para cada\u00a0lado.",
+          "Se ainda continuar desconfortável e se você preferir não continuar, volte outro dia, com o apoio de uma pessoa ou de algum profissional de sua\u00a0confiança.",
+        ],
+      },
+      {
+        titulo: "Se outra família criou você",
+        titulo_quebra: "Se outra família\ncriou você",
+        icone: ic("m-duas"),
+        blocos: [
+          "Na adoção, ou quando outra família cuida de você, durante a meditação **imagine duas\u00a0árvores**.",
+          "**c:A árvore dourada, maior,** é a da sua origem. Dela veio a vida que está em cada célula do seu corpo. Mesmo que você não conheça essa história, ela faz parte de você, pois as informações do seu DNA vieram\u00a0dela.",
+          "**g:A árvore verde,** ao lado, é a de quem cuidou de você. Dela vieram o cuidado, os ensinamentos e o\u00a0alimento.",
+          "**v:As duas têm um lugar na sua história. Você não precisa escolher entre\u00a0elas.**",
+          "Se a árvore da origem trouxer desconforto, imagine essa árvore mais longe, até ficar\u00a0confortável.",
+        ],
+        rodape:
+          "**Se avós, tios ou outros parentes criaram você, a árvore é a\u00a0mesma.**\nEles também fazem parte das suas\u00a0raízes.\n\n**Se você não conheceu um deles,** imagine só a\u00a0árvore.",
+      },
+    ],
+  },
   icones_tela2: [
     ic("m-presenca"),
     ic("m-raizes"),
-    ic("m-atras"),
+    "",
+    ic("m-tras"),
+    ic("m-frente"),
     ic("m-coracao"),
     ic("m-abrir"),
   ],
   itens_tela2: [
-    "**^Esteja presente**\n• Sente-se com conforto, com os pés totalmente apoiados no chão.\n• Feche os olhos ou olhe para um ponto no chão.\n• Coloque as mãos em cima do coração.\n• Inspire contando até 4. Solte o ar contando até 6. Faça 3 vezes.",
-    "**PERCEPÇÃO**\n• Leve a atenção para os pés. Perceba o chão sustentando você.\n• Imagine raízes saindo dos seus pés e entrando na terra, lentamente.\n• Perceba o coração embaixo das suas mãos.",
-    "**COMPREENSÃO**\n• Imagine, atrás de você, a pessoa que você escolheu. Deixe a distância que for boa para o seu corpo.\n• Você não precisa olhar para trás nem conversar. Só perceba que a vida veio de antes de você.",
-    "**ESCOLHA**\n• Diga em silêncio, uma frase em cada respiração:\n**v:Gratidão, pela vida que chegou até mim.**\n**v:Por favor, olhe para mim com carinho.**\n**v:Sim, eu acolho a vida que recebi.**\n• Repita as três frases mais 2 vezes, sem pressa.\n• O seu sim é para a vida. Não é para o que machucou você.\n• Se você escolheu a árvore, a segunda frase é:\n**v:Por favor, vida, sustente os meus passos.**",
-    "**^Para terminar**\n• Solte o ar lentamente. Mexa os pés e as mãos.\n• Abra os olhos e olhe ao seu redor.\n• Leve com você a força das suas raízes. Ela sustenta a **cocriação** da sua prosperidade.",
+    "**^Fique presente**\n• Sente-se confortavelmente, com os pés totalmente apoiados no chão.\n• Feche os olhos ou olhe para um ponto à sua frente.\n• Coloque as mãos em cima do coração.\n• Inspire contando **até 4**.\nSolte o ar contando **até 6**.\n**Repita 3 vezes.**",
+    "**PERCEPÇÃO**\n• Leve a atenção para os pés. Perceba o chão sustentando você.\n• Inspire e, ao expirar, imagine raízes saindo da sola dos seus pés e entrando lentamente na terra.\n• Imagine você se conectando e agradecendo pela força, pela sabedoria e pelos ensinamentos do seu sistema familiar.\n• Perceba o coração embaixo das suas mãos.",
+    "[quadro]**v:COMPREENSÃO**\nA vida passou pela sua mãe e pelo seu pai para chegar até você. **Perceba onde o seu corpo prefere que eles\u00a0fiquem.**",
+    "**^1. Atrás de você**\nImagine, atrás de você, a sua mãe do lado esquerdo e o seu pai do lado direito. Eles podem ficar perto ou longe, como for confortável para você.\n[espaco]\nCom eles, vem também **todo o seu sistema familiar**, como as raízes desta árvore.",
+    "**^2. Na sua frente**\nSe for desconfortável imaginar os dois atrás de você, imagine os dois à sua frente, na distância que for boa para você.\n[espaco]\nDê preferência a ficar com os olhos abertos, pois isso ajuda a mente a viajar menos.\n[caixa]\n• Se o corpo contrair, **aumente a distância** até respirar de forma confortável.\n• Cada um dos pais pode ficar numa distância diferente.\n• Se você não quiser conversar com eles, tudo bem. O importante é entender que a sua história começou antes de você.",
+    "**ESCOLHA**\n• Diga em silêncio uma frase em cada respiração:\n**v:1 - Gratidão,** **pela vida que chegou até mim, através de vocês.**\n**v:2 - Por favor,** **olhem para mim com carinho e acolham minhas escolhas.**\n**v:3 - Sim,** **eu acolho a vida que recebi e que veio através de vocês.**\n• Repita as três frases mais 2 vezes, sem pressa.\n• **v:O seu sim é para a vida. Não é para o que machucou você.**",
+    "**^Para terminar**\n• Inspire e solte o ar lentamente. Mexa lentamente os pés e as mãos.\n• Abra os olhos e olhe ao seu redor.\n• Leve com você a força das suas raízes. Ela sustenta a **cocriação** da sua prosperidade.",
   ].map(cola),
   icone_mente_viajou: ic("m-viajou"),
   mente_viajou: viagem(
     "baixa",
     "o seu coração",
-    "Sinta as mãos em cima do peito. Solte o ar lentamente e continue a meditação.",
+    "Sinta as mãos em cima do peito. Solte o ar lentamente e continue de onde parou.",
   ),
   icones_perguntas: {
     coracao: ic("m-coracao"),
@@ -229,21 +265,21 @@ const segunda: PraticaProsperando = {
       id: "palavra",
       tipo: "radio",
       icone_no_meio: true,
-      texto: "Que palavra o seu corpo\nrecebeu melhor?\n(escolha uma)",
+      texto: "Que palavra seu\ncorpo recebeu\nmelhor?\n(escolha uma)",
       opcoes: ["Gratidão", "Por favor", "Sim", "Não percebi"],
     },
     {
       id: "onde",
       tipo: "checkbox",
       icone_no_meio: true,
-      texto: "Onde você sentiu\nno corpo?\n(pode marcar várias)",
+      texto: "Ao sentir suas raízes,\nonde você sentiu\nno corpo?\n(pode marcar várias)",
       opcoes: ["Peito", "Garganta", "Barriga", "Não percebi", "Costas", "Pés", "Em outro local"],
     },
   ],
   convite_encontro:
     "**v:O coração ficou mais inquieto?**\nTudo bem. Caminhe um pouco, beba água e respire lentamente. Se precisar, converse com alguém de confiança.",
   perola:
-    "Ampliar a consciência\nnão apaga o passado.\nEla nos devolve\na possibilidade\nde escolher o futuro.",
+    "Ampliar a consciência\nnão apaga o passado.\nEla nos devolve\na possibilidade\nde escolher um novo futuro.",
 };
 
 const terca: PraticaProsperando = {
@@ -419,7 +455,7 @@ export const TAREFA_MAE_1: TarefaProsperando = {
   icone_mente_viajou: ic("a-viajou"),
   mente_viajou: MENTE_VIAJOU_CADERNO,
   intro: "",
-  convite: "olhar para uma das suas raízes, descrever a sua mãe com sinceridade e sem julgar e reconhecer a força que veio dela.",
+  convite: "olhar para as raízes que vieram da sua mãe, **descrevê-la com sinceridade e sem julgar e reconhecer a força** que chegou até você através dela.",
   ate: "quarta-feira",
 };
 
@@ -482,7 +518,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       imagem: ic("q-raizes"),
       imagem_px: 128,
       texto:
-        "Honrar os pais como fonte da vida não significa aprovar o que eles fizeram.\n\nSe você não conviveu com a sua mãe ou com o seu pai, {{**quem cuidou de você também pode ocupar esse lugar**}}.\n\nVocê não precisa procurar ninguém nem ter uma conversa difícil. **O reconhecimento acontece dentro de você, no seu tempo.**",
+        "Honrar os pais como fonte da vida não significa aprovar o que eles fizeram.\n\nSe você não conviveu com a sua mãe ou com o seu pai, {{**quem cuidou de você também tem um lugar na sua história**}}.\n\nVocê não precisa procurar ninguém nem ter uma conversa difícil. **O reconhecimento acontece dentro de você, no seu tempo.**",
     },
     {
       titulo: "Algumas coisas me\nfaltaram, mas recebi...",
@@ -608,32 +644,33 @@ export const SEMANA_7: SemanaProsperando = {
         texto: "que aparece quando\na vida aperta?",
       },
       {
-        icone: ic("e-cuidar"),
-        titulo: "Sabe o **v:jeito de cuidar**",
-        texto: "que você aprendeu\nvendo alguém fazer?",
-      },
-      {
         icone: ic("e-tempero"),
         titulo: "Sabe aquele **v:tempero**",
         texto: "que tem gosto da casa\nonde você cresceu?",
       },
+      {
+        icone: ic("e-cuidar"),
+        titulo: "Sabe o **v:jeito de cuidar**",
+        texto: "que você aprendeu\nvendo alguém fazer?",
+      },
     ],
+    alternado: true,
     faixa: "Isso também é herança.",
     texto:
-      "No **piloto automático**, a mente\ncostuma contar só o que faltou.\n\nO que você recebeu continua ali,\nmas fica invisível, como as **raízes**\nde uma planta.",
+      "No **piloto automático**, a mente\ninconsciente costuma lembrar\nsó do que sente falta.\n\nO que você recebeu continua ali,\nmas fica invisível, como algumas\n**raízes** de uma planta.",
     continuar: "Continuar",
     texto2:
-      "A primeira herança foi a **vida**.\nEla chegou até você através\nda sua mãe e do seu pai.\n\nReconhecer isso não é aprovar\ntudo o que aconteceu.\nQuem cuidou de você também\nfaz parte das suas **raízes**.\n\nNa semana passada, você aprendeu\na compreender o que faz você reagir.\nAgora, você vai olhar\npara a força que recebeu.",
+      "A primeira herança é a **vida**.\nEla chegou até você através\nda **sua mãe** e do **seu pai**.\n\nO seu corpo herdou o **DNA** dos\nseus pais, que guarda informações\nde quem veio antes de você.\n\nReconhecer que a vida veio deles\nnão é aprovar tudo o que aconteceu.\nÉ dizer sim à vida que você recebeu.\n\nNa semana passada, você aprendeu\na compreender o que faz seu corpo\nreagir. Muitas dessas reações vieram\nde casa, sem você perceber.\n\nAlém das reações, você herdou\ndas suas raízes muitas histórias\nde **força**. Agora, você vai aprender\na reconhecer, no seu corpo,\na força que recebeu.",
     convite: ["Nesta semana, o convite é", "reconhecer."],
     lados: {
       titulo: "**Quando você olha:**",
-      nomes: ["Só para o que faltou", "Também para o que recebeu"],
-      contrai: "O corpo pode contrair.",
+      nomes: ["Só para o que faltou", "Ao olhar para o que recebeu"],
+      contrai: "O corpo fica contraído.",
       expande: "Você enxerga a força que já tem.",
     },
   },
   cartao_texto: "",
-  cartao_fechamento: "**v:Que força você recebeu**\n**v:e ainda não reconheceu?**",
+  cartao_fechamento: "**v:Quais forças você recebeu**\n**v:e ainda não reconheceu?**",
   imagem_cartao: "/imagens/sem7-abertura.jpg",
   convite: "Nesta semana, o convite é reconhecer.\nCada vez que reconheço\no que recebi,\njá estou presente.",
   frase_semana: "“Reconhecer e aceitar\nas nossas raízes\nnos fortalece.”",

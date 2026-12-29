@@ -643,8 +643,11 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
         {semana.titulo}
       </h2>
       <div className={`mt-4 space-y-3 ${semana.numero >= 6 ? "pl-[9px]" : ""}`}>
-        {c.sinais.map((s) => (
-          <div key={s.titulo} className="flex items-center gap-4 text-left">
+        {c.sinais.map((s, i) => (
+          <div
+            key={s.titulo}
+            className={`flex items-center gap-4 ${c.alternado && i % 2 ? "flex-row-reverse text-right" : "text-left"}`}
+          >
             <img src={s.icone} alt="" className="h-[88px] w-[88px] shrink-0" />
             <p className="text-[17px] leading-[1.4]">
               <span className="block">
