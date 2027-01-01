@@ -5,7 +5,7 @@
  * dificuldade com a mãe poderia travar já na primeira.
  */
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CaixaQueCresce } from "@/components/CaixaQueCresce";
@@ -57,7 +57,7 @@ function guardarRaiz(v: ReturnType<typeof lerRaiz>) {
 
 const NOMES = {
   1: ["Abertura", "Presença", "Descreva", "Áudio", "Meu registro", "Pérola"],
-  2: ["Abertura", "Presença", "O que doeu", "O que sonhou", "Para levar", "Pérola"],
+  2: ["Abertura", "Presença", "O que doeu", "O sonho", "Para levar", "Pérola"],
   3: ["Abertura", "Escuta", "Semelhanças", "O corpo", "Para levar", "Pérola"],
 } as const;
 const PEROLAS = {
@@ -73,7 +73,7 @@ const CONTINUAR = {
 
 function P({ children, className = "" }: { children: string; className?: string }) {
   return (
-    <p className={`whitespace-pre-line text-pretty text-lg leading-[1.42] ${className}`}>
+    <p className={`whitespace-pre-line text-lg leading-[1.42] ${className}`}>
       <TextoNegrito texto={children} />
     </p>
   );
@@ -86,8 +86,26 @@ function Lista({ itens, numerada = false }: { itens: string[]; numerada?: boolea
       className={`mt-3 space-y-2.5 pl-5 text-[17px] leading-[1.4] ${numerada ? "list-decimal marker:font-bold marker:text-vinho" : "list-disc"}`}
     >
       {itens.map((i) => (
-        <li key={i} className="text-pretty">
-          <TextoNegrito texto={i} />
+        <li key={i} className="whitespace-pre-line text-pretty">
+          {i.includes("\n- ") ? (
+            i.split("\n").map((l) =>
+              l.startsWith("- ") ? (
+                <span key={l} className="mt-1.5 flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-[#4A3B2C] bg-white"
+                  />
+                  <span>{l.slice(2)}</span>
+                </span>
+              ) : (
+                <span key={l} className="mt-1.5 block first:mt-0">
+                  <TextoNegrito texto={l} />
+                </span>
+              ),
+            )
+          ) : (
+            <TextoNegrito texto={i} />
+          )}
         </li>
       ))}
     </Tag>
@@ -103,16 +121,50 @@ function Quadro({ titulo, children }: { titulo: string; children: ReactNode }) {
   );
 }
 
-/** Frases para dizer em voz alta. */
-function Dizer({ chamada, frases }: { chamada: string; frases: string[] }) {
+/** Folhinha que marca o começo de cada frase. */
+function Folhinha() {
   return (
-    <div className="mt-6 rounded-2xl border-2 border-dourado bg-[#FBF1DC] px-4 py-5 text-center">
-      <p className="text-balance text-[17px] leading-snug">{chamada}</p>
-      {frases.map((f) => (
-        <p key={f} className="mt-2.5 text-balance text-xl leading-snug font-bold text-vinho">
-          {f}
-        </p>
-      ))}
+    <svg viewBox="0 0 20 20" aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0">
+      <path d="M3 17C2 8 8 2.5 18 2.5 18 12 12.500 18 3 17Z" fill="#8FA36B" />
+      <path d="M3 17C7 12 10.500 9 14 6.500" stroke="#5F7340" strokeWidth="1.3" fill="none" />
+    </svg>
+  );
+}
+
+/** Frases para dizer em voz alta: ícone no canto e uma folhinha em cada frase (Silvana, 01/01). */
+function Dizer({
+  chamada,
+  frases,
+  icone,
+  direita = false,
+}: {
+  chamada: string;
+  frases: string[];
+  icone: string;
+  direita?: boolean;
+}) {
+  return (
+    <div className="relative mt-8 pt-5">
+      <img
+        src={icone}
+        alt=""
+        className={`absolute top-0 z-10 h-[118px] w-[118px] rounded-full drop-shadow-sm ${direita ? "-right-1.5" : "-left-1.5"}`}
+      />
+      <div className="rounded-2xl border border-dourado bg-[#FBF1DC] px-4 pb-5">
+        <div
+          className={`flex min-h-[108px] flex-col justify-center pt-2 ${direita ? "pr-[108px]" : "pl-[112px]"}`}
+        >
+          <p className="whitespace-pre-line text-lg leading-snug font-bold text-vinho">{chamada}</p>
+        </div>
+        <ul className="mt-2 space-y-2.5">
+          {frases.map((f) => (
+            <li key={f} className="flex gap-2.5 text-[17px] leading-snug font-semibold">
+              <Folhinha />
+              <span className="text-balance">{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -125,6 +177,8 @@ function Uma({
   colunas = 2,
   outro,
   mudarOutro,
+  icone,
+  nota,
 }: {
   texto: string;
   opcoes: string[];
@@ -133,11 +187,22 @@ function Uma({
   colunas?: 1 | 2;
   outro?: string;
   mudarOutro?: (v: string) => void;
+  icone?: string;
+  nota?: string | undefined;
 }) {
   return (
-    <div className={`${CARTAO} p-5`}>
-      <p className="whitespace-pre-line text-lg leading-snug font-semibold text-vinho">{texto}</p>
-      <p className="mb-2 text-base text-muted-foreground">(escolha uma)</p>
+    <div className={`relative ${CARTAO} p-5`}>
+      {icone && (
+        <img
+          src={icone}
+          alt=""
+          className="absolute -top-5 -right-1.5 h-[118px] w-[118px] rounded-full drop-shadow-sm"
+        />
+      )}
+      <div className={icone ? "min-h-[88px] pr-[100px]" : ""}>
+        <p className="whitespace-pre-line text-lg leading-snug font-semibold text-vinho">{texto}</p>
+        <p className="mb-2 text-base text-muted-foreground">(escolha uma)</p>
+      </div>
       <div className={`grid gap-x-3 gap-y-1 ${colunas === 2 ? "grid-cols-2" : ""}`}>
         {opcoes.map((op) => (
           <button
@@ -162,6 +227,11 @@ function Uma({
           className={`mt-3 ${CAIXA}`}
         />
       )}
+      {nota && (
+        <p className="fade-in-up mt-4 border-t border-[#E2D4C0] pt-4 text-center text-balance text-[17px] leading-snug">
+          {nota}
+        </p>
+      )}
     </div>
   );
 }
@@ -170,13 +240,17 @@ function Escrever({
   texto,
   valor,
   mudar,
+  centro = false,
 }: {
+  centro?: boolean;
   texto: string;
   valor: string;
   mudar: (v: string) => void;
 }) {
   return (
-    <label className={`block ${CARTAO} p-5 text-lg leading-snug font-semibold text-vinho`}>
+    <label
+      className={`block ${CARTAO} p-5 text-lg leading-snug font-semibold text-vinho ${centro ? "text-center" : ""}`}
+    >
       <span className="whitespace-pre-line">{texto}</span>
       <textarea
         rows={2}
@@ -194,6 +268,9 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
   const parte = t.parte ?? 1;
   const [tela, setTela] = useState(1);
   const [mais, setMais] = useState(false);
+  const [opiniao, setOpiniao] = useState(false);
+  const [aval, setAval] = useState<Record<string, string>>({});
+  const [semMae, setSemMae] = useState(false);
   const [r, setR] = useState<Respostas>(() => {
     const g = lerRaiz();
     return { quem: g.quem ?? "", nome: g.nome ?? "" };
@@ -265,9 +342,6 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
   );
   const fim = (
     <>
-      <div className="mt-6">
-        <AvaliacaoPiloto valores={r} mudar={por} />
-      </div>
       <button onClick={() => void concluir()} disabled={salvando} className={BOTAO}>
         Registrar e ver a pérola do dia
       </button>
@@ -292,9 +366,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
   const quem = (
     <>
       <Uma
-        texto={
-          parte === 1 ? "Quem você vai\ndescrever?" : "Para quem você\nvai olhar hoje?"
-        }
+        texto={parte === 1 ? "Quem você vai\ndescrever?" : "Para quem você\nvai olhar hoje?"}
         opcoes={[MAE, OUTRA_PESSOA]}
         colunas={1}
         valor={txt("quem")}
@@ -317,16 +389,13 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
     <Uma texto={texto} opcoes={opcoes} valor={txt(id)} mudar={(v) => por(id, v)} />
   );
   const presenca = (
-    <CartaoIcone
-      icone={ic(`${"abc"[parte - 1]}-presenca`)}
-      cabecalho={<Chamada>Esteja presente</Chamada>}
-    >
+    <CartaoIcone icone={ic("b-presenca")} cabecalho={<Chamada>Esteja presente</Chamada>}>
       <Lista
         numerada
         itens={[
-          `Sente-se ${parte === 2 ? "confortavelmente" : "com conforto"}, com os pés totalmente apoiados no\u00a0chão.`,
+          "Sente-se confortavelmente, com os pés totalmente apoiados no\u00a0chão.",
           "Coloque as mãos em cima do coração.",
-          "Inspire contando **até 4**. Solte o ar contando **até 6**. Faça **3\u00a0vezes**.",
+          "Inspire contando **até 4**.\nSolte o ar contando **até 6**.\nFaça **3 vezes**.",
         ]}
       />
     </CartaoIcone>
@@ -334,7 +403,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
   const pare =
     "Se ficar difícil, pare, sinta os pés no chão e procure alguém de confiança ou um profissional.";
   const violencia =
-    "Se houve violência ou se essa história ainda dói muito, escolha outra pessoa que cuidou de\u00a0você.";
+    "Se houve violência ou se alguma história ainda dói muito, escolha outra pessoa que cuidou de\u00a0você.";
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
@@ -348,25 +417,29 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
 
       {tela === 1 && (
         <section key="r1" className="fade-in-up">
-          {t.imagem && (
+          {t.imagem && !(parte === 1 && mais) && (
             <img
               src={t.imagem}
               alt=""
               className="mb-6 aspect-video w-full rounded-3xl object-cover shadow-suave"
             />
           )}
-          <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
-            Semana {t.semana} · {t.dia_semana}
-            <br />
-            {t.rotulo}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">
-            {t.titulo.split("\n")[0]}
-            <span className="block text-ocre">{t.titulo.split("\n")[1]}</span>
-          </h1>
-          <p className="mt-2 whitespace-pre-line text-base font-semibold text-oliva">{t.quando}</p>
+          <div className={parte === 1 && mais ? "hidden" : ""}>
+            <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+              Semana {t.semana} · {t.dia_semana}
+              <br />
+              {t.rotulo}
+            </p>
+            <h1 className="mt-2 font-serif text-3xl leading-snug font-semibold text-vinho">
+              {t.titulo.split("\n")[0]}
+              <span className="block text-ocre">{t.titulo.split("\n")[1]}</span>
+            </h1>
+            <p className="mt-2 whitespace-pre-line text-base font-semibold text-oliva">
+              {t.quando}
+            </p>
+          </div>
 
-          {parte === 1 && (
+          {parte === 1 && !mais && (
             <>
               <p className="mt-7 text-xl leading-snug font-bold text-vinho">
                 Olhe para uma
@@ -388,33 +461,33 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                   "Hoje, você olha para a sua **mãe**, porque foi no corpo dela que a sua vida\u00a0começou."
                 }
               </P>
-              {!mais && (
-                <button onClick={() => setMais(true)} className={BOTAO}>
-                  Continuar
-                </button>
-              )}
-              {mais && (
-                <div className="fade-in-up">
-                  <P className="mt-6 border-t border-dourado pt-6">
-                    {
-                      "Esta tarefa favorece um **novo olhar** para a sua mãe e um **novo jeito de se relacionar** com ela, mesmo que ela já tenha partido."
-                    }
-                  </P>
-                  <P className="mt-4">
-                    {"Faça **no seu tempo**, com calma e com carinho por você."}
-                  </P>
-                  <Quadro titulo="Não conheceu a sua mãe?">
-                    <p className="mt-2 text-[17px]">Você pode optar por:</p>
-                    <Lista
-                      itens={[
-                        "imaginar uma conversa com sua mãe, mesmo sem conhecê-la, ou",
-                        "escolher quem ocupou esse lugar na sua\u00a0vida.",
-                      ]}
-                    />
-                  </Quadro>
-                </div>
-              )}
+              <button
+                onClick={() => {
+                  setMais(true);
+                  window.scrollTo({ top: 0 });
+                }}
+                className={BOTAO}
+              >
+                Continuar
+              </button>
             </>
+          )}
+          {parte === 1 && mais && (
+            <div className="fade-in-up">
+              <img
+                src={ic("b-raiz")}
+                alt=""
+                className="mx-auto h-[150px] w-[150px] rounded-full drop-shadow-sm"
+              />
+              <h1 className="mt-4 text-center font-serif text-3xl leading-snug font-semibold text-vinho">
+                Um novo olhar
+              </h1>
+              <P className="mt-4">
+                {
+                  "Esta tarefa favorece um **novo olhar** para a sua mãe e um **novo jeito de se relacionar** com ela, mesmo que ela já tenha partido."
+                }
+              </P>
+            </div>
           )}
           {parte === 2 && (
             <>
@@ -428,7 +501,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
               </P>
               <P className="mt-4">
                 {
-                  "As **raízes** também encontram pedras no caminho e continuam a buscar água. Conhecer as pedras e os sonhos dessa raiz ajuda você a reconhecer a força que chegou até\u00a0você."
+                  "As **raízes** também encontram pedras no caminho e continuam a buscar água. Conhecer as pedras e os sonhos dessa raiz ajuda você a reconhecer a força que recebeu\u00a0dela."
                 }
               </P>
             </>
@@ -459,31 +532,67 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                 <span className="block font-bold">Hoje, o convite é:</span>
                 <TextoNegrito texto={t.convite} />
               </p>
+              {parte === 1 && (
+                <>
+                  <P className="mt-4">
+                    {"Faça **no seu tempo**, com calma e com carinho por você."}
+                  </P>
+                  <button
+                    type="button"
+                    aria-expanded={semMae}
+                    onClick={() => setSemMae(!semMae)}
+                    className="mt-6 flex w-full items-center justify-between rounded-full border-2 border-dourado bg-[#FBF1DC] px-6 py-3.5 text-left text-lg font-semibold text-vinho"
+                  >
+                    Não conheceu a sua mãe?
+                    <ChevronDown
+                      size={24}
+                      className={`shrink-0 transition ${semMae ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {semMae && (
+                    <div className="fade-in-up mt-3 rounded-2xl bg-[#FBF1DC] px-5 py-4">
+                      <p className="text-[17px]">Você pode optar por:</p>
+                      <Lista
+                        itens={[
+                          "imaginar uma conversa com sua mãe, mesmo sem conhecê-la, ou",
+                          "escolher quem ocupou esse lugar na sua\u00a0vida.",
+                        ]}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
               {parte === 2 && (
                 <div className={`mt-6 ${CARTAO} p-5`}>
                   <Chamada>Escolha o seu caminho</Chamada>
                   <Lista
                     itens={[
-                      "**v:Se for possível conversar:** pergunte, com respeito e carinho: Qual foi a maior dor da sua vida? Que sonho você ainda não realizou? Depois, volte para continuar.",
+                      "**v:Se for possível conversar:** pergunte, com respeito e\u00a0carinho:\n- Qual foi a maior dor da sua\u00a0vida?\n- Que sonho você ainda não\u00a0realizou?\nDepois, volte para continuar.",
                       "**v:Se essa pessoa fala pouco:** lembre-se de um momento em que ela falou sobre isso ou em que você percebeu o que ela sentia.",
-                      "**v:Se ela já partiu ou se não é bom conversar:** fique em silêncio por alguns minutos, com as mãos em cima do coração, e perceba o que vai chegar e\u00a0acolha.",
+                      "**v:Se ela já partiu ou se é difícil conversar:** fique em silêncio por alguns minutos, com as mãos em cima do coração, e perceba o que vai chegar e\u00a0acolha.",
                     ]}
                   />
                 </div>
               )}
-              {parte !== 2 && (
+              {parte === 1 && (
+                <div className="mt-8">
+                  <CartaoIcone
+                    icone={ic("a-escrever")}
+                    cabecalho={<Chamada>{"Deixe\npor perto"}</Chamada>}
+                  >
+                    <Lista
+                      itens={[
+                        "O seu caderno e uma\u00a0caneta",
+                        "O celular, para gravar um áudio só\u00a0seu",
+                      ]}
+                    />
+                  </CartaoIcone>
+                </div>
+              )}
+              {parte === 3 && (
                 <div className={`mt-6 ${CARTAO} p-5`}>
                   <Chamada>Deixe por perto</Chamada>
-                  <Lista
-                    itens={
-                      parte === 1
-                        ? [
-                            "O seu caderno e uma\u00a0caneta",
-                            "O celular, para gravar um áudio só\u00a0seu",
-                          ]
-                        : ["O áudio que você guardou", "O seu caderno e uma\u00a0caneta"]
-                    }
-                  />
+                  <Lista itens={["O áudio que você guardou", "O seu caderno e uma\u00a0caneta"]} />
                   {parte === 3 && (
                     <P className="mt-3 text-[17px]">
                       {
@@ -502,7 +611,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                           pare,
                         ]
                       : [
-                          "Você não precisa conversar com essa pessoa nem aprovar o que ela\u00a0fez.",
+                          "Você não precisa conversar nem aprovar algumas coisas que ela\u00a0fez.",
                           violencia,
                           pare,
                         ]
@@ -548,7 +657,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                 numerada
                 itens={[
                   `O que você **admira** em ${nome}.`,
-                  `O que é **difícil** para você em ${nome}.`,
+                  `O que é **difícil** você aceitar em ${nome}.`,
                   `O que você **aprendeu** com ${nome}.`,
                   "O que esse aprendizado traz de bom para você, ou nem tão bom\u00a0assim.",
                   "O que **aproxima** vocês.",
@@ -632,8 +741,9 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             />
           </div>
           <Dizer
-            chamada="Diga em voz alta, com calma:"
-            frases={["Algumas coisas me faltaram,", "mas recebi .............."]}
+            icone={ic("coracao")}
+            chamada={"Diga em voz alta,\ncom calma:"}
+            frases={["Algumas coisas me faltaram, mas\u00a0recebi .............."]}
           />
           {fim}
         </section>
@@ -681,25 +791,20 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             />
           </div>
           <Dizer
-            chamada="Imagine sua mãe ou alguém que você escolheu na sua frente. Diga com respeito:"
-            frases={[
-              "Eu vejo que houve dor na sua história.",
-              "Com respeito, deixo essa dor com você.",
-            ]}
+            icone={ic("coracao")}
+            chamada="Imagine na sua frente sua mãe ou quem você escolheu e diga com respeito:"
+            frases={["Eu vejo que houve dor na sua história e respeito as suas\u00a0escolhas."]}
           />
-          <P className="mt-5 text-center text-balance">
-            {"Solte o ar lentamente 2 vezes. Sinta o apoio da cadeira."}
-          </P>
           {viagem}
           {seguir}
         </section>
       )}
       {parte === 2 && tela === 4 && (
         <section key="b4" className="fade-in-up">
-          <Titulo>O que sonhou</Titulo>
+          <Titulo>O maior sonho</Titulo>
           <div className="mt-6">
             <Uma
-              texto={`Que sonho ${nome}\nnão conseguiu realizar?`}
+              texto={`Qual foi o maior sonho\nque ${nome} teve e não\nconseguiu realizar?`}
               colunas={1}
               opcoes={[
                 "Ter a própria casa",
@@ -719,7 +824,9 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             />
           </div>
           <Dizer
-            chamada="Diga em voz alta:"
+            icone={ic("b-presenca")}
+            direita
+            chamada={"Agora, diga\nem voz alta:"}
             frases={
               txt("sonho") === "Não sei"
                 ? ["Eu não sei qual foi o seu sonho.", "Mesmo assim, eu vejo você."]
@@ -746,12 +853,16 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
       )}
       {parte === 2 && tela === 5 && (
         <section key="b5" className="fade-in-up">
-          <Titulo>Para levar com você</Titulo>
-          <div className="mt-6 rounded-2xl border-2 border-verde bg-[#E3EFE6] p-5 text-center">
-            <img src={ic("b-raiz")} alt="" className="mx-auto h-[118px] w-[118px] rounded-full" />
-            <p className="mt-3 text-[17px] font-semibold text-vinho">
-              Dessa raiz, você recebeu:
-            </p>
+          <div className="text-center">
+            <Titulo>Para levar com você</Titulo>
+          </div>
+          <div className="relative mt-[104px] rounded-2xl border-2 border-verde bg-[#E3EFE6] px-5 pt-[92px] pb-6 text-center">
+            <img
+              src={ic("b-raiz")}
+              alt=""
+              className="absolute -top-[84px] left-1/2 h-[168px] w-[168px] -translate-x-1/2 rounded-full drop-shadow-sm"
+            />
+            <p className="text-[17px] font-semibold text-vinho">Dessa raiz, você recebeu:</p>
             <p className="mt-1 text-balance text-xl leading-snug font-bold text-[#4F5D33]">
               {recebeuAntes.length ? recebeuAntes.join(", ") : "A vida"}
             </p>
@@ -766,32 +877,35 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           </div>
           <div className="mt-5">
             <Escrever
+              centro
               texto={"O que você recebeu dessa\nraiz e quer usar no seu\ntrabalho nesta semana?"}
               valor={txt("usar")}
               mudar={(v) => por("usar", v)}
             />
           </div>
           <Dizer
-            chamada="Coloque as mãos em cima do coração e diga:"
+            icone={ic("coracao")}
+            chamada={"Coloque as mãos\nem cima do coração\ne diga:"}
             frases={[
               outra ? "O seu cuidado chegou até mim." : "A vida chegou a mim através de você.",
               "Recebo com gratidão o que me fortalece.",
               "Com a força dessa raiz, eu cocrio a minha prosperidade.",
             ]}
           />
-          <div className="mt-6">
-            {seuCorpo("corpo_depois", "E agora, como está\no seu corpo?", [
-              "Expandido",
-              "Contraído",
-              "Igual ao começo",
-              "Não percebi",
-            ])}
+          <div className="mt-10">
+            <Uma
+              icone={ic("observa")}
+              texto={"Depois de dizer\nessas frases,\nperceba: como está\no seu corpo?"}
+              opcoes={["Expandido", "Contraído", "Igual ao começo", "Não percebi"]}
+              valor={txt("corpo_depois")}
+              mudar={(v) => por("corpo_depois", v)}
+              nota={
+                txt("corpo_depois") === "Contraído"
+                  ? "Está tudo bem. Acolha o que você sente, no seu tempo. Caminhe um pouco, beba água e respire lentamente."
+                  : undefined
+              }
+            />
           </div>
-          <P className="mt-4 text-center text-balance">
-            {
-              "Se ainda estiver contraído, tudo bem. Este é o primeiro movimento. Caminhe um pouco, beba água e respire lentamente."
-            }
-          </P>
           {fim}
         </section>
       )}
@@ -852,9 +966,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
               icone={ic("c-escrever")}
               cabecalho={<Chamada>{"Escreva até\n3 semelhanças"}</Chamada>}
             >
-              <p className="mt-2 text-[17px] leading-[1.4]">
-                No caderno, complete a frase:
-              </p>
+              <p className="mt-2 text-[17px] leading-[1.4]">No caderno, complete a frase:</p>
               <p className="mt-1.5 text-xl leading-snug font-bold text-ocre">
                 Assim como a minha mãe, eu também ..............
               </p>
@@ -937,6 +1049,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             </div>
           </div>
           <Dizer
+            icone={ic("coracao")}
             chamada="Imagine essa pessoa na sua frente. Coloque as mãos em cima do coração e diga:"
             frases={[
               "Com gratidão, levo comigo o que me fortalece.",
@@ -1002,6 +1115,30 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           <p className="my-7 text-balance rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-4 text-lg leading-snug">
             <TextoNegrito texto={CONTINUAR[parte]} />
           </p>
+          <button
+            type="button"
+            aria-expanded={opiniao}
+            onClick={() => setOpiniao(!opiniao)}
+            className="mb-7 flex w-full items-center justify-between gap-3 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-6 py-4 text-left text-lg leading-snug font-semibold text-vinho"
+          >
+            <span>
+              Conte como foi para você
+              <br />
+              fazer esta tarefa
+            </span>
+            <ChevronDown
+              size={24}
+              className={`shrink-0 transition ${opiniao ? "rotate-180" : ""}`}
+            />
+          </button>
+          {opiniao && (
+            <div className="fade-in-up mb-7 text-left">
+              <AvaliacaoPiloto
+                valores={aval}
+                mudar={(k, v) => setAval((a) => ({ ...a, [k]: v }))}
+              />
+            </div>
+          )}
           <CartaoFizDeNovoFinal
             titulo={"Quer fazer\nde novo em\noutro dia?"}
             texto={"Você pode repetir esta tarefa\nquando sentir vontade."}
@@ -1023,6 +1160,17 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           <button
             onClick={() => {
               guardarGratidao(t.id, gratidao);
+              const dadas = Object.fromEntries(Object.entries(aval).filter(([, v]) => v.trim()));
+              if (Object.keys(dadas).length)
+                void supabase.auth.getUser().then(({ data }) => {
+                  if (data.user)
+                    void supabase
+                      .from("registros")
+                      .insert({ usuario_id: data.user.id, exercicio_id: t.id, respostas: dadas })
+                      .then(({ error }) => {
+                        if (error) console.warn("Opinião não enviada ao banco:", error.message);
+                      });
+                });
               inicio();
             }}
             className={BOTAO}
