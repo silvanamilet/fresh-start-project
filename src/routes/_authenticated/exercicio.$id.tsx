@@ -1,12 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { CaixaQueCresce } from "@/components/CaixaQueCresce";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Circle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
-import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
+import { BotaoOpiniao, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
 import { lembrarCrianca } from "@/lib/conteudo-prosperando";
 import { ContadorCrenca, RegistroBambu } from "@/components/RegistroBambu";
@@ -107,7 +107,7 @@ function ExercicioPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [tela, passo2]);
+  }, [tela, passo2, aberturaToda]);
 
   if (!ex)
     return (
@@ -124,11 +124,15 @@ function ExercicioPage() {
 
   // Abertura em duas partes: o convite e os materiais só aparecem depois de Continuar
   const parte1 = !!ex.subtitulo_parte2 && !aberturaToda;
+  // A segunda parte abre numa página própria, sem as sobras da primeira (Silvana, 01/01)
+  const pagina2 = !!ex.subtitulo_parte2 && aberturaToda;
 
+  const nomeCavalinho = ((respostas["nome"] as string) ?? "").trim() || "cavalinho";
   const antesDaPratica = !!ex.orientacoes_tela2 && passo2 !== "pratica";
   const voltarUma = () => {
     if (tela === 2 && ex.orientacoes_tela2 && passo2 !== "inicio") setPasso2("inicio");
     else if (tela > 1 && tela < 4) setTela(tela - 1);
+    else if (tela === 1 && pagina2) setAberturaToda(false);
     else void navigate({ to: "/inicio" });
   };
 
@@ -146,6 +150,13 @@ function ExercicioPage() {
         respostas,
       });
       if (error) console.warn("Registro não enviado ao banco:", error.message);
+      // A resposta nova da quinta volta na brincadeira do cavalinho, na sexta
+      if (ex.id === PAUSA && typeof respostas["resposta"] === "string")
+        try {
+          localStorage.setItem(CHAVE_RESPOSTA, respostas["resposta"].trim());
+        } catch {
+          /* sem armazenamento: só não volta na sexta */
+        }
       if (vezesAntes === 0) setVezes(somarVez(ex.id));
       setTela(4);
     } catch (e) {
@@ -168,7 +179,14 @@ function ExercicioPage() {
 
       {tela === 1 && (
         <section key="t1" className={`fade-in-up ${ex.centro_titulos ? "text-center" : ""}`}>
-          {ex.imagem && ex.imagem_redonda && (
+          {pagina2 && ex.icone_parte2 && (
+            <img
+              src={ex.icone_parte2}
+              alt=""
+              className="mx-auto h-[150px] w-[150px] rounded-full drop-shadow-sm"
+            />
+          )}
+          {!pagina2 && ex.imagem && ex.imagem_redonda && (
             <img
               src={ex.imagem}
               alt=""
@@ -176,7 +194,7 @@ function ExercicioPage() {
               loading="lazy"
             />
           )}
-          {ex.imagem && !ex.imagem_redonda && (
+          {!pagina2 && ex.imagem && !ex.imagem_redonda && (
             <img
               src={ex.imagem}
               alt=""
@@ -184,23 +202,27 @@ function ExercicioPage() {
               loading="lazy"
             />
           )}
-          <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
-            Semana {ex.semana} · {ex.dia_semana} · {ex.duracao}
-          </p>
-          {ex.titulo.includes(": ") ? (
-            // Brincadeira, Meditação...: o tipo na primeira linha e o nome embaixo, em ocre
-            <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
-              {ex.titulo.split(": ")[0]}
-              <span className="block whitespace-pre-line text-ocre">
-                {ex.titulo.split(": ").slice(1).join(": ")}
-              </span>
-            </h1>
-          ) : (
-            <h1 className="mt-2 text-balance font-serif text-3xl leading-snug text-vinho font-semibold">
-              {ex.titulo}
-            </h1>
+          {!pagina2 && (
+            <>
+              <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
+                Semana {ex.semana} · {ex.dia_semana} · {ex.duracao}
+              </p>
+              {ex.titulo.includes(": ") ? (
+                // Brincadeira, Meditação...: o tipo na primeira linha e o nome embaixo, em ocre
+                <h1 className="mt-2 font-serif text-3xl leading-snug text-vinho font-semibold">
+                  {ex.titulo.split(": ")[0]}
+                  <span className="block whitespace-pre-line text-ocre">
+                    {ex.titulo.split(": ").slice(1).join(": ")}
+                  </span>
+                </h1>
+              ) : (
+                <h1 className="mt-2 text-balance font-serif text-3xl leading-snug text-vinho font-semibold">
+                  {ex.titulo}
+                </h1>
+              )}
+            </>
           )}
-          {ex.subtitulo && (
+          {!pagina2 && ex.subtitulo && (
             <div
               className={`mt-4 text-lg leading-relaxed text-foreground ${ex.abertura_compacta ? "space-y-3.5" : ""}`}
             >
@@ -211,11 +233,15 @@ function ExercicioPage() {
               ))}
             </div>
           )}
-          {ex.registro_vivo === "bambu" && <ContadorCrenca />}
-          {ex.subtitulo_parte2 && aberturaToda && (
-            <p className="fade-in-up mt-6 whitespace-pre-line border-t border-dourado pt-6 text-lg leading-relaxed text-foreground">
-              <TextoNegrito texto={ex.subtitulo_parte2} />
-            </p>
+          {!pagina2 && ex.registro_vivo === "bambu" && <ContadorCrenca />}
+          {pagina2 && (
+            <div className="mt-6 space-y-3.5 text-lg leading-relaxed text-foreground">
+              {ex.subtitulo_parte2?.split("\n\n").map((t) => (
+                <p key={t} className="whitespace-pre-line">
+                  <TextoNegrito texto={t} />
+                </p>
+              ))}
+            </div>
           )}
           {!parte1 && ex.descricao_tela1 && (
             <>
@@ -226,7 +252,7 @@ function ExercicioPage() {
               </p>
               {ex.descricao_tela1.includes("\n") && (
                 <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-foreground">
-                  {ex.descricao_tela1.split("\n").slice(1).join("\n")}
+                  <TextoNegrito texto={ex.descricao_tela1.split("\n").slice(1).join("\n")} />
                 </p>
               )}
             </>
@@ -292,7 +318,9 @@ function ExercicioPage() {
               {horariosPercebi(ex.id).length > 0 && ` (${horariosPercebi(ex.id).length} hoje)`}
             </button>
           )}
-          <PaginaAnterior onClick={() => void navigate({ to: "/inicio" })} />
+          <PaginaAnterior
+            onClick={() => (pagina2 ? setAberturaToda(false) : void navigate({ to: "/inicio" }))}
+          />
         </section>
       )}
 
@@ -409,7 +437,25 @@ function ExercicioPage() {
                   <ListaPassos
                     canto={ex.semana >= 6}
                     folga={ex.semana >= 6}
-                    itens={ex.itens_tela2.slice(et.inicio, fim)}
+                    itens={ex.itens_tela2
+                      .slice(et.inicio, fim)
+                      .map((i) => i.replaceAll("{cavalinho}", nomeCavalinho))}
+                    blocos={{
+                      "[nome]": (
+                        <CaixaQueCresce
+                          maxLength={40}
+                          placeholder="Escreva aqui o nome dele"
+                          aria-label="Nome do cavalinho"
+                          value={(respostas["nome"] as string) ?? ""}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setRespostas((r) => ({ ...r, nome: v }));
+                          }}
+                          className="mt-3 w-full rounded-xl border border-[#C6B3A2] bg-white px-4 py-2.5 text-lg outline-none focus:border-dourado"
+                        />
+                      ),
+                      "[respostas]": <RespostasNovas />,
+                    }}
                     icones={ex.icones_tela2?.slice(et.inicio, fim)}
                   />
                 </div>
@@ -425,6 +471,7 @@ function ExercicioPage() {
                 </p>
               )}
               <ListaPassos
+                blocos={{ "[pares]": <ParesCrencas /> }}
                 folga={ex.semana >= 6}
                 canto={!!ex.passos_icone_canto || ex.semana >= 6}
                 respiro={ex.semana >= 4 || !!ex.centro_tela2}
@@ -591,10 +638,6 @@ function ExercicioPage() {
             voltar={() => setTela(2)}
             fim={
               <>
-                <AvaliacaoPiloto
-                  valores={respostas}
-                  mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
-                />
                 {erro && <p className="mt-4 text-base text-destructive">{erro}</p>}
                 <button
                   type="button"
@@ -673,7 +716,7 @@ function ExercicioPage() {
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${p.icone_no_meio ? "!mt-[94px] pt-[87px]" : iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? (n > 0 ? "!mt-[78px]" : "mt-12") : "mt-10") : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${p.icone_no_meio ? "!mt-[94px] pt-[87px]" : iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? (n > 0 ? "!mt-[96px]" : "mt-12") : "mt-10") : ""}`}
                 >
                   {iconeTopo && (
                     <img
@@ -736,7 +779,10 @@ function ExercicioPage() {
                       <p className="mb-3 text-base font-semibold text-vinho">{g.rotulo}</p>
                       <div className="-mr-2 grid grid-cols-2 gap-x-1 pl-1.5 [&>label]:gap-2">
                         {p.opcoes?.map((op) => (
-                          <label key={op} className="mb-3 flex items-center gap-3 text-base text-balance">
+                          <label
+                            key={op}
+                            className="mb-3 flex items-center gap-3 text-base text-balance"
+                          >
                             <input
                               type="radio"
                               name={g.id}
@@ -907,11 +953,6 @@ function ExercicioPage() {
               );
             })}
 
-            <AvaliacaoPiloto
-              valores={respostas}
-              mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
-            />
-
             {erro && <p className="text-base text-destructive">{erro}</p>}
 
             <button
@@ -959,6 +1000,8 @@ function ExercicioPage() {
               <p className="mt-3 text-sm font-semibold text-ocre">Silvana Milet</p>
             </div>
           )}
+          {/* Logo depois do registro, antes de "Quer fazer mais uma vez?" (Silvana, 01/01) */}
+          {ex.convite_encontro && <Preparo texto={ex.convite_encontro} />}
           <Enfeite />
           <div className="rounded-2xl bg-card p-5 text-center shadow-suave">
             <p className="mb-1 text-lg font-semibold leading-snug text-vinho">Gratidão do dia</p>
@@ -971,7 +1014,7 @@ function ExercicioPage() {
               className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
             />
           </div>
-          <Enfeite />
+          <BotaoOpiniao id={ex.id} oque="este exercício" />
           {/* Aparece sempre (Silvana, 12/12): convida quem fez pela primeira vez e registra quem repetiu */}
           <CartaoFizDeNovoFinal
             titulo={ex.fiz_de_novo?.titulo}
@@ -991,7 +1034,6 @@ function ExercicioPage() {
               });
             }}
           />
-          {ex.convite_encontro && <Preparo texto={ex.convite_encontro} />}
           <button
             onClick={() => {
               guardarGratidao(ex.id, gratidao);
@@ -1025,8 +1067,11 @@ function ListaPassos({
   iconeGrande,
   canto,
   folga,
+  blocos,
 }: {
   itens: string[];
+  /** Partes vivas dentro do cartão: a linha "[nome]" mostra blocos["[nome]"] */
+  blocos?: Record<string, ReactNode>;
   /** Ícone mais para fora do cartão e mais espaço antes do texto (PowerPoint de Silvana, 23/12, semana 6) */
   folga?: boolean;
   /** Ícone no canto de cima do cartão, chamada ao lado e texto embaixo (PowerPoint de Silvana, 21/12) */
@@ -1092,7 +1137,9 @@ function ListaPassos({
                 </div>
                 <div className="text-[16.5px] leading-[1.4]">
                   {(m ? resto : item.split("\n")).map((linha, j) =>
-                    linha === "[espaco]" ? (
+                    blocos?.[linha] ? (
+                      <div key={j}>{blocos[linha]}</div>
+                    ) : linha === "[espaco]" ? (
                       <span key={j} className="block h-3" />
                     ) : linha.startsWith("• ") ? (
                       <span
@@ -1105,9 +1152,13 @@ function ListaPassos({
                         </span>
                       </span>
                     ) : linha === "↓" ? (
-                      <span key={j} className="my-0.5 block pl-[12px] text-[26px] leading-none font-bold">
+                      <span
+                        key={j}
+                        className="my-0.5 block pl-[12px] text-[26px] leading-none font-bold"
+                      >
                         ↓
-                      </span>                    ) : (
+                      </span>
+                    ) : (
                       <span
                         key={j}
                         className={`block pl-[14px] ${folga && linha.startsWith("**") && (m ? resto : item.split("\n"))[j - 1]?.startsWith("**v:") ? "mt-[7px]" : ""}`}
@@ -1163,6 +1214,77 @@ function ListaPassos({
         ),
       )}
     </ul>
+  );
+}
+
+/** Semana 6: a resposta nova escrita na quinta (A pausa antes da resposta) */
+const PAUSA = "a1b2c3d4-0000-4000-8000-000000000601";
+const CHAVE_RESPOSTA = "prosperando:resposta-nova";
+
+function Par({
+  antes,
+  depois,
+  nomes,
+}: {
+  antes: string;
+  depois: string;
+  nomes?: [string, string];
+}) {
+  return (
+    <span className="block rounded-2xl border border-[#E2D4C0] bg-[#FDFAF4] px-3.5 py-3">
+      {nomes && <span className="block text-[15px] text-oliva">{nomes[0]}</span>}
+      <span className="block font-bold text-ocre">{antes}</span>
+      <span aria-hidden="true" className="block leading-tight font-bold text-oliva">
+        ↓
+      </span>
+      {nomes && <span className="block text-[15px] text-oliva">{nomes[1]}</span>}
+      <span className="block font-bold text-[#2F5D4A]">{depois}</span>
+    </span>
+  );
+}
+
+/** Sexta da Semana 6: as frases do gatilho e as respostas novas; primeiro a que a pessoa escreveu */
+function RespostasNovas() {
+  const [minha] = useState(() => {
+    try {
+      return localStorage.getItem(CHAVE_RESPOSTA) ?? "";
+    } catch {
+      return "";
+    }
+  });
+  return (
+    <span className="mt-3 block space-y-2.5">
+      {minha && (
+        <span className="block rounded-2xl border-2 border-verde bg-[#E3EFE6] px-3.5 py-3">
+          <span className="block text-[15px]">A resposta nova que você criou:</span>
+          <span className="block font-bold break-words text-[#2F5D4A]">{minha}</span>
+        </span>
+      )}
+      <Par antes="Achei caro!" depois="Entendo. Posso lhe contar como ele é feito?" />
+      <Par
+        antes="Faz mais barato?"
+        depois="Este é um valor que acho justo para o meu trabalho e para você."
+      />
+      <Par
+        antes="A vizinha vende por menos!"
+        depois="Entendo. O meu trabalho tem o meu jeito e o meu cuidado."
+      />
+    </span>
+  );
+}
+
+/** Sexta da Semana 7: a árvore rígida e o bambu, lado a lado com as crenças */
+function ParesCrencas() {
+  const nomes: [string, string] = ["A árvore rígida diz:", "O bambu responde:"];
+  return (
+    <span className="mt-3 block space-y-2.5">
+      <Par nomes={nomes} antes="Isso não é para mim!" depois="Isso também é para mim." />
+      <Par
+        nomes={nomes}
+        antes="Na minha idade, não aprendo mais!"
+        depois="Sempre é tempo de aprender."
+      />
+    </span>
   );
 }
 

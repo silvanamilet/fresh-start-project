@@ -1,7 +1,17 @@
+import { PaginaAnterior } from "@/components/PaginaAnterior";
 import { Raminho } from "@/components/Raminho";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Headphones, Sparkles, Smile, Check, Lock, LogOut } from "lucide-react";
+import {
+  BookOpen,
+  Headphones,
+  Sparkles,
+  Smile,
+  Check,
+  ChevronDown,
+  Lock,
+  LogOut,
+} from "lucide-react";
 import { TextoNegrito } from "@/components/TextoNegrito";
 import { abrirNaFrase, marcarAberturaVista } from "@/lib/abertura-semana";
 import { vezesFeitas } from "@/components/AvaliacaoPiloto";
@@ -365,7 +375,7 @@ function Inicio() {
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="mx-auto mt-4 block py-2 text-[15px] font-semibold text-verde underline underline-offset-4"
+                className="mt-6 w-full rounded-full border-2 border-verde bg-white px-6 py-3.5 text-lg font-semibold text-verde transition active:scale-[0.98]"
               >
                 ↑ Rever a abertura da semana
               </button>
@@ -475,6 +485,7 @@ function Inicio() {
           <h2 className="mt-8 mb-3 text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
             Os dias da semana {semana.numero}
           </h2>
+          {semana.cartao_tarefinha && <Tarefinha key={semana.numero} t={semana.cartao_tarefinha} />}
           <div className="space-y-3">
             {semana.praticas.map((p) => {
               const aberta = liberada(p);
@@ -521,25 +532,6 @@ function Inicio() {
                       {conteudo}
                     </div>
                   )}
-                  {p.dia === 1 && semana.cartao_tarefinha && (
-                    <div className="ml-6 rounded-2xl border border-dourado bg-[#E3EFE6] p-4">
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={semana.cartao_tarefinha.icone}
-                          alt=""
-                          className="h-24 w-24 shrink-0 rounded-full"
-                        />
-                        <p className="text-lg leading-snug font-bold text-vinho">
-                          {semana.cartao_tarefinha.titulo}
-                        </p>
-                      </div>
-                      <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-snug">
-                        {semana.cartao_tarefinha.itens.map((it) => (
-                          <li key={it}>{it}</li>
-                        ))}
-                      </ol>
-                    </div>
-                  )}
                   {tarefasDoDia.map((t) => (
                     <CartaoTarefa
                       key={t.id}
@@ -563,6 +555,35 @@ function Inicio() {
         </>
       )}
     </main>
+  );
+}
+
+/** Orientação dada na aula (ex.: plantar o feijão): botão que abre, antes do primeiro dia (Silvana, 01/01) */
+function Tarefinha({ t }: { t: NonNullable<SemanaProsperando["cartao_tarefinha"]> }) {
+  const [aberta, setAberta] = useState(false);
+  return (
+    <div className="mb-4 rounded-3xl border-2 border-verde bg-[#E3EFE6]">
+      <button
+        type="button"
+        aria-expanded={aberta}
+        onClick={() => setAberta(!aberta)}
+        className="flex w-full items-center gap-4 px-4 py-3 text-left"
+      >
+        <img src={t.icone} alt="" className="h-20 w-20 shrink-0 rounded-full" />
+        <span className="flex-1 text-xl leading-snug font-bold text-vinho">{t.titulo}</span>
+        <ChevronDown
+          size={26}
+          className={`shrink-0 text-verde transition ${aberta ? "rotate-180" : ""}`}
+        />
+      </button>
+      {aberta && (
+        <ol className="fade-in-up list-decimal space-y-2.5 px-5 pb-5 pl-10 text-[17px] leading-snug marker:font-bold marker:text-vinho">
+          {t.itens.map((it) => (
+            <li key={it}>{it}</li>
+          ))}
+        </ol>
+      )}
+    </div>
   );
 }
 
@@ -634,41 +655,55 @@ function CartaoTarefa({
 function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
   const c = semana.cartao_compacto!;
   const [aberta, setAberta] = useState(!c.continuar);
+  const topo = useRef<HTMLElement>(null);
+  // A segunda parte é uma página própria, com ícone (Silvana, 01/01)
+  const pagina2 = aberta && !!c.continuar;
+  const ir = (v: boolean) => {
+    setAberta(v);
+    setTimeout(() => topo.current?.scrollIntoView({ block: "start" }), 30);
+  };
   return (
-    <section className="fade-in-up mt-5 text-center">
-      {semana.imagem_cartao && (
-        <img src={semana.imagem_cartao} alt="" className="w-full rounded-[22px] object-cover" />
-      )}
-      <h2 className="mt-[18px] whitespace-pre-line text-[25px] leading-tight font-bold text-vinho">
-        {semana.titulo}
-      </h2>
-      <div className={`mt-4 space-y-3 ${semana.numero >= 6 ? "pl-[9px]" : ""}`}>
-        {c.sinais.map((s, i) => (
-          <div
-            key={s.titulo}
-            className={`flex items-center gap-4 ${c.alternado && i % 2 ? "flex-row-reverse text-right" : "text-left"}`}
-          >
-            <img src={s.icone} alt="" className="h-[88px] w-[88px] shrink-0" />
-            <p className="text-[17px] leading-[1.4]">
-              <span className="block">
-                <TextoNegrito texto={s.titulo} />
-              </span>
-              <span className="whitespace-pre-line">{s.texto}</span>
-            </p>
+    <section ref={topo} className="fade-in-up mt-5 scroll-mt-4 text-center">
+      {!pagina2 && (
+        <>
+          {semana.imagem_cartao && (
+            <img src={semana.imagem_cartao} alt="" className="w-full rounded-[22px] object-cover" />
+          )}
+          <h2 className="mt-[18px] whitespace-pre-line text-[25px] leading-tight font-bold text-vinho">
+            {semana.titulo}
+          </h2>
+          <div className={`mt-4 space-y-3 ${semana.numero >= 6 ? "pl-[9px]" : ""}`}>
+            {c.sinais.map((s, i) => (
+              <div
+                key={s.titulo}
+                className={`flex items-center gap-4 ${c.alternado && i % 2 ? "flex-row-reverse text-right" : "text-left"}`}
+              >
+                <img src={s.icone} alt="" className="h-[88px] w-[88px] shrink-0" />
+                <p className="text-[17px] leading-[1.4]">
+                  <span className="block">
+                    <TextoNegrito texto={s.titulo} />
+                  </span>
+                  <span className="whitespace-pre-line">{s.texto}</span>
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <p className="my-[22px] rounded-full bg-[#8F5048] px-3 py-3.5 text-xl font-bold text-white">
-        {c.faixa}
-      </p>
-      {c.texto.split("\n\n").map((par, i) => (
-        <p key={i} className={`whitespace-pre-line text-[17px] leading-[1.4] ${i ? "mt-3" : ""}`}>
-          <TextoNegrito texto={par} />
-        </p>
-      ))}
+          <p className="my-[22px] rounded-full bg-[#8F5048] px-3 py-3.5 text-xl font-bold text-white">
+            {c.faixa}
+          </p>
+          {c.texto.split("\n\n").map((par, i) => (
+            <p
+              key={i}
+              className={`whitespace-pre-line text-[17px] leading-[1.4] ${i ? "mt-3" : ""}`}
+            >
+              <TextoNegrito texto={par} />
+            </p>
+          ))}
+        </>
+      )}
       {!aberta && (
         <button
-          onClick={() => setAberta(true)}
+          onClick={() => ir(true)}
           className="mt-6 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
         >
           {c.continuar}
@@ -676,44 +711,60 @@ function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
       )}
       {aberta && (
         <>
-          {c.texto2?.split("\n\n").map((par, i) => (
-            <p
-              key={i}
-              className={`whitespace-pre-line text-[17px] leading-[1.4] ${i ? "mt-3" : "mt-6 border-t border-dourado pt-6"}`}
-            >
-              <TextoNegrito texto={par} />
+          {pagina2 && c.icone2 && (
+            <img
+              src={c.icone2}
+              alt=""
+              className="mx-auto mt-2 h-[168px] w-[168px] rounded-full drop-shadow-sm"
+            />
+          )}
+          {c.texto2?.split("\n\n").map((par, i) =>
+            par === "[espaco]" ? (
+              <div key={i} className="h-3" aria-hidden />
+            ) : (
+              <p
+                key={i}
+                className={`whitespace-pre-line text-[17px] leading-[1.4] ${i ? "mt-4" : "mt-6"}`}
+              >
+                <TextoNegrito texto={par} />
+              </p>
+            ),
+          )}
+          <div className="my-[22px] rounded-[20px] border-[1.5px] border-dourado bg-[#FFFDF6] px-2.5 py-4 shadow-suave">
+            <p className="text-base">{c.convite[0]}</p>
+            <p className="mt-1 whitespace-pre-line text-[21px] leading-tight font-bold text-vinho">
+              {c.convite[1]}
             </p>
-          ))}
-      <div className="my-[22px] rounded-[20px] border-[1.5px] border-dourado bg-[#FFFDF6] px-2.5 py-4 shadow-suave">
-        <p className="text-base">{c.convite[0]}</p>
-        <p className="mt-1 whitespace-pre-line text-[21px] leading-tight font-bold text-vinho">
-          {c.convite[1]}
-        </p>
-      </div>
-      <div className="overflow-hidden rounded-[22px] border border-dourado bg-white">
-        <p className="pt-2.5 pb-2 text-[19.5px] leading-[1.39]">
-          <TextoNegrito texto={c.lados.titulo} />
-        </p>
-        <p className="border-t border-dourado bg-[#FDEADA] px-3.5 py-4 leading-[1.39]">
-          <span className="text-[19px] font-bold text-vinho">
-            {c.lados.nomes?.[0] ?? "Contrai"}
-          </span>
-          <br />
-          <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.contrai}</span>
-        </p>
-        <p className="border-t border-dourado bg-[#EEF3E8] px-3.5 py-4 leading-[1.39]">
-          <span className="text-[19px] font-bold text-[#2F5D4A]">
-            {c.lados.nomes?.[1] ?? "Expande"}
-          </span>
-          <br />
-          <span className="whitespace-pre-line text-[17px] font-semibold">{c.lados.expande}</span>
-        </p>
-        {semana.cartao_fechamento && (
-          <p className="border-t border-dourado bg-white px-3 py-4 whitespace-pre-line text-xl leading-[1.35]">
-            <TextoNegrito texto={semana.cartao_fechamento} />
-          </p>
-        )}
-      </div>
+          </div>
+          <div className="overflow-hidden rounded-[22px] border border-dourado bg-white">
+            <p className="pt-2.5 pb-2 text-[19.5px] leading-[1.39]">
+              <TextoNegrito texto={c.lados.titulo} />
+            </p>
+            <p className="border-t border-dourado bg-[#FDEADA] px-3.5 py-4 leading-[1.39]">
+              <span className="text-[19px] font-bold text-vinho">
+                {c.lados.nomes?.[0] ?? "Contrai"}
+              </span>
+              <br />
+              <span className="whitespace-pre-line text-[17px] font-semibold">
+                {c.lados.contrai}
+              </span>
+            </p>
+            <p className="border-t border-dourado bg-[#EEF3E8] px-3.5 py-4 leading-[1.39]">
+              <span className="text-[19px] font-bold whitespace-pre-line text-[#2F5D4A]">
+                {c.lados.nomes?.[1] ?? "Expande"}
+              </span>
+              <br />
+              <span className="whitespace-pre-line text-[17px] font-semibold">
+                {c.lados.expande}
+              </span>
+            </p>
+            {semana.cartao_fechamento && (
+              <p className="border-t border-dourado bg-white px-3 py-4 whitespace-pre-line text-xl leading-[1.35]">
+                <TextoNegrito texto={semana.cartao_fechamento} />
+              </p>
+            )}
+          </div>
+          {pagina2 && <PaginaAnterior onClick={() => ir(false)} />}
         </>
       )}
     </section>

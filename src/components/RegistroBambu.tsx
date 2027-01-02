@@ -85,15 +85,16 @@ export function ContadorCrenca({ texto }: { texto?: string }) {
 const CHAO = 452;
 const LARGURA = 708;
 const CENAS = {
-  arvore: { altura: 644, topo: 14, curva: 0.028 },
-  bambu: { altura: 548, topo: 14, curva: 1 },
+  // A árvore rígida: o tronco quase não sai do lugar, a copa balança (Silvana, 01/01)
+  arvore: { altura: 644, topo: 14, curva: 0.17, expo: 2.6, copa: 300 },
+  bambu: { altura: 548, topo: 14, curva: 1, expo: 1.15, copa: 0 },
 } as const;
 type Camadas = { fundo: HTMLImageElement; planta: HTMLImageElement; grama: HTMLImageElement };
 
-function desenhar(cv: HTMLCanvasElement, qual: "arvore" | "bambu", c: Camadas, v: number) {
+function desenhar(cv: HTMLCanvasElement, qual: "arvore" | "bambu", c: Camadas, v: number, t = 0) {
   const g = cv.getContext("2d");
   if (!g) return;
-  const { altura, topo, curva } = CENAS[qual];
+  const { altura, topo, curva, expo, copa } = CENAS[qual];
   g.clearRect(0, 0, LARGURA, altura);
   g.drawImage(c.fundo, 0, 0);
   // Raízes: paradas
@@ -103,18 +104,51 @@ function desenhar(cv: HTMLCanvasElement, qual: "arvore" | "bambu", c: Camadas, v
   let x = LARGURA / 2;
   let y = CHAO;
   for (let b = CHAO; b > topo; b -= faixa) {
-    const a = v * curva * Math.pow((CHAO - b) / (CHAO - topo), 1.15);
+    const a = v * curva * Math.pow((CHAO - b) / (CHAO - topo), expo);
+    // Folhas: cada faixa da copa treme um pouco, no seu tempo
+    const folhas =
+      copa && b < copa
+        ? Math.abs(v) *
+          Math.min(1, (copa - b) / 70) *
+          (4.5 * Math.sin(b * 0.045 + t * 13) + 2.5 * Math.sin(b * 0.11 - t * 19))
+        : 0;
     g.save();
-    g.translate(x, y);
+    g.translate(x + folhas, y);
     g.rotate(a);
-    g.drawImage(c.planta, 0, b - faixa, LARGURA, faixa + 1, -LARGURA / 2, -faixa, LARGURA, faixa + 1);
+    g.drawImage(
+      c.planta,
+      0,
+      b - faixa,
+      LARGURA,
+      faixa + 1,
+      -LARGURA / 2,
+      -faixa,
+      LARGURA,
+      faixa + 1,
+    );
     g.restore();
     x += Math.sin(a) * faixa;
     y -= Math.cos(a) * faixa;
   }
   g.drawImage(c.grama, 0, 0);
-  // O vento
   const forca = Math.min(1, Math.abs(v) * 1.6);
+  // Folhas soltas, levadas pelo vento
+  if (forca > 0.03)
+    for (let i = 0; i < (copa ? 9 : 5); i++) {
+      const p = (t * (0.42 + (i % 3) * 0.1) + i * 0.173) % 1;
+      const px = LARGURA * (v < 0 ? 1.05 - p * 1.1 : p * 1.1 - 0.05);
+      const py = 90 + ((i * 71) % 290) + 22 * Math.sin(p * 9 + i);
+      g.save();
+      g.globalAlpha = forca * 0.9;
+      g.translate(px, py);
+      g.rotate(p * 9 + i);
+      g.fillStyle = i % 2 ? "#8FA36B" : "#5F7F3A";
+      g.beginPath();
+      g.ellipse(0, 0, 11, 5, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+  // O vento
   if (forca > 0.03) {
     g.save();
     if (v < 0) {
@@ -130,7 +164,82 @@ function desenhar(cv: HTMLCanvasElement, qual: "arvore" | "bambu", c: Camadas, v
         "M30 120 H140 Q172 120 164 96 Q153 80 137 93 M18 182 H112 M34 246 H158 Q190 246 181 270 Q170 286 154 273",
       ),
     );
+    // Mais vento, atravessando a cena
+    g.lineWidth = 4;
+    for (let i = 0; i < 4; i++) {
+      const px = ((t * 420 + i * 230) % (LARGURA + 260)) - 200;
+      const py = 62 + i * 92;
+      g.beginPath();
+      g.moveTo(px, py);
+      g.bezierCurveTo(px + 50, py - 14, px + 100, py + 14, px + 160, py);
+      g.stroke();
+    }
     g.restore();
+  }
+}
+
+/** Rajadas do vento, em segundos: quando começa, quanto dura e a força */
+const RAJADAS = [
+  [0, 1.7, 0.75],
+  [1.2, 1.9, 1],
+  [2.7, 1.9, 0.9],
+] as const;
+const DURACAO = 4.6;
+const rajada = (s: number) =>
+  Math.min(
+    1,
+    RAJADAS.reduce((soma, [de, dura, forca]) => {
+      const p = (s - de) / dura;
+      return soma + (p > 0 && p < 1 ? forca * Math.sin(p * Math.PI) ** 2 : 0);
+    }, 0),
+  );
+
+/** Som do vento, feito no próprio celular (não precisa baixar nada). Devolve como parar. */
+function tocarVento(): () => void {
+  try {
+    const ctx = new AudioContext();
+    void ctx.resume();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    // Ruído suave (marrom), mais parecido com vento do que com chiado
+    let u = 0;
+    for (let i = 0; i < d.length; i++) {
+      u = (u + 0.03 * (Math.random() * 2 - 1)) / 1.02;
+      d[i] = u * 4;
+    }
+    const som = ctx.createBufferSource();
+    som.buffer = buf;
+    som.loop = true;
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = "bandpass";
+    filtro.Q.value = 1.1;
+    const volume = ctx.createGain();
+    const t0 = ctx.currentTime;
+    const n = 47;
+    const curva = Array.from({ length: n }, (_, i) => rajada((i / (n - 1)) * DURACAO));
+    volume.gain.setValueCurveAtTime(
+      curva.map((v) => v * 0.9),
+      t0,
+      DURACAO,
+    );
+    filtro.frequency.setValueCurveAtTime(
+      curva.map((v) => 260 + v * 620),
+      t0,
+      DURACAO,
+    );
+    som.connect(filtro).connect(volume).connect(ctx.destination);
+    som.start();
+    som.stop(t0 + DURACAO);
+    som.onended = () => void ctx.close().catch(() => undefined);
+    return () => {
+      try {
+        som.stop();
+      } catch {
+        /* já parou */
+      }
+    };
+  } catch {
+    return () => undefined;
   }
 }
 
@@ -165,18 +274,27 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
   const quadro = useRef(0);
   const inicio = useRef<number | null>(null);
   const atual = useRef(0);
+  const relogio = useRef(0);
+  const calar = useRef<() => void>(() => undefined);
   const bambu = qual === "bambu";
   const tela = useRef<HTMLCanvasElement>(null);
   const camadas = useCamadas(qual);
   useEffect(() => {
-    if (tela.current && camadas) desenhar(tela.current, qual, camadas, v);
+    if (tela.current && camadas) desenhar(tela.current, qual, camadas, v, relogio.current);
   }, [camadas, qual, v]);
 
   const por = (n: number) => {
     atual.current = n;
+    relogio.current = performance.now() / 1000;
     setV(n);
   };
-  useEffect(() => () => cancelAnimationFrame(quadro.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(quadro.current);
+      calar.current();
+    },
+    [],
+  );
 
   /** Solta: volta balançando até ficar em pé de novo. */
   const soltar = () => {
@@ -200,15 +318,17 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
     cancelAnimationFrame(quadro.current);
     setSoprou(true);
     setParado(false);
+    calar.current();
+    calar.current = tocarVento();
     const t0 = performance.now();
     const passo = (t: number) => {
-      const s = (t - t0) / 700;
-      if (s >= 1) {
-        por(1);
-        soltar();
+      const s = (t - t0) / 1000;
+      if (s >= DURACAO) {
+        por(0);
+        setParado(true);
         return;
       }
-      por(Math.sin((s * Math.PI) / 2));
+      por(rajada(s));
       quadro.current = requestAnimationFrame(passo);
     };
     quadro.current = requestAnimationFrame(passo);
@@ -221,7 +341,7 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
         ? "Eu me vergo e\nme ergo novamente!"
         : "Fuuuu!!! O bambu\nacompanha o vento..."
       : parado
-        ? "Quase não se mexeu. Tudo rígido!"
+        ? "As folhas balançam,\nmas o tronco continua rígido!"
         : "Crec! Crec!";
 
   return (
@@ -232,7 +352,9 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
         height={CENAS[qual].altura}
         role="img"
         aria-label={
-          bambu ? "Bambu que se verga com o vento" : "Árvore frondosa e rígida que quase não se mexe"
+          bambu
+            ? "Bambu que se verga com o vento"
+            : "Árvore frondosa: as folhas balançam e o tronco continua rígido"
         }
         className="block h-auto w-full cursor-grab touch-pan-y select-none rounded-3xl border border-dourado"
         onPointerDown={(e) => {
@@ -429,7 +551,8 @@ export function RegistroBambu({
             </div>
           )}
           <p className="text-lg leading-[1.42]">
-            Uma crença também pode deixar a pessoa rígida. Olhe com carinho, sem se&nbsp;julgar.
+            Assim como a árvore rígida, uma <strong>crença limitante</strong> também pode deixar a
+            pessoa rígida. Olhe com carinho para as suas crenças, sem se&nbsp;julgar.
           </p>
           <Escolha
             texto={"Qual destas crenças\nparece mais com você?"}

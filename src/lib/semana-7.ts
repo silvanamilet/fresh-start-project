@@ -62,11 +62,12 @@ const quinta: PraticaProsperando = {
   tipo: "exercicio",
   imagem: "/imagens/sem7-quinta.jpg",
   titulo: "A fita da gratidão",
+  abertura_compacta: true,
   subtitulo: cola(
-    "Na aula, você lembrou do que recebeu desde criança e levou para casa a **fita da gratidão**.\n\nNo **piloto automático**, a mente costuma procurar o que falta. O que já chegou fica invisível, como algumas raízes de uma planta.\n\nA fita é um lembrete no seu braço. Cada vez que você olha para ela, sua **presença desperta**.",
+    "Na aula, você lembrou do que recebeu desde criança e levou para casa a **fita da gratidão**.\n\nNo **piloto automático**, a mente costuma procurar o que falta e, às vezes, nem percebe o que já chegou.\n\nA fita é um lembrete no seu braço. Cada vez que você olha para ela, sua **presença desperta**.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: reconhecer três coisas que você já recebeu na vida, agradecer e sentir a gratidão no corpo.\nQuando o corpo sente a gratidão, ela deixa de ser só uma palavra e favorece a cocriação da sua prosperidade.",
+    "Hoje, o convite é: reconhecer três coisas que você já recebeu na vida, agradecer e sentir a gratidão no corpo.\nAgradecer com palavras é um começo. Quando você sente a gratidão no corpo, como um calor no peito ou uma respiração mais solta, ela se torna uma experiência viva e favorece a cocriação da sua **prosperidade**, seja na vida financeira, na saúde ou nos relacionamentos.",
   ),
   materiais: {
     icone: ic("q-fita"),
@@ -81,7 +82,7 @@ const quinta: PraticaProsperando = {
   itens_tela2: [
     "**^Esteja presente**\n• Sente-se confortavelmente, com os pés totalmente apoiados no chão.\n• Coloque a mão em cima da fita, no seu braço.\n• Respire lentamente 3 vezes.",
     "**PERCEPÇÃO**\n• Lembre-se de **três coisas** que você recebeu desde criança. Podem ser simples:\n• **v:a merenda da escola**\n• **v:um sapato**\n• **v:um presente**\n• **v:o cuidado de uma vizinha ou de uma professora**\n• Vale o que veio de qualquer pessoa e da própria vida.\n• Pense em uma de cada vez. Diga **gratidão** três vezes, sentindo.\n• Perceba: em que parte do corpo a gratidão aparece?",
-    "**COMPREENSÃO**\n• Algumas coisas podem ter faltado. Outras chegaram até você. As duas fazem parte da sua história.\n• Agradecer o que chegou não apaga o que faltou. Ajuda você a enxergar o que já tem.\n• O que você recebeu também é **raiz da prosperidade** que você está **cocriando**.",
+    "**COMPREENSÃO**\n• Algumas coisas chegaram até você, outras podem ter faltado, e tudo faz parte da sua história.\n• Agradecer o que chegou não apaga o que faltou, mas ajuda você a enxergar o que já tem.\n• Reconhecer o que você já recebeu fortalece as **raízes da prosperidade** que você está **cocriando**.",
     "**ESCOLHA**\n• Escolha usar a fita até o próximo encontro.\n• Cada vez que olhar para ela, pare, respire lentamente, sinta a gratidão e diga:\n**v:Agradeço tudo o que já recebi na vida.**",
   ].map(cola),
   icone_mente_viajou: ic("q-viajou"),
@@ -115,10 +116,12 @@ const sexta: PraticaProsperando = {
   imagem: "/imagens/sem7-sexta.jpg",
   titulo: "Brincadeira: A árvore e o\u00a0bambu",
   subtitulo: cola(
-    "As raízes sustentam a árvore. Da nossa família, recebemos a vida, a força e também muitas **crenças**: são ideias que, de tanto ouvir e viver, aprendemos como verdade.\n\nMuitas nos sustentam. Outras **nos enrijecem**, e a nossa árvore fica dura e **rígida**. São as **crenças limitantes**.\n\nNinguém tem culpa: a família também aprendeu assim.",
+    "As raízes sustentam a árvore.\n\nDa nossa família, recebemos a vida, que é a nossa primeira raiz, e também muitas **crenças**. Algumas são **fortalecedoras**, outras são **limitantes**.\n\nCrenças são ideias que, de tanto ouvir e viver, aprendemos como verdade.\n\nAs **crenças fortalecedoras** nos sustentam e nos guiam por melhores caminhos. Já as **crenças limitantes** nos enrijecem e dificultam a nossa fluidez na vida.\n\nNão é culpa de ninguém: a nossa família também aprendeu com quem veio antes.",
   ),
+  abertura_compacta: true,
+  icone_parte2: ic("s-bambu"),
   subtitulo_parte2: cola(
-    "O **bambu** também tem raízes. Só que ele se verga, deixa a ventania passar e **se ergue novamente**.\n\nEle ensina que podemos honrar as raízes, **cocriar novas crenças** e viver com mais flexibilidade.",
+    "A **árvore** tem raízes fortes, que a sustentam, mas, sem flexibilidade, ela enrijece e sofre mais com a ventania.\n\nO **bambu** também tem raízes. Só que ele se verga, deixa a ventania passar e **se ergue novamente**.\n\nAssim também podemos honrar as nossas raízes, **cocriar novas crenças** e viver com mais flexibilidade.",
   ),
   descricao_tela1: cola(
     "Hoje, a brincadeira é: sentir no corpo a crença que enrijece e descobrir a leveza da crença que fortalece.",
@@ -143,10 +146,10 @@ const sexta: PraticaProsperando = {
     ic("s-escolha"),
   ],
   itens_tela2: [
-    "**^Plante os pés**\n• Tire os sapatos e afaste os pés na largura dos quadris.\n• Respire lentamente 3 vezes e imagine raízes saindo dos seus pés.",
+    "**^Plante os pés**\n• Tire os sapatos e afaste os pés na largura dos quadris.\n• Respire lentamente 3 vezes.\n• Imagine raízes crescendo da sola dos seus pés e entrando na terra. Sinta a **segurança** e a **estabilidade** que elas trazem.",
     "**^Vire uma|árvore rígida**\n• Endureça os braços, os ombros e o rosto. Faça cara de zanga!\n• Tente dançar assim, contando até 5.\n• Perceba: o seu corpo contraiu ou expandiu?",
     "**^Vire um bambu**\n• Solte o ar, os ombros e os joelhos.\n• Leve os braços para cima e balance para um lado e para o outro, até onde for confortável.\n• Diga:\n**v:Eu me vergo e me ergo novamente!**\n• Perceba: e agora, o que mudou no corpo?",
-    "**^Troque a crença**\n• Diga a crença limitante como árvore rígida, com voz bem grossa.\n• Depois, solte o corpo, balance como bambu e diga a crença fortalecedora:\n• Eu sempre fiz assim!\n**g:Eu posso aprender um novo jeito.**\n• Isso não é para mim!\n**g:Isso também é para mim.**\n• Na minha idade, não aprendo mais!\n**g:Sempre é tempo de aprender.**\n• Se der vontade de rir, ria!",
+    "**^Agora, troque|a crença**\nVocê sentiu no corpo a diferença entre a árvore rígida e o bambu. Com as crenças acontece algo parecido: algumas enrijecem, outras trazem leveza.\n• Como **árvore rígida**, diga com voz bem grossa:\n**c:Eu sempre fiz assim!**\n• Como **bambu**, solte o corpo, balance e diga:\n**g:Eu posso aprender um novo jeito.**\n• Faça o mesmo com as outras frases:\n[pares]\n• Se der vontade de rir, ria!",
     "**^Dance com|o vento**\n• Coloque a música e dance do seu jeito: os pés com raízes, o corpo como bambu.\n• Enquanto dança, repita a crença fortalecedora de que mais gostou.",
     "**COMPREENSÃO**\n• Uma crença repetida muitas vezes vira **piloto automático**.\n• Quando a **crença limita** a sua vida, precisa ser **ressignificada**. Você pode treinar sua mente para olhar para ela de um jeito novo e exercitar a troca por uma **crença fortalecedora**.\n• Cada crença é um caminho neural. Quanto mais você usar a crença nova, mais fortalecidos ficarão os circuitos neurais dela, e a antiga vai perdendo força.\n• Ser flexível não é perder as raízes nem aceitar tudo. O bambu se verga **e se ergue novamente**.",
     "**ESCOLHA**\n• Com as mãos no coração, diga:\n**v:Eu honro as minhas raízes e escolho cocriar novas crenças para a minha vida.**",
@@ -178,10 +181,11 @@ const segunda: PraticaProsperando = {
   abertura_compacta: true,
   gratidao_linhas: 2,
   audio_no_topo: true,
-  titulo: "Meditação: Olhando para as minhas\nraízes através do coração",
+  titulo: "Meditação: Olhando para minhas raízes\natravés do coração",
   subtitulo: cola(
     "Na aula, você ocupou o lugar de filha ou de filho diante dos pais e disse três palavras: **gratidão, por favor, sim**.\n\nHoje, você volta a essas palavras em silêncio, e no seu tempo.",
   ),
+  icone_parte2: ic("m-raizes"),
   subtitulo_parte2: cola(
     "A vida chegou até você através da sua mãe e do seu pai. Antes deles, vieram os seus avós e muitas outras pessoas. Esse é o seu **sistema familiar**: são as suas raízes.\n\nUma árvore cresce com a força das raízes. Quando você olha para as suas raízes, pode reconhecer a força que recebeu e pode escolher o que não quer repetir. Assim, você cocria a sua vida com mais consciência e harmonia.",
   ),
@@ -189,7 +193,7 @@ const segunda: PraticaProsperando = {
     "Hoje, o convite é: respirar com as mãos em cima do coração, olhar para as suas raízes e reconhecer a vida que chegou até você, através da sua mãe e do seu pai.",
   ),
   titulo_tela2: "A meditação de hoje",
-  subtitulo_tela2: "Olhando para as minhas\nraízes através do coração",
+  subtitulo_tela2: "Olhando para minhas raízes\natravés do coração",
   aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
   preparo_tela2:
     "**v:Cuide de você**\nNesta meditação, você olha para as suas raízes: a sua mãe, o seu pai e todo o seu **sistema\u00a0familiar**.\nOlhar para seu sistema familiar não é aceitar tudo o que aconteceu. Quando você olha para a sua história **com consciência**, **pode escolher o que não quer\u00a0repetir**.",
@@ -471,14 +475,14 @@ export const TAREFA_MAE_1: TarefaProsperando = {
   semana: 7,
   dia: 1,
   dia_semana: "Quinta",
-  titulo: "Descrevendo\na minha mãe",
+  titulo: "Descrevendo\nminha mãe",
   imagem: "/imagens/sem7-mae-1.jpg",
   quando: "12 minutos",
   parte: 1,
   icone_mente_viajou: ic("a-viajou"),
   mente_viajou: MENTE_VIAJOU_CADERNO,
   intro: "",
-  convite: "olhar para as raízes que vieram da sua mãe, **descrevê-la com sinceridade e sem julgar e reconhecer a força** que chegou até você através dela.",
+  convite: "olhar para as raízes que vieram da sua mãe, **descrevê-la com sinceridade e sem julgar**, como também **reconhecer a força** que chegou até você através dela.",
   ate: "quarta-feira",
 };
 
@@ -541,7 +545,7 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       imagem: ic("q-raizes"),
       imagem_px: 128,
       texto:
-        "Honrar os pais como fonte da vida não significa aprovar o que eles fizeram.\n\nSe você não conviveu com a sua mãe ou com o seu pai, {{**quem cuidou de você também tem um lugar na sua história**}}.\n\nVocê não precisa procurar ninguém nem ter uma conversa difícil. **O reconhecimento acontece dentro de você, no seu tempo.**",
+        "Honrar os pais como fonte da vida não significa aprovar o que eles fizeram.\n\nSe você não conviveu com sua mãe ou seu pai, {{**quem cuidou de você também faz parte da sua história**}}.\n\nReconhecer é um movimento interno. Você não precisa procurar ninguém nem ter uma conversa difícil. **Acontece dentro de você, no seu tempo.**",
     },
     {
       titulo: "Algumas coisas me\nfaltaram, mas recebi...",
@@ -584,14 +588,14 @@ const RELEMBRANDO: NonNullable<SemanaProsperando["ensinamento"]> = {
       titulo: "Acolhendo os pais\nno coração",
       passos: [
         {
-          icone: ic("m-coracao"),
+          icone: ic("m-presenca"),
           titulo: "1. Coloque",
           texto: "as mãos em cima\ndo coração.",
         },
         {
           icone: ic("m-presenca"),
           titulo: "2. Respire",
-          texto: "Inspire contando\naté 4. Solte o ar\ncontando até 6.",
+          texto: "Inspire contando\naté 4.\nSolte o ar\ncontando até 6.",
         },
         {
           icone: ic("m-palavra"),
@@ -680,10 +684,11 @@ export const SEMANA_7: SemanaProsperando = {
     alternado: true,
     faixa: "Isso também é herança.",
     texto:
-      "No **piloto automático**, a mente\ninconsciente costuma lembrar\nsó do que sente falta.\n\nO que você recebeu continua ali,\nmas fica invisível, como algumas\n**raízes** de uma planta.",
+      "No **piloto automático**, a mente\ntende a focar mais no que falta\ndo que no que já tem.\n\nO que você recebeu de seus pais\ncontinua ali, mas fica invisível, como\nalgumas **raízes** de uma planta.",
     continuar: "Continuar",
     texto2:
-      "A primeira herança é a **vida**.\nEla chegou até você através\nda **sua mãe** e do **seu pai**.\n\nO seu corpo herdou o **DNA** dos\nseus pais, que guarda informações\nde quem veio antes de você.\n\nReconhecer que a vida veio deles\nnão é aprovar tudo o que aconteceu.\nÉ dizer sim à vida que você recebeu.\n\nNa semana passada, você aprendeu\na compreender o que faz seu corpo\nreagir. Muitas dessas reações vieram\nde casa, sem você perceber.\n\nAlém das reações, você herdou\ndas suas raízes muitas histórias\nde **força**. Agora, você vai aprender\na reconhecer, no seu corpo,\na força que recebeu.",
+      "A primeira herança é a **vida**.\nEla chegou até você através\nda **sua mãe** e do **seu pai**.\n\nO seu corpo herdou o **DNA** dos\nseus pais, que guarda informações\nde quem veio antes de você.\n\nReconhecer que a vida veio deles\nnão é aprovar tudo o que aconteceu.\n**É dizer sim à vida que você recebeu.**\n\n[espaco]\n\nNa semana passada, você aprendeu\na compreender o que faz seu corpo\nreagir. Muitas dessas reações vieram\nde casa, sem você perceber.\n\nAlém das reações, você herdou\ndas suas raízes muitas histórias\nde **força**.\n\nAgora, você vai aprender\na reconhecer, no seu corpo,\n**a força que recebeu**.",
+    icone2: ic("b-raiz"),
     convite: ["Nesta semana, o convite é", "reconhecer."],
     lados: {
       titulo: "**Quando você olha:**",
@@ -705,7 +710,8 @@ export const SEMANA_7: SemanaProsperando = {
     titulo: "Plante o seu feijão",
     itens: [
       "Forre um copo transparente com algodão úmido.",
-      "Coloque 2 feijões entre o algodão e o copo, para você ver as raízes.",
+      "Coloque 3 feijões sobre o algodão, perto da parede do copo, para você ver as raízes.",
+      "Cubra com uma camada fina de algodão úmido.",
       "Deixe perto de uma janela e mantenha o algodão úmido, sem encharcar.",
       "Olhe para ele todos os dias. Na quarta, você vai precisar dele.",
     ],

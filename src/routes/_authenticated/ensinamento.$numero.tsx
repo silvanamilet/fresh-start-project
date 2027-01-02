@@ -55,6 +55,21 @@ function EnsinamentoPage() {
               ens.titulo
             )}
           </h1>
+          {ens.passo_semana && (
+            <section className="mt-5 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-5 text-center shadow-suave">
+              <img
+                src="/imagens/semana/espiral.png"
+                alt=""
+                className="mx-auto h-[150px] w-[150px] rounded-full object-cover"
+              />
+              <h2 className="mt-3 text-xl leading-snug font-bold text-vinho">O passo da semana</h2>
+              {ens.passo_semana.split("\n\n").map((par) => (
+                <p key={par} className={`mt-2 ${corpo} leading-[1.4] whitespace-pre-line`}>
+                  <TextoNegrito texto={par} />
+                </p>
+              ))}
+            </section>
+          )}
           <div className="mt-6 space-y-4">
             {ens.secoes.map((s, n) => (
               <section
@@ -204,21 +219,6 @@ function EnsinamentoPage() {
             >
               {ens.frase_final}
             </p>
-          )}
-          {ens.passo_semana && (
-            <section className="mt-5 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-5 text-center shadow-suave">
-              <img
-                src="/imagens/semana/espiral.png"
-                alt=""
-                className="mx-auto h-[150px] w-[150px] rounded-full object-cover"
-              />
-              <h2 className="mt-3 text-xl leading-snug font-bold text-vinho">O passo da semana</h2>
-              {ens.passo_semana.split("\n\n").map((par) => (
-                <p key={par} className={`mt-2 ${corpo} leading-[1.4] whitespace-pre-line`}>
-                  <TextoNegrito texto={par} />
-                </p>
-              ))}
-            </section>
           )}
           <Link
             to="/inicio"

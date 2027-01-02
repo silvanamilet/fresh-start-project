@@ -3,7 +3,7 @@ import { CaixaQueCresce } from "@/components/CaixaQueCresce";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check, ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
+import { BotaoOpiniao, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { campoDoOutro, opcaoComCampo } from "@/lib/outro";
 import { CartoesIcones, definirAulaAtual, temIcones } from "@/components/CartoesRegistro";
 import { CabecalhoPlantinha } from "@/components/FizDeNovo";
@@ -140,7 +140,11 @@ function Pergunta({
     const marcada = respostas[p.id] as string | undefined;
     return (
       <div className="rounded-2xl border-2 border-dourado bg-[#FBF1DC] px-5 py-5 text-center">
-        <img src={p.icone} alt="" className="mx-auto mb-3 h-32 w-32 rounded-full" />
+        <img
+          src={p.icone}
+          alt=""
+          className={`mx-auto mb-3 rounded-full ${p.icone_maior ? "h-48 w-48" : "h-32 w-32"}`}
+        />
         <p className="whitespace-pre-line text-xl font-semibold leading-snug text-vinho">
           {p.texto}
         </p>
@@ -939,10 +943,6 @@ function TarefaPage() {
                 )}
               </div>
             )}
-            <AvaliacaoPiloto
-              valores={respostas}
-              mudar={(k, v) => setRespostas((r) => ({ ...r, [k]: v }))}
-            />
             <button
               onClick={() => void registrar()}
               disabled={salvando}
@@ -964,7 +964,8 @@ function TarefaPage() {
           <p className="mt-4 whitespace-pre-line text-2xl font-bold leading-snug text-vinho">
             {t.titulo}
           </p>
-          <div className="mt-8 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5">
+          <BotaoOpiniao id={t.id} oque="esta tarefa" />
+          <div className="rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5">
             <CabecalhoPlantinha>
               Quer fazer
               <br />

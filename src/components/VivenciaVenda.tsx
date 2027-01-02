@@ -6,7 +6,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowDown } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
+import { BotaoOpiniao, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CaixaQueCresce } from "@/components/CaixaQueCresce";
 import { CabecalhoPlantinha } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
@@ -672,7 +672,6 @@ export function VivenciaVenda({ t }: { t: TarefaProsperando }) {
               como responder.
             </p>
           </div>
-          <AvaliacaoPiloto valores={r} mudar={por} />
           <button onClick={() => void concluir()} disabled={salvando} className={BOTAO}>
             Concluir
           </button>
@@ -753,7 +752,8 @@ export function VivenciaVenda({ t }: { t: TarefaProsperando }) {
             Na próxima semana, você vai voltar a ela e compreender o que está por&nbsp;trás.
           </p>
 
-          <div className="mt-8 rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
+          <BotaoOpiniao id={t.id} oque="esta tarefa" />
+          <div className="rounded-3xl border-2 border-dourado bg-[#E3EFE6] p-5 text-center">
             <CabecalhoPlantinha>
               Quer fazer
               <br />

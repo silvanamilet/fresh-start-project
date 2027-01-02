@@ -7,7 +7,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { AvaliacaoPiloto, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
+import { BotaoOpiniao, somarVez, vezesFeitas } from "@/components/AvaliacaoPiloto";
 import { CaixaQueCresce } from "@/components/CaixaQueCresce";
 import { CartaoFizDeNovoFinal } from "@/components/FizDeNovo";
 import { PaginaAnterior } from "@/components/PaginaAnterior";
@@ -268,8 +268,6 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
   const parte = t.parte ?? 1;
   const [tela, setTela] = useState(1);
   const [mais, setMais] = useState(false);
-  const [opiniao, setOpiniao] = useState(false);
-  const [aval, setAval] = useState<Record<string, string>>({});
   const [semMae, setSemMae] = useState(false);
   const [r, setR] = useState<Respostas>(() => {
     const g = lerRaiz();
@@ -403,7 +401,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
   const pare =
     "Se ficar difícil, pare, sinta os pés no chão e procure alguém de confiança ou um profissional.";
   const violencia =
-    "Se houve violência ou se alguma história ainda dói muito, escolha outra pessoa que cuidou de\u00a0você.";
+    "Se houve violência ou se alguma história ainda dói muito, você pode escolher outra pessoa que cuidou de\u00a0você.";
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
@@ -596,7 +594,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                   {parte === 3 && (
                     <P className="mt-3 text-[17px]">
                       {
-                        "Ainda não gravou o áudio? Faça primeiro a tarefa **Descrevendo a minha\u00a0mãe**."
+                        "Ainda não gravou o áudio? Faça primeiro a tarefa **Descrevendo minha\u00a0mãe**."
                       }
                     </P>
                   )}
@@ -793,7 +791,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           <Dizer
             icone={ic("coracao")}
             chamada="Imagine na sua frente sua mãe ou quem você escolheu e diga com respeito:"
-            frases={["Eu vejo que houve dor na sua história e respeito as suas\u00a0escolhas."]}
+            frases={["Eu vejo que houve dor na sua história e respeito o seu\u00a0destino."]}
           />
           {viagem}
           {seguir}
@@ -1115,30 +1113,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           <p className="my-7 text-balance rounded-2xl border border-dourado bg-[#EDE5D8] px-4 py-4 text-lg leading-snug">
             <TextoNegrito texto={CONTINUAR[parte]} />
           </p>
-          <button
-            type="button"
-            aria-expanded={opiniao}
-            onClick={() => setOpiniao(!opiniao)}
-            className="mb-7 flex w-full items-center justify-between gap-3 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-6 py-4 text-left text-lg leading-snug font-semibold text-vinho"
-          >
-            <span>
-              Conte como foi para você
-              <br />
-              fazer esta tarefa
-            </span>
-            <ChevronDown
-              size={24}
-              className={`shrink-0 transition ${opiniao ? "rotate-180" : ""}`}
-            />
-          </button>
-          {opiniao && (
-            <div className="fade-in-up mb-7 text-left">
-              <AvaliacaoPiloto
-                valores={aval}
-                mudar={(k, v) => setAval((a) => ({ ...a, [k]: v }))}
-              />
-            </div>
-          )}
+          <BotaoOpiniao id={t.id} oque="esta tarefa" />
           <CartaoFizDeNovoFinal
             titulo={"Quer fazer\nde novo em\noutro dia?"}
             texto={"Você pode repetir esta tarefa\nquando sentir vontade."}
@@ -1160,17 +1135,6 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
           <button
             onClick={() => {
               guardarGratidao(t.id, gratidao);
-              const dadas = Object.fromEntries(Object.entries(aval).filter(([, v]) => v.trim()));
-              if (Object.keys(dadas).length)
-                void supabase.auth.getUser().then(({ data }) => {
-                  if (data.user)
-                    void supabase
-                      .from("registros")
-                      .insert({ usuario_id: data.user.id, exercicio_id: t.id, respostas: dadas })
-                      .then(({ error }) => {
-                        if (error) console.warn("Opinião não enviada ao banco:", error.message);
-                      });
-                });
               inicio();
             }}
             className={BOTAO}

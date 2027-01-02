@@ -60,6 +60,8 @@ export type PraticaProsperando = Exercicio & {
   imagem_redonda?: boolean;
   /** Segunda parte da abertura, aberta pelo botão Continuar (semana 7, sexta) */
   subtitulo_parte2?: string;
+  /** Ícone no alto da segunda página da abertura */
+  icone_parte2?: string;
   /** Registro feito em cenas interativas, no lugar da lista de perguntas (semana 7, sexta) */
   registro_vivo?: "bambu";
   /** Mostra a imagem da tela 1 inteira, na proporção dela (sem recortar em 16:9) */
@@ -175,6 +177,8 @@ export type PerguntaTarefa =
       icones?: Record<string, string>;
       /** Ícone redondo acima da pergunta, com pergunta e opções centralizadas */
       icone?: string;
+      /** Ícone maior, para chamar mais atenção (Silvana, 01/01) */
+      icone_maior?: boolean;
     }
   | {
       id: string;
@@ -278,6 +282,8 @@ export type SemanaProsperando = {
     /** O segundo sinal com a imagem do lado direito */
     alternado?: boolean;
     texto2?: string;
+    /** Ícone no alto da segunda página da abertura */
+    icone2?: string;
     convite: [string, string];
     /** nomes: rótulos das duas faixas (padrão: Contrai e Expande) */
     lados: { titulo: string; contrai: string; expande: string; nomes?: [string, string] };
@@ -816,7 +822,7 @@ function tarefaCavalo(): TarefaProsperando {
       aviso: "Antes de começar, descubra quem está conduzindo o seu cavalo.",
       imagem: "/imagens/sem5-tarefa-cavalo-final.jpg",
       texto:
-        "Quando você está com atenção no momento presente, pode segurar as rédeas e direcionar o cavalo para onde quer desenvolver a sua vida.\n\nPor isso, o cavalo azougado pede **rédeas curtas**. Manter as rédeas curtas é manter a atenção: observar e conduzir com firmeza e carinho, sem puxar com força. O cavalo é seu amigo. Ele tem força para levar você longe, com segurança, e ajudar você a cocriar uma vida próspera e abundante, desde que você aprenda a conduzi-lo com rédeas curtas.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo escolhe o caminho em que está habituado, mas que você não quer mais seguir, o seu corpo pode enviar um sinal e **v:contrair**. No momento em que você perceber, pegue as rédeas e direcione as suas escolhas para um caminho que **g:expande** a sua vida.",
+        "Quando você está com atenção no momento presente, pode segurar as rédeas e direcionar o cavalo para onde quer desenvolver a sua vida.\n\nPor isso, o cavalo azougado pede **rédeas curtas**. Manter as rédeas curtas é manter a atenção: observar e conduzir com firmeza e carinho, sem puxar com força. O cavalo é seu aliado. Ele tem força para ajudar você a caminhar para uma vida harmoniosa e próspera, desde que você o conduza estando presente no aqui e agora.\n\nNa aula, você viu que o corpo avisa antes da mente. Quando o cavalo escolhe o caminho em que está habituado, mas que você não quer mais seguir, o seu corpo pode enviar um sinal e **v:contrair**. No momento em que você perceber, pegue as rédeas e direcione as suas escolhas para um caminho que **g:expande** a sua vida.",
     },
     convite:
       "perceber quando o seu cavalo (piloto automático) leva você para o caminho de sempre. Nesta tarefa, o assunto é o seu trabalho: você vai escolher um caminho novo, que favoreça uma vida de prosperidade e abundância.",
@@ -851,6 +857,7 @@ function tarefaCavalo(): TarefaProsperando {
     registro: [
       {
         id: "cavalo",
+        uma_coluna: true,
         tipo: "checkbox",
         icone: ic("cavalinho"),
         texto: "Para onde o seu cavalo\nquis levar você?",
@@ -890,7 +897,8 @@ function tarefaCavalo(): TarefaProsperando {
         id: "corpo",
         tipo: "radio",
         icone: ic("escolhe"),
-        texto: "Diga agora em voz alta\no seu caminho novo.\nO que o seu corpo mostra?",
+        texto: "Diga agora em voz alta\no seu caminho novo.\nO que o seu corpo sente?",
+        icone_maior: true,
         opcoes: ["Expandiu", "Ficou igual", "Contraiu", "Não percebi"],
       },
     ],
@@ -3719,7 +3727,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         },
         titulo: "Meu corpo contrai ou expande?",
         subtitulo:
-          "Na aula, você viu que o corpo\nse expressa através de sensações.\n\nQuando o corpo **v:contrai**,\nalgo pede atenção.\nQuando o corpo **g:expande**,\nvocê está se aproximando do que\nfavorece a sua vida.",
+          "Na aula, você viu que o corpo\nse expressa através de sensações.\n\nQuando o corpo **v:contrai**, ele está avisando que algo precisa ser\u00a0olhado.\n\nQuando o corpo **g:expande**, pode ser um sinal de que você está no caminho que favorece uma vida mais harmoniosa e\u00a0próspera.",
         descricao_tela1:
           "Hoje, o convite é: parar, sentir o seu corpo e perceber se ele está contraído ou expandido.",
         titulo_tela2: "A prática de hoje",
@@ -3914,7 +3922,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**v:Cuide de você**\nEsta meditação vem de uma sabedoria tradicional e não substitui os cuidados médicos. Não faça enquanto estiver\u00a0dirigindo.",
         aviso_pratica: "Leia os passos com calma.\nDepois, feche os olhos e\nfaça no seu tempo.",
         itens_tela2: [
-          "**^Esteja presente**\n• Sente-se de forma confortável, com os pés apoiados no chão.\n• Coloque a mão no centro do peito.\n• **Inspire** contando até 4 e **solte o ar** contando até 6. Repita 2\u00a0vezes.",
+          "**^Esteja presente**\n• Sente-se de forma confortável, com os pés apoiados no chão.\n• Coloque a mão no centro do peito.\n• **Inspire** contando até 4.\n**Solte o ar** contando até 6.\nRepita 2\u00a0vezes.",
           "**O sorriso**\n• Lembre de algo que faz você sorrir: uma pessoa, um bichinho, um lugar.\n• Deixe um **sorriso suave** chegar aos olhos e aos lábios.",
           "**Coração**\n• Coloque a mão sobre o coração.\n• Leve o sorriso ao seu coração.\n• Respire 2 vezes lentamente.\n• Se perceber **ansiedade, acolha.**\n• Diga: meu querido coração eu lhe envio **bondade e gentileza.**\n• Respire profunda e lentamente 3 vezes bondade e gentileza para **nutrir e fortalecer o coração e acalmar a ansiedade.**\n• Respire lentamente e deixe chegar o sentimento de **amor** e **alegria no seu coração**.",
           "**Estômago**\n• Coloque a mão sobre o estômago.\n• Leve o sorriso para o estômago.\n• Respire 2 vezes lentamente.\n• Se perceber **preocupação, acolha.**\n• Diga: meu querido estômago eu lhe envio **amor e alegria**.\n• Respire profunda e lentamente 3 vezes amor e alegria para **nutrir e fortalecer o estômago e acalmar a preocupação.**\n• Respire lentamente e deixe chegar o sentimento de **equilíbrio no estômago.**",
@@ -4202,13 +4210,13 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
       ],
       faixa: "Isso é um gatilho.",
       texto:
-        "Ele dispara uma **reação automática**,\nantes mesmo de você pensar.\n\nNo **piloto automático**, você reage\ne responde com raiva, engole\no que sente ou baixa o preço.\nDepois, fica remoendo.\n\n**Mas lembre: o seu corpo**\n**avisa antes.**\nNa semana passada, você aprendeu\na perceber e a sentir esse sinal.\nAgora, ele pode ajudar você\na fazer uma pausa.",
+        "Ele dispara uma **reação automática**,\nantes mesmo de você pensar.\n\nNo **piloto automático**, você reage\ncom raiva, engole o que sente\nou baixa o preço.\nDepois, fica remoendo.\n\n**Mas lembre: o seu corpo**\n**avisa antes.**\nNa semana passada, você aprendeu\na perceber e a sentir esse sinal.\nAgora, ele pode ajudar você\na fazer uma pausa.",
       convite: ["Nesta semana, o convite é", "fazer uma pausa\ne compreender."],
       lados: {
         titulo: "**Quando você:**",
-        nomes: ["Reage", "Responde"],
+        nomes: ["Reage", "Percebe o gatilho,\nfaz uma pausa e compreende"],
         contrai: "O piloto automático conduz.",
-        expande: "Você escolhe o caminho.",
+        expande: "Você pode escolher o caminho.",
       },
     },
     cartao_texto: "",
@@ -4316,7 +4324,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
               icone: "/icones/app/sem6-s-disparar.png",
               titulo: "Reagir\né o automático",
               legenda:
-                "• Responder\ncom raiva.\n\n• Baixar o preço\nsem pensar.\n\n• Engolir e ficar\nremoendo.\n\n• Desistir\nda venda.",
+                "• Agir\ncom raiva.\n\n• Baixar o preço\nsem pensar.\n\n• Engolir e ficar\nremoendo.\n\n• Desistir\nda venda.",
               tom: "vinho",
             },
             {
@@ -4429,7 +4437,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         subtitulo:
           "Na aula, você viu que um **gatilho** dispara uma reação automática, antes mesmo de você\u00a0pensar.\n\nEntre o gatilho e a sua resposta, existe um espaço. Quando você faz uma **pausa**, o piloto automático deixa de responder por\u00a0você.",
         descricao_tela1:
-          "Hoje, o convite é: lembrar de um momento em que você reagiu sem pensar, entender o que provocou essa reação e escolher como gostaria de responder da próxima\u00a0vez.",
+          "Hoje, o convite é: perceber, com atenção, uma situação em que você reagiu automaticamente, compreender o que aconteceu e, a partir dessa compreensão, experimentar uma resposta\u00a0nova.",
         titulo_tela2: "A prática de hoje",
         subtitulo_tela2: "A pausa antes da resposta",
         aviso_pratica: "Leia, faça a prática e\nvolte para registrar.",
@@ -4437,8 +4445,8 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**v:Cuide de você**\nEscolha uma situação simples do dia a dia, e não a mais difícil da sua vida. Se a lembrança ficar forte demais, abra os olhos, sinta os pés no\u00a0chão\u00a0e\u00a0pare.",
         itens_tela2: [
           "**^Esteja presente**\n• Sente-se com os pés no chão.\n• Respire lentamente 2\u00a0vezes.",
-          "**LEMBRAR**\n• Lembre de uma situação desta semana em que você **reagiu sem\u00a0pensar**.\n• Pode ser uma cobrança, uma frase ou um tom de\u00a0voz.\n• Conte para você o que aconteceu, como quem assiste a um filme, sem se\u00a0julgar.",
-          "**PERCEBER**\n• Pergunte em silêncio: **Meu querido corpo, onde você\u00a0contraiu?**\n• Leve a atenção ao rosto, à garganta, ao peito e ao\u00a0estômago.",
+          "**LEMBRAR**\n• Lembre de uma situação desta semana em que você **reagiu sem\u00a0pensar**.\n• Pode ser uma cobrança, uma frase ou um tom de\u00a0voz.\n• Conte para você **apenas o que aconteceu**, como quem assiste a um filme, sem se\u00a0julgar.",
+          "**PERCEBER**\n• Pergunte em silêncio:\n**Meu querido corpo, onde você\u00a0contraiu?**\n• Leve a atenção para:\n• **v:rosto**\n• **v:garganta**\n• **v:peito**\n• **v:estômago**\n• **v:ombros**",
           "**DAR NOME**\n• Pergunte: **Que emoção ou sentimento chegou?**\n• Se o nome não vier, tudo bem. Saber onde você sente já é\u00a0perceber.",
           "**RESPIRAR**\n• Coloque a mão no lugar que\u00a0contraiu.\n• Respire 3 vezes e solte o ar bem\u00a0lentamente.",
           "**COMPREENDER**\n• Pergunte: **O que eu pensei naquele momento?**\n• Talvez apareça um pensamento antigo, como: **Se eu não baixar o preço, vou perder a\u00a0cliente.**\n• Não é para se culpar. É para conhecer o que faz você\u00a0reagir.",
@@ -4554,11 +4562,11 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           "**^Leve a bolinha até o\u00a0peito**\n• Feche os olhos e respire lenta e profundamente 3\u00a0vezes.\n• Agradeça à bolinha pelo aprendizado que ela trouxe para a sua\u00a0vida.",
           "**^Agora é você quem\u00a0observa**\n• Você assume o papel da bolinha e pode escolher os caminhos que quer seguir, para uma vida mais próspera e\u00a0abundante.\n• Diga:\n**v:Eu sou a consciência que observa meu corpo e a\u00a0mente.**\n**Eu conduzo minhas reações e escolhas para cocriar uma vida mais abundante e\u00a0próspera.**",
           "**^Guarde a bolinha**\n• Escolha um lugar especial para\u00a0ela.\n• A consciência agora está em\u00a0você.",
-          "**^Monte no seu cavalinho**\n• Escolha um nome para ele. Como a sua criança gostaria de chamar este\u00a0cavalinho?\n• Segure as rédeas e chame o cavalinho pelo\u00a0nome.\n• Trote pela casa. **Pode\u00a0rir!**",
+          "**^Monte no seu cavalinho**\n• Escolha um nome para ele. Como a sua criança gostaria de chamar este\u00a0cavalinho?\n[nome]\n• Segure as rédeas e chame: **v:{cavalinho}!**\n• Trote pela casa. **Pode\u00a0rir!**",
           "**^O gatilho apareceu**\n• Diga em voz alta, com uma voz bem engraçada, uma destas\u00a0frases:\n• **v:Achei caro!**\n• **v:Faz mais barato?**\n• **v:A vizinha vende por menos!**",
-          "**^O cavalinho quer disparar**\n• Trote mais rápido por alguns\u00a0passos.\n• É assim que o **piloto automático** leva\u00a0você.",
-          "**^Segure as rédeas**\n• Pare. Sinta os pés totalmente apoiados no chão e respire lentamente 3\u00a0vezes.\n• Sorria para ele, chame pelo nome e\u00a0diga:\n**Ô, cavalinho (..........)!**\n**Quem escolhe o caminho\u00a0aqui\u00a0sou\u00a0eu!**",
-          "**^Escolha o caminho**\n• Vire o cavalinho para outra\u00a0direção.\n• Diga em voz alta a sua **resposta nova** e volte a trotar, no seu\u00a0ritmo.\n• Repita com as outras frases. A cada vez, o caminho novo fica mais\u00a0conhecido.",
+          "**^O cavalinho quer disparar**\n• Trote mais rápido por alguns\u00a0passos.\n• **Opa!** Sem as suas mãos nas rédeas, **{cavalinho}** corre para o caminho de\u00a0sempre.",
+          "**^Segure as rédeas**\n• Pare. Sinta os pés totalmente apoiados no chão e respire lentamente 3\u00a0vezes.\n• Sorria para ele, chame pelo nome e\u00a0diga:\n**Ô, {cavalinho}!**\n**Quem escolhe o caminho\u00a0aqui\u00a0sou\u00a0eu!**",
+          "**^Escolha o caminho**\n• Vire o cavalinho para outra\u00a0direção.\n• Diga em voz alta a sua **resposta nova** e volte a trotar, no seu\u00a0ritmo.\n[respostas]\n• Repita com as outras frases. A cada vez, o caminho novo fica mais\u00a0conhecido.",
           "**^Agora, é você quem olha para\u00a0ele**\n• A bolinha olhava para você.\nAgora, é você quem olha para o\u00a0cavalinho.\n• Encaixe o cabo na base e deixe o cavalinho onde você passa muitas\u00a0vezes.\n• Cada vez que olhar para ele, toque nas rédeas, respire e\u00a0pergunte:\n**Quem está conduzindo\u00a0agora?**\n• Leve o cavalinho pequeno com você. Prenda no caderno ou na bancada, para lembrar na hora de\u00a0vender.",
         ],
         destaque_tela2: null,
@@ -4573,6 +4581,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
           {
             id: "frase",
             tipo: "radio",
+            uma_coluna: true,
             texto: "Que frase fez o seu cavalinho disparar?\n(escolha uma)",
             opcoes: ["Achei caro!", "Faz mais barato?", "A vizinha vende por menos!", "Outra"],
           },
@@ -4955,7 +4964,7 @@ export const SEMANAS_PROSPERANDO: SemanaProsperando[] = [
         gratidao: "Hoje eu agradeço por:",
         mensagem_final: null,
         convite_encontro:
-          "**v:Hoje é dia de encontro**\nVocê já reconhece os seus gatilhos. Agora, vai conhecer o que está por trás deles: **as\u00a0crenças**.",
+          "**v:Hoje é dia de encontro**\nVocê já reconhece os seus gatilhos. Agora, vai conhecer de onde vem a sua força: **as raízes da\u00a0prosperidade**.",
         perola:
           "A vida me apresenta o caminho.\nCom presença,\neu assumo o volante\ne escolho como responder.",
         audio_url: null,

@@ -1,3 +1,7 @@
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
 /**
  * Avaliação do Projeto Piloto: duas perguntas de um toque + comentário opcional.
  * As respostas vão junto com o registro (chaves "aval_*"). Não é obrigatória.
@@ -80,6 +84,70 @@ export function AvaliacaoPiloto({
         onChange={(e) => mudar("aval_comentario", e.target.value)}
         className="w-full rounded-xl border border-input bg-white px-4 py-3 text-lg outline-none focus:border-dourado"
       />
+    </div>
+  );
+}
+
+/** Botão que abre a avaliação na página final, depois do registro (Silvana, 01/01/2027). */
+export function BotaoOpiniao({ id, oque }: { id: string; oque: "esta tarefa" | "este exercício" }) {
+  const [aberta, setAberta] = useState(false);
+  const [v, setV] = useState<Record<string, string>>({});
+  const [estado, setEstado] = useState<"" | "enviando" | "enviada" | "erro">("");
+  const dadas = Object.fromEntries(Object.entries(v).filter(([, x]) => x.trim()));
+  const enviar = async () => {
+    setEstado("enviando");
+    try {
+      const { data } = await supabase.auth.getUser();
+      if (!data.user) throw new Error("sem sessão");
+      const { error } = await supabase
+        .from("registros")
+        .insert({ usuario_id: data.user.id, exercicio_id: id, respostas: dadas });
+      if (error) throw error;
+      setEstado("enviada");
+    } catch (e) {
+      console.warn("Opinião não enviada ao banco:", e);
+      setEstado("erro");
+    }
+  };
+  if (estado === "enviada")
+    return (
+      <p className="my-7 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-6 py-4 text-center text-lg leading-snug font-semibold text-vinho">
+        Gratidão por contar!
+      </p>
+    );
+  return (
+    <div className="my-7">
+      <button
+        type="button"
+        aria-expanded={aberta}
+        onClick={() => setAberta(!aberta)}
+        className="flex w-full items-center justify-between gap-3 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-6 py-4 text-left text-lg leading-snug font-semibold text-vinho"
+      >
+        <span>
+          Conte como foi para você
+          <br />
+          fazer {oque}
+        </span>
+        <ChevronDown size={24} className={`shrink-0 transition ${aberta ? "rotate-180" : ""}`} />
+      </button>
+      {aberta && (
+        <div className="fade-in-up mt-4 text-left">
+          <AvaliacaoPiloto valores={v} mudar={(k, x) => setV((a) => ({ ...a, [k]: x }))} />
+          {estado === "erro" && (
+            <p className="mt-3 text-center text-base text-destructive">
+              Não foi possível enviar agora. Tente de novo.
+            </p>
+          )}
+          <button
+            type="button"
+            disabled={!Object.keys(dadas).length || estado === "enviando"}
+            onClick={() => void enviar()}
+            className="mt-4 w-full rounded-full bg-ocre px-6 py-3.5 text-lg font-semibold text-white transition active:scale-[0.98] disabled:opacity-50"
+          >
+            Enviar
+          </button>
+        </div>
+      )}
     </div>
   );
 }
