@@ -67,7 +67,13 @@ const quinta: PraticaProsperando = {
     "Na aula, você lembrou do que recebeu desde criança e levou para casa a **fita da gratidão**.\n\nNo **piloto automático**, a mente costuma procurar o que falta e, às vezes, nem percebe o que já chegou.\n\nA fita é um lembrete no seu braço. Cada vez que você olha para ela, sua **presença desperta**.",
   ),
   descricao_tela1: cola(
-    "Hoje, o convite é: reconhecer três coisas que você já recebeu na vida, agradecer e sentir a gratidão no corpo.\nAgradecer com palavras é um começo. Quando você sente a gratidão no corpo, como um calor no peito ou uma respiração mais solta, ela se torna uma experiência viva e favorece a cocriação da sua **prosperidade**, seja na vida financeira, na saúde ou nos relacionamentos.",
+    "Hoje, o convite é: reconhecer três coisas que você já recebeu na vida, agradecer e sentir a gratidão no corpo.",
+  ),
+  convite_na_parte1: true,
+  icone_parte2: ic("q-coracao"),
+  titulo_parte2: "O que é sentir gratidão?",
+  subtitulo_parte2: cola(
+    "Agradecer com palavras é um começo. Quando você sente a gratidão no corpo, como um calor no peito ou uma respiração mais solta, ela se torna uma experiência viva e favorece a cocriação da sua **prosperidade**, seja na vida financeira, na saúde ou nos relacionamentos.",
   ),
   materiais: {
     icone: ic("q-fita"),
@@ -234,7 +240,7 @@ const segunda: PraticaProsperando = {
     "",
     ic("m-tras"),
     ic("m-frente"),
-    ic("m-coracao"),
+    ic("m-presenca"),
     ic("m-abrir"),
   ],
   itens_tela2: [
@@ -253,7 +259,7 @@ const segunda: PraticaProsperando = {
     "Sinta as mãos em cima do peito. Solte o ar lentamente e continue de onde parou.",
   ),
   icones_perguntas: {
-    coracao: ic("m-coracao"),
+    coracao: ic("m-presenca"),
     palavra: ic("m-palavra"),
     onde: ic("m-raizes"),
   },
@@ -283,7 +289,7 @@ const segunda: PraticaProsperando = {
   convite_encontro:
     "**v:O coração ficou mais inquieto?**\nTudo bem. Caminhe um pouco, beba água e respire lentamente. Se precisar, converse com alguém de confiança.",
   perola:
-    "Ampliar a consciência\nnão apaga o passado.\nEla nos devolve\na possibilidade\nde escolher um novo futuro.",
+    "Ampliar a consciência\nnão apaga o passado.\nEla nos devolve\na possibilidade de\nescolher um novo futuro.",
 };
 
 const terca: PraticaProsperando = {

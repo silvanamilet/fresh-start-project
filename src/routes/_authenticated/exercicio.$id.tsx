@@ -234,6 +234,11 @@ function ExercicioPage() {
             </div>
           )}
           {!pagina2 && ex.registro_vivo === "bambu" && <ContadorCrenca />}
+          {pagina2 && ex.titulo_parte2 && (
+            <h1 className="mt-4 text-center font-serif text-3xl leading-snug font-semibold text-vinho">
+              {ex.titulo_parte2}
+            </h1>
+          )}
           {pagina2 && (
             <div className="mt-6 space-y-3.5 text-lg leading-relaxed text-foreground">
               {ex.subtitulo_parte2?.split("\n\n").map((t) =>
@@ -252,7 +257,7 @@ function ExercicioPage() {
               )}
             </div>
           )}
-          {!parte1 && ex.descricao_tela1 && (
+          {(ex.convite_na_parte1 ? parte1 : !parte1) && ex.descricao_tela1 && (
             <>
               <p
                 className={`mt-7 text-lg leading-relaxed text-foreground ${ex.centro_titulos ? "text-balance" : ""}`}
@@ -313,7 +318,13 @@ function ExercicioPage() {
             onClick={() => (parte1 ? setAberturaToda(true) : setTela(2))}
             className="mt-8 w-full rounded-full bg-verde px-6 py-4 text-lg font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
-            {parte1 ? "Continuar" : "Começar"}
+            {ex.convite_na_parte1
+              ? parte1
+                ? "Começar"
+                : "Começar a prática"
+              : parte1
+                ? "Continuar"
+                : "Começar"}
           </button>
           {ex.formato === "passo_a_passo" && (
             <button
@@ -725,7 +736,7 @@ function ExercicioPage() {
               return (
                 <div
                   key={p.id}
-                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${p.icone_no_meio ? "!mt-[94px] pt-[87px]" : iconeTopo ? "mt-24 pt-[72px]" : icone ? (ex.semana >= 6 ? (n > 0 ? "!mt-[96px]" : "mt-12") : "mt-10") : ""}`}
+                  className={`relative rounded-2xl bg-card p-5 shadow-suave ${p.icone_no_meio ? "!mt-[94px] pt-[87px]" : iconeTopo ? `${ex.semana >= 6 && n > 0 ? "!mt-[94px]" : "mt-24"} pt-[72px]` : icone ? (ex.semana >= 6 ? (n > 0 || ex.contadores ? "!mt-[70px]" : "mt-12") : "mt-10") : ""}`}
                 >
                   {iconeTopo && (
                     <img

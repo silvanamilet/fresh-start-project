@@ -62,6 +62,10 @@ export type PraticaProsperando = Exercicio & {
   subtitulo_parte2?: string;
   /** Ícone no alto da segunda página da abertura */
   icone_parte2?: string;
+  /** Título da segunda página da abertura */
+  titulo_parte2?: string;
+  /** O convite do dia fica na primeira página, com o botão Começar (Silvana, 02/01) */
+  convite_na_parte1?: boolean;
   /** Registro feito em cenas interativas, no lugar da lista de perguntas (semana 7, sexta) */
   registro_vivo?: "bambu";
   /** Mostra a imagem da tela 1 inteira, na proporção dela (sem recortar em 16:9) */

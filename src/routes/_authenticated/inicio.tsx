@@ -78,7 +78,11 @@ function Inicio() {
       return null;
     }
   });
+  // Semana com abertura em duas páginas: antes do Continuar, só a abertura aparece (Silvana, 02/01)
+  const [aberturas, setAberturas] = useState<Record<number, boolean>>({});
+  const abrirSemana = (n: number, v: boolean) => setAberturas((a) => ({ ...a, [n]: v }));
   const setSemanaEscolhida = (n: number) => {
+    abrirSemana(n, false);
     setSemanaEscolhidaEstado(n);
     try {
       sessionStorage.setItem("prosperando:semana", String(n));
@@ -133,6 +137,9 @@ function Inicio() {
   const numeroSemana = semanaEscolhida ?? semanaAtual;
   const semana: SemanaProsperando =
     SEMANAS_PROSPERANDO.find((s) => s.numero === numeroSemana) ?? SEMANAS_PROSPERANDO[0]!;
+  const abertura =
+    !semana.cartao_compacto?.continuar ||
+    (aberturas[numeroSemana] ?? abrirNaFrase(numeroSemana, dataDeHoje));
   const tarefas = [semana.tarefa, semana.tarefa_maestria].filter(
     (t): t is TarefaProsperando => !!t,
   );
@@ -184,7 +191,7 @@ function Inicio() {
     });
     olho.observe(el);
     return () => olho.disconnect();
-  }, [carregando, numeroSemana, dataDeHoje]);
+  }, [carregando, numeroSemana, dataDeHoje, abertura]);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg px-5 pb-16 pt-6">
@@ -247,7 +254,12 @@ function Inicio() {
           <ConviteDaSemana texto={semana.convite} numero={semana.numero} />
 
           {semana.cartao_compacto ? (
-            <CartaoCompacto key={semana.numero} semana={semana} />
+            <CartaoCompacto
+              key={semana.numero}
+              semana={semana}
+              aberta={abertura}
+              abrir={(v) => abrirSemana(numeroSemana, v)}
+            />
           ) : (
             <section className="fade-in-up mt-4 rounded-3xl border border-[#C6B3A2] bg-card px-5 py-6 text-center shadow-suave">
               <h2 className="text-xl leading-snug font-semibold text-vinho">{semana.titulo}</h2>
@@ -370,181 +382,195 @@ function Inicio() {
             </section>
           )}
 
-          <div ref={fraseRef}>
-            {abriuNaFrase && numeroSemana === semanaDaPagina.current && (
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="mt-6 w-full rounded-full border-2 border-verde bg-white px-6 py-3.5 text-lg font-semibold text-verde transition active:scale-[0.98]"
+          {abertura && (
+            <>
+              <div ref={fraseRef}>
+                {abriuNaFrase && numeroSemana === semanaDaPagina.current && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAbriuNaFrase(false);
+                      if (semana.cartao_compacto?.continuar) abrirSemana(numeroSemana, false);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="mt-6 w-full rounded-full border-2 border-verde bg-white px-6 py-3.5 text-lg font-semibold text-verde transition active:scale-[0.98]"
+                  >
+                    ↑ Rever a abertura da semana
+                  </button>
+                )}
+              </div>
+
+              {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
+              <section
+                className={`${semana.cartao_compacto ? "mt-[34px]" : "mt-7"} mb-9 px-2 text-center`}
               >
-                ↑ Rever a abertura da semana
-              </button>
-            )}
-          </div>
-
-          {/* Frase da semana sem caixa, com linhas douradas e raminho (Silvana, 14/12: mais leveza) */}
-          <section
-            className={`${semana.cartao_compacto ? "mt-[34px]" : "mt-7"} mb-9 px-2 text-center`}
-          >
-            <div className="flex items-center gap-3">
-              <span className="h-px flex-1 bg-dourado" />
-              <span className="text-sm font-bold tracking-[0.2em] text-ocre uppercase">
-                Frase da semana
-              </span>
-              <span className="h-px flex-1 bg-dourado" />
-            </div>
-            <p
-              className={`mt-4 whitespace-pre-line font-medium text-vinho italic ${
-                semana.numero >= 6 ? "text-[19.5px] leading-[1.4]" : "text-[21px] leading-relaxed"
-              }`}
-            >
-              {semana.frase_quebras ? semana.frase_semana : semana.frase_semana.replace(/\n/g, " ")}
-            </p>
-            <Raminho />
-            {semana.autor_frase && (
-              <p className="mt-1 text-[15px] font-semibold text-ocre">{semana.autor_frase}</p>
-            )}
-            <div className="mt-5 h-px bg-dourado" />
-          </section>
-
-          {semana.ensinamento?.em_montagem ? null : semana.ensinamento?.imagem_chamada ? (
-            <Link
-              to="/ensinamento/$numero"
-              params={{ numero: String(semana.numero) }}
-              className={`mt-6 flex items-center rounded-3xl border-2 border-dourado bg-[#FBF1DC] py-4 shadow-suave ${semana.ensinamento.imagem_chamada_maior ? "gap-3 px-3" : "gap-4 px-4"}`}
-            >
-              <img
-                src={semana.ensinamento.imagem_chamada}
-                alt=""
-                className={`shrink-0 rounded-full border-2 border-dourado object-cover ${semana.ensinamento.imagem_chamada_maior ? "h-28 w-28 min-[380px]:h-[134px] min-[380px]:w-[134px]" : "h-28 w-28"}`}
-                style={{ objectPosition: semana.ensinamento.imagem_chamada_posicao }}
-              />
-              <span className="flex-1">
-                <span className="block whitespace-pre-line text-xl leading-snug font-semibold text-vinho">
-                  {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
-                </span>
-                <span className="mt-2 block text-base leading-snug font-bold text-oliva">
-                  <span className="block">Relembrando a aula</span>
-                  <span className="block">Semana {semana.numero}</span>
-                </span>
-                <span className="mt-2 block text-[15px] font-semibold whitespace-nowrap text-verde">
-                  Ler o resumo da aula →
-                </span>
-              </span>
-            </Link>
-          ) : (
-            semana.ensinamento && (
-              <Link
-                to="/ensinamento/$numero"
-                params={{ numero: String(semana.numero) }}
-                className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
-              >
-                <img
-                  src={
-                    semana.ensinamento.secoes[0]?.imagem ??
-                    semana.ensinamento.secoes[0]?.imagem_larga ??
-                    "/imagens/semana/espiral.png"
-                  }
-                  alt=""
-                  className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
-                />
-                <span className="flex-1">
-                  <span className="block text-base leading-snug font-bold text-oliva">
-                    <span className="block">Relembrando a aula</span>
-                    <span className="block">Semana {semana.numero}</span>
+                <div className="flex items-center gap-3">
+                  <span className="h-px flex-1 bg-dourado" />
+                  <span className="text-sm font-bold tracking-[0.2em] text-ocre uppercase">
+                    Frase da semana
                   </span>
-                  <span className="mt-1 block text-xl leading-snug font-semibold text-vinho">
-                    {semana.ensinamento.titulo}
-                  </span>
-                  <span className="mt-2 block text-[15px] font-semibold whitespace-nowrap text-verde">
-                    Ler o resumo da aula →
-                  </span>
-                </span>
-              </Link>
-            )
-          )}
-
-          {ehTerapeuta && PRATICAS_TESTE.length > 0 && (
-            <div className="mt-6 rounded-3xl border-2 border-dashed border-ocre bg-[#FBF1DC] p-4">
-              <p className="text-sm font-bold tracking-[0.15em] text-ocre uppercase">
-                Teste de novo formato (só a equipe vê)
-              </p>
-              {PRATICAS_TESTE.map((p) => (
-                <Link
-                  key={p.id}
-                  to="/exercicio/$id"
-                  params={{ id: p.id }}
-                  className="mt-3 block rounded-2xl bg-white px-4 py-3 text-base font-semibold text-vinho shadow-suave"
+                  <span className="h-px flex-1 bg-dourado" />
+                </div>
+                <p
+                  className={`mt-4 whitespace-pre-line font-medium text-vinho italic ${
+                    semana.numero >= 6
+                      ? "text-[19.5px] leading-[1.4]"
+                      : "text-[21px] leading-relaxed"
+                  }`}
                 >
-                  Semana {p.semana} · {p.dia_semana}: {p.titulo} →
-                </Link>
-              ))}
-            </div>
-          )}
+                  {semana.frase_quebras
+                    ? semana.frase_semana
+                    : semana.frase_semana.replace(/\n/g, " ")}
+                </p>
+                <Raminho />
+                {semana.autor_frase && (
+                  <p className="mt-1 text-[15px] font-semibold text-ocre">{semana.autor_frase}</p>
+                )}
+                <div className="mt-5 h-px bg-dourado" />
+              </section>
 
-          <h2 className="mt-8 mb-3 text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
-            Os dias da semana {semana.numero}
-          </h2>
-          {semana.cartao_tarefinha && <Tarefinha key={semana.numero} t={semana.cartao_tarefinha} />}
-          <div className="space-y-3">
-            {semana.praticas.map((p) => {
-              const aberta = liberada(p);
-              const feito = concluidos.has(p.id);
-              // "Hoje" só no dia exato da prática (sábado e domingo não marcam nenhum dia).
-              const ehHoje = dataDaPratica(p) === dataDeHoje;
-              const tarefasDoDia = tarefas.filter(
-                (t) =>
-                  t.dia === p.dia &&
-                  // As tarefas das raízes só aparecem no dia delas, sem aviso antes (Silvana, 26/12)
-                  (t.vivencia !== "raizes" || liberada({ semana: t.semana, dia: t.dia })),
-              );
-              const conteudo = (
-                <>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="text-lg font-semibold text-vinho">{p.dia_semana}</span>
-                      {ehHoje && <SeloHoje />}
-                    </div>
-                    {feito ? (
-                      <SeloFeito id={p.id} palavra="Feito" />
-                    ) : aberta ? (
-                      <span className="text-ocre">{iconeTipo(p.tipo)}</span>
-                    ) : (
-                      <Lock size={17} className="text-muted-foreground" />
-                    )}
-                  </div>
-                  <p className="mt-2 whitespace-pre-line text-base leading-snug">
-                    {p.titulo.replace(/^(Brincadeira|Meditação):\s*/, "$1:\n")}
-                  </p>
-                </>
-              );
-              const classe = `block rounded-2xl border bg-card p-4 text-left transition ${
-                ehHoje ? "border-2 border-dourado" : "border-[#C6B3A2]"
-              } ${aberta ? "" : "opacity-60"}`;
-              return (
-                <div key={p.id} className="space-y-3">
-                  {aberta ? (
-                    <Link to="/exercicio/$id" params={{ id: p.id }} className={classe}>
-                      {conteudo}
-                    </Link>
-                  ) : (
-                    <div className={classe} aria-disabled="true">
-                      {conteudo}
-                    </div>
-                  )}
-                  {tarefasDoDia.map((t) => (
-                    <CartaoTarefa
-                      key={t.id}
-                      tarefa={t}
-                      liberada={liberada({ semana: t.semana, dia: t.dia })}
-                      feita={concluidos.has(t.id)}
-                      hoje={ehHoje}
+              {semana.ensinamento?.em_montagem ? null : semana.ensinamento?.imagem_chamada ? (
+                <Link
+                  to="/ensinamento/$numero"
+                  params={{ numero: String(semana.numero) }}
+                  className={`mt-6 flex items-center rounded-3xl border-2 border-dourado bg-[#FBF1DC] py-4 shadow-suave ${semana.ensinamento.imagem_chamada_maior ? "gap-3 px-3" : "gap-4 px-4"}`}
+                >
+                  <img
+                    src={semana.ensinamento.imagem_chamada}
+                    alt=""
+                    className={`shrink-0 rounded-full border-2 border-dourado object-cover ${semana.ensinamento.imagem_chamada_maior ? "h-28 w-28 min-[380px]:h-[134px] min-[380px]:w-[134px]" : "h-28 w-28"}`}
+                    style={{ objectPosition: semana.ensinamento.imagem_chamada_posicao }}
+                  />
+                  <span className="flex-1">
+                    <span className="block whitespace-pre-line text-xl leading-snug font-semibold text-vinho">
+                      {semana.ensinamento.titulo_chamada ?? semana.ensinamento.titulo}
+                    </span>
+                    <span className="mt-2 block text-base leading-snug font-bold text-oliva">
+                      <span className="block">Relembrando a aula</span>
+                      <span className="block">Semana {semana.numero}</span>
+                    </span>
+                    <span className="mt-2 block text-[15px] font-semibold whitespace-nowrap text-verde">
+                      Ler o resumo da aula →
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                semana.ensinamento && (
+                  <Link
+                    to="/ensinamento/$numero"
+                    params={{ numero: String(semana.numero) }}
+                    className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-dourado bg-[#FBF1DC] px-4 py-4 shadow-suave"
+                  >
+                    <img
+                      src={
+                        semana.ensinamento.secoes[0]?.imagem ??
+                        semana.ensinamento.secoes[0]?.imagem_larga ??
+                        "/imagens/semana/espiral.png"
+                      }
+                      alt=""
+                      className="h-28 w-28 shrink-0 rounded-full border-2 border-dourado object-cover"
                     />
+                    <span className="flex-1">
+                      <span className="block text-base leading-snug font-bold text-oliva">
+                        <span className="block">Relembrando a aula</span>
+                        <span className="block">Semana {semana.numero}</span>
+                      </span>
+                      <span className="mt-1 block text-xl leading-snug font-semibold text-vinho">
+                        {semana.ensinamento.titulo}
+                      </span>
+                      <span className="mt-2 block text-[15px] font-semibold whitespace-nowrap text-verde">
+                        Ler o resumo da aula →
+                      </span>
+                    </span>
+                  </Link>
+                )
+              )}
+
+              {ehTerapeuta && PRATICAS_TESTE.length > 0 && (
+                <div className="mt-6 rounded-3xl border-2 border-dashed border-ocre bg-[#FBF1DC] p-4">
+                  <p className="text-sm font-bold tracking-[0.15em] text-ocre uppercase">
+                    Teste de novo formato (só a equipe vê)
+                  </p>
+                  {PRATICAS_TESTE.map((p) => (
+                    <Link
+                      key={p.id}
+                      to="/exercicio/$id"
+                      params={{ id: p.id }}
+                      className="mt-3 block rounded-2xl bg-white px-4 py-3 text-base font-semibold text-vinho shadow-suave"
+                    >
+                      Semana {p.semana} · {p.dia_semana}: {p.titulo} →
+                    </Link>
                   ))}
                 </div>
-              );
-            })}
-          </div>
+              )}
+
+              <h2 className="mt-8 mb-3 text-sm font-semibold tracking-[0.2em] text-oliva uppercase">
+                Os dias da semana {semana.numero}
+              </h2>
+              {semana.cartao_tarefinha && (
+                <Tarefinha key={semana.numero} t={semana.cartao_tarefinha} />
+              )}
+              <div className="space-y-3">
+                {semana.praticas.map((p) => {
+                  const aberta = liberada(p);
+                  const feito = concluidos.has(p.id);
+                  // "Hoje" só no dia exato da prática (sábado e domingo não marcam nenhum dia).
+                  const ehHoje = dataDaPratica(p) === dataDeHoje;
+                  const tarefasDoDia = tarefas.filter(
+                    (t) =>
+                      t.dia === p.dia &&
+                      // As tarefas das raízes só aparecem no dia delas, sem aviso antes (Silvana, 26/12)
+                      (t.vivencia !== "raizes" || liberada({ semana: t.semana, dia: t.dia })),
+                  );
+                  const conteudo = (
+                    <>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span className="text-lg font-semibold text-vinho">{p.dia_semana}</span>
+                          {ehHoje && <SeloHoje />}
+                        </div>
+                        {feito ? (
+                          <SeloFeito id={p.id} palavra="Feito" />
+                        ) : aberta ? (
+                          <span className="text-ocre">{iconeTipo(p.tipo)}</span>
+                        ) : (
+                          <Lock size={17} className="text-muted-foreground" />
+                        )}
+                      </div>
+                      <p className="mt-2 whitespace-pre-line text-base leading-snug">
+                        {p.titulo.replace(/^(Brincadeira|Meditação):\s*/, "$1:\n")}
+                      </p>
+                    </>
+                  );
+                  const classe = `block rounded-2xl border bg-card p-4 text-left transition ${
+                    ehHoje ? "border-2 border-dourado" : "border-[#C6B3A2]"
+                  } ${aberta ? "" : "opacity-60"}`;
+                  return (
+                    <div key={p.id} className="space-y-3">
+                      {aberta ? (
+                        <Link to="/exercicio/$id" params={{ id: p.id }} className={classe}>
+                          {conteudo}
+                        </Link>
+                      ) : (
+                        <div className={classe} aria-disabled="true">
+                          {conteudo}
+                        </div>
+                      )}
+                      {tarefasDoDia.map((t) => (
+                        <CartaoTarefa
+                          key={t.id}
+                          tarefa={t}
+                          liberada={liberada({ semana: t.semana, dia: t.dia })}
+                          feita={concluidos.has(t.id)}
+                          hoje={ehHoje}
+                        />
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <button
             onClick={() => void sair()}
@@ -652,14 +678,21 @@ function CartaoTarefa({
  * Página da semana como no arquivo de Silvana (20/12): imagem, título e textos direto no fundo,
  * letra 16, entrelinha 1,15 do PowerPoint (1,39 no aplicativo) e parágrafos mais próximos.
  */
-function CartaoCompacto({ semana }: { semana: SemanaProsperando }) {
+function CartaoCompacto({
+  semana,
+  aberta,
+  abrir,
+}: {
+  semana: SemanaProsperando;
+  aberta: boolean;
+  abrir: (v: boolean) => void;
+}) {
   const c = semana.cartao_compacto!;
-  const [aberta, setAberta] = useState(!c.continuar);
   const topo = useRef<HTMLElement>(null);
   // A segunda parte é uma página própria, com ícone (Silvana, 01/01)
   const pagina2 = aberta && !!c.continuar;
   const ir = (v: boolean) => {
-    setAberta(v);
+    abrir(v);
     setTimeout(() => topo.current?.scrollIntoView({ block: "start" }), 30);
   };
   return (

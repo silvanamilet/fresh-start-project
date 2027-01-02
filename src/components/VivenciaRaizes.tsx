@@ -93,7 +93,7 @@ function Lista({ itens, numerada = false }: { itens: string[]; numerada?: boolea
                 <span key={l} className="mt-1.5 flex gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-[#4A3B2C] bg-white"
+                    className="mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full bg-vinho"
                   />
                   <span>{l.slice(2)}</span>
                 </span>
@@ -415,14 +415,14 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
 
       {tela === 1 && (
         <section key="r1" className="fade-in-up">
-          {t.imagem && !(parte === 1 && mais) && (
+          {t.imagem && !(parte !== 3 && mais) && (
             <img
               src={t.imagem}
               alt=""
               className="mb-6 aspect-video w-full rounded-3xl object-cover shadow-suave"
             />
           )}
-          <div className={parte === 1 && mais ? "hidden" : ""}>
+          <div className={parte !== 3 && mais ? "hidden" : ""}>
             <p className="text-sm font-semibold tracking-wide text-oliva uppercase">
               Semana {t.semana} · {t.dia_semana}
               <br />
@@ -487,7 +487,7 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
               </P>
             </div>
           )}
-          {parte === 2 && (
+          {parte === 2 && !mais && (
             <>
               <P className="mt-7">
                 {"Na quinta, você descreveu a sua mãe ou quem ocupou esse\u00a0lugar."}
@@ -502,6 +502,19 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                   "As **raízes** também encontram pedras no caminho e continuam a buscar água. Conhecer as pedras e os sonhos dessa raiz ajuda você a reconhecer a força que recebeu\u00a0dela."
                 }
               </P>
+              <p className="mt-6 text-lg leading-[1.42]">
+                <span className="block font-bold">Hoje, o convite é:</span>
+                <TextoNegrito texto={t.convite} />
+              </p>
+              <button
+                onClick={() => {
+                  setMais(true);
+                  window.scrollTo({ top: 0 });
+                }}
+                className={BOTAO}
+              >
+                Começar
+              </button>
             </>
           )}
           {parte === 3 && (
@@ -524,12 +537,14 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
             </>
           )}
 
-          {(parte !== 1 || mais) && (
+          {(parte === 3 || mais) && (
             <>
-              <p className="mt-6 text-lg leading-[1.42]">
-                <span className="block font-bold">Hoje, o convite é:</span>
-                <TextoNegrito texto={t.convite} />
-              </p>
+              {parte !== 2 && (
+                <p className="mt-6 text-lg leading-[1.42]">
+                  <span className="block font-bold">Hoje, o convite é:</span>
+                  <TextoNegrito texto={t.convite} />
+                </p>
+              )}
               {parte === 1 && (
                 <>
                   <P className="mt-4">
@@ -561,15 +576,24 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                 </>
               )}
               {parte === 2 && (
-                <div className={`mt-6 ${CARTAO} p-5`}>
-                  <Chamada>Escolha o seu caminho</Chamada>
-                  <Lista
-                    itens={[
-                      "**v:Se for possível conversar:** pergunte, com respeito e\u00a0carinho:\n- Qual foi a maior dor da sua\u00a0vida?\n- Que sonho você ainda não\u00a0realizou?\nDepois, volte para continuar.",
-                      "**v:Se essa pessoa fala pouco:** lembre-se de um momento em que ela falou sobre isso ou em que você percebeu o que ela sentia.",
-                      "**v:Se ela já partiu ou se é difícil conversar:** fique em silêncio por alguns minutos, com as mãos em cima do coração, e perceba o que vai chegar e\u00a0acolha.",
-                    ]}
+                <div className="fade-in-up">
+                  <img
+                    src={ic("b-raiz")}
+                    alt=""
+                    className="mx-auto h-[150px] w-[150px] rounded-full drop-shadow-sm"
                   />
+                  <h1 className="mt-4 mb-5 text-center font-serif text-3xl leading-snug font-semibold text-vinho">
+                    Escolha o seu caminho
+                  </h1>
+                  <div className={`${CARTAO} p-5`}>
+                    <Lista
+                      itens={[
+                        "**v:Se for possível conversar:** pergunte, com respeito e\u00a0carinho:\n- Qual foi a maior dor da sua\u00a0vida?\n- Que sonho você ainda não\u00a0realizou?\nDepois, volte para continuar.",
+                        "**v:Se essa pessoa fala pouco:** lembre-se de um momento em que ela falou sobre isso ou em que você percebeu o que ela sentia.",
+                        "**v:Se ela já partiu ou se é difícil conversar:** fique em silêncio por alguns minutos, com as mãos em cima do coração, e perceba o que vai chegar e\u00a0acolha.",
+                      ]}
+                    />
+                  </div>
                 </div>
               )}
               {parte === 1 && (
@@ -617,11 +641,17 @@ export function VivenciaRaizes({ t }: { t: TarefaProsperando }) {
                 />
               </Quadro>
               <button onClick={() => setTela(2)} className={BOTAO}>
-                Começar
+                {parte === 2 ? "Continuar" : "Começar"}
               </button>
             </>
           )}
-          <PaginaAnterior onClick={inicio} />
+          <PaginaAnterior
+            onClick={() => {
+              if (!mais) return inicio();
+              setMais(false);
+              window.scrollTo({ top: 0 });
+            }}
+          />
         </section>
       )}
 
