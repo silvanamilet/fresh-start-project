@@ -119,9 +119,9 @@ const sexta: PraticaProsperando = {
     "As raízes sustentam a árvore.\n\nDa nossa família, recebemos a vida, que é a nossa primeira raiz, e também muitas **crenças**. Algumas são **fortalecedoras**, outras são **limitantes**.\n\nCrenças são ideias que, de tanto ouvir e viver, aprendemos como verdade.\n\nAs **crenças fortalecedoras** nos sustentam e nos guiam por melhores caminhos. Já as **crenças limitantes** nos enrijecem e dificultam a nossa fluidez na vida.\n\nNão é culpa de ninguém: a nossa família também aprendeu com quem veio antes.",
   ),
   abertura_compacta: true,
-  icone_parte2: ic("s-bambu"),
+  icone_parte2: ic("s-planta-arvore"),
   subtitulo_parte2: cola(
-    "A **árvore** tem raízes fortes, que a sustentam, mas, sem flexibilidade, ela enrijece e sofre mais com a ventania.\n\nO **bambu** também tem raízes. Só que ele se verga, deixa a ventania passar e **se ergue novamente**.\n\nAssim também podemos honrar as nossas raízes, **cocriar novas crenças** e viver com mais flexibilidade.",
+    "A **árvore** tem raízes fortes, que a sustentam, mas, sem flexibilidade, ela enrijece e sofre mais com a ventania.\n\n[icone]/icones/app/sem7-s-planta-bambu.png\n\nO **bambu** também tem raízes. Só que ele se verga, deixa a ventania passar e **se ergue novamente**.\n\nAssim também podemos honrar as nossas raízes, **cocriar novas crenças** e viver com mais flexibilidade.",
   ),
   descricao_tela1: cola(
     "Hoje, a brincadeira é: sentir no corpo a crença que enrijece e descobrir a leveza da crença que fortalece.",

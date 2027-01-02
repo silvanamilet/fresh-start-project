@@ -87,7 +87,7 @@ const LARGURA = 708;
 const CENAS = {
   // A árvore rígida: o tronco quase não sai do lugar, a copa balança (Silvana, 01/01)
   arvore: { altura: 644, topo: 14, curva: 0.17, expo: 2.6, copa: 300 },
-  bambu: { altura: 548, topo: 14, curva: 1, expo: 1.15, copa: 0 },
+  bambu: { altura: 548, topo: 14, curva: 2.3, expo: 0.85, copa: 0 },
 } as const;
 type Camadas = { fundo: HTMLImageElement; planta: HTMLImageElement; grama: HTMLImageElement };
 
@@ -115,17 +115,9 @@ function desenhar(cv: HTMLCanvasElement, qual: "arvore" | "bambu", c: Camadas, v
     g.save();
     g.translate(x + folhas, y);
     g.rotate(a);
-    g.drawImage(
-      c.planta,
-      0,
-      b - faixa,
-      LARGURA,
-      faixa + 1,
-      -LARGURA / 2,
-      -faixa,
-      LARGURA,
-      faixa + 1,
-    );
+    // A sobra para baixo cobre os vãos do lado de fora da curva
+    const h = Math.min(faixa + 6, CHAO - b + faixa);
+    g.drawImage(c.planta, 0, b - faixa, LARGURA, h, -LARGURA / 2, -faixa, LARGURA, h);
     g.restore();
     x += Math.sin(a) * faixa;
     y -= Math.cos(a) * faixa;

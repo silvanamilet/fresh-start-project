@@ -236,11 +236,20 @@ function ExercicioPage() {
           {!pagina2 && ex.registro_vivo === "bambu" && <ContadorCrenca />}
           {pagina2 && (
             <div className="mt-6 space-y-3.5 text-lg leading-relaxed text-foreground">
-              {ex.subtitulo_parte2?.split("\n\n").map((t) => (
-                <p key={t} className="whitespace-pre-line">
-                  <TextoNegrito texto={t} />
-                </p>
-              ))}
+              {ex.subtitulo_parte2?.split("\n\n").map((t) =>
+                t.startsWith("[icone]") ? (
+                  <img
+                    key={t}
+                    src={t.slice(7)}
+                    alt=""
+                    className="mx-auto !mt-7 !mb-5 h-[150px] w-[150px] rounded-full drop-shadow-sm"
+                  />
+                ) : (
+                  <p key={t} className="whitespace-pre-line">
+                    <TextoNegrito texto={t} />
+                  </p>
+                ),
+              )}
             </div>
           )}
           {!parte1 && ex.descricao_tela1 && (
