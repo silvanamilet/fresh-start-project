@@ -194,53 +194,12 @@ const rajada = (s: number) =>
     }, 0),
   );
 
-/** Som do vento, feito no próprio celular (não precisa baixar nada). Devolve como parar. */
+/** Som do vento: gravação com as mesmas rajadas da cena. Devolve como parar. */
 function tocarVento(): () => void {
-  try {
-    const ctx = new AudioContext();
-    void ctx.resume();
-    const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    // Ruído suave (marrom), mais parecido com vento do que com chiado
-    let u = 0;
-    for (let i = 0; i < d.length; i++) {
-      u = (u + 0.03 * (Math.random() * 2 - 1)) / 1.02;
-      d[i] = u * 4;
-    }
-    const som = ctx.createBufferSource();
-    som.buffer = buf;
-    som.loop = true;
-    const filtro = ctx.createBiquadFilter();
-    filtro.type = "bandpass";
-    filtro.Q.value = 1.1;
-    const volume = ctx.createGain();
-    const t0 = ctx.currentTime;
-    const n = 47;
-    const curva = Array.from({ length: n }, (_, i) => rajada((i / (n - 1)) * DURACAO));
-    volume.gain.setValueCurveAtTime(
-      curva.map((v) => v * 0.9),
-      t0,
-      DURACAO,
-    );
-    filtro.frequency.setValueCurveAtTime(
-      curva.map((v) => 260 + v * 620),
-      t0,
-      DURACAO,
-    );
-    som.connect(filtro).connect(volume).connect(ctx.destination);
-    som.start();
-    som.stop(t0 + DURACAO);
-    som.onended = () => void ctx.close().catch(() => undefined);
-    return () => {
-      try {
-        som.stop();
-      } catch {
-        /* já parou */
-      }
-    };
-  } catch {
-    return () => undefined;
-  }
+  const som = new Audio("/sons/vento.mp3");
+  som.volume = 1;
+  som.play().catch((e) => console.warn("O som do vento não tocou:", e));
+  return () => som.pause();
 }
 
 function useCamadas(qual: "arvore" | "bambu") {
@@ -282,6 +241,11 @@ function CenaVento({ qual }: { qual: "arvore" | "bambu" }) {
   useEffect(() => {
     if (tela.current && camadas) desenhar(tela.current, qual, camadas, v, relogio.current);
   }, [camadas, qual, v]);
+
+  // Deixa o som pronto, para começar junto com o vento
+  useEffect(() => {
+    void fetch("/sons/vento.mp3").catch(() => undefined);
+  }, []);
 
   const por = (n: number) => {
     atual.current = n;
